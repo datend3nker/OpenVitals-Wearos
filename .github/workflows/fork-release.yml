@@ -1,0 +1,92 @@
+# The fork's test releases (FORK.md). Every push to review builds the app as the ci type
+# (tech.mmarca.openvitals.ci, next to the Play app and the debug build) and publishes it as
+# a GitHub prerelease fork-N, with the pull requests merged into review since the last one.
+#
+# Signed with the fork's debug key (the FORK_DEBUG_KEYSTORE_B64 secret, the keystore the
+# local builds sign with), so a release installs over the last one and over a local ci build.
+name: fork-release
+
+on:
+  push:
+    branches: [review]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: fork-release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    if: github.repository != 'Hale-MTU/OpenVitals'
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+          fetch-depth: 0
+      - name: The fork's signing key
+        env:
+          KEYSTORE: ${{ secrets.FORK_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then echo "::error::FORK_DEBUG_KEYSTORE_B64 is not set (FORK.md)"; exit 1; fi
+          mkdir -p ~/.android
+          printf '%s' "$KEYSTORE" | base64 -d > ~/.android/debug.keystore
+      - name: Version
+        id: version
+        run: |
+          n="${GITHUB_RUN_NUMBER}"
+          base="$(sed -n 's/^val baseVersionName = "\(.*\)"$/\1/p' app/build.gradle.kts)"
+          if [ -z "$base" ]; then echo "::error::no baseVersionName in app/build.gradle.kts"; exit 1; fi
+          name="${base}-fork.${n}"
+          echo "tag=fork-${n}" >> "$GITHUB_OUTPUT"
+          echo "name=${name}" >> "$GITHUB_OUTPUT"
+          echo "OPENVITALS_VERSION_NAME=${name}" >> "$GITHUB_ENV"
+      - run: echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-user-home" >> "$GITHUB_ENV"
+      - uses: gradle/actions/setup-gradle@v5
+      - run: scripts/ci-android-gradle.sh :app:assembleCi
+      - name: Notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last="$(gh release list --limit 50 --json tagName --jq '[.[] | select(.tagName | startswith("fork-"))][0].tagName // empty')"
+          {
+            echo "Test build of the fork's \`review\` at ${GITHUB_SHA::8}: the ci build"
+            echo "(\`tech.mmarca.openvitals.ci\`), installs next to the Play app and over the last fork release."
+            echo
+            echo "**Merged since ${last:-the first release}:**"
+            # The fork's own PRs into review whose merge is in this release and not in the last.
+            gh pr list --base review --state merged --limit 200 --json number,title,labels,mergeCommit > prs.json
+            found=0
+            for row in $(jq -r '.[] | "\(.number):\(.mergeCommit.oid)"' prs.json); do
+              n="${row%%:*}"; sha="${row#*:}"
+              git merge-base --is-ancestor "$sha" HEAD 2>/dev/null || continue
+              if [ -n "$last" ] && git merge-base --is-ancestor "$sha" "$last" 2>/dev/null; then continue; fi
+              jq -r --argjson n "$n" '.[] | select(.number == $n) | "- #\(.number) \(.title) [\([.labels[].name] | join(", "))]"' prs.json
+              found=1
+            done
+            if [ "$found" = 0 ]; then echo "- no pull request"; fi
+            echo
+            echo "Testing is tracked in each PR's checklist: label \`tested\` once it is done."
+          } > notes.md
+          cat notes.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out
+          i=0
+          for apk in app/build/outputs/apk/ci/*.apk; do
+            i=$((i + 1))
+            cp "$apk" "out/openvitals-${{ steps.version.outputs.name }}$( [ "$i" -gt 1 ] && echo "-$i").apk"
+          done
+          gh release create "${{ steps.version.outputs.tag }}" out/*.apk \
+            --prerelease --target "$GITHUB_SHA" \
+            --title "${{ steps.version.outputs.name }}" --notes-file notes.md
