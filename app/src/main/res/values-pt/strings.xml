@@ -3932,6 +3932,7 @@
     <string name="openwatch_capability_settings">Partilhar o seu objetivo diário de hidratação, os seus tamanhos rápidos de bebida e as suas unidades</string>
     <string name="openwatch_capability_elevation">Dar ao OpenWatch os seus mosaicos de elevação para corrigir a altitude que um relógio Garmin regista</string>
     <string name="openwatch_capability_dynamics">Ler a dinâmica das tuas corridas a partir do relógio</string>
+    <string name="openwatch_capability_ecg">Ler os ECG registados no relógio</string>
     <string name="openwatch_drink_sizes_title">Tamanhos rápidos de bebida no relógio</string>
     <string name="openwatch_drink_sizes_body">Os três tamanhos que o widget de hidratação de um relógio Garmin oferece. O relógio recebe-os na próxima sincronização.</string>
     <string name="openwatch_drink_size_label">Tamanho %1$d</string>
@@ -4236,4 +4237,16 @@
     <string name="activity_run_dynamics_impact_balance">Equilíbrio de impacto esq./dir.</string>
     <string name="activity_run_dynamics_contact_balance">Equilíbrio de contacto esq./dir.</string>
     <string name="activity_run_dynamics_note">Calculado pelo OpenWatch a partir dos sensores de movimento do relógio. O contacto com o solo e o voo são estimados no pulso; o equilíbrio também reflete o braço em que usas o relógio.</string>
+    <string name="report_ecg_title">Registos de ECG</string>
+    <string name="report_ecg_option_body">Os ECG que o seu relógio registou no período, lidos do OpenWatch, cada tira a 25 mm/s e 10 mm/mV.</string>
+    <string name="report_ecg_scope">ECG de uma derivação de um relógio, do dedo ao pulso, impressos a 25 mm/s e 10 mm/mV numa grelha de 1 mm (em tamanho real ao imprimir a 100 %). A frequência cardíaca e a descrição do ritmo são do relógio, não comparadas com registos clínicos, e não são um achado médico.</string>
+    <string name="report_ecg_none">Não foi registado nenhum ECG neste período.</string>
+    <plurals name="report_ecg_bpm">
+        <item quantity="one">%d bpm</item>
+        <item quantity="other">%d bpm</item>
+    </plurals>
+    <string name="report_ecg_rhythm_sinus_like">batimentos regulares precedidos de uma onda P</string>
+    <string name="report_ecg_rhythm_regular">batimentos regulares, sem onda P distinguível</string>
+    <string name="report_ecg_rhythm_irregular">intervalos irregulares entre batimentos</string>
+    <string name="report_ecg_rhythm_unclear">ritmo pouco claro</string>
 </resources>

@@ -88,6 +88,7 @@ fun ReportBuilderScreen(
                 onToggleMetrics = viewModel::toggleMetrics,
                 onToggleMedical = viewModel::toggleMedical,
                 onToggleMedications = viewModel::toggleMedications,
+                onToggleEcg = viewModel::toggleEcg,
                 onSelectAll = viewModel::selectAllMetrics,
                 onClear = viewModel::clearMetrics,
                 onSetGranularity = viewModel::setGranularity,
@@ -120,6 +121,7 @@ internal fun ReportConfigureStep(
     onToggleMedical: () -> Unit = {},
     onToggleMetrics: (List<ReportMetric>) -> Unit = {},
     onToggleMedications: () -> Unit = {},
+    onToggleEcg: () -> Unit = {},
 ) {
     val permissionLauncher = rememberHealthConnectPermissionLauncher()
     var showStartPicker by remember { mutableStateOf(false) }
@@ -142,6 +144,9 @@ internal fun ReportConfigureStep(
         }
         if (state.medicationsAvailable) {
             item { ReportMedicationOption(checked = state.includeMedications, onToggle = onToggleMedications) }
+        }
+        if (state.ecgAvailable) {
+            item { ReportEcgOption(checked = state.includeEcg, onToggle = onToggleEcg) }
         }
 
         item {

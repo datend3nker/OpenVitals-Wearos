@@ -49,6 +49,7 @@ class ReportBuilderViewModelTest {
         every { service.requestablePermissionsFor(any()) } returns emptySet()
         every { service.medicalRecordsAvailable() } returns false
         coEvery { service.medicationsAvailable() } returns false
+        every { service.ecgAvailable() } returns false
     }
 
     @After
