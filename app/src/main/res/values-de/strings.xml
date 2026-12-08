@@ -4213,4 +4213,30 @@
     <string name="activity_run_dynamics_guide_forearm">Der Winkel deines Unterarms zur Waagerechten. Ein Ellbogen um 90° gebeugt hält den Unterarm nahe der Waagerechten und den Schwung leicht; ein tiefer Unterarm verlängert den Schwung, ein hoher verspannt die Schultern.</string>
     <string name="activity_run_dynamics_guide_impact_balance" formatted="false">Der Unterschied der Landekraft zwischen deinen beiden Seiten (welche Seite welche ist, ist nicht bekannt). Unter 5 % ist ausgeglichen. Bleibt er höher, kann eine alte Verletzung oder ein schwächeres Bein dahinterstecken: einbeinige Übungen wie Step-ups, Ausfallschritte und einbeinige Kniebeugen gleichen ihn über Wochen aus.</string>
     <string name="activity_run_dynamics_guide_contact_balance" formatted="false">Der Unterschied der Bodenkontaktzeit zwischen deinen beiden Seiten. Unter 5 % ist ausgeglichen. Eine schräge Straße oder die Kurve einer Bahn erhöhen ihn eine Weile; bleibt er auf ebenem Boden hoch, stärke das schwächere Bein mit einbeinigen Übungen.</string>
+    <string name="workout_comparison_title">Im Vergleich zu deinem Üblichen</string>
+    <plurals name="workout_comparison_basis">
+        <item quantity="one">Der Mittelwert deines letzten ähnlichen Trainings (innerhalb von 90 Tagen).</item>
+        <item quantity="other">Der Mittelwert deiner letzten %d ähnlichen Trainings (innerhalb von 90 Tagen).</item>
+    </plurals>
+    <string name="workout_comparison_usual">Üblich: %1$s</string>
+    <string name="workout_comparison_steady">wie üblich</string>
+    <string name="workout_insights_title">Was dieses Training zeigt</string>
+    <string name="workout_insights_try">Probiere: %1$s</string>
+    <string name="workout_insights_note">Aus den Daten dieses Trainings gelesen. Ein einzelnes Training sagt wenig; achte auf das, was sich über Wochen wiederholt.</string>
+    <string name="workout_insight_pace_faded">Die zweite Hälfte war %1$d%% langsamer als die erste.</string>
+    <string name="workout_tip_pace_faded">starte etwas langsamer, damit die letzten Kilometer das Tempo der ersten halten.</string>
+    <string name="workout_insight_pace_negative">Die zweite Hälfte war %1$d%% schneller als die erste.</string>
+    <string name="workout_tip_pace_negative">ein ruhiger Start, der sich steigert, passt für die meisten Trainings. Prüfe bei einem Wettkampf, ob du dich nicht zu sehr zurückgehalten hast.</string>
+    <string name="workout_insight_pace_even">Dein Tempo war von Anfang bis Ende gleichmäßig.</string>
+    <string name="workout_tip_pace_even">ein gleichmäßiges Tempo ist effizient. Behalte es für ruhige Läufe bei und variiere nur mit Absicht.</string>
+    <string name="workout_insight_zones_easy">%1$d%% der Zeit lagen in den zwei leichtesten Herzfrequenzzonen.</string>
+    <string name="workout_tip_zones_easy">das sollte die Basis der meisten Einheiten sein. Willst du besser werden, füge pro Woche eine harte Einheit hinzu, nicht mehr leichte Zeit.</string>
+    <string name="workout_insight_zones_middle">%1$d%% der Zeit lagen in der mittleren Zone, weder leicht noch hart.</string>
+    <string name="workout_tip_zones_middle">die mittlere Zone ermüdet, ohne den vollen Nutzen einer der beiden Seiten. Mache leichte Einheiten leichter und harte härter.</string>
+    <string name="workout_insight_zones_hard">%1$d%% der Zeit lagen in den zwei härtesten Zonen.</string>
+    <string name="workout_tip_zones_hard">harte Arbeit braucht Erholung. Lass einen lockeren oder freien Tag folgen.</string>
+    <string name="workout_insight_fitness_up">Du warst %1$d%% schneller als üblich, bei nicht höherer Herzfrequenz.</string>
+    <string name="workout_tip_fitness_up">ein Zeichen, dass deine Fitness steigt. Trainiere gleichmäßig weiter und lass sie wachsen.</string>
+    <string name="workout_insight_fatigue">Deine Herzfrequenz war %1$d%% höher als üblich, bei langsamerem Tempo.</string>
+    <string name="workout_tip_fatigue">das kann Müdigkeit, Hitze, Krankheit oder schlechter Schlaf sein. Lege einen lockeren Tag ein, bevor du deine Fitness beurteilst.</string>
 </resources>
