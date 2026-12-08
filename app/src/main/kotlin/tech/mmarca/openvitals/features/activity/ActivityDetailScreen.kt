@@ -529,7 +529,7 @@ internal fun ActivityDetailContent(
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             )
         }
-        item {
+        if (!splits.isNotEmpty) item {
             LapsCard(
                 laps = workout.laps,
                 unitFormatter = unitFormatter,
