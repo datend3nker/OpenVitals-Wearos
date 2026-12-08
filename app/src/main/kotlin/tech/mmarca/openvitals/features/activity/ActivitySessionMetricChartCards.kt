@@ -180,7 +180,7 @@ internal fun ActivityCadenceChartCard(
 }
 
 @Composable
-private fun ActivitySessionMetricChartCard(
+internal fun ActivitySessionMetricChartCard(
     title: String,
     sortedValues: List<Pair<Instant, Double>>,
     sessionStart: Instant,
