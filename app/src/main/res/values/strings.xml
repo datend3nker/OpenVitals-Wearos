@@ -3970,8 +3970,8 @@
     <string name="activity_run_dynamics_note">Worked out by OpenWatch from the watch\'s motion sensors. Ground contact and flight are estimated at the wrist; the balance also reflects the arm the watch is worn on.</string>
     <string name="workout_comparison_title">Against your usual</string>
     <plurals name="workout_comparison_basis">
-        <item quantity="one">The mean of %d similar workout in the last 90 days.</item>
-        <item quantity="other">The mean of %d similar workouts in the last 90 days.</item>
+        <item quantity="one">The mean of your last %d similar workout (within 90 days).</item>
+        <item quantity="other">The mean of your last %d similar workouts (within 90 days).</item>
     </plurals>
     <string name="workout_comparison_usual">Usually %1$s</string>
     <string name="workout_comparison_steady">as usual</string>
