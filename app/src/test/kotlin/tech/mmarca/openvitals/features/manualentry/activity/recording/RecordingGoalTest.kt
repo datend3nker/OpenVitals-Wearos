@@ -92,3 +92,30 @@ class RecordingGoalCaloriesTest {
         assertEquals(RecordingGoal.Calories(400), RecordingGoal.fromId("calories:400"))
     }
 }
+
+class RecordingGoalKindTest {
+    private fun keys(gps: Boolean, choices: RecordingGoalChoices) = recordingGoalKinds(gps, choices).map { it.key }
+
+    @Test
+    fun `distance and pace need a route, energy a weight, a zone the profile's bounds`() {
+        assertEquals(listOf("time", "interval"), keys(false, RecordingGoalChoices()))
+        assertEquals(
+            listOf("zone", "time", "distance", "pace", "calories", "interval"),
+            keys(true, RecordingGoalChoices(listOf(RecordingGoal.Zone(2, 114, 127)), calories = true)),
+        )
+    }
+
+    @Test
+    fun `a kind reads its goal as field values and builds it back`() {
+        val kinds = recordingGoalKinds(true, RecordingGoalChoices(listOf(RecordingGoal.Zone(2, 114, 127), RecordingGoal.Zone(3, 128, 140)), calories = true))
+        val goals = listOf(
+            RecordingGoal.Time(45 * 60L), RecordingGoal.Distance(10_000), RecordingGoal.Pace(10_000, 50 * 60),
+            RecordingGoal.Calories(600), RecordingGoal.Interval(30, 90, 10), RecordingGoal.Zone(3, 128, 140),
+        )
+        for (goal in goals) {
+            val kind = kinds.single { it.valuesOf(goal) != null }
+            assertEquals(goal, kind.goalOf(kind.valuesOf(goal)!!))
+            assertTrue(kinds.filter { it !== kind }.all { it.valuesOf(goal) == null })
+        }
+    }
+}

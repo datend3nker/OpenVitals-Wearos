@@ -174,7 +174,7 @@ internal fun ActivityRecordingSetupScreen(
             if (!watchMode && !hrrTest && guidedPlan == null) {
                 RecordingGoalChips(
                     gps = selectedType.supportsGpsRoute && !recordingWithoutGps,
-                    zones = goalZones,
+                    choices = RecordingGoalChoices(goalZones, calories = true),
                     onSelect = onSelectGoal,
                     typeKey = selectedType.id,
                 )
