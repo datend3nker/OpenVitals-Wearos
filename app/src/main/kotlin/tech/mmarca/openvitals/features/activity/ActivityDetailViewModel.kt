@@ -14,6 +14,7 @@ import tech.mmarca.openvitals.core.performance.LoadCoordinator
 import tech.mmarca.openvitals.core.performance.runCatchingCancellable
 import tech.mmarca.openvitals.data.repository.ActivityMarkerRepository
 import tech.mmarca.openvitals.data.repository.contract.RunDynamicsRepository
+import tech.mmarca.openvitals.data.repository.contract.VitalsRepository
 import tech.mmarca.openvitals.data.repository.contract.ActivitySplitPreferences
 import tech.mmarca.openvitals.data.repository.contract.BodyEnergyCalibrationPreferences
 import tech.mmarca.openvitals.data.repository.contract.BodyProfilePreferences
@@ -43,6 +44,7 @@ import tech.mmarca.healthcalculations.model.withSampleBackfilledMetrics
 import tech.mmarca.openvitals.domain.preferences.ActivitySplitDistance
 import tech.mmarca.openvitals.navigation.ACTIVITY_DETAIL_ID_ARG
 import javax.inject.Inject
+import java.time.Duration
 import java.time.ZoneId
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -95,6 +97,9 @@ internal data class ActivityDetailUiState(
     /** The run's dynamics from a watch's motion sensors (OpenWatch); null for most sessions. */
     val runDynamics: ActivityRunDynamics? = null,
 
+    /** The VO2 max a device measured during the session or just after it; null for most sessions. */
+    val vo2Max: Double? = null,
+
     /** The workout against the mean of the ones like it before it; null with fewer than three. */
     val comparison: WorkoutComparison? = null,
 
@@ -114,6 +119,7 @@ internal class ActivityDetailViewModel @Inject constructor(
     private val splitPreferences: ActivitySplitPreferences,
     private val coMapsNavigationRepository: CoMapsNavigationRepository? = null,
     private val runDynamicsRepository: RunDynamicsRepository? = null,
+    private val vitalsRepository: VitalsRepository? = null,
     private val dispatchers: DispatcherProvider = DefaultDispatcherProvider,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
@@ -204,6 +210,9 @@ internal class ActivityDetailViewModel @Inject constructor(
                     runCatchingCancellable { loadActivityRunDynamics(repo, workout.startTime) }.getOrNull()
                 }
             }
+            val vo2Max = async {
+                vitalsRepository?.let { repo -> runCatchingCancellable { loadSessionVo2Max(repo, workout) }.getOrNull() }
+            }
             val linkedPlan = async {
                 workout.plannedExerciseSessionId?.let { planId ->
                     runCatchingCancellable { repository.loadPlannedWorkout(planId) }.getOrNull()
@@ -241,9 +250,20 @@ internal class ActivityDetailViewModel @Inject constructor(
                     heartRateZones = zoneTime,
                     linkedPlan = plan,
                     runDynamics = runDynamics.await(),
+                    vo2Max = vo2Max.await(),
                 ).withSplitsCutAt(splitDistanceMeters).let { it.copy(insights = workoutInsights(it.splits, zoneTime, null, workout.runCadenceSpm(), it.runDynamics?.summary?.impactAsymmetryPercent)) }
             }
         }
+    }
+
+    /** The last VO2 max read in the session or within [VO2_MAX_AFTER] of its end; watches write it as the workout ends. */
+    private suspend fun loadSessionVo2Max(repo: VitalsRepository, workout: ExerciseData): Double? {
+        val zone = ZoneId.systemDefault()
+        val until = workout.endTime.plus(VO2_MAX_AFTER)
+        return repo.loadVo2Max(workout.startTime.atZone(zone).toLocalDate(), until.atZone(zone).toLocalDate())
+            .filter { !it.time.isBefore(workout.startTime) && !it.time.isAfter(until) }
+            .maxByOrNull { it.time }
+            ?.vo2MaxMlPerKgPerMin
     }
 
     /**
@@ -439,3 +459,6 @@ private fun ExerciseData.runCadenceSpm(): Double? =
         exerciseType == androidx.health.connect.client.records.ExerciseSessionRecord.EXERCISE_TYPE_RUNNING ||
             exerciseType == androidx.health.connect.client.records.ExerciseSessionRecord.EXERCISE_TYPE_RUNNING_TREADMILL
     }
+
+/** How long after a session a VO2 max still belongs to it: a watch writes it as the workout is saved. */
+private val VO2_MAX_AFTER: Duration = Duration.ofMinutes(30)

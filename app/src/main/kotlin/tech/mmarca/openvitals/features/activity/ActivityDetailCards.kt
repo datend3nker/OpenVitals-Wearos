@@ -34,12 +34,14 @@ import tech.mmarca.healthcalculations.model.pausedDurationMs
 import tech.mmarca.openvitals.features.activity.maps.OfflineRouteMapOrPreview
 import tech.mmarca.openvitals.ui.components.AccentIconChip
 import tech.mmarca.openvitals.ui.components.DetailRow
+import tech.mmarca.openvitals.ui.components.CollapsibleSectionCard
 import tech.mmarca.openvitals.ui.components.DetailSectionCard
 import tech.mmarca.openvitals.ui.components.OpenVitalsCard
 import tech.mmarca.openvitals.ui.components.OpenVitalsOutlinedButton
 import tech.mmarca.openvitals.ui.components.DataSourceEducationLink
 import tech.mmarca.openvitals.healthconnect.SyncedSourceOverlay
 import tech.mmarca.openvitals.ui.components.SourceChip
+import tech.mmarca.openvitals.ui.theme.Spacing
 import tech.mmarca.openvitals.ui.theme.WorkoutColor
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -131,7 +133,7 @@ internal fun MetricsCard(
             cells += label to (value ?: notAvailable)
         }
     }
-    DetailSectionCard(title = stringResource(R.string.detail_metrics), modifier = modifier) {
+    CollapsibleSectionCard(title = stringResource(R.string.detail_metrics), modifier = modifier) {
         MetricRow(
             label = stringResource(R.string.detail_duration),
             value = unitFormatter.duration(workout.durationMs),
@@ -272,7 +274,7 @@ internal fun SessionDetailsCard(
     val device = workout.device
     val notAvailable = stringResource(R.string.not_available)
 
-    DetailSectionCard(title = stringResource(R.string.detail_session_details), modifier = modifier) {
+    CollapsibleSectionCard(title = stringResource(R.string.detail_session_details), modifier = modifier) {
         DetailRow(stringResource(R.string.detail_type), exerciseTypeLabel(workout.exerciseType))
         DetailRow(stringResource(R.string.detail_started), formatDateTime(start, dateTimeFormatterProvider))
         DetailRow(stringResource(R.string.detail_ended), formatDateTime(end, dateTimeFormatterProvider))
@@ -515,4 +517,26 @@ private fun formatRoutePoint(
         )
     }
     return parts.joinToString("\n")
+}
+
+/** Figures three to a row, each its value over its label. */
+@Composable
+internal fun FigureGrid(cells: List<Pair<String, String>>) {
+    Column {
+        cells.chunked(3).forEach { row ->
+            Row(modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.xs)) {
+                row.forEach { (label, value) ->
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(text = value, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
 }

@@ -4275,4 +4275,13 @@
     <string name="workout_goal_reached">Erreicht</string>
     <string name="workout_goal_missed">Nicht erreicht</string>
     <string name="workout_goal_zone_share">%1$d%% der Zeit lagen in Zone %2$d.</string>
+    <string name="workout_figures_title">Trainingswerte</string>
+    <string name="workout_figure_max_hr">Max. Herzfrequenz</string>
+    <string name="workout_figure_trimp">Trainingslast (TRIMP)</string>
+    <string name="workout_figure_power">Leistung (geschätzt)</string>
+    <string name="workout_figure_stride">Schrittlänge</string>
+    <string name="workout_figure_best_km">Schnellster km (km %1$d)</string>
+    <string name="workout_figure_second_half">Zweite Hälfte</string>
+    <string name="workout_figure_decoupling">Entkopplung</string>
+    <string name="workout_figure_sweat">Schweißverlust</string>
 </resources>

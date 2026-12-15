@@ -23,12 +23,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import tech.mmarca.healthcalculations.model.ActivityCadenceKind
 import tech.mmarca.openvitals.R
 import tech.mmarca.openvitals.core.presentation.DateTimeFormatterProvider
 import tech.mmarca.openvitals.core.presentation.UnitFormatter
@@ -213,6 +215,7 @@ internal fun ActivityDetailScreen(
             cadenceSamples = state.cadenceSamples,
             powerSamples = state.powerSamples,
             runDynamics = state.runDynamics,
+            vo2Max = state.vo2Max,
             comparison = state.comparison,
             insights = state.insights,
             markers = state.markers,
@@ -268,6 +271,7 @@ internal fun ActivityDetailContent(
     cadenceSamples: List<ActivityCadenceSample>,
     powerSamples: List<PowerSample> = emptyList(),
     runDynamics: ActivityRunDynamics? = null,
+    vo2Max: Double? = null,
     comparison: WorkoutComparison? = null,
     insights: List<WorkoutInsight> = emptyList(),
     markers: List<ActivityRecordingMarker>,
@@ -300,6 +304,7 @@ internal fun ActivityDetailContent(
     onShareWorkoutAsFitWithRoute: () -> Unit = {},
 ) {
     val context = LocalContext.current
+    val watchFigures = remember(workout.notes) { WatchWorkoutFigures.parse(workout.notes) }
     LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
         item {
             WorkoutSummaryCard(
@@ -320,6 +325,18 @@ internal fun ActivityDetailContent(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             )
+        }
+        if (watchFigures != null || vo2Max != null) {
+            item(key = "figures") {
+                WorkoutFiguresCard(
+                    figures = watchFigures,
+                    vo2Max = vo2Max,
+                    unitFormatter = unitFormatter,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
+                )
+            }
         }
         if (comparison != null) {
             item(key = "comparison") {
@@ -467,7 +484,10 @@ internal fun ActivityDetailContent(
                 )
             }
         }
-        activityCadenceKinds(cadenceSamples).forEach { cadenceKind ->
+        // A run with dynamics charts its step cadence in the dynamics card.
+        activityCadenceKinds(cadenceSamples)
+            .filterNot { it == ActivityCadenceKind.STEPS && runDynamics != null }
+            .forEach { cadenceKind ->
             item(key = "cadence-$cadenceKind") {
                 ActivityCadenceChartCard(
                     samples = cadenceSamples,
@@ -510,15 +530,6 @@ internal fun ActivityDetailContent(
             }
         }
         item {
-            SessionDetailsCard(
-                workout = workout,
-                dateTimeFormatterProvider = dateTimeFormatterProvider,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-            )
-        }
-        item {
             SegmentsCard(
                 segments = workout.segments,
                 unitFormatter = unitFormatter,
@@ -550,8 +561,17 @@ internal fun ActivityDetailContent(
             )
         }
         item {
+            SessionDetailsCard(
+                workout = workout,
+                dateTimeFormatterProvider = dateTimeFormatterProvider,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+        }
+        item {
             // Route formats only with a route; metric formats always.
-            val hasExportableRoute = workout.route.status == ExerciseRouteStatus.DATA &&
+        val hasExportableRoute = workout.route.status == ExerciseRouteStatus.DATA &&
                 workout.route.points.isNotEmpty()
             WorkoutExportCard(
                 onSaveAsTcx = onSaveWorkoutAsTcx,
