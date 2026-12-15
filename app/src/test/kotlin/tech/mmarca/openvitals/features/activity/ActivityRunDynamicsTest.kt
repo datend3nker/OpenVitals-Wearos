@@ -61,18 +61,13 @@ class ActivityRunDynamicsTest {
     }
 
     @Test
-    fun `a figure's chart has the minutes it has a value for, in time order`() {
+    fun `a figure's chart has the minutes it has a value for, in time order, each at its middle`() {
         val minutes = listOf(minute(120_000, 152.0, null), minute(0, 150.0, 240.0), minute(60_000, 151.0, 238.0))
+        val end = Instant.ofEpochMilli(140_000)
 
-        assertEquals(listOf(0L, 60_000L, 120_000L), runDynamicsPoints(minutes, RunDynamicsChartFigure.CADENCE).map { it.first.toEpochMilli() })
-        assertEquals(listOf(240.0, 238.0), runDynamicsPoints(minutes, RunDynamicsChartFigure.CONTACT).map { it.second })
-        assertEquals(emptyList<Any>(), runDynamicsPoints(minutes, RunDynamicsChartFigure.FLIGHT))
-    }
-
-    @Test
-    fun `a figure is shown with its unit, the degree and percent sign close to the number`() {
-        assertEquals("151 spm", RunDynamicsChartFigure.CADENCE.format(151.2, Locale.US))
-        assertEquals("3.4%", RunDynamicsChartFigure.STEP_VARIABILITY.format(3.42, Locale.US))
-        assertEquals("47°", RunDynamicsChartFigure.SWING.format(46.6, Locale.US))
+        // The last minute's middle would pass the session's end, so it sits on it.
+        assertEquals(listOf(30_000L, 90_000L, 140_000L), runDynamicsPoints(minutes, RunDynamicsFigure.CADENCE, end).map { it.first.toEpochMilli() })
+        assertEquals(listOf(240.0, 238.0), runDynamicsPoints(minutes, RunDynamicsFigure.CONTACT, end).map { it.second })
+        assertEquals(emptyList<Any>(), runDynamicsPoints(minutes, RunDynamicsFigure.FLIGHT, end))
     }
 }

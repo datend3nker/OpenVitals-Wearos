@@ -500,25 +500,13 @@ internal fun ActivityDetailContent(
             item(key = "run-dynamics") {
                 ActivityRunDynamicsCard(
                     dynamics = runDynamics,
+                    sessionStart = workout.startTime,
+                    sessionEnd = workout.endTime,
+                    pauses = workout.segments.toSessionPauses(),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                        .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
                 )
-            }
-            RunDynamicsChartFigure.entries.forEach { figure ->
-                item(key = "run-dynamics-${figure.name}") {
-                    ActivityRunDynamicsChartCard(
-                        dynamics = runDynamics,
-                        figure = figure,
-                        sessionStart = workout.startTime,
-                        sessionEnd = workout.endTime,
-                        unitFormatter = unitFormatter,
-                        pauses = workout.segments.toSessionPauses(),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
-                    )
-                }
             }
         }
         item {
