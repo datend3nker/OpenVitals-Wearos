@@ -37,7 +37,7 @@ class ReportEcgLoader @Inject constructor(
 internal fun ecgRecordingsOf(recordings: List<OpenLinkEcgRecording>): List<ReportEcgRecording> =
     recordings
         .filter { it.sampleRateHz > 0 }
-        .map { ReportEcgRecording(Instant.ofEpochMilli(it.startMillis), it.sampleRateHz, it.microvolts, it.bpm, it.rhythm) }
+        .map { ReportEcgRecording(Instant.ofEpochMilli(it.startMillis), it.sampleRateHz, flattenedEcg(it.microvolts, it.sampleRateHz), it.bpm, it.rhythm) }
 
 /** Pure, for the tests: the recordings within the days, oldest first, in the report's terms. */
 internal fun ecgSection(recordings: List<OpenLinkEcgRecording>, start: LocalDate, end: LocalDate, zone: ZoneId): ReportEcgSection {
