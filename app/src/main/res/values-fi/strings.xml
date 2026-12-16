@@ -776,6 +776,10 @@
     <string name="workout_plans_imported">%1$d suunnitelmaa tuotu</string>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Nopein vauhti /km</string>
+    <string name="workout_plan_step_pace_slow_label">Hitain vauhti /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Sarjat</string>
     <string name="workout_plan_step_set_rest_label">Lepo jokaisen sarjan jälkeen</string>
@@ -783,6 +787,7 @@
     <string name="workout_plan_error_step_sets">Sarjoja on oltava 1–99</string>
     <string name="workout_plan_error_step_set_rest">Levon jokaisen sarjan jälkeen on oltava vähintään 0 ja enintään 24 tuntia</string>
     <string name="workout_plan_error_step_weight">Anna paino, joka on yli 0 ja enintään %1$s</string>
+    <string name="workout_plan_error_step_pace">Anna molemmat vauhdit muodossa minuutit:sekunnit per km, esim. 4:15, nopeampi ensin</string>
     <string name="hc_exercise_type_badminton">Sulkapallo</string>
     <string name="hc_exercise_type_baseball">Baseball</string>
     <string name="hc_exercise_type_basketball">Koripallo</string>

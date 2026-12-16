@@ -745,6 +745,10 @@
     <string name="workout_plans_imported">%1$d plannen geïmporteerd</string>
     <string name="workout_plan_goal_seconds_short">sec</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Snelste tempo /km</string>
+    <string name="workout_plan_step_pace_slow_label">Langzaamste tempo /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Sets</string>
     <string name="workout_plan_step_set_rest_label">Rust na elke set</string>
@@ -752,6 +756,7 @@
     <string name="workout_plan_error_step_sets">Sets moeten tussen 1 en 99 liggen</string>
     <string name="workout_plan_error_step_set_rest">Rust na elke set moet 0 of meer zijn, tot maximaal 24 uur</string>
     <string name="workout_plan_error_step_weight">Voer een gewicht in boven 0 en maximaal %1$s</string>
+    <string name="workout_plan_error_step_pace">Voer beide tempo\'s in als minuten:seconden per km, bijvoorbeeld 4:15, de snelste eerst</string>
     <string name="hc_exercise_type_badminton">Badminton</string>
     <string name="hc_exercise_type_baseball">Honkbal</string>
     <string name="hc_exercise_type_basketball">Basketbal</string>

@@ -28,6 +28,7 @@ internal fun sessionTypeLabel(exerciseType: Int): String = exerciseTypeLabel(exe
 internal fun goalText(goalType: WorkoutPlanGoalType, value: Long): String = when (goalType) {
     WorkoutPlanGoalType.REPETITIONS -> stringResource(R.string.activity_entry_plan_preview_reps, value.toInt())
     WorkoutPlanGoalType.DURATION -> durationText(value)
+    WorkoutPlanGoalType.DISTANCE -> stringResource(R.string.workout_plan_goal_distance, value / 1000.0)
 }
 
 /** "2 min" for whole minutes, "90 s" otherwise. */
@@ -105,6 +106,7 @@ internal fun WorkoutPlanValidationError.message(): String = stringResource(
         WorkoutPlanValidationErrorKind.STEP_SETS_INVALID -> R.string.workout_plan_error_step_sets
         WorkoutPlanValidationErrorKind.STEP_SET_REST_INVALID -> R.string.workout_plan_error_step_set_rest
         WorkoutPlanValidationErrorKind.STEP_WEIGHT_INVALID -> R.string.workout_plan_error_step_weight
+        WorkoutPlanValidationErrorKind.STEP_PACE_INVALID -> R.string.workout_plan_error_step_pace
         WorkoutPlanValidationErrorKind.NO_ACTIVE_STEP -> R.string.workout_plan_error_no_active_step
     },
 )

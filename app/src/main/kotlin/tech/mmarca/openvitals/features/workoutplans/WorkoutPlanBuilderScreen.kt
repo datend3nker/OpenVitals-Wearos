@@ -212,6 +212,7 @@ private fun WorkoutPlanBuilderContent(
                 onStepSetRestChanged = { stepId, text -> viewModel.updateStepSetRest(block.id, stepId, text) },
                 onStepSetRestUnitChanged = { stepId, unit -> viewModel.updateStepSetRestUnit(block.id, stepId, unit) },
                 onStepWeightChanged = { stepId, text -> viewModel.updateStepWeight(block.id, stepId, text) },
+                onStepPaceChanged = { stepId, fast, slow -> viewModel.updateStepPace(block.id, stepId, fast, slow) },
                 onStepDescriptionChanged = { stepId, text -> viewModel.updateStepDescription(block.id, stepId, text) },
                 onMoveStep = { from, to -> viewModel.moveStep(block.id, from, to) },
                 onRemoveStep = { stepId -> viewModel.removeStep(block.id, stepId) },

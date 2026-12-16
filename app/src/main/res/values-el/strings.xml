@@ -786,6 +786,10 @@
     <string name="workout_plans_imported">Εισήχθησαν %1$d προγράμματα</string>
     <string name="workout_plan_goal_seconds_short">δευτ.</string>
     <string name="workout_plan_goal_minutes_short">λεπ.</string>
+    <string name="workout_plan_goal_km_short">χλμ</string>
+    <string name="workout_plan_step_pace_fast_label">Ταχύτερος ρυθμός /χλμ</string>
+    <string name="workout_plan_step_pace_slow_label">Πιο αργός ρυθμός /χλμ</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d λεπ.</string>
     <string name="workout_plan_step_sets_label">Σετ</string>
     <string name="workout_plan_step_set_rest_label">Διάλειμμα μετά από κάθε σετ</string>
@@ -793,6 +797,7 @@
     <string name="workout_plan_error_step_sets">Τα σετ πρέπει να είναι από 1 έως 99</string>
     <string name="workout_plan_error_step_set_rest">Ο χρόνος ανάπαυσης μετά από κάθε σετ πρέπει να είναι τουλάχιστον 0 και έως 24 ώρες</string>
     <string name="workout_plan_error_step_weight">Εισαγάγετε βάρος μεγαλύτερο από 0 και έως %1$s</string>
+    <string name="workout_plan_error_step_pace">Εισάγετε και τους δύο ρυθμούς ως λεπτά:δευτερόλεπτα ανά χλμ, π.χ. 4:15, πρώτα ο ταχύτερος</string>
     <string name="hc_exercise_type_badminton">Τύποι συνεδρίας άσκησης στο Health Connect</string>
     <string name="hc_exercise_type_baseball">Μπέιζμπολ</string>
     <string name="hc_exercise_type_basketball">Καλαθοσφαίριση</string>

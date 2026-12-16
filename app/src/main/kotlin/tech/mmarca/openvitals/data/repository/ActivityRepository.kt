@@ -56,6 +56,7 @@ class ActivityRepositoryImpl @Inject constructor(
     private val markerRepository: ActivityMarkerRepository? = null,
     private val coMapsNavigationRepository: CoMapsNavigationRepository? = null,
     private val sessionDistancePreferences: SessionDistancePreferences? = null,
+    private val plannedChanges: PlannedWorkoutChanges? = null,
 ) : ActivityRepository {
 
     companion object {
@@ -450,7 +451,7 @@ class ActivityRepositoryImpl @Inject constructor(
             Log.w(TAG, "Skipping writePlannedWorkout missingCount=1")
             throw SecurityException("Missing Health Connect planned exercise write permission.")
         }
-        return hc.writePlannedExerciseSession(request)
+        return hc.writePlannedExerciseSession(request).also { plannedChanges?.notifyChanged() }
     }
 
     override suspend fun loadPlannedWorkout(id: String): PlannedExerciseData? {
@@ -469,6 +470,7 @@ class ActivityRepositoryImpl @Inject constructor(
             throw SecurityException("Missing Health Connect planned exercise write permission.")
         }
         hc.deletePlannedExerciseSession(id)
+        plannedChanges?.notifyChanged()
     }
 
     private suspend fun loadPlannedWorkouts(

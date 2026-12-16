@@ -755,6 +755,10 @@
     <string name="workout_plans_imported">%1$d plans imported</string>
     <string name="workout_plan_goal_seconds_short">sec</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Fastest pace /km</string>
+    <string name="workout_plan_step_pace_slow_label">Slowest pace /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Sets</string>
     <string name="workout_plan_step_set_rest_label">Rest after each set</string>
@@ -762,6 +766,7 @@
     <string name="workout_plan_error_step_sets">Sets must be between 1 and 99</string>
     <string name="workout_plan_error_step_set_rest">Rest after each set must be 0 or more, up to 24 hours</string>
     <string name="workout_plan_error_step_weight">Enter a weight above 0 and up to %1$s</string>
+    <string name="workout_plan_error_step_pace">Enter both paces as minutes:seconds per km, like 4:15, the fastest first</string>
     <!-- Health Connect exercise session types -->
     <string name="hc_exercise_type_badminton">Badminton</string>
     <string name="hc_exercise_type_baseball">Baseball</string>

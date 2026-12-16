@@ -714,6 +714,10 @@
     <string name="workout_plans_imported">%1$d 件のプランをインポートしました</string>
     <string name="workout_plan_goal_seconds_short">秒</string>
     <string name="workout_plan_goal_minutes_short">分</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">最速ペース /km</string>
+    <string name="workout_plan_step_pace_slow_label">最遅ペース /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d 分</string>
     <string name="workout_plan_step_sets_label">セット数</string>
     <string name="workout_plan_step_set_rest_label">各セット後の休憩</string>
@@ -721,6 +725,7 @@
     <string name="workout_plan_error_step_sets">セット数は 1 から 99 の間にしてください</string>
     <string name="workout_plan_error_step_set_rest">各セット後の休憩は 0 以上、24 時間以内にしてください</string>
     <string name="workout_plan_error_step_weight">0 より大きく %1$s 以下の重量を入力してください</string>
+    <string name="workout_plan_error_step_pace">両方のペースを1kmあたりの「分:秒」で入力してください（例: 4:15）。速い方を先に</string>
     <string name="hc_exercise_type_badminton">バドミントン</string>
     <string name="hc_exercise_type_baseball">野球</string>
     <string name="hc_exercise_type_basketball">バスケットボール</string>

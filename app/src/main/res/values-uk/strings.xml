@@ -761,6 +761,10 @@
     <string name="workout_plans_imported">%1$d планів імпортовано</string>
     <string name="workout_plan_goal_seconds_short">с</string>
     <string name="workout_plan_goal_minutes_short">хв</string>
+    <string name="workout_plan_goal_km_short">км</string>
+    <string name="workout_plan_step_pace_fast_label">Найшвидший темп /км</string>
+    <string name="workout_plan_step_pace_slow_label">Найповільніший темп /км</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d хв</string>
     <string name="workout_plan_step_sets_label">Підходи</string>
     <string name="workout_plan_step_set_rest_label">Відпочинок після кожного підходу</string>
@@ -768,6 +772,7 @@
     <string name="workout_plan_error_step_sets">Підходів має бути від 1 до 99</string>
     <string name="workout_plan_error_step_set_rest">Відпочинок після кожного підходу має бути від 0 до 24 годин</string>
     <string name="workout_plan_error_step_weight">Введіть вагу більшу за 0 і не більшу за %1$s</string>
+    <string name="workout_plan_error_step_pace">Введіть обидва темпи як хвилини:секунди на км, наприклад 4:15, спершу швидший</string>
     <string name="hc_exercise_type_badminton">Бадмінтон</string>
     <string name="hc_exercise_type_baseball">Бейсбол</string>
     <string name="hc_exercise_type_basketball">Баскетбол</string>

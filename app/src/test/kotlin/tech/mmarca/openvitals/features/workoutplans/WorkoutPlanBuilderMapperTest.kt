@@ -370,11 +370,12 @@ class WorkoutPlanBuilderMapperTest {
             tech.mmarca.openvitals.domain.model.PlannedExercisePerformanceTarget.HeartRate(140.0, 160.0),
             tech.mmarca.openvitals.domain.model.PlannedExercisePerformanceTarget.Power(200.0, 250.0),
         )
+        // A goal in steps is one the builder cannot edit; a distance is, since distance steps came.
         val distanceStep = PlannedExerciseStepData(
             exerciseType = ExerciseSegment.EXERCISE_SEGMENT_TYPE_RUNNING,
             exercisePhase = PlannedExerciseStep.EXERCISE_PHASE_ACTIVE,
             description = null,
-            completion = PlannedExerciseCompletion.DistanceMeters(2000.0),
+            completion = PlannedExerciseCompletion.Steps(4_000),
             performanceTargets = targets,
         )
         val repStep = PlannedExerciseStepData(

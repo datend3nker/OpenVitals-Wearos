@@ -63,6 +63,7 @@ internal fun WorkoutPlanBlockCard(
     onStepSetRestChanged: (String, String) -> Unit,
     onStepSetRestUnitChanged: (String, WorkoutPlanDurationUnit) -> Unit,
     onStepWeightChanged: (String, String) -> Unit,
+    onStepPaceChanged: (stepId: String, fast: String, slow: String) -> Unit,
     onStepDescriptionChanged: (String, String) -> Unit,
     onMoveStep: (Int, Int) -> Unit,
     onRemoveStep: (String) -> Unit,
@@ -132,6 +133,7 @@ internal fun WorkoutPlanBlockCard(
                     onSetRestChanged = { onStepSetRestChanged(step.id, it) },
                     onSetRestUnitChanged = { onStepSetRestUnitChanged(step.id, it) },
                     onWeightChanged = { onStepWeightChanged(step.id, it) },
+                    onPaceChanged = { fast, slow -> onStepPaceChanged(step.id, fast, slow) },
                     onDescriptionChanged = { onStepDescriptionChanged(step.id, it) },
                     onMoveUp = { onMoveStep(stepIndex, stepIndex - 1) },
                     onMoveDown = { onMoveStep(stepIndex, stepIndex + 1) },
@@ -167,15 +169,17 @@ internal fun WorkoutPlanBlockCard(
     }
 }
 
-/** What the goal control offers: reps, or a duration typed in seconds or minutes. */
+/** What the goal control offers: reps, a duration typed in seconds or minutes, or a distance in kilometres. */
 private enum class GoalChoice(val labelRes: Int) {
     REPS(R.string.workout_plan_goal_reps),
     SECONDS(R.string.workout_plan_goal_seconds_short),
     MINUTES(R.string.workout_plan_goal_minutes_short),
+    KM(R.string.workout_plan_goal_km_short),
 }
 
 private fun WorkoutPlanStepInput.goalChoice(): GoalChoice = when {
     goalType == WorkoutPlanGoalType.REPETITIONS -> GoalChoice.REPS
+    goalType == WorkoutPlanGoalType.DISTANCE -> GoalChoice.KM
     durationUnit == WorkoutPlanDurationUnit.MINUTES -> GoalChoice.MINUTES
     else -> GoalChoice.SECONDS
 }
@@ -195,6 +199,7 @@ private fun WorkoutPlanStepRow(
     onSetRestChanged: (String) -> Unit,
     onSetRestUnitChanged: (WorkoutPlanDurationUnit) -> Unit,
     onWeightChanged: (String) -> Unit,
+    onPaceChanged: (fast: String, slow: String) -> Unit,
     onDescriptionChanged: (String) -> Unit,
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit,
@@ -274,6 +279,7 @@ private fun WorkoutPlanStepRow(
                                         onGoalTypeChanged(WorkoutPlanGoalType.DURATION)
                                         onDurationUnitChanged(WorkoutPlanDurationUnit.MINUTES)
                                     }
+                                    GoalChoice.KM -> onGoalTypeChanged(WorkoutPlanGoalType.DISTANCE)
                                 }
                             },
                             enabled = enabled,
@@ -297,11 +303,40 @@ private fun WorkoutPlanStepRow(
                 enabled = enabled,
                 singleLine = true,
                 isError = goalError != null,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = if (step.goalType == WorkoutPlanGoalType.DISTANCE) KeyboardType.Decimal else KeyboardType.Number,
+                ),
                 modifier = Modifier.width(GoalFieldWidth),
             )
         }
         FieldErrorText(goalError?.message())
+
+        if (step.kind == WorkoutPlanStepKind.ACTIVE && step.goalType == WorkoutPlanGoalType.DISTANCE) {
+            val paceError = error(WorkoutPlanValidationErrorKind.STEP_PACE_INVALID)
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                OutlinedTextField(
+                    value = step.paceFastText,
+                    onValueChange = { onPaceChanged(it, step.paceSlowText) },
+                    enabled = enabled,
+                    singleLine = true,
+                    isError = paceError != null,
+                    placeholder = { Text(stringResource(R.string.workout_plan_step_pace_placeholder)) },
+                    label = { Text(stringResource(R.string.workout_plan_step_pace_fast_label)) },
+                    modifier = Modifier.weight(1f),
+                )
+                OutlinedTextField(
+                    value = step.paceSlowText,
+                    onValueChange = { onPaceChanged(step.paceFastText, it) },
+                    enabled = enabled,
+                    singleLine = true,
+                    isError = paceError != null,
+                    placeholder = { Text(stringResource(R.string.workout_plan_step_pace_placeholder)) },
+                    label = { Text(stringResource(R.string.workout_plan_step_pace_slow_label)) },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            FieldErrorText(paceError?.message())
+        }
 
         if (step.kind == WorkoutPlanStepKind.ACTIVE) {
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {

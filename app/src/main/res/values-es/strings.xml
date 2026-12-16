@@ -3261,6 +3261,10 @@
     <string name="activity_entry_set_weight_label">Peso (%1$s)</string>
     <string name="workout_plan_goal_seconds_short">segundo</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Ritmo más rápido /km</string>
+    <string name="workout_plan_step_pace_slow_label">Ritmo más lento /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Conjuntos</string>
     <string name="workout_plan_step_set_rest_label">Descansa después de cada serie</string>
@@ -3275,6 +3279,7 @@
     <string name="detail_weight">Peso</string>
     <string name="workout_plan_error_step_set_rest">El descanso después de cada serie debe ser de 0 o más, hasta 24 horas</string>
     <string name="workout_plan_error_step_weight">Introduce un peso superior a 0 y hasta %1$s</string>
+    <string name="workout_plan_error_step_pace">Introduce ambos ritmos como minutos:segundos por km, por ejemplo 4:15, el más rápido primero</string>
     <string name="settings_elevation_title">Corrección de elevación</string>
     <string name="settings_elevation_body">Reemplaza la altitud en los archivos GPX, TCX, KML y FIT importados, en las actividades del reloj y en las actividades registradas en este teléfono con los valores de los mosaicos de elevación guardadas aquí.</string>
     <string name="settings_elevation_toggle_title">Corrección de altitud con teselas</string>

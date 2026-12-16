@@ -147,6 +147,24 @@ internal fun PlannedExerciseStepData.toStepInput(): WorkoutPlanStepInput {
                 performanceTargets = otherTargets,
             )
         }
+        !isRest && completion is PlannedExerciseCompletion.DistanceMeters && completion.meters == Math.rint(completion.meters) &&
+            completion.meters.toLong() in WorkoutPlanRunSteps.MIN_METRES..WorkoutPlanRunSteps.MAX_METRES -> {
+            // A pace this builder can hold is edited as one; any other speed target stays as it came.
+            val speed = otherTargets.filterIsInstance<PlannedExercisePerformanceTarget.Speed>().firstOrNull()
+            val pace = speed?.let(WorkoutPlanRunSteps::paceOf)
+            WorkoutPlanStepInput(
+                kind = WorkoutPlanStepKind.ACTIVE,
+                segmentType = exerciseType,
+                exercisePhase = exercisePhase,
+                descriptionText = description.orEmpty(),
+                goalType = WorkoutPlanGoalType.DISTANCE,
+                goalValueText = WorkoutPlanRunSteps.kmText(completion.meters.toLong()),
+                paceFastText = pace?.let { WorkoutPlanRunSteps.paceText(it.first) }.orEmpty(),
+                paceSlowText = pace?.let { WorkoutPlanRunSteps.paceText(it.second) }.orEmpty(),
+                weightKgText = weightKg?.toWeightKgText().orEmpty(),
+                performanceTargets = if (pace != null && speed != null) otherTargets - speed else otherTargets,
+            )
+        }
         else ->
             WorkoutPlanStepInput(
                 kind = WorkoutPlanStepKind.UNSUPPORTED,
@@ -194,6 +212,9 @@ internal fun validateWorkoutPlan(form: WorkoutPlanFormInput): Set<WorkoutPlanVal
                 if (step.weightKgText.isNotBlank() && step.weightKgOrNull() == null) {
                     stepError(WorkoutPlanValidationErrorKind.STEP_WEIGHT_INVALID)
                 }
+                if (step.goalType == WorkoutPlanGoalType.DISTANCE && !step.paceIsValid()) {
+                    stepError(WorkoutPlanValidationErrorKind.STEP_PACE_INVALID)
+                }
             }
         }
     }
@@ -205,8 +226,9 @@ internal fun validateWorkoutPlan(form: WorkoutPlanFormInput): Set<WorkoutPlanVal
     }
 }
 
-/** The goal in reps or seconds; durations honour the unit and stay within a day. */
+/** The goal in reps, seconds or metres; durations honour the unit and stay within a day, a distance is typed in km. */
 internal fun WorkoutPlanStepInput.goalValueOrNull(): Long? {
+    if (goalType == WorkoutPlanGoalType.DISTANCE) return WorkoutPlanRunSteps.metresOf(goalValueText)
     val value = goalValueText.trim().toLongOrNull()?.takeIf { it >= 1L } ?: return null
     if (goalType != WorkoutPlanGoalType.DURATION) return value
     if (value > MaxActivityRestSeconds) return null
@@ -223,6 +245,10 @@ internal fun WorkoutPlanStepInput.setRestSecondsOrNull(): Long? {
     val value = text.toLongOrNull()?.takeIf { it in 0..MaxActivityRestSeconds } ?: return null
     return value.toSeconds(setRestUnit).takeIf { it <= MaxActivityRestSeconds }
 }
+
+/** A pace is both fields or neither, each a pace, the fastest not slower than the slowest. */
+internal fun WorkoutPlanStepInput.paceIsValid(): Boolean =
+    (paceFastText.isBlank() && paceSlowText.isBlank()) || WorkoutPlanRunSteps.paceRange(paceFastText, paceSlowText) != null
 
 internal fun WorkoutPlanStepInput.weightKgOrNull(): Double? = weightKgText.toWeightKgOrNull()
 
@@ -274,9 +300,11 @@ internal fun WorkoutPlanStepInput.toStepDataList(): List<PlannedExerciseStepData
                 completion = when (goalType) {
                     WorkoutPlanGoalType.REPETITIONS -> PlannedExerciseCompletion.Repetitions(value.toInt())
                     WorkoutPlanGoalType.DURATION -> PlannedExerciseCompletion.DurationSeconds(value)
+                    WorkoutPlanGoalType.DISTANCE -> PlannedExerciseCompletion.DistanceMeters(value.toDouble())
                 },
                 performanceTargets = performanceTargets +
-                    listOfNotNull(weightKgOrNull()?.let { PlannedExercisePerformanceTarget.Weight(it) }),
+                    listOfNotNull(weightKgOrNull()?.let { PlannedExercisePerformanceTarget.Weight(it) }) +
+                    listOfNotNull(paceTarget()),
             )
             val restSeconds = setRestSecondsOrNull() ?: 0L
             val perSet = if (restSeconds > 0L) listOf(step, restPlanStep(restSeconds)) else listOf(step)
@@ -284,6 +312,11 @@ internal fun WorkoutPlanStepInput.toStepDataList(): List<PlannedExerciseStepData
         }
     }
 }
+
+/** The speed a distance step's pace stands for; none without one. */
+private fun WorkoutPlanStepInput.paceTarget(): PlannedExercisePerformanceTarget? =
+    if (goalType != WorkoutPlanGoalType.DISTANCE) null
+    else WorkoutPlanRunSteps.paceRange(paceFastText, paceSlowText)?.let { (fast, slow) -> WorkoutPlanRunSteps.speedTarget(fast, slow) }
 
 /** The same routine on another day: same clock time, same length, same blocks, a fresh record. */
 internal fun PlannedExerciseData.toCopyForDate(

@@ -3086,6 +3086,10 @@
     <string name="workout_plans_imported">%1$d plaani imporditud</string>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Kiireim tempo /km</string>
+    <string name="workout_plan_step_pace_slow_label">Aeglaseim tempo /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Seeriad</string>
     <string name="workout_plan_step_set_rest_label">Puhkus pärast iga seeriat</string>
@@ -3093,6 +3097,7 @@
     <string name="workout_plan_error_step_sets">Seeriaid peab olema 1 kuni 99</string>
     <string name="workout_plan_error_step_set_rest">Puhkus pärast iga seeriat peab olema 0 või rohkem, kuni 24 tundi</string>
     <string name="workout_plan_error_step_weight">Sisesta raskus, mis on üle 0 ja kuni %1$s</string>
+    <string name="workout_plan_error_step_pace">Sisesta mõlemad tempod minutites:sekundites km kohta, nt 4:15, kiirem enne</string>
     <string name="hc_exercise_type_badminton">Sulgpall</string>
     <string name="hc_exercise_type_baseball">Pesapall</string>
     <string name="hc_exercise_type_basketball">Korvpall</string>

@@ -3060,6 +3060,10 @@
     <string name="workout_plans_imported">%1$d Pläne importiert</string>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Schnellstes Tempo /km</string>
+    <string name="workout_plan_step_pace_slow_label">Langsamstes Tempo /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Sätze</string>
     <string name="workout_plan_step_set_rest_label">Pause nach jedem Satz</string>
@@ -3067,6 +3071,7 @@
     <string name="workout_plan_error_step_sets">Sätze müssen zwischen 1 und 99 liegen</string>
     <string name="workout_plan_error_step_set_rest">Die Pause nach jedem Satz muss zwischen 0 und 24 Stunden liegen</string>
     <string name="workout_plan_error_step_weight">Gib ein Gewicht über 0 und bis %1$s ein</string>
+    <string name="workout_plan_error_step_pace">Beide Tempi als Minuten:Sekunden pro km eingeben, z. B. 4:15, das schnellere zuerst</string>
     <string name="hc_exercise_type_badminton">Badminton</string>
     <string name="hc_exercise_type_baseball">Baseball</string>
     <string name="hc_exercise_type_basketball">Basketball</string>
