@@ -4002,6 +4002,9 @@
     <!-- Ein Training, das eine Uhr für OpenVitals über OpenWatch aufzeichnet -->
     <string name="watch_workout_switch_title">Auf %1$s aufzeichnen</string>
     <string name="watch_workout_switch_body">Die Uhr zeichnet dieses Training auf, mit GPS, wo sie welches hat, und OpenWatch speichert es in Health Connect. Diese App steuert es nur.</string>
+    <string name="watch_workout_plan_label">Plan (optional)</string>
+    <string name="watch_workout_plan_hint">Schritte durch Komma oder Zeilen getrennt: eine Strecke (km, m) oder eine Zeit (min, s), mit @ und einem Tempo, das gehalten werden soll (4:xx ist 4:00 bis 4:59, 4:15-4:45 ein Bereich). 2x(…) wiederholt. Bis zu 20 Schritte; Strecke oder Tempo braucht das GPS der Uhr.</string>
+    <string name="watch_workout_plan_invalid">Die Uhr kann diesem Plan nicht folgen. Schreibe jeden Schritt als 2km oder 10min, mit @4:xx für ein Tempo.</string>
     <string name="watch_workout_running_hint">Die Uhr zeichnet weiter auf, wenn du diese App schließt. Pausiere oder beende hier oder auf der Uhr.</string>
     <string name="watch_workout_phase_starting">Startet auf deiner Uhr …</string>
     <string name="watch_workout_phase_recording">Aufzeichnung auf deiner Uhr</string>

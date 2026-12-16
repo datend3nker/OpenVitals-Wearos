@@ -4043,6 +4043,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Enregistrer sur %1$s</string>
     <string name="watch_workout_switch_body">La montre enregistre cet entraînement, avec le GPS si elle en a un, et OpenWatch l\'enregistre dans Santé Connect. Cette app ne fait que le piloter.</string>
+    <string name="watch_workout_plan_label">Plan (facultatif)</string>
+    <string name="watch_workout_plan_hint">Étapes séparées par des virgules ou des lignes : une distance (km, m) ou une durée (min, s), avec @ et une allure à tenir (4:xx va de 4:00 à 4:59, 4:15-4:45 est une plage). 2x(…) répète. Jusqu\'à 20 étapes ; une distance ou une allure demande le GPS de la montre.</string>
+    <string name="watch_workout_plan_invalid">La montre ne peut pas suivre ce plan. Écris chaque étape comme 2km ou 10min, avec @4:xx pour une allure.</string>
     <string name="watch_workout_running_hint">La montre continue d\'enregistrer si vous fermez cette app. Mettez en pause ou terminez ici ou sur la montre.</string>
     <string name="watch_workout_phase_starting">Démarrage sur votre montre…</string>
     <string name="watch_workout_phase_recording">Enregistrement sur votre montre</string>

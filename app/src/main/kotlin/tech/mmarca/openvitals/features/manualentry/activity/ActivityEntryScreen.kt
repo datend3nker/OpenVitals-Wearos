@@ -311,7 +311,7 @@ fun ActivityEntryScreen(
             onOpenWorkoutPlanBuilder = onOpenWorkoutPlanBuilder,
             viewModel = viewModel,
             watchDevice = watchWorkout.deviceFor(watchDevices, state.selectedActivityType.exerciseType),
-            onStartOnWatch = { deviceId -> watchWorkout.start(deviceId, state.selectedActivityType.exerciseType) },
+            onStartOnWatch = { deviceId, goal -> watchWorkout.start(deviceId, state.selectedActivityType.exerciseType, goal) },
         )
     }
 }

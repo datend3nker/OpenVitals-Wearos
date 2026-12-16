@@ -29,7 +29,7 @@ internal fun ActivityEntryFormContent(
     onOpenWorkoutPlanBuilder: (String) -> Unit,
     viewModel: ActivityEntryViewModel,
     watchDevice: OpenLinkDevice? = null,
-    onStartOnWatch: (String) -> Unit = {},
+    onStartOnWatch: (String, String?) -> Unit = { _, _ -> },
 ) {
     val goalChoices by viewModel.recordingGoalChoices.collectAsState()
     // The zones read the year's maximum and the day's resting rate: once, when the setup shows.

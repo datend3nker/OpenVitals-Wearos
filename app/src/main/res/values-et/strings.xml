@@ -3999,6 +3999,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Salvesta seadmes %1$s</string>
     <string name="watch_workout_switch_body">Kell salvestab selle treeningu, GPS-iga, kui see on olemas, ja OpenWatch salvestab selle Health Connectisse. See rakendus ainult juhib seda.</string>
+    <string name="watch_workout_plan_label">Plaan (valikuline)</string>
+    <string name="watch_workout_plan_hint">Sammud komade või ridadega eraldatud: vahemaa (km, m) või aeg (min, s), koos @ ja hoitava tempoga (4:xx on 4:00 kuni 4:59, 4:15-4:45 vahemik). 2x(…) kordab. Kuni 20 sammu; vahemaa või tempo vajab kella GPS-i.</string>
+    <string name="watch_workout_plan_invalid">Kell ei saa seda plaani järgida. Kirjuta iga samm kujul 2km või 10min, tempo jaoks @4:xx.</string>
     <string name="watch_workout_running_hint">Kell jätkab salvestamist ka siis, kui sa selle rakenduse sulged. Peata või lõpeta siin või kellas.</string>
     <string name="watch_workout_phase_starting">Kellas käivitamine…</string>
     <string name="watch_workout_phase_recording">Kellas salvestamine</string>

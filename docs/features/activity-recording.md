@@ -56,6 +56,8 @@ While recording, the screen shows how much of the goal is done, an interval's ph
 
 The zones are the bounds the workout's detail uses: the user's own limits when set, else the profile's basis with the year's observed maximum and the day's measured resting rate.
 
+A recording on the watch offers a plan instead, typed as text (`WatchWorkoutPlan`): steps separated by commas, semicolons or lines, each a distance (`2km`, `500m`) or a time (`10min`, `90s`) and, after `@`, a pace to hold: `4:xx` is 4:00 to 4:59 a kilometre, `4:15-4:45` a range, `4:30` that pace within ten seconds; `2x(3km@4:xx, 2km)` repeats the steps in the brackets. "2 km easy, then twice 3 km at 4:xx with 2 km easy between, then 2 km to cool down" is `2km, 2x(3km@4:xx, 2km)`. Up to 20 steps; a text the watch could not follow is marked and does not start. The plan goes with the start as OpenLink's goal (`steps:d2000:d3000p240-299:d2000`); the watch shows the step, what is left of it and the pace to hold, and buzzes at each step and when the pace is off its range. A watch from before plans records without it. Recordings on the phone offer no plan yet.
+
 The saved workout's notes end with the goal in the watch's words, "Goal 30 min, reached" or "not reached". A zone goal's note has no verdict ("Goal stay in zone 2"): the detail shows the share of the time in the zone instead.
 
 ## Guided Heart-Rate Recovery Test
