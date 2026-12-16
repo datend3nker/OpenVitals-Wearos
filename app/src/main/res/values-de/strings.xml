@@ -1578,6 +1578,9 @@
     <string name="medical_report_failed">Konnte nicht gelesen werden: %1$s.</string>
     <string name="medical_report_disclaimer">Medizinische Unterlagen werden so gezeigt, wie sie ankommen. OpenVitals deutet sie nicht.</string>
     <string name="medical_report_option_body">Allergien, Erkrankungen und Medikamente wie erfasst, dazu Impfungen und Laborwerte im Zeitraum. Nutzt den Zugriff auf medizinische Unterlagen, den du schon gegeben hast.</string>
+    <string name="medical_ecg_title">EKG</string>
+    <string name="medical_ecg_row_body">Auf deiner Uhr aufgezeichnet, aus OpenWatch gelesen</string>
+    <string name="medical_ecg_empty">Noch kein EKG. Zeichne eins auf der Uhr auf und synchronisiere es mit OpenWatch.</string>
     <string name="medical_documents_title">Gespeicherte Dokumente</string>
     <string name="medical_documents_keep">Eine Kopie dieses Dokuments auf dem Telefon behalten</string>
     <string name="medical_documents_keep_sizes">Diese Datei: %1$s · Gespeicherte Dokumente: %2$s</string>

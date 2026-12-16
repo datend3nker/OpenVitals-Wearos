@@ -2182,6 +2182,9 @@
     <string name="medical_report_failed">Couldn\'t be read: %1$s.</string>
     <string name="medical_report_disclaimer">Medical records are shown as they were received. OpenVitals does not interpret them.</string>
     <string name="medical_report_option_body">Allergies, conditions and medications as recorded, and vaccines and lab results in the range. It uses the medical access you already gave.</string>
+    <string name="medical_ecg_title">ECG</string>
+    <string name="medical_ecg_row_body">Recorded on your watch, read from OpenWatch</string>
+    <string name="medical_ecg_empty">No ECG yet. Record one on your watch and sync it to OpenWatch.</string>
     <string name="medical_documents_title">Saved documents</string>
     <string name="medical_documents_keep">Keep a copy of this document on the phone</string>
     <string name="medical_documents_keep_sizes">This file: %1$s · Saved documents: %2$s</string>
