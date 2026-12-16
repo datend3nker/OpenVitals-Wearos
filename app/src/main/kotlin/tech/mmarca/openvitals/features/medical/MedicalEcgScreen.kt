@@ -103,16 +103,52 @@ private fun EcgStrip(recording: ReportEcgRecording) {
         val baseline = size.height / 2f
         val pxPerSample = (MM_PER_SECOND * mm) / recording.sampleRateHz
         val pxPerMicrovolt = MM_PER_MILLIVOLT * mm / 1000f
-        // About one point a pixel is enough to draw it; a trace of 30 s at 512 Hz is 15,000 samples.
-        val step = (1f / pxPerSample).toInt().coerceAtLeast(1)
+        val samples = recording.microvolts
         val path = Path()
-        var i = 0
-        while (i < recording.microvolts.size) {
-            val x = i * pxPerSample
-            val y = (baseline - recording.microvolts[i] * pxPerMicrovolt).coerceIn(0f, size.height)
-            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
-            i += step
+        var drawing = false
+        for (index in ecgDrawPoints(samples, (1f / pxPerSample).toInt().coerceAtLeast(1))) {
+            if (index == ECG_GAP) {
+                drawing = false
+                continue
+            }
+            val x = index * pxPerSample
+            val y = (baseline - samples[index] * pxPerMicrovolt).coerceIn(0f, size.height)
+            if (drawing) path.lineTo(x, y) else path.moveTo(x, y)
+            drawing = true
         }
         drawPath(path, color = HeartColor, style = Stroke(width = 2f))
     }
+}
+
+/** Marks a stretch of samples the watch did not get, between the indices [ecgDrawPoints] returns. */
+internal const val ECG_GAP = -1
+
+/**
+ * The samples to draw: a trace of 30 s at 512 Hz is 15,000, more than the pixels it is drawn on, so each stretch of
+ * [bucket] samples (one pixel wide) is drawn by its lowest and its highest, in the order they came, and a peak is
+ * never skipped. A stretch with no sample is a [ECG_GAP].
+ */
+internal fun ecgDrawPoints(samples: ShortArray, bucket: Int): List<Int> {
+    val points = ArrayList<Int>()
+    var from = 0
+    while (from < samples.size) {
+        val to = minOf(from + bucket, samples.size)
+        var low = -1
+        var high = -1
+        for (i in from until to) {
+            if (samples[i] == ReportEcgRecording.MISSING_SAMPLE) continue
+            if (low < 0 || samples[i] < samples[low]) low = i
+            if (high < 0 || samples[i] > samples[high]) high = i
+        }
+        when {
+            low < 0 -> if (points.lastOrNull() != ECG_GAP) points.add(ECG_GAP)
+            low == high -> points.add(low)
+            else -> {
+                points.add(minOf(low, high))
+                points.add(maxOf(low, high))
+            }
+        }
+        from = to
+    }
+    return points
 }
