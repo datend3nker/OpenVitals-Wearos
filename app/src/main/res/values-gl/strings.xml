@@ -717,6 +717,10 @@
     <string name="workout_plans_imported">%1$d plans importados</string>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Ritmo máis rápido /km</string>
+    <string name="workout_plan_step_pace_slow_label">Ritmo máis lento /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Series</string>
     <string name="workout_plan_step_set_rest_label">Descanso tras cada serie</string>
@@ -724,6 +728,7 @@
     <string name="workout_plan_error_step_sets">As series deben estar entre 1 e 99</string>
     <string name="workout_plan_error_step_set_rest">O descanso tras cada serie debe ser 0 ou máis, ata 24 horas</string>
     <string name="workout_plan_error_step_weight">Introduce un peso maior que 0 e de ata %1$s</string>
+    <string name="workout_plan_error_step_pace">Indica os dous ritmos como minutos:segundos por km, por exemplo 4:15, primeiro o máis rápido</string>
     <string name="hc_exercise_type_badminton">Bádminton</string>
     <string name="hc_exercise_type_baseball">Béisbol</string>
     <string name="hc_exercise_type_basketball">Baloncesto</string>

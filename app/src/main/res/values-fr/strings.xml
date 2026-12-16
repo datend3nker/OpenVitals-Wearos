@@ -3122,6 +3122,10 @@
     <string name="workout_plans_imported">%1$d plans importés</string>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Allure la plus rapide /km</string>
+    <string name="workout_plan_step_pace_slow_label">Allure la plus lente /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Séries</string>
     <string name="workout_plan_step_set_rest_label">Repos après chaque série</string>
@@ -3129,6 +3133,7 @@
     <string name="workout_plan_error_step_sets">Le nombre de séries doit être compris entre 1 et 99</string>
     <string name="workout_plan_error_step_set_rest">Le repos après chaque série doit être de 0 ou plus, jusqu\'à 24 heures</string>
     <string name="workout_plan_error_step_weight">Saisissez une charge supérieure à 0, jusqu\'à %1$s</string>
+    <string name="workout_plan_error_step_pace">Saisis les deux allures en minutes:secondes par km, par exemple 4:15, la plus rapide d\'abord</string>
     <string name="hc_exercise_type_badminton">Badminton</string>
     <string name="hc_exercise_type_baseball">Baseball</string>
     <string name="hc_exercise_type_basketball">Basket-ball</string>

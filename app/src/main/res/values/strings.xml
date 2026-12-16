@@ -755,6 +755,24 @@
     <string name="workout_plans_imported">%1$d plans imported</string>
     <string name="workout_plan_goal_seconds_short">sec</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">From (faster)</string>
+    <string name="workout_plan_step_pace_slow_label">To (slower)</string>
+    <string name="workout_plan_step_pace_suffix">/km</string>
+    <string name="workout_plan_step_pace_hint">The watch warns you when you run outside this range. Leave both empty for no pace target.</string>
+    <string name="workout_plan_step_target_title">Target (optional)</string>
+    <string name="workout_plan_step_target_none">None</string>
+    <string name="workout_plan_step_target_pace">Pace</string>
+    <string name="workout_plan_step_target_heart_rate">Heart rate</string>
+    <string name="workout_plan_step_heart_low_label">From</string>
+    <string name="workout_plan_step_heart_high_label">To</string>
+    <string name="workout_plan_step_heart_placeholder">140</string>
+    <string name="workout_plan_step_heart_suffix">bpm</string>
+    <string name="workout_plan_step_heart_hint">The watch warns you when your heart rate leaves this range.</string>
+    <string name="workout_plan_step_pace_takes">≈ %1$s–%2$s for this distance</string>
+    <string name="workout_plan_step_pace_covers">≈ %1$s–%2$s km in this time</string>
+    <string name="workout_plan_error_step_heart_rate">Enter both as whole beats per minute, like 140, the lower first</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Sets</string>
     <string name="workout_plan_step_set_rest_label">Rest after each set</string>
@@ -762,6 +780,7 @@
     <string name="workout_plan_error_step_sets">Sets must be between 1 and 99</string>
     <string name="workout_plan_error_step_set_rest">Rest after each set must be 0 or more, up to 24 hours</string>
     <string name="workout_plan_error_step_weight">Enter a weight above 0 and up to %1$s</string>
+    <string name="workout_plan_error_step_pace">Enter both paces as minutes:seconds per km, like 4:15, the fastest first</string>
     <!-- Health Connect exercise session types -->
     <string name="hc_exercise_type_badminton">Badminton</string>
     <string name="hc_exercise_type_baseball">Baseball</string>

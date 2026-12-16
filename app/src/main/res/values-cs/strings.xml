@@ -3142,6 +3142,10 @@
     <string name="workout_plans_imported">Importováno plánů: %1$d</string>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Nejrychlejší tempo /km</string>
+    <string name="workout_plan_step_pace_slow_label">Nejpomalejší tempo /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Série</string>
     <string name="workout_plan_step_set_rest_label">Odpočinek po každé sérii</string>
@@ -3149,6 +3153,7 @@
     <string name="workout_plan_error_step_sets">Počet sérií musí být od 1 do 99</string>
     <string name="workout_plan_error_step_set_rest">Odpočinek po každé sérii musí být 0 nebo více, nejvýše 24 hodin</string>
     <string name="workout_plan_error_step_weight">Zadejte váhu větší než 0 a nejvýše %1$s</string>
+    <string name="workout_plan_error_step_pace">Zadej obě tempa jako minuty:sekundy na km, např. 4:15, nejdřív rychlejší</string>
     <string name="hc_exercise_type_badminton">Badminton</string>
     <string name="hc_exercise_type_baseball">Baseball</string>
     <string name="hc_exercise_type_basketball">Basketbal</string>

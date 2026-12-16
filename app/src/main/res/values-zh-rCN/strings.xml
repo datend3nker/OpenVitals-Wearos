@@ -3097,6 +3097,10 @@
     <string name="workout_plans_imported">已导入 %1$d 个计划</string>
     <string name="workout_plan_goal_seconds_short">秒</string>
     <string name="workout_plan_goal_minutes_short">分钟</string>
+    <string name="workout_plan_goal_km_short">公里</string>
+    <string name="workout_plan_step_pace_fast_label">最快配速 /公里</string>
+    <string name="workout_plan_step_pace_slow_label">最慢配速 /公里</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d 分钟</string>
     <string name="workout_plan_step_sets_label">组数</string>
     <string name="workout_plan_step_set_rest_label">每组后休息</string>
@@ -3104,6 +3108,7 @@
     <string name="workout_plan_error_step_sets">组数须在 1 到 99 之间</string>
     <string name="workout_plan_error_step_set_rest">每组后休息须为 0 或以上，最长 24 小时</string>
     <string name="workout_plan_error_step_weight">请输入大于 0 且不超过 %1$s 的重量</string>
+    <string name="workout_plan_error_step_pace">请以每公里“分:秒”输入两个配速，例如 4:15，快的在前</string>
     <string name="hc_exercise_type_badminton">羽毛球</string>
     <string name="hc_exercise_type_baseball">棒球</string>
     <string name="hc_exercise_type_basketball">篮球</string>
