@@ -2,6 +2,11 @@ package tech.mmarca.openvitals.features.readiness
 
 import tech.mmarca.openvitals.data.repository.contract.FakePreferences
 import io.mockk.coEvery
+import io.mockk.every
+import kotlinx.coroutines.flow.MutableSharedFlow
+import tech.mmarca.openvitals.core.performance.HealthDataWriteEpoch
+import tech.mmarca.openvitals.data.mirror.sync.MirrorSync
+import tech.mmarca.openvitals.data.repository.PreferencesRepository
 import io.mockk.mockk
 import java.time.LocalDate
 import kotlinx.coroutines.CompletableDeferred
@@ -67,6 +72,9 @@ class DailyReadinessViewModelTest {
     private fun viewModel(
         loader: DashboardDataLoader,
         preferences: FakePreferences = prefs(),
+        mirrorSync: MirrorSync? = null,
+        writeEpoch: HealthDataWriteEpoch? = null,
+        preferencesRepository: PreferencesRepository? = null,
     ): DailyReadinessViewModel =
         preferences.let { preferences ->
             DailyReadinessViewModel(
@@ -77,8 +85,40 @@ class DailyReadinessViewModelTest {
                 hydrationGoalPreferences = preferences,
                 calibrationPreferences = preferences,
                 bodyEnergyRepository = bodyEnergyRepo(),
+                mirrorSync = mirrorSync,
+                writeEpoch = writeEpoch,
+                preferencesRepository = preferencesRepository,
             )
         }
+
+    @Test
+    fun `a resume keeps a fresh day, and the copy or a write reloads it`() = runTest {
+        val loader = RecordingLoader()
+        val changes = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
+        val writeEpoch = HealthDataWriteEpoch()
+        val preferences = mockk<PreferencesRepository> { every { changeEpoch } returns 0L }
+        val vm = viewModel(
+            loader.mock(),
+            mirrorSync = mockk { every { dataChanged } returns changes },
+            writeEpoch = writeEpoch,
+            preferencesRepository = preferences,
+        )
+        advanceUntilIdle()
+        assertEquals(1, loader.queries.size)
+
+        vm.resumeCurrentDay()
+        advanceUntilIdle()
+        assertEquals(1, loader.queries.size)
+
+        changes.tryEmit(Unit)
+        advanceUntilIdle()
+        assertEquals(2, loader.queries.size)
+
+        writeEpoch.bump()
+        vm.resumeCurrentDay()
+        advanceUntilIdle()
+        assertEquals(3, loader.queries.size)
+    }
 
     @Test
     fun `load publishes the insight for the loaded day`() = runTest {
