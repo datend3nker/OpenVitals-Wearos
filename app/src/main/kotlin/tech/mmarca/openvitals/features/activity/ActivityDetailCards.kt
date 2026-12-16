@@ -127,13 +127,14 @@ internal fun MetricsCard(
     val movingDurationMs = workout.movingDurationMs()
     val exerciseType = workout.exerciseType
     val notAvailable = stringResource(R.string.not_available)
-    val cells = mutableListOf<Pair<String, String>>()
-    fun MetricRow(label: String, value: String?, metric: ActivityDetailMetric, exerciseType: Int) {
-        if (showsMetricRow(hasValue = value != null, metric = metric, exerciseType = exerciseType)) {
-            cells += label to (value ?: notAvailable)
-        }
-    }
     CollapsibleSectionCard(title = stringResource(R.string.detail_metrics), modifier = modifier) {
+        // Made in here: the content runs again each time the card opens, and a list from outside would keep the last cells.
+        val cells = mutableListOf<Pair<String, String>>()
+        fun MetricRow(label: String, value: String?, metric: ActivityDetailMetric, exerciseType: Int) {
+            if (showsMetricRow(hasValue = value != null, metric = metric, exerciseType = exerciseType)) {
+                cells += label to (value ?: notAvailable)
+            }
+        }
         MetricRow(
             label = stringResource(R.string.detail_duration),
             value = unitFormatter.duration(workout.durationMs),
