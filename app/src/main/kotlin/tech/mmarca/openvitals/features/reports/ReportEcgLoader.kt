@@ -25,10 +25,19 @@ class ReportEcgLoader @Inject constructor(
     /** Whether OpenWatch lets this app read its watches' ECGs, so the builder can offer them. */
     fun isAvailable(): Boolean = link.ecgGranted()
 
+    /** Every ECG OpenWatch holds, newest first, for the records screen. */
+    suspend fun all(): List<ReportEcgRecording> = ecgRecordingsOf(link.ecgRecordings(0L)).sortedByDescending { it.start }
+
     /** The ECGs recorded on the days [start] to [end] in [zone], oldest first. */
     suspend fun load(start: LocalDate, end: LocalDate, zone: ZoneId = ZoneId.systemDefault()): ReportEcgSection =
         ecgSection(link.ecgRecordings(start.atStartOfDay(zone).toInstant().toEpochMilli() - 1), start, end, zone)
 }
+
+/** The recordings in the report's terms; one that has no sample rate cannot be drawn and is left out. */
+internal fun ecgRecordingsOf(recordings: List<OpenLinkEcgRecording>): List<ReportEcgRecording> =
+    recordings
+        .filter { it.sampleRateHz > 0 }
+        .map { ReportEcgRecording(Instant.ofEpochMilli(it.startMillis), it.sampleRateHz, it.microvolts, it.bpm, it.rhythm) }
 
 /** Pure, for the tests: the recordings within the days, oldest first, in the report's terms. */
 internal fun ecgSection(recordings: List<OpenLinkEcgRecording>, start: LocalDate, end: LocalDate, zone: ZoneId): ReportEcgSection {
@@ -59,7 +68,7 @@ internal fun ecgLabels(context: Context): ReportPdfEcgLabels {
     )
 }
 
-private fun rhythmText(rhythm: String?): Int = when (rhythm) {
+internal fun rhythmText(rhythm: String?): Int = when (rhythm) {
     OpenLinkEcgRecording.RHYTHM_SINUS_LIKE -> R.string.report_ecg_rhythm_sinus_like
     OpenLinkEcgRecording.RHYTHM_REGULAR -> R.string.report_ecg_rhythm_regular
     OpenLinkEcgRecording.RHYTHM_IRREGULAR -> R.string.report_ecg_rhythm_irregular

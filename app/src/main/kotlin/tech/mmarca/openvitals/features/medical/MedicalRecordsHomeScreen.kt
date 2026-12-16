@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.MonitorHeart
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.MedicalInformation
 import androidx.compose.material3.AlertDialog
@@ -68,6 +69,7 @@ fun MedicalRecordsHomeScreen(
     onOpenSources: () -> Unit,
     onAddRecord: (ManualRecordKind) -> Unit,
     onOpenDocuments: () -> Unit = {},
+    onOpenEcg: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var choosingKind by rememberSaveable { mutableStateOf(false) }
@@ -122,6 +124,7 @@ fun MedicalRecordsHomeScreen(
                     onExportAll = { exportViewModel.export(MedicalExportScope.All) },
                     onOpenSources = onOpenSources,
                     onOpenDocuments = onOpenDocuments,
+                    onOpenEcg = onOpenEcg,
                     onAsk = { permissions -> grantAccess?.onGrant(permissions) },
                     onOpenSettings = { openHealthConnectPermissionSettings(context) },
                 ),
@@ -136,6 +139,7 @@ internal class MedicalHomeActions(
     val onExportAll: () -> Unit = {},
     val onOpenSources: () -> Unit = {},
     val onOpenDocuments: () -> Unit = {},
+    val onOpenEcg: () -> Unit = {},
     val onAsk: (Set<String>) -> Unit = {},
     val onOpenSettings: () -> Unit = {},
 )
@@ -193,6 +197,18 @@ internal fun MedicalRecordsHomeContent(state: MedicalRecordsHomeUiState, access:
                     supporting = countText(row),
                     note = if (!row.readable && !row.noAccess) stringResource(R.string.medical_records_declined_note) else null,
                     onClick = { actions.onOpenCategory(row.category) },
+                    modifier = rowModifier,
+                )
+            }
+        }
+        if (state.ecgAvailable) {
+            item(key = "ecg-header") { SectionHeader(stringResource(R.string.medical_ecg_title)) }
+            item(key = "ecg") {
+                OpenVitalsListRow(
+                    title = stringResource(R.string.medical_ecg_title),
+                    icon = Icons.Outlined.MonitorHeart,
+                    supporting = stringResource(R.string.medical_ecg_row_body),
+                    onClick = actions.onOpenEcg,
                     modifier = rowModifier,
                 )
             }

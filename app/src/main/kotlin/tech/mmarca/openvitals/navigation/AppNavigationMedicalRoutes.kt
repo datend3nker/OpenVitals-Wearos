@@ -10,6 +10,7 @@ import tech.mmarca.openvitals.core.presentation.DateTimeFormatterProvider
 import tech.mmarca.openvitals.features.imports.medical.MedicalImportScreen
 import tech.mmarca.openvitals.features.medical.MedicalCategoryScreen
 import tech.mmarca.openvitals.features.medical.MedicalDocumentsScreen
+import tech.mmarca.openvitals.features.medical.MedicalEcgScreen
 import tech.mmarca.openvitals.features.medical.MedicalRecordDetailScreen
 import tech.mmarca.openvitals.features.medical.MedicalRecordEntryScreen
 import tech.mmarca.openvitals.features.medical.MedicalRecordsHomeScreen
@@ -30,6 +31,7 @@ internal fun NavGraphBuilder.medicalRecordsRoutes(
             onOpenImport = { navController.navigate(Screen.SettingsMedicalImport.createRoute()) { launchSingleTop = true } },
             onOpenSources = { navController.navigate(Screen.MedicalSources.route) { launchSingleTop = true } },
             onOpenDocuments = { navController.navigate(Screen.MedicalDocuments.route) { launchSingleTop = true } },
+            onOpenEcg = { navController.navigate(Screen.MedicalEcg.route) { launchSingleTop = true } },
             onAddRecord = { kind -> navController.navigate(Screen.MedicalRecordEntry.createRoute(kind)) { launchSingleTop = true } },
         )
     }
@@ -51,6 +53,10 @@ internal fun NavGraphBuilder.medicalRecordsRoutes(
 
     composable(Screen.MedicalDocuments.route) {
         MedicalDocumentsScreen(viewModel = hiltViewModel())
+    }
+
+    composable(Screen.MedicalEcg.route) {
+        MedicalEcgScreen(viewModel = hiltViewModel())
     }
 
     // Reached from the records home and from Settings, Import & export.
