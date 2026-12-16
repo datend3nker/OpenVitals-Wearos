@@ -54,7 +54,7 @@ internal object WatchPlans {
         return OpenLinkPlans(
             ordered.mapNotNull { plan ->
                 val name = plan.title?.trim()?.take(OpenLinkPlan.MAX_NAME_CHARS)?.trim()?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
-                OpenLinkPlan(name, goalOf(plan) ?: return@mapNotNull null)
+                OpenLinkPlan(name, goalOf(plan) ?: return@mapNotNull null, plan.exerciseType)
             },
         ).valid()
     }
