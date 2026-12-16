@@ -45,6 +45,35 @@ internal object WorkoutPlanRunSteps {
         return (fast to slow).takeIf { fast <= slow }
     }
 
+    /** The heart rate the form takes, whole beats a minute; the watch's plan takes the same. */
+    const val MIN_BPM = 30
+    const val MAX_BPM = 250
+
+    /** Lowest and highest bpm of two whole numbers; null for anything else, out of range or the wrong way round. */
+    fun heartRange(lowText: String, highText: String): Pair<Int, Int>? {
+        val low = lowText.trim().toIntOrNull() ?: return null
+        val high = highText.trim().toIntOrNull() ?: return null
+        return (low to high).takeIf { low >= MIN_BPM && high <= MAX_BPM && low <= high }
+    }
+
+    fun heartTarget(low: Int, high: Int) =
+        PlannedExercisePerformanceTarget.HeartRate(minBpm = low.toDouble(), maxBpm = high.toDouble())
+
+    /** The range of [heart] when its two ends are whole beats this builder holds; null otherwise. */
+    fun heartOf(heart: PlannedExercisePerformanceTarget.HeartRate): Pair<Int, Int>? {
+        val low = heart.minBpm.takeIf { it == Math.rint(it) }?.toInt() ?: return null
+        val high = heart.maxBpm.takeIf { it == Math.rint(it) }?.toInt() ?: return null
+        return (low to high).takeIf { low >= MIN_BPM && high <= MAX_BPM && low <= high }
+    }
+
+    /** Seconds a [metres] step takes at the pace range: the fast end first. */
+    fun secondsFor(metres: Long, fast: Int, slow: Int): Pair<Long, Long> =
+        (metres * fast / 1000) to (metres * slow / 1000)
+
+    /** Metres a [seconds] step covers at the pace range: the slow end first, the shorter. */
+    fun metresFor(seconds: Long, fast: Int, slow: Int): Pair<Long, Long> =
+        (seconds * 1000 / slow) to (seconds * 1000 / fast)
+
     /** The speed target of a pace range: the slowest pace is the lowest speed. */
     fun speedTarget(fast: Int, slow: Int) =
         PlannedExercisePerformanceTarget.Speed(minMetersPerSecond = 1000.0 / slow, maxMetersPerSecond = 1000.0 / fast)

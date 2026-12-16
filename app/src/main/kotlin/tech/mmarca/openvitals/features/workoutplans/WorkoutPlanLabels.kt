@@ -107,6 +107,7 @@ internal fun WorkoutPlanValidationError.message(): String = stringResource(
         WorkoutPlanValidationErrorKind.STEP_SET_REST_INVALID -> R.string.workout_plan_error_step_set_rest
         WorkoutPlanValidationErrorKind.STEP_WEIGHT_INVALID -> R.string.workout_plan_error_step_weight
         WorkoutPlanValidationErrorKind.STEP_PACE_INVALID -> R.string.workout_plan_error_step_pace
+        WorkoutPlanValidationErrorKind.STEP_HEART_RATE_INVALID -> R.string.workout_plan_error_step_heart_rate
         WorkoutPlanValidationErrorKind.NO_ACTIVE_STEP -> R.string.workout_plan_error_no_active_step
     },
 )

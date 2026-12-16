@@ -20,8 +20,21 @@ class WorkoutPlanRunStepsTest {
         segmentType = ExerciseSegment.EXERCISE_SEGMENT_TYPE_RUNNING,
         goalType = WorkoutPlanGoalType.DISTANCE,
         goalValueText = km,
+        targetKind = if (fast.isNotEmpty() || slow.isNotEmpty()) WorkoutPlanTargetKind.PACE else WorkoutPlanTargetKind.NONE,
         paceFastText = fast,
         paceSlowText = slow,
+    )
+
+    private fun timedRow(seconds: String, kind: WorkoutPlanTargetKind, first: String = "", second: String = "") = WorkoutPlanStepInput(
+        kind = WorkoutPlanStepKind.ACTIVE,
+        segmentType = ExerciseSegment.EXERCISE_SEGMENT_TYPE_RUNNING,
+        goalType = WorkoutPlanGoalType.DURATION,
+        goalValueText = seconds,
+        targetKind = kind,
+        paceFastText = if (kind == WorkoutPlanTargetKind.PACE) first else "",
+        paceSlowText = if (kind == WorkoutPlanTargetKind.PACE) second else "",
+        heartLowText = if (kind == WorkoutPlanTargetKind.HEART_RATE) first else "",
+        heartHighText = if (kind == WorkoutPlanTargetKind.HEART_RATE) second else "",
     )
 
     private fun form(vararg rows: WorkoutPlanStepInput) = WorkoutPlanFormInput(
@@ -106,5 +119,51 @@ class WorkoutPlanRunStepsTest {
         assertEquals(listOf(WorkoutPlanValidationErrorKind.STEP_PACE_INVALID), errors(runRow("2", "4:00", "")))
         assertEquals(listOf(WorkoutPlanValidationErrorKind.STEP_PACE_INVALID), errors(runRow("2", "5:00", "4:00")))
         assertEquals(listOf(WorkoutPlanValidationErrorKind.STEP_GOAL_INVALID), errors(runRow("0.01")))
+    }
+
+    @Test
+    fun `a timed step holds a heart rate range and reads back as it was`() {
+        val row = timedRow("300", WorkoutPlanTargetKind.HEART_RATE, "140", "155")
+
+        val written = requireNotNull(form(row).toWriteRequest(zone, existingId = null)).blocks.single().steps.single()
+
+        assertEquals(PlannedExerciseCompletion.DurationSeconds(300), written.completion)
+        assertEquals(PlannedExercisePerformanceTarget.HeartRate(140.0, 155.0), written.performanceTargets.single())
+        val back = written.toStepInput()
+        assertEquals(WorkoutPlanTargetKind.HEART_RATE, back.targetKind)
+        assertEquals("140", back.heartLowText)
+        assertEquals("155", back.heartHighText)
+        assertTrue(back.performanceTargets.isEmpty())
+    }
+
+    @Test
+    fun `a timed step can hold a pace too, and a target the step cannot hold is not written`() {
+        val pace = timedRow("300", WorkoutPlanTargetKind.PACE, "4:00", "4:59")
+        val written = requireNotNull(form(pace).toWriteRequest(zone, existingId = null)).blocks.single().steps.single()
+        assertTrue(written.performanceTargets.single() is PlannedExercisePerformanceTarget.Speed)
+        assertEquals(WorkoutPlanTargetKind.PACE, written.toStepInput().targetKind)
+
+        val reps = pace.copy(goalType = WorkoutPlanGoalType.REPETITIONS, goalValueText = "10")
+        val repsWritten = requireNotNull(form(reps).toWriteRequest(zone, existingId = null)).blocks.single().steps.single()
+        assertTrue(repsWritten.performanceTargets.isEmpty())
+    }
+
+    @Test
+    fun `a heart rate is two whole beats within range, the lowest first, and only the chosen kind is checked`() {
+        fun errors(row: WorkoutPlanStepInput) = validateWorkoutPlan(form(row)).map { it.kind }
+        val invalid = listOf(WorkoutPlanValidationErrorKind.STEP_HEART_RATE_INVALID)
+
+        assertTrue(errors(timedRow("300", WorkoutPlanTargetKind.HEART_RATE, "140", "155")).isEmpty())
+        assertEquals(invalid, errors(timedRow("300", WorkoutPlanTargetKind.HEART_RATE, "155", "140")))
+        assertEquals(invalid, errors(timedRow("300", WorkoutPlanTargetKind.HEART_RATE, "140", "")))
+        assertEquals(invalid, errors(timedRow("300", WorkoutPlanTargetKind.HEART_RATE, "20", "100")))
+        assertEquals(invalid, errors(timedRow("300", WorkoutPlanTargetKind.HEART_RATE, "100", "260")))
+        assertTrue(errors(timedRow("300", WorkoutPlanTargetKind.NONE).copy(heartLowText = "x")).isEmpty())
+    }
+
+    @Test
+    fun `what a pace means for a length`() {
+        assertEquals(840L to 897L, WorkoutPlanRunSteps.secondsFor(3_000, 280, 299))
+        assertEquals(1_003L to 1_071L, WorkoutPlanRunSteps.metresFor(300, 280, 299))
     }
 }

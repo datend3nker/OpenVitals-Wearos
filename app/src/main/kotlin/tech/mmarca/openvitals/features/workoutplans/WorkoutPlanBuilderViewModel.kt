@@ -151,6 +151,12 @@ class WorkoutPlanBuilderViewModel(
     fun updateStepDurationUnit(blockId: String, stepId: String, unit: WorkoutPlanDurationUnit) =
         updateStep(blockId, stepId) { copy(durationUnit = unit) }
 
+    fun updateStepTargetKind(blockId: String, stepId: String, kind: WorkoutPlanTargetKind) =
+        updateStep(blockId, stepId) { copy(targetKind = kind) }
+
+    fun updateStepHeartRate(blockId: String, stepId: String, lowText: String, highText: String) =
+        updateStep(blockId, stepId) { copy(heartLowText = lowText, heartHighText = highText) }
+
     fun updateStepPace(blockId: String, stepId: String, fastText: String, slowText: String) =
         updateStep(blockId, stepId) { copy(paceFastText = fastText, paceSlowText = slowText) }
 

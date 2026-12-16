@@ -135,6 +135,7 @@ internal fun PlannedExerciseStepData.toStepInput(): WorkoutPlanStepInput {
             )
         !isRest && completion is PlannedExerciseCompletion.DurationSeconds -> {
             val (text, unit) = secondsToDurationInput(completion.seconds)
+            val held = otherTargets.heldTarget()
             WorkoutPlanStepInput(
                 kind = WorkoutPlanStepKind.ACTIVE,
                 segmentType = exerciseType,
@@ -144,14 +145,12 @@ internal fun PlannedExerciseStepData.toStepInput(): WorkoutPlanStepInput {
                 goalValueText = text,
                 durationUnit = unit,
                 weightKgText = weightKg?.toWeightKgText().orEmpty(),
-                performanceTargets = otherTargets,
-            )
+                performanceTargets = held.rest,
+            ).withHeld(held)
         }
         !isRest && completion is PlannedExerciseCompletion.DistanceMeters && completion.meters == Math.rint(completion.meters) &&
             completion.meters.toLong() in WorkoutPlanRunSteps.MIN_METRES..WorkoutPlanRunSteps.MAX_METRES -> {
-            // A pace this builder can hold is edited as one; any other speed target stays as it came.
-            val speed = otherTargets.filterIsInstance<PlannedExercisePerformanceTarget.Speed>().firstOrNull()
-            val pace = speed?.let(WorkoutPlanRunSteps::paceOf)
+            val held = otherTargets.heldTarget()
             WorkoutPlanStepInput(
                 kind = WorkoutPlanStepKind.ACTIVE,
                 segmentType = exerciseType,
@@ -159,11 +158,9 @@ internal fun PlannedExerciseStepData.toStepInput(): WorkoutPlanStepInput {
                 descriptionText = description.orEmpty(),
                 goalType = WorkoutPlanGoalType.DISTANCE,
                 goalValueText = WorkoutPlanRunSteps.kmText(completion.meters.toLong()),
-                paceFastText = pace?.let { WorkoutPlanRunSteps.paceText(it.first) }.orEmpty(),
-                paceSlowText = pace?.let { WorkoutPlanRunSteps.paceText(it.second) }.orEmpty(),
                 weightKgText = weightKg?.toWeightKgText().orEmpty(),
-                performanceTargets = if (pace != null && speed != null) otherTargets - speed else otherTargets,
-            )
+                performanceTargets = held.rest,
+            ).withHeld(held)
         }
         else ->
             WorkoutPlanStepInput(
@@ -212,8 +209,9 @@ internal fun validateWorkoutPlan(form: WorkoutPlanFormInput): Set<WorkoutPlanVal
                 if (step.weightKgText.isNotBlank() && step.weightKgOrNull() == null) {
                     stepError(WorkoutPlanValidationErrorKind.STEP_WEIGHT_INVALID)
                 }
-                if (step.goalType == WorkoutPlanGoalType.DISTANCE && !step.paceIsValid()) {
-                    stepError(WorkoutPlanValidationErrorKind.STEP_PACE_INVALID)
+                if (step.holdsPace() && !step.paceIsValid()) stepError(WorkoutPlanValidationErrorKind.STEP_PACE_INVALID)
+                if (step.holdsHeartRate() && !step.heartRateIsValid()) {
+                    stepError(WorkoutPlanValidationErrorKind.STEP_HEART_RATE_INVALID)
                 }
             }
         }
@@ -246,9 +244,54 @@ internal fun WorkoutPlanStepInput.setRestSecondsOrNull(): Long? {
     return value.toSeconds(setRestUnit).takeIf { it <= MaxActivityRestSeconds }
 }
 
-/** A pace is both fields or neither, each a pace, the fastest not slower than the slowest. */
-internal fun WorkoutPlanStepInput.paceIsValid(): Boolean =
-    (paceFastText.isBlank() && paceSlowText.isBlank()) || WorkoutPlanRunSteps.paceRange(paceFastText, paceSlowText) != null
+/** A timed or distance step can hold a pace or a heart rate; reps and rests hold none. */
+private fun WorkoutPlanStepInput.canHold(): Boolean =
+    kind == WorkoutPlanStepKind.ACTIVE && goalType != WorkoutPlanGoalType.REPETITIONS
+
+internal fun WorkoutPlanStepInput.holdsPace(): Boolean = canHold() && targetKind == WorkoutPlanTargetKind.PACE
+
+internal fun WorkoutPlanStepInput.holdsHeartRate(): Boolean = canHold() && targetKind == WorkoutPlanTargetKind.HEART_RATE
+
+/** A pace is both fields, each a pace, the fastest not slower than the slowest. */
+internal fun WorkoutPlanStepInput.paceIsValid(): Boolean = WorkoutPlanRunSteps.paceRange(paceFastText, paceSlowText) != null
+
+/** A heart rate is both fields, whole beats within range, the lowest not above the highest. */
+internal fun WorkoutPlanStepInput.heartRateIsValid(): Boolean = WorkoutPlanRunSteps.heartRange(heartLowText, heartHighText) != null
+
+/** The range an editable pace or heart rate target of a step fills the form with; [rest] stays as it came. */
+private data class HeldTarget(
+    val kind: WorkoutPlanTargetKind,
+    val first: String,
+    val second: String,
+    val rest: List<PlannedExercisePerformanceTarget>,
+)
+
+/** The first pace or heart rate this builder can hold, taken out of the targets; any other target stays. */
+private fun List<PlannedExercisePerformanceTarget>.heldTarget(): HeldTarget {
+    for (target in this) {
+        when (target) {
+            is PlannedExercisePerformanceTarget.Speed -> WorkoutPlanRunSteps.paceOf(target)?.let { (fast, slow) ->
+                return HeldTarget(
+                    WorkoutPlanTargetKind.PACE,
+                    WorkoutPlanRunSteps.paceText(fast),
+                    WorkoutPlanRunSteps.paceText(slow),
+                    this - target,
+                )
+            }
+            is PlannedExercisePerformanceTarget.HeartRate -> WorkoutPlanRunSteps.heartOf(target)?.let { (low, high) ->
+                return HeldTarget(WorkoutPlanTargetKind.HEART_RATE, low.toString(), high.toString(), this - target)
+            }
+            else -> Unit
+        }
+    }
+    return HeldTarget(WorkoutPlanTargetKind.NONE, "", "", this)
+}
+
+private fun WorkoutPlanStepInput.withHeld(held: HeldTarget): WorkoutPlanStepInput = when (held.kind) {
+    WorkoutPlanTargetKind.PACE -> copy(targetKind = held.kind, paceFastText = held.first, paceSlowText = held.second)
+    WorkoutPlanTargetKind.HEART_RATE -> copy(targetKind = held.kind, heartLowText = held.first, heartHighText = held.second)
+    WorkoutPlanTargetKind.NONE -> this
+}
 
 internal fun WorkoutPlanStepInput.weightKgOrNull(): Double? = weightKgText.toWeightKgOrNull()
 
@@ -304,7 +347,7 @@ internal fun WorkoutPlanStepInput.toStepDataList(): List<PlannedExerciseStepData
                 },
                 performanceTargets = performanceTargets +
                     listOfNotNull(weightKgOrNull()?.let { PlannedExercisePerformanceTarget.Weight(it) }) +
-                    listOfNotNull(paceTarget()),
+                    listOfNotNull(heldTarget()),
             )
             val restSeconds = setRestSecondsOrNull() ?: 0L
             val perSet = if (restSeconds > 0L) listOf(step, restPlanStep(restSeconds)) else listOf(step)
@@ -313,10 +356,12 @@ internal fun WorkoutPlanStepInput.toStepDataList(): List<PlannedExerciseStepData
     }
 }
 
-/** The speed a distance step's pace stands for; none without one. */
-private fun WorkoutPlanStepInput.paceTarget(): PlannedExercisePerformanceTarget? =
-    if (goalType != WorkoutPlanGoalType.DISTANCE) null
-    else WorkoutPlanRunSteps.paceRange(paceFastText, paceSlowText)?.let { (fast, slow) -> WorkoutPlanRunSteps.speedTarget(fast, slow) }
+/** The speed or heart rate the step's chosen target stands for; none for a step that holds nothing. */
+private fun WorkoutPlanStepInput.heldTarget(): PlannedExercisePerformanceTarget? = when {
+    holdsPace() -> WorkoutPlanRunSteps.paceRange(paceFastText, paceSlowText)?.let { (fast, slow) -> WorkoutPlanRunSteps.speedTarget(fast, slow) }
+    holdsHeartRate() -> WorkoutPlanRunSteps.heartRange(heartLowText, heartHighText)?.let { (low, high) -> WorkoutPlanRunSteps.heartTarget(low, high) }
+    else -> null
+}
 
 /** The same routine on another day: same clock time, same length, same blocks, a fresh record. */
 internal fun PlannedExerciseData.toCopyForDate(

@@ -87,6 +87,26 @@ class WatchPlansTest {
     }
 
     @Test
+    fun `a time or a distance can hold a heart rate, a pace wins over it, a rest and a half beat hold none`() {
+        fun step(completion: PlannedExerciseCompletion, vararg targets: PlannedExercisePerformanceTarget) = PlannedExerciseStepData(
+            exerciseType = ExerciseSegment.EXERCISE_SEGMENT_TYPE_RUNNING,
+            exercisePhase = PlannedExerciseStep.EXERCISE_PHASE_ACTIVE,
+            description = null,
+            completion = completion,
+            performanceTargets = targets.toList(),
+        )
+        val heart = PlannedExercisePerformanceTarget.HeartRate(140.0, 155.0)
+        val timed = step(PlannedExerciseCompletion.DurationSeconds(300), heart)
+        val far = step(PlannedExerciseCompletion.DistanceMeters(3_000.0), heart)
+        val both = step(PlannedExerciseCompletion.DurationSeconds(300), PlannedExercisePerformanceTarget.Speed(1000.0 / 299, 1000.0 / 240), heart)
+        val half = step(PlannedExerciseCompletion.DurationSeconds(300), PlannedExercisePerformanceTarget.HeartRate(140.5, 155.0))
+
+        assertEquals("steps:t300h140-155:d3000h140-155", WatchPlans.goalOf(plan("Puls", block(1, timed, far))))
+        assertEquals("steps:t300p240-299", WatchPlans.goalOf(plan("Beides", block(1, both))))
+        assertEquals("steps:t300", WatchPlans.goalOf(plan("Halb", block(1, half))))
+    }
+
+    @Test
     fun `a plan with a step that is no distance or time is not a run`() {
         assertNull(WatchPlans.goalOf(plan("Legs", block(3, reps()))))
         assertNull(WatchPlans.goalOf(plan("Mixed", block(1, run(1_000.0), reps()))))

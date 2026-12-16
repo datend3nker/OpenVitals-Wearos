@@ -64,6 +64,8 @@ internal fun WorkoutPlanBlockCard(
     onStepSetRestUnitChanged: (String, WorkoutPlanDurationUnit) -> Unit,
     onStepWeightChanged: (String, String) -> Unit,
     onStepPaceChanged: (stepId: String, fast: String, slow: String) -> Unit,
+    onStepHeartRateChanged: (stepId: String, low: String, high: String) -> Unit,
+    onStepTargetKindChanged: (stepId: String, kind: WorkoutPlanTargetKind) -> Unit,
     onStepDescriptionChanged: (String, String) -> Unit,
     onMoveStep: (Int, Int) -> Unit,
     onRemoveStep: (String) -> Unit,
@@ -134,6 +136,8 @@ internal fun WorkoutPlanBlockCard(
                     onSetRestUnitChanged = { onStepSetRestUnitChanged(step.id, it) },
                     onWeightChanged = { onStepWeightChanged(step.id, it) },
                     onPaceChanged = { fast, slow -> onStepPaceChanged(step.id, fast, slow) },
+                    onHeartRateChanged = { low, high -> onStepHeartRateChanged(step.id, low, high) },
+                    onTargetKindChanged = { kind -> onStepTargetKindChanged(step.id, kind) },
                     onDescriptionChanged = { onStepDescriptionChanged(step.id, it) },
                     onMoveUp = { onMoveStep(stepIndex, stepIndex - 1) },
                     onMoveDown = { onMoveStep(stepIndex, stepIndex + 1) },
@@ -200,6 +204,8 @@ private fun WorkoutPlanStepRow(
     onSetRestUnitChanged: (WorkoutPlanDurationUnit) -> Unit,
     onWeightChanged: (String) -> Unit,
     onPaceChanged: (fast: String, slow: String) -> Unit,
+    onHeartRateChanged: (low: String, high: String) -> Unit,
+    onTargetKindChanged: (WorkoutPlanTargetKind) -> Unit,
     onDescriptionChanged: (String) -> Unit,
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit,
@@ -311,48 +317,16 @@ private fun WorkoutPlanStepRow(
         }
         FieldErrorText(goalError?.message())
 
-        if (step.kind == WorkoutPlanStepKind.ACTIVE && step.goalType == WorkoutPlanGoalType.DISTANCE) {
-            val paceError = error(WorkoutPlanValidationErrorKind.STEP_PACE_INVALID)
-            Text(
-                text = stringResource(R.string.workout_plan_step_pace_title),
-                style = MaterialTheme.typography.labelLarge,
+        if (step.kind == WorkoutPlanStepKind.ACTIVE && step.goalType != WorkoutPlanGoalType.REPETITIONS) {
+            StepTargetSection(
+                step = step,
+                enabled = enabled,
+                paceError = error(WorkoutPlanValidationErrorKind.STEP_PACE_INVALID),
+                heartRateError = error(WorkoutPlanValidationErrorKind.STEP_HEART_RATE_INVALID),
+                onKindChanged = onTargetKindChanged,
+                onPaceChanged = onPaceChanged,
+                onHeartRateChanged = onHeartRateChanged,
             )
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                OutlinedTextField(
-                    value = step.paceFastText,
-                    onValueChange = { onPaceChanged(it, step.paceSlowText) },
-                    enabled = enabled,
-                    singleLine = true,
-                    isError = paceError != null,
-                    placeholder = { Text(stringResource(R.string.workout_plan_step_pace_placeholder)) },
-                    label = { Text(stringResource(R.string.workout_plan_step_pace_fast_label)) },
-                    suffix = { Text(stringResource(R.string.workout_plan_step_pace_suffix)) },
-                    modifier = Modifier.weight(1f),
-                )
-                Text(text = "\u2013", style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(
-                    value = step.paceSlowText,
-                    onValueChange = { onPaceChanged(step.paceFastText, it) },
-                    enabled = enabled,
-                    singleLine = true,
-                    isError = paceError != null,
-                    placeholder = { Text(stringResource(R.string.workout_plan_step_pace_placeholder)) },
-                    label = { Text(stringResource(R.string.workout_plan_step_pace_slow_label)) },
-                    suffix = { Text(stringResource(R.string.workout_plan_step_pace_suffix)) },
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            if (paceError == null) {
-                Text(
-                    text = stringResource(R.string.workout_plan_step_pace_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            FieldErrorText(paceError?.message())
         }
 
         if (step.kind == WorkoutPlanStepKind.ACTIVE) {
@@ -446,3 +420,157 @@ private fun DurationUnitButtons(
         }
     }
 }
+
+/**
+ * What a timed or distance step asks the wearer to hold: no target, a pace or a heart rate. Only the range of the
+ * chosen kind shows, with its unit, and a pace says what it means for the step's own length.
+ */
+@Composable
+private fun StepTargetSection(
+    step: WorkoutPlanStepInput,
+    enabled: Boolean,
+    paceError: WorkoutPlanValidationError?,
+    heartRateError: WorkoutPlanValidationError?,
+    onKindChanged: (WorkoutPlanTargetKind) -> Unit,
+    onPaceChanged: (fast: String, slow: String) -> Unit,
+    onHeartRateChanged: (low: String, high: String) -> Unit,
+) {
+    Text(text = stringResource(R.string.workout_plan_step_target_title), style = MaterialTheme.typography.labelLarge)
+    val kinds = WorkoutPlanTargetKind.entries
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        kinds.forEachIndexed { index, kind ->
+            SegmentedButton(
+                selected = step.targetKind == kind,
+                onClick = { onKindChanged(kind) },
+                enabled = enabled,
+                shape = SegmentedButtonDefaults.itemShape(index = index, count = kinds.size),
+            ) {
+                Text(
+                    stringResource(
+                        when (kind) {
+                            WorkoutPlanTargetKind.NONE -> R.string.workout_plan_step_target_none
+                            WorkoutPlanTargetKind.PACE -> R.string.workout_plan_step_target_pace
+                            WorkoutPlanTargetKind.HEART_RATE -> R.string.workout_plan_step_target_heart_rate
+                        },
+                    ),
+                )
+            }
+        }
+    }
+    when (step.targetKind) {
+        WorkoutPlanTargetKind.NONE -> Unit
+        WorkoutPlanTargetKind.PACE -> {
+            RangeFields(
+                from = step.paceFastText,
+                to = step.paceSlowText,
+                onChanged = onPaceChanged,
+                fromLabel = R.string.workout_plan_step_pace_fast_label,
+                toLabel = R.string.workout_plan_step_pace_slow_label,
+                placeholder = stringResource(R.string.workout_plan_step_pace_placeholder),
+                suffix = stringResource(R.string.workout_plan_step_pace_suffix),
+                keyboardType = KeyboardType.Text,
+                enabled = enabled,
+                isError = paceError != null,
+            )
+            FieldErrorText(paceError?.message())
+            if (paceError == null) {
+                Text(
+                    text = paceMeaning(step) ?: stringResource(R.string.workout_plan_step_pace_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        WorkoutPlanTargetKind.HEART_RATE -> {
+            RangeFields(
+                from = step.heartLowText,
+                to = step.heartHighText,
+                onChanged = onHeartRateChanged,
+                fromLabel = R.string.workout_plan_step_heart_low_label,
+                toLabel = R.string.workout_plan_step_heart_high_label,
+                placeholder = stringResource(R.string.workout_plan_step_heart_placeholder),
+                suffix = stringResource(R.string.workout_plan_step_heart_suffix),
+                keyboardType = KeyboardType.Number,
+                enabled = enabled,
+                isError = heartRateError != null,
+            )
+            FieldErrorText(heartRateError?.message())
+            if (heartRateError == null) {
+                Text(
+                    text = stringResource(R.string.workout_plan_step_heart_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+/** One range as two fields with a dash between: the same shape for a pace and a heart rate. */
+@Composable
+private fun RangeFields(
+    from: String,
+    to: String,
+    onChanged: (from: String, to: String) -> Unit,
+    @androidx.annotation.StringRes fromLabel: Int,
+    @androidx.annotation.StringRes toLabel: Int,
+    placeholder: String,
+    suffix: String,
+    keyboardType: KeyboardType,
+    enabled: Boolean,
+    isError: Boolean,
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        OutlinedTextField(
+            value = from,
+            onValueChange = { onChanged(it, to) },
+            enabled = enabled,
+            singleLine = true,
+            isError = isError,
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            placeholder = { Text(placeholder) },
+            label = { Text(stringResource(fromLabel)) },
+            suffix = { Text(suffix) },
+            modifier = Modifier.weight(1f),
+        )
+        Text(text = "\u2013", style = MaterialTheme.typography.titleMedium)
+        OutlinedTextField(
+            value = to,
+            onValueChange = { onChanged(from, it) },
+            enabled = enabled,
+            singleLine = true,
+            isError = isError,
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            placeholder = { Text(placeholder) },
+            label = { Text(stringResource(toLabel)) },
+            suffix = { Text(suffix) },
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+/** What a valid pace range means for the step's own goal, "about 14:00 to 15:00 for this distance"; null where it has no such length. */
+@Composable
+private fun paceMeaning(step: WorkoutPlanStepInput): String? {
+    val (fast, slow) = WorkoutPlanRunSteps.paceRange(step.paceFastText, step.paceSlowText) ?: return null
+    return when (step.goalType) {
+        WorkoutPlanGoalType.DISTANCE -> {
+            val metres = WorkoutPlanRunSteps.metresOf(step.goalValueText) ?: return null
+            val (min, max) = WorkoutPlanRunSteps.secondsFor(metres, fast, slow)
+            stringResource(R.string.workout_plan_step_pace_takes, clockText(min), clockText(max))
+        }
+        WorkoutPlanGoalType.DURATION -> {
+            val seconds = step.goalValueOrNull() ?: return null
+            val (min, max) = WorkoutPlanRunSteps.metresFor(seconds, fast, slow)
+            stringResource(R.string.workout_plan_step_pace_covers, "%.2f".format(min / 1000.0), "%.2f".format(max / 1000.0))
+        }
+        WorkoutPlanGoalType.REPETITIONS -> null
+    }
+}
+
+private fun clockText(seconds: Long): String =
+    if (seconds >= 3600) "%d:%02d:%02d".format(seconds / 3600, seconds % 3600 / 60, seconds % 60)
+    else "%d:%02d".format(seconds / 60, seconds % 60)

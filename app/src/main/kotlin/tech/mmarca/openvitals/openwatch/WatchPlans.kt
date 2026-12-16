@@ -22,7 +22,7 @@ internal object WatchPlans {
     private const val MAX_SECONDS = 86_400L
 
     /**
-     * The goal id of [plan] as a plan of steps (`steps:d2000:d3000p240-299:d2000`), blocks unrolled by their
+     * The goal id of [plan] as a plan of steps (`steps:d2000:d3000p240-299:t300h140-155:d2000`), blocks unrolled by their
      * rounds, or null when it is not a run the watch can take: no step, a step the watch cannot run, or
      * more than 20 steps once unrolled.
      */
@@ -70,6 +70,10 @@ internal object WatchPlans {
         }
         val speed = step.performanceTargets.filterIsInstance<PlannedExercisePerformanceTarget.Speed>().firstOrNull()
         val pace = speed?.takeUnless { step.isRestStep() }?.let(WorkoutPlanRunSteps::paceOf)
-        return if (pace != null) "$amount" + "p%03d-%03d".format(pace.first, pace.second) else amount
+        if (pace != null) return amount + "p%03d-%03d".format(pace.first, pace.second)
+        // A pace to hold wins over a heart rate: a step holds one.
+        val heart = step.performanceTargets.filterIsInstance<PlannedExercisePerformanceTarget.HeartRate>().firstOrNull()
+            ?.takeUnless { step.isRestStep() }?.let(WorkoutPlanRunSteps::heartOf)
+        return if (heart != null) amount + "h${heart.first}-${heart.second}" else amount
     }
 }
