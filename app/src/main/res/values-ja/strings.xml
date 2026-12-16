@@ -4055,6 +4055,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">%1$s で記録</string>
     <string name="watch_workout_switch_body">このワークアウトはウォッチが記録し（GPS があれば使用）、OpenWatch が Health Connect に保存します。このアプリは操作のみを行います。</string>
+    <string name="watch_workout_plan_label">プラン（任意）</string>
+    <string name="watch_workout_plan_hint">ステップはカンマまたは改行で区切ります。距離（km、m）または時間（min、s）に、保つペースを @ で添えます（4:xx は 4:00〜4:59、4:15-4:45 は範囲）。2x(…) は繰り返しです。最大20ステップ。距離やペースには時計のGPSが必要です。</string>
+    <string name="watch_workout_plan_invalid">時計はこのプランに従えません。各ステップは 2km や 10min のように書き、ペースは @4:xx で指定してください。</string>
     <string name="watch_workout_running_hint">このアプリを閉じてもウォッチは記録を続けます。一時停止や終了はここでもウォッチでもできます。</string>
     <string name="watch_workout_phase_starting">ウォッチで開始しています…</string>
     <string name="watch_workout_phase_recording">ウォッチで記録中</string>

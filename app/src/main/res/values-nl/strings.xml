@@ -3995,6 +3995,9 @@
     <string name="data_sharing_permission_sexual_activity_description">je gegevens over seksuele activiteit van OpenVitals lezen</string>
     <string name="watch_workout_switch_title">Opnemen op %1$s</string>
     <string name="watch_workout_switch_body">Het horloge neemt deze training op, met GPS als het dat heeft, en OpenWatch slaat hem op in Health Connect. Deze app bedient hem alleen.</string>
+    <string name="watch_workout_plan_label">Schema (optioneel)</string>
+    <string name="watch_workout_plan_hint">Stappen gescheiden door komma’s of regels: een afstand (km, m) of een tijd (min, s), met @ en een vast te houden tempo (4:xx is 4:00 tot 4:59, 4:15-4:45 een bereik). 2x(…) herhaalt. Maximaal 20 stappen; een afstand of tempo vereist de GPS van het horloge.</string>
+    <string name="watch_workout_plan_invalid">Het horloge kan dit schema niet volgen. Schrijf elke stap als 2km of 10min, met @4:xx voor een tempo.</string>
     <string name="watch_workout_running_hint">Het horloge blijft opnemen als je deze app sluit. Pauzeer of beëindig hier of op het horloge.</string>
     <string name="watch_workout_phase_starting">Starten op je horloge…</string>
     <string name="watch_workout_phase_recording">Opnemen op je horloge</string>

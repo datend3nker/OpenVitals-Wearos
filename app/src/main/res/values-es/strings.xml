@@ -4040,6 +4040,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Grabar en %1$s</string>
     <string name="watch_workout_switch_body">El reloj graba este entrenamiento, con GPS si lo tiene, y OpenWatch lo guarda en Health Connect. Esta app solo lo controla.</string>
+    <string name="watch_workout_plan_label">Plan (opcional)</string>
+    <string name="watch_workout_plan_hint">Pasos separados por comas o líneas: una distancia (km, m) o un tiempo (min, s), con @ y un ritmo a mantener (4:xx es de 4:00 a 4:59, 4:15-4:45 un rango). 2x(…) repite. Hasta 20 pasos; una distancia o un ritmo necesita el GPS del reloj.</string>
+    <string name="watch_workout_plan_invalid">El reloj no puede seguir este plan. Escribe cada paso como 2km o 10min, con @4:xx para un ritmo.</string>
     <string name="watch_workout_running_hint">El reloj sigue grabando si cierras esta app. Pausa o termina aquí o en el reloj.</string>
     <string name="watch_workout_phase_starting">Iniciando en tu reloj…</string>
     <string name="watch_workout_phase_recording">Grabando en tu reloj</string>

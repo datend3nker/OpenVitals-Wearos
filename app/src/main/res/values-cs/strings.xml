@@ -4086,6 +4086,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Zaznamenat na %1$s</string>
     <string name="watch_workout_switch_body">Hodinky zaznamenají tento trénink, s GPS, pokud ho mají, a OpenWatch ho uloží do Health Connect. Tato aplikace ho jen ovládá.</string>
+    <string name="watch_workout_plan_label">Plán (volitelný)</string>
+    <string name="watch_workout_plan_hint">Kroky oddělené čárkami nebo řádky: vzdálenost (km, m) nebo čas (min, s), s @ a tempem, které se má držet (4:xx je od 4:00 do 4:59, 4:15-4:45 je rozsah). 2x(…) opakuje. Až 20 kroků; vzdálenost nebo tempo vyžaduje GPS hodinek.</string>
+    <string name="watch_workout_plan_invalid">Hodinky tento plán nemohou následovat. Zapište každý krok jako 2km nebo 10min, s @4:xx pro tempo.</string>
     <string name="watch_workout_running_hint">Hodinky pokračují v záznamu, i když tuto aplikaci zavřete. Pozastavte nebo dokončete zde nebo na hodinkách.</string>
     <string name="watch_workout_phase_starting">Spouští se na hodinkách…</string>
     <string name="watch_workout_phase_recording">Záznam na hodinkách</string>

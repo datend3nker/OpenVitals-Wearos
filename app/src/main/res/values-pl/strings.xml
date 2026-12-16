@@ -4086,6 +4086,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Rejestruj na %1$s</string>
     <string name="watch_workout_switch_body">Zegarek rejestruje ten trening, z GPS, jeśli go ma, a OpenWatch zapisuje go w Health Connect. Ta aplikacja tylko nim steruje.</string>
+    <string name="watch_workout_plan_label">Plan (opcjonalnie)</string>
+    <string name="watch_workout_plan_hint">Kroki rozdzielone przecinkami lub wierszami: dystans (km, m) lub czas (min, s), z @ i tempem do utrzymania (4:xx to od 4:00 do 4:59, 4:15-4:45 to zakres). 2x(…) powtarza. Do 20 kroków; dystans lub tempo wymaga GPS zegarka.</string>
+    <string name="watch_workout_plan_invalid">Zegarek nie może wykonać tego planu. Zapisz każdy krok jako 2km lub 10min, z @4:xx dla tempa.</string>
     <string name="watch_workout_running_hint">Zegarek rejestruje dalej, jeśli zamkniesz tę aplikację. Wstrzymaj lub zakończ tutaj albo na zegarku.</string>
     <string name="watch_workout_phase_starting">Uruchamianie na zegarku…</string>
     <string name="watch_workout_phase_recording">Rejestrowanie na zegarku</string>

@@ -3988,6 +3988,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">在 %1$s 上记录</string>
     <string name="watch_workout_switch_body">手表记录这次锻炼（有 GPS 时使用 GPS），OpenWatch 将其保存到 Health Connect。此应用仅负责控制。</string>
+    <string name="watch_workout_plan_label">计划（可选）</string>
+    <string name="watch_workout_plan_hint">步骤用逗号或换行分隔：距离（km、m）或时间（min、s），用 @ 加要保持的配速（4:xx 表示 4:00 到 4:59，4:15-4:45 为范围）。2x(…) 表示重复。最多 20 个步骤；距离或配速需要手表的 GPS。</string>
+    <string name="watch_workout_plan_invalid">手表无法执行此计划。每个步骤请写成 2km 或 10min，配速用 @4:xx。</string>
     <string name="watch_workout_running_hint">关闭此应用后，手表会继续记录。可在此处或手表上暂停或结束。</string>
     <string name="watch_workout_phase_starting">正在手表上开始…</string>
     <string name="watch_workout_phase_recording">正在手表上记录</string>

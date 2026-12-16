@@ -4085,6 +4085,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Записувати на %1$s</string>
     <string name="watch_workout_switch_body">Годинник записує це тренування, з GPS, якщо він є, а OpenWatch зберігає його в Health Connect. Цей застосунок лише керує ним.</string>
+    <string name="watch_workout_plan_label">План (необов’язково)</string>
+    <string name="watch_workout_plan_hint">Кроки через кому або з нового рядка: відстань (km, m) або час (min, s), з @ і темпом, який треба тримати (4:xx — від 4:00 до 4:59, 4:15-4:45 — діапазон). 2x(…) повторює. До 20 кроків; для відстані або темпу потрібен GPS годинника.</string>
+    <string name="watch_workout_plan_invalid">Годинник не може виконати цей план. Пишіть кожен крок як 2km або 10min, з @4:xx для темпу.</string>
     <string name="watch_workout_running_hint">Годинник продовжить запис, якщо ви закриєте цей застосунок. Призупиніть або завершіть тут чи на годиннику.</string>
     <string name="watch_workout_phase_starting">Запуск на годиннику…</string>
     <string name="watch_workout_phase_recording">Запис на годиннику</string>

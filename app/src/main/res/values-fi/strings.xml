@@ -3998,6 +3998,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Tallenna laitteella %1$s</string>
     <string name="watch_workout_switch_body">Kello tallentaa tämän treenin, GPS:n kanssa jos siinä on sellainen, ja OpenWatch tallentaa sen Health Connectiin. Tämä sovellus vain ohjaa sitä.</string>
+    <string name="watch_workout_plan_label">Suunnitelma (valinnainen)</string>
+    <string name="watch_workout_plan_hint">Vaiheet pilkuilla tai riveillä erotettuna: matka (km, m) tai aika (min, s), sekä @ ja pidettävä vauhti (4:xx on 4:00–4:59, 4:15-4:45 on väli). 2x(…) toistaa. Enintään 20 vaihetta; matka tai vauhti vaatii kellon GPS:n.</string>
+    <string name="watch_workout_plan_invalid">Kello ei voi seurata tätä suunnitelmaa. Kirjoita jokainen vaihe muodossa 2km tai 10min, vauhti muodossa @4:xx.</string>
     <string name="watch_workout_running_hint">Kello jatkaa tallennusta, vaikka suljet tämän sovelluksen. Keskeytä tai lopeta täällä tai kellossa.</string>
     <string name="watch_workout_phase_starting">Käynnistetään kellossa…</string>
     <string name="watch_workout_phase_recording">Tallennetaan kellossa</string>

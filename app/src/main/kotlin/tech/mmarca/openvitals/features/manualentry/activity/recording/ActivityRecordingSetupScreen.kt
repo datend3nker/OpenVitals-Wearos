@@ -61,6 +61,7 @@ import androidx.core.content.ContextCompat
 import java.time.Instant
 import kotlinx.coroutines.delay
 import tech.mmarca.openlink.OpenLinkDevice
+import tech.mmarca.openvitals.openwatch.WatchWorkoutPlan
 import tech.mmarca.openvitals.R
 import tech.mmarca.openvitals.core.presentation.UnitFormatter
 import tech.mmarca.openvitals.domain.model.BleConnectionStatus
@@ -91,12 +92,14 @@ internal fun ActivityRecordingSetupScreen(
     onChooseSource: () -> Unit,
     onRequestWritePermission: () -> Unit,
     watchDevice: OpenLinkDevice? = null,
-    onStartOnWatch: (String) -> Unit = {},
+    onStartOnWatch: (String, String?) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
 ) {
     val selectedType = state.selectedActivityType
     var onWatch by rememberSaveable(selectedType.id) { mutableStateOf(false) }
     val watchMode = onWatch && watchDevice != null && state.guidedPlan == null
+    var watchPlanText by rememberSaveable { mutableStateOf("") }
+    val watchPlan = if (watchMode) WatchWorkoutPlan.parse(watchPlanText) else WatchWorkoutPlan.Parsed.Empty
     var restSecondsText by rememberSaveable(selectedType.id) { mutableStateOf("") }
     var withoutGps by rememberSaveable(selectedType.id) { mutableStateOf(false) }
     var hrrTest by rememberSaveable(selectedType.id) { mutableStateOf(false) }
@@ -178,6 +181,9 @@ internal fun ActivityRecordingSetupScreen(
                     onSelect = onSelectGoal,
                     typeKey = selectedType.id,
                 )
+            }
+            if (watchMode) {
+                WatchWorkoutPlanField(text = watchPlanText, invalid = watchPlan == WatchWorkoutPlan.Parsed.Invalid, onTextChange = { watchPlanText = it })
             }
             if (!watchMode) RecordingGuidancePanel(
                 activityType = selectedType,
@@ -285,7 +291,7 @@ internal fun ActivityRecordingSetupScreen(
                         return@OpenVitalsButton
                     }
                     if (watchMode) {
-                        onStartOnWatch(watchDevice!!.id)
+                        onStartOnWatch(watchDevice!!.id, (watchPlan as? WatchWorkoutPlan.Parsed.Plan)?.goal)
                         return@OpenVitalsButton
                     }
                     when (
@@ -313,7 +319,7 @@ internal fun ActivityRecordingSetupScreen(
                             onStartRecording(action.initialFix, action.restSeconds, action.withoutGps)
                     }
                 },
-                enabled = if (guidedPlan != null || watchMode) baseEnabled else enabled,
+                enabled = if (guidedPlan != null || watchMode) baseEnabled && watchPlan != WatchWorkoutPlan.Parsed.Invalid else enabled,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
