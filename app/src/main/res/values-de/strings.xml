@@ -4347,4 +4347,6 @@
     <string name="report_ecg_rhythm_regular">gleichmäßige Schläge, keine P-Welle erkannt</string>
     <string name="report_ecg_rhythm_irregular">ungleichmäßige Abstände zwischen den Schlägen</string>
     <string name="report_ecg_rhythm_unclear">Rhythmus unklar</string>
+    <string name="recording_goal_pace">%1$d km in %2$d Min.</string>
+    <string name="recording_goal_interval">%1$d × %2$d s schnell, %3$d s locker</string>
 </resources>
