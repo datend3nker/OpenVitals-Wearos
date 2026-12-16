@@ -756,8 +756,11 @@
     <string name="workout_plan_goal_seconds_short">sec</string>
     <string name="workout_plan_goal_minutes_short">min</string>
     <string name="workout_plan_goal_km_short">km</string>
-    <string name="workout_plan_step_pace_fast_label">Fastest pace /km</string>
-    <string name="workout_plan_step_pace_slow_label">Slowest pace /km</string>
+    <string name="workout_plan_step_pace_fast_label">From (faster)</string>
+    <string name="workout_plan_step_pace_slow_label">To (slower)</string>
+    <string name="workout_plan_step_pace_title">Pace range (optional)</string>
+    <string name="workout_plan_step_pace_suffix">/km</string>
+    <string name="workout_plan_step_pace_hint">The watch warns you when you run outside this range. Leave both empty for no pace target.</string>
     <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Sets</string>

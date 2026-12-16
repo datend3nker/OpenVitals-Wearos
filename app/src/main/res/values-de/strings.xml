@@ -3061,8 +3061,11 @@
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
     <string name="workout_plan_goal_km_short">km</string>
-    <string name="workout_plan_step_pace_fast_label">Schnellstes Tempo /km</string>
-    <string name="workout_plan_step_pace_slow_label">Langsamstes Tempo /km</string>
+    <string name="workout_plan_step_pace_fast_label">Von (schneller)</string>
+    <string name="workout_plan_step_pace_slow_label">Bis (langsamer)</string>
+    <string name="workout_plan_step_pace_title">Tempo-Bereich (optional)</string>
+    <string name="workout_plan_step_pace_suffix">/km</string>
+    <string name="workout_plan_step_pace_hint">Die Uhr meldet sich, wenn du außerhalb dieses Bereichs läufst. Beide Felder leer lassen für kein Tempo-Ziel.</string>
     <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Sätze</string>

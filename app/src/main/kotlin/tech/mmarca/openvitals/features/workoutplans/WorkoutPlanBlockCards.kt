@@ -313,7 +313,14 @@ private fun WorkoutPlanStepRow(
 
         if (step.kind == WorkoutPlanStepKind.ACTIVE && step.goalType == WorkoutPlanGoalType.DISTANCE) {
             val paceError = error(WorkoutPlanValidationErrorKind.STEP_PACE_INVALID)
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            Text(
+                text = stringResource(R.string.workout_plan_step_pace_title),
+                style = MaterialTheme.typography.labelLarge,
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 OutlinedTextField(
                     value = step.paceFastText,
                     onValueChange = { onPaceChanged(it, step.paceSlowText) },
@@ -322,8 +329,10 @@ private fun WorkoutPlanStepRow(
                     isError = paceError != null,
                     placeholder = { Text(stringResource(R.string.workout_plan_step_pace_placeholder)) },
                     label = { Text(stringResource(R.string.workout_plan_step_pace_fast_label)) },
+                    suffix = { Text(stringResource(R.string.workout_plan_step_pace_suffix)) },
                     modifier = Modifier.weight(1f),
                 )
+                Text(text = "\u2013", style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(
                     value = step.paceSlowText,
                     onValueChange = { onPaceChanged(step.paceFastText, it) },
@@ -332,7 +341,15 @@ private fun WorkoutPlanStepRow(
                     isError = paceError != null,
                     placeholder = { Text(stringResource(R.string.workout_plan_step_pace_placeholder)) },
                     label = { Text(stringResource(R.string.workout_plan_step_pace_slow_label)) },
+                    suffix = { Text(stringResource(R.string.workout_plan_step_pace_suffix)) },
                     modifier = Modifier.weight(1f),
+                )
+            }
+            if (paceError == null) {
+                Text(
+                    text = stringResource(R.string.workout_plan_step_pace_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             FieldErrorText(paceError?.message())
