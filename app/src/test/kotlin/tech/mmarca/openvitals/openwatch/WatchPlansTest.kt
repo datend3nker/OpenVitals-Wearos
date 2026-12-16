@@ -149,4 +149,11 @@ class WatchPlansTest {
 
         assertEquals("A very long title for a", offers.plans.single().name)
     }
+
+    @Test
+    fun `a plan goes with the workout type it is for`() {
+        val offers = WatchPlans.offers(listOf(plan("Run", block(1, run(1_000.0)))), clock)
+
+        assertEquals(ExerciseSessionRecord.EXERCISE_TYPE_RUNNING, offers.plans.single().exerciseType)
+    }
 }
