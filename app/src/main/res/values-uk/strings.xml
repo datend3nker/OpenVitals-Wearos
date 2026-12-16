@@ -4007,6 +4007,7 @@
     <string name="openwatch_capability_settings">Ділитися вашою денною ціллю водного балансу, швидкими обʼємами напоїв та одиницями</string>
     <string name="openwatch_capability_elevation">Передавати OpenWatch ваші плитки висоти, щоб коригувати висоту, записану годинником Garmin</string>
     <string name="openwatch_capability_dynamics">Читати динаміку пробіжок із годинника</string>
+    <string name="openwatch_capability_ecg">Читати ЕКГ, записані на годиннику</string>
     <string name="openwatch_drink_sizes_title">Швидкі обʼєми напоїв на годиннику</string>
     <string name="openwatch_drink_sizes_body">Три обʼєми, які пропонує віджет водного балансу на годиннику Garmin. Годинник отримає їх під час наступної синхронізації.</string>
     <string name="openwatch_drink_size_label">Обʼєм %1$d</string>
@@ -4400,4 +4401,18 @@
     <string name="activity_run_dynamics_guide_forearm">Кут передпліччя відносно горизонталі. Лікоть, зігнутий приблизно на 90°, тримає передпліччя майже горизонтально, а мах — легким; низько опущене передпліччя подовжує мах, високо підняте затискає плечі.</string>
     <string name="activity_run_dynamics_guide_impact_balance" formatted="false">Різниця сили приземлення між двома сторонами (яка з них яка, невідомо). Нижче 5 % — рівномірно. Якщо вона лишається вищою, причиною може бути стара травма або слабша нога: вправи на одній нозі — зашагування, випади та присідання на одній нозі — вирівнюють її за кілька тижнів.</string>
     <string name="activity_run_dynamics_guide_contact_balance" formatted="false">Різниця часу контакту із землею між двома сторонами. Нижче 5 % — рівномірно. Дорога з нахилом або віраж стадіону на час її підвищують; якщо вона лишається високою на рівному, зміцнюйте слабшу ногу вправами на одній нозі.</string>
+    <string name="report_ecg_title">Записи ЕКГ</string>
+    <string name="report_ecg_option_body">ЕКГ, записані годинником за період, прочитані з OpenWatch, кожна стрічка при 25 мм/с і 10 мм/мВ.</string>
+    <string name="report_ecg_scope">Одноканальні ЕКГ з годинника, від пальця до зап’ястя, надруковані при 25 мм/с і 10 мм/мВ на сітці 1 мм (у натуральну величину при друці в масштабі 100 %). Пульс і опис ритму надано годинником, не звірено з клінічними записами, і це не медичний висновок.</string>
+    <string name="report_ecg_none">За цей період ЕКГ не записувалися.</string>
+    <plurals name="report_ecg_bpm">
+        <item quantity="one">%d уд./хв</item>
+        <item quantity="few">%d уд./хв</item>
+        <item quantity="many">%d уд./хв</item>
+        <item quantity="other">%d уд./хв</item>
+    </plurals>
+    <string name="report_ecg_rhythm_sinus_like">рівні скорочення з попереднім зубцем P</string>
+    <string name="report_ecg_rhythm_regular">рівні скорочення, зубець P не виділено</string>
+    <string name="report_ecg_rhythm_irregular">нерівні інтервали між скороченнями</string>
+    <string name="report_ecg_rhythm_unclear">ритм неясний</string>
 </resources>

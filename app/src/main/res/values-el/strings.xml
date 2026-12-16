@@ -3643,4 +3643,16 @@
     <string name="activity_run_dynamics_guide_forearm">Η γωνία του πήχη από την οριζόντια. Ένας αγκώνας λυγισμένος περίπου 90° κρατά τον πήχη σχεδόν οριζόντιο και την αιώρηση εύκολη· ένας χαμηλός πήχης μακραίνει την αιώρηση, ένας ψηλός σφίγγει τους ώμους.</string>
     <string name="activity_run_dynamics_guide_impact_balance" formatted="false">Η διαφορά στη δύναμη προσγείωσης ανάμεσα στις δύο πλευρές σας (ποια είναι ποια δεν είναι γνωστό). Κάτω από 5 % είναι ισορροπημένο. Αν μένει υψηλότερη, μπορεί να φταίει ένας παλιός τραυματισμός ή ένα πιο αδύναμο πόδι: ασκήσεις με το ένα πόδι, όπως ανεβάσματα σε σκαλί, προβολές και καθίσματα στο ένα πόδι, την εξισορροπούν μέσα σε εβδομάδες.</string>
     <string name="activity_run_dynamics_guide_contact_balance" formatted="false">Η διαφορά στον χρόνο επαφής με το έδαφος ανάμεσα στις δύο πλευρές σας. Κάτω από 5 % είναι ισορροπημένο. Ένας κεκλιμένος δρόμος ή η στροφή ενός στίβου την ανεβάζουν για λίγο· αν μένει υψηλή σε επίπεδο έδαφος, δυναμώστε το πιο αδύναμο πόδι με ασκήσεις στο ένα πόδι.</string>
+    <string name="report_ecg_title">Καταγραφές ΗΚΓ</string>
+    <string name="report_ecg_option_body">Τα ΗΚΓ που κατέγραψε το ρολόι σας στο διάστημα, από το OpenWatch, κάθε λωρίδα στα 25 mm/s και 10 mm/mV.</string>
+    <string name="report_ecg_scope">ΗΚΓ μίας απαγωγής από ρολόι, από το δάχτυλο στον καρπό, τυπωμένα στα 25 mm/s και 10 mm/mV σε πλέγμα 1 mm (σε πραγματικό μέγεθος όταν τυπώνονται στο 100 %). Ο καρδιακός ρυθμός και η περιγραφή του ρυθμού είναι του ρολογιού, δεν έχουν ελεγχθεί με κλινικές καταγραφές και δεν αποτελούν ιατρικό εύρημα.</string>
+    <string name="report_ecg_none">Δεν καταγράφηκε ΗΚΓ σε αυτό το διάστημα.</string>
+    <plurals name="report_ecg_bpm">
+        <item quantity="one">%d bpm</item>
+        <item quantity="other">%d bpm</item>
+    </plurals>
+    <string name="report_ecg_rhythm_sinus_like">κανονικοί παλμοί με κύμα P πριν από αυτούς</string>
+    <string name="report_ecg_rhythm_regular">κανονικοί παλμοί, δεν διακρίθηκε κύμα P</string>
+    <string name="report_ecg_rhythm_irregular">ακανόνιστα διαστήματα μεταξύ παλμών</string>
+    <string name="report_ecg_rhythm_unclear">ασαφής ρυθμός</string>
 </resources>

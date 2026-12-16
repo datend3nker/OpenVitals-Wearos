@@ -3964,6 +3964,7 @@
     <string name="openwatch_capability_settings">Partager votre objectif d\'hydratation quotidien, vos tailles de boisson rapides et vos unités</string>
     <string name="openwatch_capability_elevation">Donner vos tuiles d\'altitude à OpenWatch pour corriger l\'altitude qu\'enregistre une montre Garmin</string>
     <string name="openwatch_capability_dynamics">Lire la dynamique de tes courses depuis la montre</string>
+    <string name="openwatch_capability_ecg">Lire les ECG enregistrés sur la montre</string>
     <string name="openwatch_drink_sizes_title">Tailles de boisson rapides sur la montre</string>
     <string name="openwatch_drink_sizes_body">Les trois tailles que propose le widget d\'hydratation d\'une montre Garmin. La montre les reprend à sa prochaine synchronisation.</string>
     <string name="openwatch_drink_size_label">Taille %1$d</string>
@@ -4355,4 +4356,16 @@
     <string name="activity_run_dynamics_guide_forearm">L\'angle de votre avant-bras par rapport à l\'horizontale. Un coude plié à environ 90° garde l\'avant-bras proche de l\'horizontale et le balancier facile ; un avant-bras bas allonge le balancier, un avant-bras haut crispe les épaules.</string>
     <string name="activity_run_dynamics_guide_impact_balance" formatted="false">L\'écart de force d\'appui entre vos deux côtés (on ne sait pas quel côté est lequel). Sous 5 %, c\'est équilibré. S\'il reste plus élevé, une ancienne blessure ou une jambe plus faible peut en être la cause : des exercices sur une jambe comme les montées sur marche, les fentes et les squats unipodaux le rééquilibrent en quelques semaines.</string>
     <string name="activity_run_dynamics_guide_contact_balance" formatted="false">L\'écart de temps de contact au sol entre vos deux côtés. Sous 5 %, c\'est équilibré. Une route bombée ou le virage d\'une piste l\'augmentent un moment ; s\'il reste élevé sur terrain plat, renforcez la jambe la plus faible par des exercices sur une jambe.</string>
+    <string name="report_ecg_title">Enregistrements ECG</string>
+    <string name="report_ecg_option_body">Les ECG enregistrés par votre montre sur la période, lus dans OpenWatch, chaque tracé à 25 mm/s et 10 mm/mV.</string>
+    <string name="report_ecg_scope">ECG à une dérivation d’une montre, du doigt au poignet, imprimés à 25 mm/s et 10 mm/mV sur une grille de 1 mm (taille réelle si imprimés à 100 %). La fréquence cardiaque et la description du rythme sont celles de la montre, non vérifiées sur des enregistrements cliniques, et ne constituent pas un constat médical.</string>
+    <string name="report_ecg_none">Aucun ECG enregistré sur cette période.</string>
+    <plurals name="report_ecg_bpm">
+        <item quantity="one">%d bpm</item>
+        <item quantity="other">%d bpm</item>
+    </plurals>
+    <string name="report_ecg_rhythm_sinus_like">battements réguliers précédés d’une onde P</string>
+    <string name="report_ecg_rhythm_regular">battements réguliers, pas d’onde P distinguée</string>
+    <string name="report_ecg_rhythm_irregular">intervalles irréguliers entre les battements</string>
+    <string name="report_ecg_rhythm_unclear">rythme incertain</string>
 </resources>

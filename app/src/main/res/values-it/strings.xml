@@ -3961,6 +3961,7 @@
     <string name="openwatch_capability_settings">Condividere l\'obiettivo di idratazione giornaliero, le quantità rapide delle bevande e le unità di misura</string>
     <string name="openwatch_capability_elevation">Dare a OpenWatch i tuoi riquadri di elevazione per correggere l\'altitudine registrata da un orologio Garmin</string>
     <string name="openwatch_capability_dynamics">Leggere la dinamica delle tue corse dall\'orologio</string>
+    <string name="openwatch_capability_ecg">Leggere gli ECG registrati sull\'orologio</string>
     <string name="openwatch_drink_sizes_title">Quantità rapide delle bevande sull\'orologio</string>
     <string name="openwatch_drink_sizes_body">Le tre quantità che offre il widget dell\'idratazione di un orologio Garmin. L\'orologio le riceve alla prossima sincronizzazione.</string>
     <string name="openwatch_drink_size_label">Quantità %1$d</string>
@@ -4352,4 +4353,16 @@
     <string name="activity_run_dynamics_guide_forearm">L\'angolo dell\'avambraccio rispetto all\'orizzontale. Un gomito piegato a circa 90° tiene l\'avambraccio quasi orizzontale e l\'oscillazione facile; un avambraccio basso allunga l\'oscillazione, uno alto irrigidisce le spalle.</string>
     <string name="activity_run_dynamics_guide_impact_balance" formatted="false">La differenza di forza d\'appoggio tra i due lati (non si sa quale sia quale). Sotto il 5 % è equilibrato. Se resta più alta, può dipendere da un vecchio infortunio o da una gamba più debole: esercizi su una gamba come step-up, affondi e squat monopodalici la riequilibrano in qualche settimana.</string>
     <string name="activity_run_dynamics_guide_contact_balance" formatted="false">La differenza di tempo di contatto tra i due lati. Sotto il 5 % è equilibrato. Una strada inclinata o la curva di una pista la alzano per un po\'; se resta alta in piano, rinforza la gamba più debole con esercizi su una gamba.</string>
+    <string name="report_ecg_title">Registrazioni ECG</string>
+    <string name="report_ecg_option_body">Gli ECG registrati dal tuo orologio nel periodo, letti da OpenWatch, ogni tracciato a 25 mm/s e 10 mm/mV.</string>
+    <string name="report_ecg_scope">ECG a una derivazione da un orologio, dal dito al polso, stampati a 25 mm/s e 10 mm/mV su una griglia da 1 mm (a grandezza reale se stampati al 100 %). La frequenza cardiaca e la descrizione del ritmo sono dell’orologio, non verificate su registrazioni cliniche, e non sono un reperto medico.</string>
+    <string name="report_ecg_none">Nessun ECG registrato in questo periodo.</string>
+    <plurals name="report_ecg_bpm">
+        <item quantity="one">%d bpm</item>
+        <item quantity="other">%d bpm</item>
+    </plurals>
+    <string name="report_ecg_rhythm_sinus_like">battiti regolari preceduti da un’onda P</string>
+    <string name="report_ecg_rhythm_regular">battiti regolari, nessuna onda P riconosciuta</string>
+    <string name="report_ecg_rhythm_irregular">intervalli irregolari tra i battiti</string>
+    <string name="report_ecg_rhythm_unclear">ritmo non chiaro</string>
 </resources>

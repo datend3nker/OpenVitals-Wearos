@@ -3982,6 +3982,7 @@
     <string name="openwatch_capability_settings">Share your daily hydration goal, your quick drink sizes and your units</string>
     <string name="openwatch_capability_elevation">Give OpenWatch your elevation tiles, to correct the altitude a Garmin watch records</string>
     <string name="openwatch_capability_dynamics">Read your runs\' dynamics from the watch</string>
+    <string name="openwatch_capability_ecg">Read the ECGs you recorded on the watch</string>
     <string name="openwatch_drink_sizes_title">Quick drink sizes on the watch</string>
     <string name="openwatch_drink_sizes_body">The three sizes the hydration widget of a Garmin watch offers. The watch takes them at its next sync.</string>
     <string name="openwatch_drink_size_label">Size %1$d</string>
@@ -4371,4 +4372,16 @@
     <string name="activity_run_dynamics_guide_forearm">The angle of your forearm from horizontal. An elbow bent at about 90° keeps the forearm near horizontal and the swing easy; a low forearm lengthens the swing, a high one tenses the shoulders.</string>
     <string name="activity_run_dynamics_guide_impact_balance" formatted="false">The difference in landing force between your two sides (which side is which is not known). Under 5 % is even. If it stays higher, an old injury or a weaker leg may be behind it: single-leg exercises such as step-ups, lunges and single-leg squats even it out over weeks.</string>
     <string name="activity_run_dynamics_guide_contact_balance" formatted="false">The difference in ground contact between your two sides. Under 5 % is even. A cambered road or the bend of a track raises it for a while; if it stays high on flat ground, strengthen the weaker leg with single-leg exercises.</string>
+    <string name="report_ecg_title">ECG recordings</string>
+    <string name="report_ecg_option_body">The ECGs your watch recorded in the range, read from OpenWatch, each strip at 25 mm/s and 10 mm/mV.</string>
+    <string name="report_ecg_scope">Single-lead ECGs from a watch, finger to wrist, printed at 25 mm/s and 10 mm/mV on a 1 mm grid (true size when printed at 100 %). The heart rate and the rhythm description are the watch\'s own, not checked against clinical recordings, and not a medical finding.</string>
+    <string name="report_ecg_none">No ECG was recorded in this range.</string>
+    <plurals name="report_ecg_bpm">
+        <item quantity="one">%d bpm</item>
+        <item quantity="other">%d bpm</item>
+    </plurals>
+    <string name="report_ecg_rhythm_sinus_like">even beats with a P wave before them</string>
+    <string name="report_ecg_rhythm_regular">even beats, no P wave made out</string>
+    <string name="report_ecg_rhythm_irregular">uneven beat-to-beat times</string>
+    <string name="report_ecg_rhythm_unclear">rhythm unclear</string>
 </resources>

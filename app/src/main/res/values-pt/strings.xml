@@ -3958,6 +3958,7 @@
     <string name="openwatch_capability_settings">Partilhar o seu objetivo diário de hidratação, os seus tamanhos rápidos de bebida e as suas unidades</string>
     <string name="openwatch_capability_elevation">Dar ao OpenWatch os seus mosaicos de elevação para corrigir a altitude que um relógio Garmin regista</string>
     <string name="openwatch_capability_dynamics">Ler a dinâmica das tuas corridas a partir do relógio</string>
+    <string name="openwatch_capability_ecg">Ler os ECG registados no relógio</string>
     <string name="openwatch_drink_sizes_title">Tamanhos rápidos de bebida no relógio</string>
     <string name="openwatch_drink_sizes_body">Os três tamanhos que o widget de hidratação de um relógio Garmin oferece. O relógio recebe-os na próxima sincronização.</string>
     <string name="openwatch_drink_size_label">Tamanho %1$d</string>
@@ -4349,4 +4350,16 @@
     <string name="activity_run_dynamics_guide_forearm">O ângulo do antebraço em relação à horizontal. Um cotovelo dobrado a cerca de 90° mantém o antebraço quase horizontal e a oscilação fácil; um antebraço baixo alonga a oscilação, um alto tensiona os ombros.</string>
     <string name="activity_run_dynamics_guide_impact_balance" formatted="false">A diferença de força de apoio entre os dois lados (não se sabe qual é qual). Abaixo de 5 % é equilibrado. Se se mantiver mais alta, pode dever-se a uma lesão antiga ou a uma perna mais fraca: exercícios a uma perna como subidas ao banco, afundos e agachamentos a uma perna equilibram-na em semanas.</string>
     <string name="activity_run_dynamics_guide_contact_balance" formatted="false">A diferença de tempo de contacto entre os dois lados. Abaixo de 5 % é equilibrado. Uma estrada inclinada ou a curva de uma pista aumentam-na durante algum tempo; se continuar alta em terreno plano, fortaleça a perna mais fraca com exercícios a uma perna.</string>
+    <string name="report_ecg_title">Registos de ECG</string>
+    <string name="report_ecg_option_body">Os ECG que o seu relógio registou no período, lidos do OpenWatch, cada tira a 25 mm/s e 10 mm/mV.</string>
+    <string name="report_ecg_scope">ECG de uma derivação de um relógio, do dedo ao pulso, impressos a 25 mm/s e 10 mm/mV numa grelha de 1 mm (em tamanho real ao imprimir a 100 %). A frequência cardíaca e a descrição do ritmo são do relógio, não comparadas com registos clínicos, e não são um achado médico.</string>
+    <string name="report_ecg_none">Não foi registado nenhum ECG neste período.</string>
+    <plurals name="report_ecg_bpm">
+        <item quantity="one">%d bpm</item>
+        <item quantity="other">%d bpm</item>
+    </plurals>
+    <string name="report_ecg_rhythm_sinus_like">batimentos regulares precedidos de uma onda P</string>
+    <string name="report_ecg_rhythm_regular">batimentos regulares, sem onda P distinguível</string>
+    <string name="report_ecg_rhythm_irregular">intervalos irregulares entre batimentos</string>
+    <string name="report_ecg_rhythm_unclear">ritmo pouco claro</string>
 </resources>

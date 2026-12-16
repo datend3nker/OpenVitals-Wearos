@@ -4008,6 +4008,7 @@
     <string name="openwatch_capability_settings">Sdílet denní cíl hydratace, rychlé velikosti nápojů a jednotky</string>
     <string name="openwatch_capability_elevation">Předat OpenWatch vaše výškové dlaždice k opravě nadmořské výšky, kterou zaznamenají hodinky Garmin</string>
     <string name="openwatch_capability_dynamics">Číst dynamiku tvých běhů z hodinek</string>
+    <string name="openwatch_capability_ecg">Číst EKG zaznamenaná na hodinkách</string>
     <string name="openwatch_drink_sizes_title">Rychlé velikosti nápojů na hodinkách</string>
     <string name="openwatch_drink_sizes_body">Tři velikosti, které nabízí widget hydratace na hodinkách Garmin. Hodinky je převezmou při příští synchronizaci.</string>
     <string name="openwatch_drink_size_label">Velikost %1$d</string>
@@ -4401,4 +4402,18 @@
     <string name="activity_run_dynamics_guide_forearm">Úhel předloktí od vodorovné roviny. Loket pokrčený asi na 90° drží předloktí téměř vodorovně a švih lehký; nízko svěšené předloktí švih prodlužuje, vysoko držené napíná ramena.</string>
     <string name="activity_run_dynamics_guide_impact_balance" formatted="false">Rozdíl síly dopadu mezi vašimi dvěma stranami (která je která, není známo). Pod 5 % je to vyrovnané. Zůstává-li vyšší, může za tím být staré zranění nebo slabší noha: cviky na jedné noze jako výstupy na bednu, výpady a dřepy na jedné noze ho během týdnů vyrovnají.</string>
     <string name="activity_run_dynamics_guide_contact_balance" formatted="false">Rozdíl doby kontaktu se zemí mezi vašimi dvěma stranami. Pod 5 % je to vyrovnané. Klopená silnice nebo zatáčka dráhy ho na čas zvýší; zůstává-li vysoký i na rovině, posilujte slabší nohu cviky na jedné noze.</string>
+    <string name="report_ecg_title">Záznamy EKG</string>
+    <string name="report_ecg_option_body">EKG, která vaše hodinky zaznamenaly v daném období, načtená z OpenWatch, každý pruh při 25 mm/s a 10 mm/mV.</string>
+    <string name="report_ecg_scope">Jednosvodová EKG z hodinek, prst k zápěstí, vytištěná při 25 mm/s a 10 mm/mV na 1mm mřížce (ve skutečné velikosti při tisku na 100 %). Tepová frekvence a popis rytmu pocházejí z hodinek, nejsou ověřeny proti klinickým záznamům a nejde o lékařský nález.</string>
+    <string name="report_ecg_none">V tomto období nebylo zaznamenáno žádné EKG.</string>
+    <plurals name="report_ecg_bpm">
+        <item quantity="one">%d tepů/min</item>
+        <item quantity="few">%d tepů/min</item>
+        <item quantity="many">%d tepů/min</item>
+        <item quantity="other">%d tepů/min</item>
+    </plurals>
+    <string name="report_ecg_rhythm_sinus_like">pravidelné stahy s předcházející vlnou P</string>
+    <string name="report_ecg_rhythm_regular">pravidelné stahy, vlna P nerozpoznána</string>
+    <string name="report_ecg_rhythm_irregular">nepravidelné intervaly mezi stahy</string>
+    <string name="report_ecg_rhythm_unclear">rytmus nejasný</string>
 </resources>
