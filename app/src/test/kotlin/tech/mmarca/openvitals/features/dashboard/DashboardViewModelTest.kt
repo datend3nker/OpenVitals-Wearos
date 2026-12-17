@@ -59,7 +59,6 @@ import tech.mmarca.openvitals.healthconnect.HealthConnectReadOutcome
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import tech.mmarca.openvitals.data.mirror.sync.MirrorSync
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -1704,7 +1703,6 @@ class DashboardViewModelTest {
         writeEpoch: HealthDataWriteEpoch? = null,
         widgetSizePrefs: DashboardWidgetSizePreferences? = null,
         medications: tech.mmarca.openvitals.data.repository.contract.MedicationRepository? = null,
-        mirrorSync: MirrorSync? = null,
     ): DashboardViewModel =
         DashboardViewModel(
             loadDashboardDayUseCase = LoadDashboardDayUseCase(loader),
@@ -1725,7 +1723,6 @@ class DashboardViewModelTest {
             writeEpoch = writeEpoch,
             widgetSizePrefs = widgetSizePrefs,
             medications = medications,
-            mirrorSync = mirrorSync,
         )
 
     private fun mockDashboardDataLoader(configure: DashboardDataLoader.() -> Unit = {}): DashboardDataLoader =
