@@ -493,6 +493,16 @@
     <string name="nutrition_entry_no_values">Введите хотя бы одно количество.</string>
     <string name="nutrition_entry_invalid_value">Введите допустимое количество в каждое заполненное поле.</string>
     <string name="nutrition_entry_write_failed">Не удалось сохранить питание: %1$s</string>
+    <string name="screen_sleep_entry">Запись сна</string>
+    <string name="sleep_entry_subtitle">Для ночи или дневного сна, которые не отследило ни одно устройство. Запись сохраняется в Health Connect без стадий сна.</string>
+    <string name="sleep_entry_permission_needed">Чтобы сохранять сон, OpenVitals требуется разрешение Health Connect на запись. Приложение не хранит эти данные; записи сохраняются в Health Connect.</string>
+    <string name="sleep_entry_wake_date_label">День пробуждения</string>
+    <string name="sleep_entry_fell_asleep_label">Засыпание</string>
+    <string name="sleep_entry_woke_up_label">Пробуждение</string>
+    <string name="sleep_entry_same_times">Оба времени совпадают. Укажите время засыпания и время пробуждения.</string>
+    <string name="sleep_entry_not_over_yet">Время пробуждения ещё не наступило.</string>
+    <string name="sleep_entry_write_failed">Не удалось сохранить сон: %1$s</string>
+    <string name="sleep_entry_delete_body">Запись будет удалена из Health Connect. Это действие нельзя отменить.</string>
     <string name="vitals_entry_subtitle">Записи %1$s сохраняются непосредственно в Health Connect.</string>
     <string name="vitals_entry_permission_needed">Чтобы добавлять записи %1$s, OpenVitals требуется разрешение Health Connect на запись. Приложение не хранит эти данные; записи сохраняются в Health Connect.</string>
     <string name="vitals_entry_value_label">%1$s (%2$s)</string>
@@ -1448,7 +1458,7 @@
     <string name="onboarding_category_nutrition_hydration">Питание и гидратация</string>
     <string name="onboarding_category_nutrition_hydration_desc">Health Connect запросит доступ к:\n* Гидратации\n* Питанию</string>
     <string name="onboarding_category_manual_entry_write">Разрешение на запись данных, введённых вручную</string>
-    <string name="onboarding_category_manual_entry_write_desc">Health Connect запросит разрешение на запись:\n* Упражнений\n* Расстояния\n* Набора высоты\n* Расхода активных калорий\n* Общего расхода калорий\n* Маршрутов тренировок\n* Гидратации\n* Веса\n* Роста\n* Жировой массы\n* Артериального давления\n* Насыщения крови кислородом\n* Частоты дыхания\n* Температуры тела\n* Вариабельности сердечного ритма\n* Сеансов осознанности, если поддерживаются</string>
+    <string name="onboarding_category_manual_entry_write_desc">Health Connect запросит разрешение на запись:\n* Упражнений\n* Расстояния\n* Набора высоты\n* Расхода активных калорий\n* Общего расхода калорий\n* Маршрутов тренировок\n* Гидратации\n* Веса\n* Роста\n* Жировой массы\n* Артериального давления\n* Насыщения крови кислородом\n* Частоты дыхания\n* Температуры тела\n* Вариабельности сердечного ритма\n* Сна\n* Сеансов осознанности, если поддерживаются</string>
     <string name="onboarding_category_mindfulness">Осознанность</string>
     <string name="onboarding_category_mindfulness_desc">Health Connect запросит доступ к:\n* Сеансам осознанности</string>
     <string name="onboarding_category_mindfulness_unavailable">Для сеансов осознанности требуется более новая версия Health Connect.</string>
@@ -2250,6 +2260,8 @@
     <string name="settings_privacy_policy_link">Просмотреть политику конфиденциальности</string>
     <string name="settings_app_lock_title">Блокировка приложения</string>
     <string name="settings_app_lock_body">Требовать разблокировку устройства для открытия OpenVitals.</string>
+    <string name="settings_block_screenshots_title">Запретить скриншоты</string>
+    <string name="settings_block_screenshots_body">OpenVitals не попадает на скриншоты и записи экрана. В списке недавних приложений тоже нет предпросмотра.</string>
     <string name="onboarding_core_required">Для отображения любой информации необходимы данные об активности и сне. Остальные данные необязательны — их можно добавить сейчас или позже в настройках.</string>
     <string name="settings_language_title">Язык</string>
     <string name="settings_language_body">Выберите язык приложения или используйте язык системы.</string>
@@ -2535,6 +2547,19 @@
     <string name="settings_csv_import_role_timestamp">Дата и время</string>
     <string name="settings_csv_import_role_end_timestamp">Дата и время окончания</string>
     <string name="settings_csv_import_role_food_name">Название продукта</string>
+    <string name="settings_csv_import_target_label">Импортировать в</string>
+    <string name="settings_csv_import_target_foods_hint">Каждая строка станет продуктом в сохранённой еде, готовым к записи. Дата не нужна, и в дневник питания ничего не добавляется.</string>
+    <string name="settings_csv_import_role_food_amount">Количество продукта</string>
+    <string name="settings_csv_import_food_amount_hint">Количество, к которому относятся питательные вещества строки. В ячейке может быть своя единица, например 8 oz. Значение вроде \"1 cup\" не указывает вес, поэтому такая строка отклоняется.</string>
+    <string name="settings_csv_import_food_default_amount_label">Количество по умолчанию (г)</string>
+    <string name="settings_csv_import_food_default_amount_body">К какому количеству продукта относятся питательные вещества, если в строке это не указано. Для значений на 100 г укажите 100.</string>
+    <string name="settings_csv_import_unit_ounces">Унции (oz)</string>
+    <string name="settings_csv_import_confirm_foods">%1$s · Каждая строка станет сохранённым продуктом</string>
+    <string name="settings_csv_import_issue_no_food_name">Выберите столбец с названием продукта.</string>
+    <string name="settings_csv_import_issue_no_nutrient">Выберите хотя бы один столбец с питательным веществом.</string>
+    <string name="settings_csv_import_issue_default_food_amount">Введите количество по умолчанию от 1 до 10 000 г.</string>
+    <string name="settings_csv_import_reason_missing_food_name">Нет названия продукта</string>
+    <string name="settings_csv_import_reason_food_amount_not_a_weight">Количество продукта указано не в единицах веса</string>
     <string name="settings_csv_import_interval_end_hint">Каждая строка охватывает период от столбца «Дата и время» до столбца «Дата и время окончания». Если столбец окончания отсутствует, строка считается одноминутным измерением.</string>
     <string name="settings_csv_import_metric_weight">Вес</string>
     <string name="settings_csv_import_metric_body_fat">Процент жира</string>
@@ -4256,6 +4281,16 @@
     <string name="medications_problem_nutrient">Количество питательного вещества должно быть числом больше нуля.</string>
     <string name="medications_nutrients_needs_access">OpenVitals не разрешено записывать данные о питании, поэтому принятые дозы ничего туда не добавляют.</string>
     <string name="medications_delete_nutrition_stays">То, что его дозы добавили в «Питание», там останется.</string>
+    <string name="medications_supply_title">Запас</string>
+    <string name="medications_supply_hint">Сколько единиц есть дома, в тех же единицах, что и доза: таблетки, капсулы, вдохи. Каждая доза, отмеченная как принятая, вычитается. Оставьте пустым, чтобы не вести счёт.</string>
+    <string name="medications_field_supply_left">Осталось единиц</string>
+    <string name="medications_field_supply_remind">Заканчивается при</string>
+    <string name="medications_problem_supply">Введите ноль или число больше нуля.</string>
+    <string name="medications_supply_left">Осталось: %1$s</string>
+    <string name="medications_supply_low">Осталось: %1$s, пора купить ещё</string>
+    <string name="medications_supply_until">Хватит до</string>
+    <string name="medications_supply_refill">Добавить новую упаковку</string>
+    <string name="medications_field_refill">Добавлено единиц</string>
     <string name="medications_track_this">Отслеживать это лекарство</string>
     <string name="medications_open_in_medications">Открыть в «Лекарствах»</string>
     <string name="medications_record_linked">Отслеживается по записи из ваших медицинских записей.</string>
@@ -4397,20 +4432,8 @@
     <string name="recording_goal_kcal">%1$d ккал</string>
     <string name="recording_goal_done">Цель достигнута</string>
     <string name="recording_goal_voice">Цель достигнута.</string>
-    <string name="activity_run_dynamics_tap_hint">Нажмите на показатель: что он значит, как его изменить и что это даст.</string>
     <string name="activity_run_dynamics_legend_guide">Ориентир</string>
-    <string name="activity_run_dynamics_legend_mean">Среднее этой пробежки</string>
     <string name="activity_run_dynamics_target">Ориентир %1$s</string>
-    <string name="activity_run_dynamics_guide_note">Ориентиры — практические правила из исследований бега для бегунов-любителей, а не медицинский совет. Меняйте что-то одно, небольшими шагами, в течение недель; при боли обратитесь к специалисту.</string>
-    <string name="activity_run_dynamics_guide_cadence" formatted="false">Шаги в минуту. Большинство бегунов-любителей бегают с каденсом 160–180, на лёгких пробежках ниже, чем на быстрых. Если у вас часто что-то болит или вы ставите стопу далеко впереди, увеличьте его на 5–10 % при том же темпе (поможет метроном): более короткие и частые шаги снижают нагрузку на колени и бёдра при каждом шаге.</string>
-    <string name="activity_run_dynamics_guide_contact">Сколько каждая стопа остаётся на земле, оценка по запястью, поэтому тенденция говорит больше, чем одно значение. С ростом скорости оно уменьшается. Упругие ноги его сокращают: ускорения, скиппинг, спринты в гору и сила икр делают каждый шаг экономнее за несколько недель.</string>
-    <string name="activity_run_dynamics_guide_flight">Время, когда ни одна стопа не касается земли; растёт с темпом. Много полёта в лёгком темпе — значит, вы подпрыгиваете вверх, а не движетесь вперёд: чуть более высокий каденс превращает эту высоту в расстояние.</string>
-    <string name="activity_run_dynamics_guide_variability" formatted="false">Насколько равномерно следуют друг за другом ваши шаги. Ниже 4 % — ровно; тропы, переходы и усталость её повышают. Рост на обычном маршруте в обычном темпе — признак усталости: лёгкий день или больше сна её снизят.</string>
-    <string name="activity_run_dynamics_guide_impact">Насколько сильно каждое приземление доходит до запястья, в g. Нормы нет, сравнивайте со своим обычным. Приземление под бёдрами, а не перед ними, чуть более высокий каденс и мягкое покрытие его снижают; резкий рост может быть из-за новой обуви или усталых ног.</string>
-    <string name="activity_run_dynamics_guide_swing">Насколько далеко качается рука при каждом шаге. Расслабленные руки, работающие вперёд-назад, уравновешивают ноги; широкий мах в лёгком темпе стоит энергии, очень маленький часто означает зажатые плечи. Опустите плечи и пусть кисти проходят мимо бёдер.</string>
-    <string name="activity_run_dynamics_guide_forearm">Угол предплечья относительно горизонтали. Локоть, согнутый примерно на 90°, держит предплечье почти горизонтально, а мах — лёгким; низко опущенное предплечье удлиняет мах, высоко поднятое зажимает плечи.</string>
-    <string name="activity_run_dynamics_guide_impact_balance" formatted="false">Разница в силе приземления между двумя сторонами (какая из них какая, неизвестно). Ниже 5 % — равномерно. Если она остаётся выше, причиной может быть старая травма или более слабая нога: упражнения на одной ноге — зашагивания, выпады и приседания на одной ноге — выравнивают её за несколько недель.</string>
-    <string name="activity_run_dynamics_guide_contact_balance" formatted="false">Разница во времени контакта с землёй между двумя сторонами. Ниже 5 % — равномерно. Дорога с уклоном или вираж стадиона на время её повышают; если она остаётся высокой на ровном месте, укрепляйте более слабую ногу упражнениями на одной ноге.</string>
     <string name="report_ecg_title">Записи ЭКГ</string>
     <string name="report_ecg_option_body">ЭКГ, записанные часами за период, прочитанные из OpenWatch, каждая лента при 25 мм/с и 10 мм/мВ.</string>
     <string name="report_ecg_scope">Одноканальные ЭКГ с часов, от пальца к запястью, напечатаны при 25 мм/с и 10 мм/мВ на сетке 1 мм (в натуральную величину при печати в масштабе 100 %). Пульс и описание ритма даны часами, не сверены с клиническими записями и не являются медицинским заключением.</string>
@@ -4425,4 +4448,25 @@
     <string name="report_ecg_rhythm_regular">ровные сокращения, зубец P не выделен</string>
     <string name="report_ecg_rhythm_irregular">неровные интервалы между сокращениями</string>
     <string name="report_ecg_rhythm_unclear">ритм неясен</string>
+    <string name="activity_run_dynamics_tap_hint">Нажми на показатель, чтобы увидеть его график и что он значит.</string>
+    <string name="activity_run_dynamics_legend_mean">Среднее этой пробежки</string>
+    <string name="activity_run_dynamics_guide_note">Ни одно значение не подходит всем, и это не медицинская рекомендация. Сравнивай пробежки в похожем темпе на похожем маршруте, на протяжении недель; если боль возвращается, обратись к специалисту.</string>
+    <string name="activity_run_dynamics_guide_cadence" formatted="false">Шаги в минуту. Каденс растёт с темпом, и ни одно число не подходит всем. Если стопа приземляется далеко перед телом или при беге болят колени: в исследованиях пробовали примерно на 5 % больше в том же темпе в течение нескольких недель.</string>
+    <string name="activity_run_dynamics_guide_contact">Сколько времени каждая стопа остаётся на земле. Сокращается, когда ускоряешься. Короче не значит лучше: это описание твоего стиля, а не цель.</string>
+    <string name="activity_run_dynamics_guide_flight">Время, когда ни одна стопа не касается земли. Растёт с темпом. Больше доверяй изменению между своими пробежками, чем самому значению.</string>
+    <string name="activity_run_dynamics_guide_variability">Насколько меняется время от шага к шагу. Ровный бег по ровной поверхности даёт низкое значение; тропы, остановки и интервалы его повышают, и это не значит, что бег хуже. Рост к концу пробежки в том же темпе может быть признаком усталости.</string>
+    <string name="activity_run_dynamics_guide_impact">Насколько сильно каждый шаг встряхивает запястье, в g. Это не нагрузка на ногу и не мера риска травмы. Сравнивай со своими пробежками в том же темпе; рост может быть из-за уставших ног или изношенной обуви.</string>
+    <string name="activity_run_dynamics_guide_swing">Насколько широко рука качается при каждом шаге. Лучше всего свободный, естественный мах. Если к концу пробежки он становится широким и напряжённым, это может быть признаком усталости; очень маленький может быть из-за скованного плеча или предмета в руке.</string>
+    <string name="activity_run_dynamics_guide_forearm">Угол предплечья к горизонтали. Он описывает, как ты держишь руку, и полезен, только когда меняется.</string>
+    <string name="activity_run_dynamics_guide_impact_balance">Разница удара между двумя сторонами. Часы не знают, какая сторона какая, а рука, на которой они надеты, увеличивает разницу. Если она не меняется от пробежки к пробежке, скорее всего, это просто твоя манера бега.</string>
+    <string name="activity_run_dynamics_guide_contact_balance">Разница контакта с землёй между двумя сторонами. Наклонная дорога или вираж стадиона меняет её на время. Если она растёт неделями вместе с болью с одной стороны, покажи её физиотерапевту.</string>
+    <string name="workout_figures_title">Показатели тренировки</string>
+    <string name="workout_figure_max_hr">Макс. пульс</string>
+    <string name="workout_figure_trimp">Тренировочная нагрузка (TRIMP)</string>
+    <string name="workout_figure_power">Мощность (оценка)</string>
+    <string name="workout_figure_stride">Длина шага</string>
+    <string name="workout_figure_best_km">Самый быстрый км (км %1$d)</string>
+    <string name="workout_figure_second_half">Вторая половина</string>
+    <string name="workout_figure_decoupling">Расхождение</string>
+    <string name="workout_figure_sweat">Потеря пота</string>
 </resources>
