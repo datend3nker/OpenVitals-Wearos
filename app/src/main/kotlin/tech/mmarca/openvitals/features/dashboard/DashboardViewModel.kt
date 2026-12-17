@@ -370,10 +370,6 @@ class DashboardViewModel @Inject constructor(
                 // A superseded job must not clear the newer load's marker.
                 if (isCurrent) {
                     inFlightLoadDate = null
-                    if (mirrorReloadPending) {
-                        mirrorReloadPending = false
-                        forceLoad(_uiState.value.selectedDate, RefreshMode.NORMAL)
-                    }
                 }
             }
             if (isCurrent && copyChangedDuringLoad) reloadSelectedDay()
