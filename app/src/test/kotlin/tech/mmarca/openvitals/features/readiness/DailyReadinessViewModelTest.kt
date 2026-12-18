@@ -191,6 +191,26 @@ class DailyReadinessViewModelTest {
     }
 
     @Test
+    fun `a day whose load failed shows no curve of another day`() = runTest {
+        val curve = listOf(DaytimeStressPoint(Instant.parse("2026-06-10T08:00:00Z"), -25.0))
+        val loader = mockk<DashboardDataLoader>()
+        coEvery { loader.loadDashboard(any<DashboardQuery>()) } coAnswers {
+            val date = firstArg<DashboardQuery>().date
+            if (date != today) throw IllegalStateException("boom")
+            DashboardData(date = date, daytimeStressCurve = curve, loadedMetrics = setOf(DashboardMetric.HRV))
+        }
+        val vm = viewModel(loader)
+        advanceUntilIdle()
+        assertEquals(curve, vm.uiState.value.daytimeStressCurve)
+
+        vm.previousDay()
+        advanceUntilIdle()
+
+        assertEquals(today.minusDays(1), vm.uiState.value.selectedDate)
+        assertTrue(vm.uiState.value.daytimeStressCurve.isEmpty())
+    }
+
+    @Test
     fun `a future day is clamped to today`() = runTest {
         val loader = RecordingLoader()
         val vm = viewModel(loader.mock())

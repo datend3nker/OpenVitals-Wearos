@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -49,16 +50,27 @@ internal fun daytimeStressPlot(
     zone: ZoneId,
 ): DaytimeStressPlot? {
     if (curve.isEmpty()) return null
-    val dayStart = date.atStartOfDay(zone).toInstant()
-    val dayEnd = date.plusDays(1).atStartOfDay(zone).toInstant()
-    val spanMs = (dayEnd.toEpochMilli() - dayStart.toEpochMilli()).coerceAtLeast(1L)
     val points = curve.sortedBy { it.time }.map { point ->
-        val fraction = (point.time.toEpochMilli() - dayStart.toEpochMilli()).toFloat() / spanMs
-        MetricLinePlotPoint(xFraction = fraction.coerceIn(0f, 1f), value = point.percentFromBaseline)
+        MetricLinePlotPoint(xFraction = dayFractionOf(point.time, date, zone), value = point.percentFromBaseline)
     }
     val reach = points.maxOf { abs(it.value) }
     val half = maxOf(MinimumHalfRangePercent, ceil(reach / 10.0) * 10.0)
     return DaytimeStressPlot(points = points, minValue = -half, maxValue = half)
+}
+
+private const val SecondsPerDay = 86_400f
+
+/**
+ * Where [time] sits on [date]'s `00:00 … 24:00` axis, by the wall clock like the axis labels, so a
+ * 23 or 25 hour day's points still agree with them; outside the day it is clamped to the edge.
+ */
+internal fun dayFractionOf(time: Instant, date: LocalDate, zone: ZoneId): Float {
+    val local = time.atZone(zone)
+    return when {
+        local.toLocalDate().isBefore(date) -> 0f
+        local.toLocalDate().isAfter(date) -> 1f
+        else -> local.toLocalTime().toSecondOfDay() / SecondsPerDay
+    }
 }
 
 /** The stress screen's within-day curve: the still daytime windows as percent from the daytime baseline. */
@@ -71,8 +83,6 @@ internal fun DaytimeStressCurveCard(
     val zone = remember { ZoneId.systemDefault() }
     val plot = remember(curve, date) { daytimeStressPlot(curve, date, zone) } ?: return
     val timeFormatter = remember { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT) }
-    val dayStart = remember(date) { date.atStartOfDay(zone).toInstant() }
-    val dayMillis = remember(date) { date.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli() - dayStart.toEpochMilli() }
     val formatPercent = { value: Double ->
         val rounded = value.roundToInt()
         if (rounded > 0) "+$rounded %" else "$rounded %"
@@ -100,8 +110,8 @@ internal fun DaytimeStressCurveCard(
                 guides = listOf(ChartGuideLine(0.0, MaterialTheme.colorScheme.outline)),
                 drawPoints = plot.points.size <= 40,
                 scrubLabel = { point ->
-                    val at = Instant.ofEpochMilli(dayStart.toEpochMilli() + (point.xFraction * dayMillis).toLong())
-                    formatPercent(point.value) to at.atZone(zone).format(timeFormatter)
+                    val at = LocalTime.ofSecondOfDay((point.xFraction * SecondsPerDay).toLong().coerceIn(0L, 86_399L))
+                    formatPercent(point.value) to at.format(timeFormatter)
                 },
                 title = stringResource(R.string.stress_daytime_curve_title),
             )

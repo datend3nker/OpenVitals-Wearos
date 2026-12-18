@@ -56,8 +56,12 @@ data class DailyReadinessUiState(
     val sleepWindow: SleepWindow = SleepWindow.Default,
     val activityWeekMode: ActivityWeekMode = ActivityWeekMode.MONDAY_TO_SUNDAY,
 ) {
-    /** The selected day's still daytime windows as percent from the daytime baseline; empty without any. */
-    val daytimeStressCurve: List<DaytimeStressPoint> get() = data?.daytimeStressCurve.orEmpty()
+    /**
+     * The selected day's still daytime windows as percent from the daytime baseline; empty without any,
+     * and while the data on hand belongs to another day (a switch in flight, or its load failed).
+     */
+    val daytimeStressCurve: List<DaytimeStressPoint>
+        get() = data?.takeIf { it.date == selectedDate }?.daytimeStressCurve.orEmpty()
 }
 
 @HiltViewModel

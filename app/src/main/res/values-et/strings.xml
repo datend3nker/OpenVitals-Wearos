@@ -2348,7 +2348,7 @@
     <string name="stress_coverage_daytime_hrv_no_baseline">HRV kasutas %1$d päevast akent, kuid päevast võrdlustaset veel pole, seega neid ei hinnatud.</string>
     <string name="stress_caveat_sparse_daytime_hrv">Sellel päeval on saadaval vaid mõni päevane HRV aken, seega on HRV kontekst napp.</string>
     <string name="stress_daytime_curve_title">HRV kõver päeva jooksul</string>
-    <string name="stress_daytime_curve_caption">Aknad, mis mõõdeti, kui randme liikumatu oli, protsentides teie päevasest võrdlustasemest (0 on võrdlustase). Hinnang, mitte diagnoos.</string>
+    <string name="stress_daytime_curve_caption">Aknad, mis mõõdeti, kui ranne liikumatu oli, protsentides teie päevasest võrdlustasemest (0 on võrdlustase). Hinnang, mitte diagnoos.</string>
     <string name="stress_label_resting">Puhkeseisund</string>
     <string name="stress_label_low">Madal</string>
     <string name="stress_label_medium">Keskmine</string>

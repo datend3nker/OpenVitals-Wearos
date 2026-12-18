@@ -307,9 +307,24 @@ internal class HeartHealthReader(
     suspend fun readHrvSamples(start: Instant, end: Instant): List<HrvSample> =
         readHrvSamplesByKind(start, end).night
 
-    /** The HRV readings of the window, the watch's daytime windows apart from the rest. */
-    suspend fun readHrvSamplesByKind(start: Instant, end: Instant): HrvSamplesByKind =
-        support.withLogging("readHrvSamples[$start..$end]", HrvSamplesByKind(emptyList(), emptyList())) {
+    /**
+     * The HRV readings of the window, the watch's daytime windows (OpenWatch's own records) apart from
+     * the rest. A [longRead] holds the long-read lane, as a history scan over many days must.
+     */
+    suspend fun readHrvSamplesByKind(
+        start: Instant,
+        end: Instant,
+        longRead: Boolean = false,
+    ): HrvSamplesByKind {
+        val operation = "readHrvSamples[$start..$end]"
+        val empty = HrvSamplesByKind(emptyList(), emptyList())
+        val read: suspend () -> HrvSamplesByKind = { readHrvSamplesByKindUnguarded(start, end) }
+        return if (longRead) support.withLongReadLogging(operation, empty, read)
+        else support.withLogging(operation, empty, read)
+    }
+
+    private suspend fun readHrvSamplesByKindUnguarded(start: Instant, end: Instant): HrvSamplesByKind =
+        run {
             val night = mutableListOf<HrvSample>()
             val daytime = mutableListOf<HrvSample>()
             support.client().readRecordsPaged(
@@ -328,7 +343,11 @@ internal class HeartHealthReader(
                         appPackageName,
                     ),
                 )
-                if (isDaytimeHrvClientId(record.metadata.clientRecordId)) daytime += sample else night += sample
+                if (isDaytimeHrvRecord(record.metadata.clientRecordId, record.metadata.dataOrigin.packageName)) {
+                    daytime += sample
+                } else {
+                    night += sample
+                }
             }
             HrvSamplesByKind(night = night, daytime = daytime)
         }
@@ -361,6 +380,13 @@ internal const val DaytimeHrvClientIdPrefix = "wearos_hrvday_"
 
 internal fun isDaytimeHrvClientId(clientRecordId: String?): Boolean =
     clientRecordId?.startsWith(DaytimeHrvClientIdPrefix) == true
+
+/** The packages of OpenWatch (release and debug), the only writers of the daytime windows. */
+private val OpenWatchPackages = setOf("tech.mmarca.openwatch", "tech.mmarca.openwatch.debug")
+
+/** A daytime window is OpenWatch's record with the prefix: another app's same id is an ordinary reading. */
+internal fun isDaytimeHrvRecord(clientRecordId: String?, originPackageName: String): Boolean =
+    isDaytimeHrvClientId(clientRecordId) && originPackageName in OpenWatchPackages
 
 /** HRV readings split by the `clientRecordId` of their record: [night] (anything else) and [daytime]. */
 internal data class HrvSamplesByKind(val night: List<HrvSample>, val daytime: List<HrvSample>)

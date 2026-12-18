@@ -13,7 +13,7 @@ class DaytimeStressCurveChartTest {
     private val date = LocalDate.of(2026, 6, 10)
 
     private fun point(hour: Int, percent: Double) =
-        DaytimeStressPoint(Instant.parse("2026-06-10T%02d:00:00Z".format(hour)), percent)
+        DaytimeStressPoint(Instant.parse("2026-06-10T%02d:00:00Z".format(java.util.Locale.ROOT, hour)), percent)
 
     @Test fun `no points means no plot`() {
         assertNull(daytimeStressPlot(emptyList(), date, zone))
@@ -33,5 +33,15 @@ class DaytimeStressCurveChartTest {
 
         assertEquals(-20.0, plot.minValue, 0.0)
         assertEquals(20.0, plot.maxValue, 0.0)
+    }
+
+    @Test fun `a point sits where the axis labels put its wall clock time, on a 23 hour day too`() {
+        val berlin = ZoneId.of("Europe/Berlin")
+        val springForward = LocalDate.of(2026, 3, 29)
+        // 12:00 local is 10:00Z after the switch; the labels' 00:00 ... 24:00 row puts it halfway.
+        val noon = Instant.parse("2026-03-29T10:00:00Z")
+        assertEquals(0.5f, dayFractionOf(noon, springForward, berlin), 0.0001f)
+        assertEquals(0f, dayFractionOf(Instant.parse("2026-03-28T10:00:00Z"), springForward, berlin), 0f)
+        assertEquals(1f, dayFractionOf(Instant.parse("2026-03-30T10:00:00Z"), springForward, berlin), 0f)
     }
 }
