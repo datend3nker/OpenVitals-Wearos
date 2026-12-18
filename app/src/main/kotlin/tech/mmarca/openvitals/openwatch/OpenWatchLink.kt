@@ -35,6 +35,7 @@ import tech.mmarca.openvitals.BuildConfig
 import tech.mmarca.openvitals.R
 import tech.mmarca.openvitals.core.performance.AppForegroundGate
 import tech.mmarca.openvitals.data.repository.contract.BodyProfilePreferences
+import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
 import tech.mmarca.openvitals.data.repository.contract.RunDynamicsRepository
 import tech.mmarca.openvitals.features.manualentry.activity.recording.ActivityRecordingController
 import tech.mmarca.openvitals.sensors.ble.BleSensorCoordinator
@@ -51,6 +52,8 @@ import tech.mmarca.openvitals.sensors.ble.BleSensorCoordinator
  * - the paired watches for the dashboard tile, and "sync now";
  * - the runs' dynamics a watch worked out, read on connecting and when OpenWatch tells of a
  *   workout's write, kept in [RunDynamicsRepository];
+ * - the observations OpenWatch notes (the morning sleep rating, whether an alarm was set), read on
+ *   connecting and when OpenWatch tells of any write, kept in [ObservationRepository];
  * - while an activity records, a session that keeps the watch streaming, and its live
  *   heart rate into the recording as a sensor (a strap the user added still wins).
  *
@@ -67,6 +70,7 @@ class OpenWatchLink @Inject constructor(
     private val sharedSettings: OpenWatchSharedSettings,
     private val elevationTiles: OpenWatchElevationTiles,
     private val runDynamics: RunDynamicsRepository,
+    private val observations: ObservationRepository,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -167,7 +171,16 @@ class OpenWatchLink @Inject constructor(
             merge(
                 client.status.filter { it is OpenLinkStatus.Connected }.map { },
                 client.dataWritten.filter { EXERCISE_SESSION in it.recordTypes }.map { },
-            ).collectLatest { readRunDynamics() }
+            ).collectLatest {
+                readRunDynamics()
+            }
+        }
+        scope.launch {
+            // Nothing announces an observation; a write of any kind is the nearest sign of a sync after which the alarm was sampled.
+            merge(
+                client.status.filter { it is OpenLinkStatus.Connected }.map { },
+                client.dataWritten.map { },
+            ).collectLatest { readObservations() }
         }
         scope.launch {
             client.liveBatches.collect { batch ->
@@ -197,6 +210,22 @@ class OpenWatchLink @Inject constructor(
             runDynamics.store(runs)
             if (runs.isNotEmpty()) Log.i(TAG, "kept ${runs.size} run(s) of dynamics")
         }.onFailure { if (it is CancellationException) throw it else Log.w(TAG, "run dynamics not kept", it) }
+    }
+
+    /**
+     * The observations of the keys this app knows, each from its cursor: the newest time kept
+     * (less a millisecond, so a second observation at that same time is not missed; the store
+     * replaces the one kept again). Without the capability (an older OpenWatch, or not granted)
+     * the host lists no key and nothing is read.
+     */
+    private suspend fun readObservations() {
+        runCatching {
+            val kept = ObservationReader(observations).read(
+                offered = client.observationKeys().map { it.key },
+                fetch = client::observations,
+            )
+            if (kept > 0) Log.i(TAG, "kept $kept observation(s)")
+        }.onFailure { if (it is CancellationException) throw it else Log.w(TAG, "observations not kept", it) }
     }
 
     fun startRecording(request: OpenLinkRecordingRequest) = client.startRecording(request)

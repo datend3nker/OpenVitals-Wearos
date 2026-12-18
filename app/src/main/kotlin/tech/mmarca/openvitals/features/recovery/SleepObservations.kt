@@ -1,0 +1,64 @@
+package tech.mmarca.openvitals.features.recovery
+
+import java.time.Duration
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import javax.inject.Inject
+import javax.inject.Singleton
+import tech.mmarca.healthcalculations.model.SleepData
+import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
+
+/** One sample of OpenWatch's `sleep.alarm_set`: whether an alarm was set at [at]. */
+internal data class AlarmSample(val at: Instant, val alarmSet: Boolean)
+
+/** A sample counts for a night when it is at most this long before the wake-up. */
+internal val AlarmSampleReach: Duration = Duration.ofHours(24)
+
+/**
+ * Whether a night is unconstrained by what the watch saw: the latest `sleep.alarm_set` sample
+ * before the night's wake-up (within [AlarmSampleReach]) says no alarm was set. A night with no
+ * such sample, or no sleep to take a wake-up from, falls back to [fallback], the weekend rule.
+ */
+internal fun alarmUnconstrainedNights(
+    sessions: List<SleepData>,
+    samples: List<AlarmSample>,
+    zone: ZoneId = ZoneId.systemDefault(),
+    fallback: (LocalDate) -> Boolean = ::isUnconstrainedNight,
+): (LocalDate) -> Boolean {
+    if (samples.isEmpty()) return fallback
+    val sorted = samples.sortedBy { it.at }
+    val wakeUps = sessions.groupBy { it.endTime.atZone(zone).toLocalDate() }
+        .mapValues { (_, nights) -> nights.maxOf { it.endTime } }
+    return { wakeDate ->
+        val wakeUp = wakeUps[wakeDate]
+        val sample = wakeUp?.let { wake ->
+            sorted.lastOrNull { it.at.isBefore(wake) && !it.at.isBefore(wake.minus(AlarmSampleReach)) }
+        }
+        if (sample != null) !sample.alarmSet else fallback(wakeDate)
+    }
+}
+
+/** The observations the sleep screens use, from what OpenWatch handed over. */
+@Singleton
+class SleepObservations @Inject constructor(
+    private val observations: ObservationRepository,
+) {
+    /** The alarm samples from the day before [from] to the end of [to]; empty without OpenWatch's. */
+    internal suspend fun alarmSamples(from: LocalDate, to: LocalDate, zone: ZoneId = ZoneId.systemDefault()): List<AlarmSample> =
+        observations.between(
+            ObservationRepository.SLEEP_ALARM_SET,
+            from.minusDays(1).atStartOfDay(zone).toInstant(),
+            to.plusDays(1).atStartOfDay(zone).toInstant(),
+        ).map { AlarmSample(it.at, it.value >= 0.5) }
+
+    /** The latest rating (1 to 5) entered on each local day from [from] to [to]. */
+    suspend fun ratingsByDate(from: LocalDate, to: LocalDate, zone: ZoneId = ZoneId.systemDefault()): Map<LocalDate, Int> =
+        observations.between(
+            ObservationRepository.SLEEP_RATING,
+            from.atStartOfDay(zone).toInstant(),
+            to.plusDays(1).atStartOfDay(zone).toInstant(),
+        ).filter { it.value in 1.0..5.0 }
+            .associate { it.at.atZone(zone).toLocalDate() to it.value.toInt() }
+    // associate keeps the last of a day; between answers oldest first.
+}

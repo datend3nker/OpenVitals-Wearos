@@ -4457,4 +4457,8 @@
     <string name="workout_figure_second_half">Друга половина</string>
     <string name="workout_figure_decoupling">Роз\'єднання</string>
     <string name="workout_figure_sweat">Втрата поту</string>
+    <string name="sleep_score_morning_rating">Ранкова оцінка</string>
+    <string name="sleep_score_morning_rating_value">%1$d з 5</string>
+    <string name="sleep_score_morning_rating_none">Без оцінки</string>
+    <string name="sleep_score_morning_rating_average">Середнє %1$s з 5</string>
 </resources>

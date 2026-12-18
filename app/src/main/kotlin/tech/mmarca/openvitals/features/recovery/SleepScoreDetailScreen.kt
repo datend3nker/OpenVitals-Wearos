@@ -30,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -51,6 +52,7 @@ import tech.mmarca.openvitals.ui.components.OpenVitalsSectionSpacing
 import tech.mmarca.openvitals.ui.components.SharedMetricTile
 import tech.mmarca.openvitals.ui.components.localizedDayTitle
 import tech.mmarca.openvitals.ui.theme.SleepColor
+import tech.mmarca.openvitals.ui.theme.Spacing
 
 private const val AasmSleepDurationUrl =
     "https://aasm.org/advocacy/position-statements/adult-sleep-duration-health-advisory/"
@@ -87,6 +89,7 @@ fun SleepScoreDetailScreen(
                 insights = state.insights,
                 unitFormatter = unitFormatter,
                 dateTimeFormatterProvider = dateTimeFormatterProvider,
+                averageRating = state.averageRating,
             )
         }
     }
@@ -98,6 +101,7 @@ internal fun SleepScoreDetailContent(
     insights: SleepInsights,
     unitFormatter: UnitFormatter,
     dateTimeFormatterProvider: DateTimeFormatterProvider,
+    averageRating: Double? = null,
 ) {
     var showCalculation by rememberSaveable { mutableStateOf(false) }
 
@@ -115,6 +119,7 @@ internal fun SleepScoreDetailContent(
                 SleepScoreSummaryCard(
                     day = day,
                     unitFormatter = unitFormatter,
+                    averageRating = averageRating,
                     modifier = detailCardModifier(),
                 )
             }
@@ -155,6 +160,7 @@ internal fun SleepScoreDetailContent(
 private fun SleepScoreSummaryCard(
     day: RecoveryDay,
     unitFormatter: UnitFormatter,
+    averageRating: Double? = null,
     modifier: Modifier = Modifier,
 ) {
     val estimate = day.sleepScore
@@ -189,6 +195,34 @@ private fun SleepScoreSummaryCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+        }
+        if (day.morningRating != null || averageRating != null) {
+            Spacer(Modifier.height(Spacing.md))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(R.string.sleep_score_morning_rating),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(
+                        text = day.morningRating?.let { stringResource(R.string.sleep_score_morning_rating_value, it) }
+                            ?: stringResource(R.string.sleep_score_morning_rating_none),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    if (averageRating != null) {
+                        Text(
+                            text = stringResource(
+                                R.string.sleep_score_morning_rating_average,
+                                String.format(LocalLocale.current.platformLocale, "%.1f", averageRating),
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
             }
         }
         Spacer(Modifier.height(16.dp))

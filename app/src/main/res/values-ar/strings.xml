@@ -464,4 +464,8 @@
     <string name="medical_repeat_note">عند انقضاء يوم هذه الزيارة، تُخطَّط الزيارة التالية بالتذكير نفسه.</string>
     <string name="settings_block_screenshots_title">حظر لقطات الشاشة</string>
     <string name="settings_block_screenshots_body">لا يظهر OpenVitals في لقطات الشاشة ولا في تسجيلات الشاشة. ولا تعرض قائمة التطبيقات الأخيرة معاينة له أيضًا.</string>
+    <string name="sleep_score_morning_rating">تقييم الصباح</string>
+    <string name="sleep_score_morning_rating_value">%1$d من 5</string>
+    <string name="sleep_score_morning_rating_none">بلا تقييم</string>
+    <string name="sleep_score_morning_rating_average">المتوسط %1$s من 5</string>
 </resources>

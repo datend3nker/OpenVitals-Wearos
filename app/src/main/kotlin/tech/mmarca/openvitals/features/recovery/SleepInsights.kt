@@ -62,9 +62,8 @@ data class SleepInsights(
 }
 
 /**
- * Stopgap for "nothing cut this night short": a night whose wake-up date is a Saturday or Sunday.
- * The real flag (no alarm, not a work day) arrives from OpenWatch's observations channel; this is
- * the one place to replace when it does.
+ * The fallback for "nothing cut this night short" when OpenWatch has no `sleep.alarm_set` sample
+ * for a night ([alarmUnconstrainedNights]): a night whose wake-up date is a Saturday or Sunday.
  */
 internal fun isUnconstrainedNight(wakeDate: LocalDate): Boolean =
     wakeDate.dayOfWeek == DayOfWeek.SATURDAY || wakeDate.dayOfWeek == DayOfWeek.SUNDAY
@@ -81,7 +80,8 @@ internal fun sleepInsightsFor(
     statedNeedMinutes: Int?,
     sleepWindow: SleepWindow = SleepWindow.Default,
     zone: ZoneId = ZoneId.systemDefault(),
-    isUnconstrained: (LocalDate) -> Boolean = ::isUnconstrainedNight,
+    alarmSamples: List<AlarmSample> = emptyList(),
+    isUnconstrained: (LocalDate) -> Boolean = alarmUnconstrainedNights(sessions, alarmSamples, zone),
 ): SleepInsights {
     val band = sleepDurationTargetForAge(ageYears)
     val bandMedian = (band.idealMinHours + band.idealMaxHours) / 2.0 * 60.0

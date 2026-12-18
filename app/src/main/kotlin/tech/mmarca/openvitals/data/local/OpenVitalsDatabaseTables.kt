@@ -428,3 +428,18 @@ internal fun createSleepNotesTable(db: SupportSQLiteDatabase) {
         """.trimIndent()
     )
 }
+
+internal fun createObservationsTable(db: SupportSQLiteDatabase) {
+    db.execSQL(
+        """
+        CREATE TABLE IF NOT EXISTS `observations` (
+            `key` TEXT NOT NULL,
+            `at_millis` INTEGER NOT NULL,
+            `device_id` TEXT NOT NULL,
+            `value` REAL NOT NULL,
+            `duration_millis` INTEGER NOT NULL,
+            PRIMARY KEY(`key`, `at_millis`, `device_id`)
+        )
+        """.trimIndent()
+    )
+}
