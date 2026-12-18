@@ -14,6 +14,7 @@ import tech.mmarca.openvitals.data.repository.CycleJournalRepositoryImpl
 import tech.mmarca.openvitals.data.repository.AssetMedicineCatalog
 import tech.mmarca.openvitals.data.repository.MedicationRepositoryImpl
 import tech.mmarca.openvitals.data.repository.PillIntakeRepositoryImpl
+import tech.mmarca.openvitals.data.repository.ObservationRepositoryImpl
 import tech.mmarca.openvitals.data.repository.RunDynamicsRepositoryImpl
 import tech.mmarca.openvitals.data.repository.CycleRepositoryImpl
 import tech.mmarca.openvitals.data.repository.FoodRepositoryImpl
@@ -41,6 +42,7 @@ import tech.mmarca.openvitals.features.medications.MedicationDoseNutrition
 import tech.mmarca.openvitals.features.medications.MedicationRecordMirror
 import tech.mmarca.openvitals.domain.medication.MedicineCatalog
 import tech.mmarca.openvitals.data.repository.contract.PillIntakeRepository
+import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
 import tech.mmarca.openvitals.data.repository.contract.RunDynamicsRepository
 import tech.mmarca.openvitals.data.repository.contract.CycleRepository
 import tech.mmarca.openvitals.data.repository.contract.FoodRepository
@@ -155,6 +157,10 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindMedicineRegisters(impl: tech.mmarca.openvitals.data.repository.MedicineRegisterStore): tech.mmarca.openvitals.data.repository.MedicineRegisters
+
+    @Binds
+    @Singleton
+    abstract fun bindObservationRepository(impl: ObservationRepositoryImpl): ObservationRepository
 
     @Binds
     @Singleton

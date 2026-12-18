@@ -3681,4 +3681,8 @@
     <string name="workout_figure_second_half">Δεύτερο μισό</string>
     <string name="workout_figure_decoupling">Αποσύζευξη</string>
     <string name="workout_figure_sweat">Απώλεια ιδρώτα</string>
+    <string name="sleep_score_morning_rating">Πρωινή βαθμολογία</string>
+    <string name="sleep_score_morning_rating_value">%1$d από 5</string>
+    <string name="sleep_score_morning_rating_none">Χωρίς βαθμολογία</string>
+    <string name="sleep_score_morning_rating_average">Μέσος όρος %1$s από 5</string>
 </resources>

@@ -3,7 +3,9 @@ package tech.mmarca.openvitals.features.sleep
 import androidx.lifecycle.SavedStateHandle
 import tech.mmarca.openvitals.domain.usecase.LoadSleepPeriodUseCase
 import tech.mmarca.healthcalculations.model.SleepReadData
+import tech.mmarca.openvitals.data.repository.FakeObservationRepository
 import tech.mmarca.openvitals.features.recovery.PersonalSleepNeedResolver
+import tech.mmarca.openvitals.features.recovery.SleepObservations
 import tech.mmarca.openvitals.healthconnect.HealthConnectManager
 import tech.mmarca.openvitals.data.repository.contract.HeartRepository
 import tech.mmarca.openvitals.data.repository.contract.FakePreferences
@@ -57,7 +59,7 @@ class SleepViewModelTest {
         dailyGoalPreferences = preferences,
         sleepWindowPreferences = preferences,
         bodyProfilePreferences = preferences,
-        personalSleepNeed = PersonalSleepNeedResolver(noSleepHistory(), preferences),
+        personalSleepNeed = PersonalSleepNeedResolver(noSleepHistory(), preferences, SleepObservations(FakeObservationRepository())),
         sleepNotes = notes,
         dispatchers = mainDispatcherRule.dispatcherProvider,
         savedStateHandle = SavedStateHandle(),
