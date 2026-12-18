@@ -17,6 +17,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
+import org.junit.Assert.assertNotNull
 import org.junit.Test
 import tech.mmarca.healthcalculations.insights.SleepScoreConfidence
 import tech.mmarca.healthcalculations.model.SleepData
@@ -55,11 +56,14 @@ class RecoveryViewModelTest {
         sleepRepository: SleepRepository = sleepRepo(sessions),
         heartRepository: HeartRepository = heartRepo(),
         bodyProfilePreferences: FakePreferences = preferences(),
+        sleepNeedPreferences: FakePreferences = bodyProfilePreferences,
         pinnedDay: LocalDate? = null,
     ) = RecoveryViewModel(
         sleepRepository = sleepRepository,
         heartRepository = heartRepository,
         bodyProfilePreferences = bodyProfilePreferences,
+        sleepNeedPreferences = sleepNeedPreferences,
+        sleepWindowPreferences = bodyProfilePreferences,
         savedStateHandle = SavedStateHandle(
             pinnedDay?.let { mapOf(SELECTED_DAY_ARG to it.toString()) }.orEmpty(),
         ),
@@ -88,7 +92,33 @@ class RecoveryViewModelTest {
         assertEquals(SleepScoreConfidence.MEDIUM, state.today.sleepScore.confidence)
         assertEquals(93.75, state.today.sleepScore.sleepEfficiencyPercent, 0.001)
         assertEquals(30.0, state.today.sleepScore.wakeAfterSleepOnsetMinutes, 0.001)
-        coVerify { repo.loadSleepSessions(today.minusDays(6), today) }
+        coVerify { repo.loadSleepSessions(today.minusDays(59), today) }
+    }
+
+    @Test
+    fun `without a stated need or free nights the insights use the age band and no personal need`() = runTest {
+        val vm = viewModel(sessions = listOf(sleepSession(today)))
+
+        val insights = vm.uiState.value.insights
+        assertEquals(SleepNeedSource.AGE_BAND, insights.needSource)
+        assertNull(insights.personalNeed)
+        assertNull(insights.debt)
+    }
+
+    @Test
+    fun `a stated need is the need the debt and the score use`() = runTest {
+        val preferences = preferences().also { it.sleepNeedMinutes = 9 * 60 }
+        val sessions = (0L..6L).map { sleepSession(today.minusDays(it), durationHours = 6) }
+
+        val vm = viewModel(sessions = sessions, bodyProfilePreferences = preferences)
+
+        val insights = vm.uiState.value.insights
+        assertEquals(SleepNeedSource.STATED, insights.needSource)
+        assertEquals(540.0, insights.needMedianMinutes, 0.001)
+        assertEquals(540.0 - 30.0, insights.personalNeed?.lowMinutes ?: 0.0, 0.001)
+        assertNotNull(insights.debt)
+        assertTrue(insights.debt!!.debtMinutes > 0.0)
+        assertEquals(9.0, vm.uiState.value.today.sleepScore.durationTarget?.let { (it.idealMinHours + it.idealMaxHours) / 2 })
     }
 
     @Test
@@ -110,7 +140,7 @@ class RecoveryViewModelTest {
         assertEquals("sleep-$saturday", state.today.mainSleepSession?.id)
         // The week ends on the pinned day, so its baseline is the nights before it.
         assertEquals(saturday, state.days.last().date)
-        coVerify(exactly = 2) { repo.loadSleepSessions(saturday.minusDays(6), saturday) }
+        coVerify(exactly = 2) { repo.loadSleepSessions(saturday.minusDays(59), saturday) }
     }
 
     @Test
