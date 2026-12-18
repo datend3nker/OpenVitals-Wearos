@@ -2953,6 +2953,11 @@
     <string name="stress_caveat_workout">Des entraînements enregistrés ou des minutes actives sont présents aujourd\'hui ; ne lisez donc pas ceci comme un score de stress au repos.</string>
     <string name="stress_caveat_low_confidence">La confiance est faible, car seule une partie du contexte VFC/fréquence cardiaque au repos est disponible.</string>
     <string name="stress_caveat_sparse_hrv">Un seul point de VFC est disponible pour cette journée, le contexte VFC est donc limité.</string>
+    <string name="stress_coverage_daytime_hrv_points">La VFC a utilisé %1$d fenêtres de journée, comparées à votre référence de journée.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">La VFC a utilisé %1$d fenêtres de journée, mais il n\'y a pas encore de référence de journée, elles n\'ont donc pas été notées.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Seules quelques fenêtres de VFC de journée sont disponibles pour ce jour, le contexte de VFC est donc limité.</string>
+    <string name="stress_daytime_curve_title">Courbe de VFC en journée</string>
+    <string name="stress_daytime_curve_caption">Fenêtres mesurées lorsque votre poignet était immobile, en pourcentage par rapport à votre référence de journée (0 est la référence). Une estimation, pas un diagnostic.</string>
     <string name="stress_label_resting">Repos</string>
     <string name="stress_label_low">Faible</string>
     <string name="stress_label_medium">Moyen</string>

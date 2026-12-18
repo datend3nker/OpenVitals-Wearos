@@ -2368,6 +2368,11 @@
     <string name="stress_caveat_workout">Oggi risultano allenamenti o minuti attivi registrati, quindi non va letto come un punteggio di stress a riposo.</string>
     <string name="stress_caveat_low_confidence">La confidenza è bassa perché è disponibile solo parte del contesto HRV/frequenza a riposo.</string>
     <string name="stress_caveat_sparse_hrv">Per questo giorno c\'è un solo punto HRV, quindi il contesto HRV è scarso.</string>
+    <string name="stress_coverage_daytime_hrv_points">L\'HRV ha usato %1$d finestre diurne, confrontate con la tua linea di base diurna.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">L\'HRV ha usato %1$d finestre diurne, ma non c\'è ancora una linea di base diurna, quindi non sono state valutate.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Per questo giorno sono disponibili solo poche finestre HRV diurne, quindi il contesto HRV è limitato.</string>
+    <string name="stress_daytime_curve_title">Curva HRV durante il giorno</string>
+    <string name="stress_daytime_curve_caption">Finestre misurate mentre il polso era fermo, in percentuale rispetto alla tua linea di base diurna (0 è la linea di base). Una stima, non una diagnosi.</string>
     <string name="stress_label_resting">A riposo</string>
     <string name="stress_label_low">Basso</string>
     <string name="stress_label_medium">Medio</string>

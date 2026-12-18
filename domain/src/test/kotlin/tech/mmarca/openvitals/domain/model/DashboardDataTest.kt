@@ -59,4 +59,38 @@ class DashboardDataTest {
         // Not read at all, as without the read grant.
         assertEquals(false, DashboardData(date = date, hydrationLiters = 0.4).counts())
     }
+
+    @Test fun `the daytime HRV reaches the day's signals apart from the night's`() {
+        val date = LocalDate.of(2026, 1, 1)
+        val data = DashboardData(
+            date = date,
+            hrvRmssdMs = 55.0,
+            hrvBaselineRmssdMs = 60.0,
+            daytimeHrvRmssdMs = 32.0,
+            daytimeHrvBaselineRmssdMs = 40.0,
+            daytimeHrvSampleCount = 4,
+        )
+
+        val signals = data.toDaySignals()
+
+        assertEquals(32.0, signals.daytimeHrvRmssdMs ?: 0.0, 0.0)
+        assertEquals(40.0, signals.daytimeHrvBaselineRmssdMs ?: 0.0, 0.0)
+        assertEquals(4, signals.daytimeHrvSampleCount)
+        assertEquals(55.0, signals.hrvRmssdMs ?: 0.0, 0.0)
+        assertEquals(60.0, signals.hrvBaselineRmssdMs ?: 0.0, 0.0)
+    }
+
+    @Test fun `a pass for HRV replaces the daytime fields and another pass keeps them`() {
+        val date = LocalDate.of(2026, 1, 1)
+        val shown = DashboardData(date = date, daytimeHrvRmssdMs = 32.0, daytimeHrvSampleCount = 4)
+
+        val afterSteps = shown.mergeLoaded(
+            DashboardData(date = date, steps = 10, loadedMetrics = setOf(DashboardMetric.STEPS)),
+        )
+        assertEquals(32.0, afterSteps.daytimeHrvRmssdMs ?: 0.0, 0.0)
+
+        val afterHrv = shown.mergeLoaded(DashboardData(date = date, loadedMetrics = setOf(DashboardMetric.HRV)))
+        assertEquals(null, afterHrv.daytimeHrvRmssdMs)
+        assertEquals(0, afterHrv.daytimeHrvSampleCount)
+    }
 }

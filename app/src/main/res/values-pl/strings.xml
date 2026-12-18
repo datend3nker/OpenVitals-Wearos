@@ -3343,6 +3343,11 @@
     <string name="stress_caveat_workout">Dziś są zarejestrowane treningi lub aktywne minuty, więc nie należy tego czytać jako spokojnego wyniku stresu w spoczynku.</string>
     <string name="stress_caveat_low_confidence">Wiarygodność jest niska, bo dostępna jest tylko część kontekstu HRV/tętna spoczynkowego.</string>
     <string name="stress_caveat_sparse_hrv">Dla tego dnia dostępny jest tylko jeden punkt HRV, więc kontekst HRV jest ubogi.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV wykorzystało %1$d okien dziennych, odniesionych do Twojej dziennej wartości bazowej.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV wykorzystało %1$d okien dziennych, ale nie ma jeszcze dziennej wartości bazowej, więc nie zostały ocenione.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Dla tego dnia dostępnych jest tylko kilka dziennych okien HRV, więc kontekst HRV jest skąpy.</string>
+    <string name="stress_daytime_curve_title">Przebieg HRV w ciągu dnia</string>
+    <string name="stress_daytime_curve_caption">Okna zmierzone, gdy nadgarstek był nieruchomy, w procentach względem Twojej dziennej wartości bazowej (0 to wartość bazowa). Szacunek, nie diagnoza.</string>
     <string name="stress_label_resting">Spoczynek</string>
     <string name="stress_label_low">Niski</string>
     <string name="stress_label_medium">Średni</string>

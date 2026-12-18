@@ -428,4 +428,9 @@
     <string name="medical_repeat_note">כשיום הביקור הזה עובר, הביקור הבא מתוכנן עם אותה תזכורת.</string>
     <string name="settings_block_screenshots_title">חסימת צילומי מסך</string>
     <string name="settings_block_screenshots_body">OpenVitals לא יופיע בצילומי מסך ובהקלטות מסך. גם ברשימת האפליקציות האחרונות לא תוצג תצוגה מקדימה.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV השתמש ב-%1$d חלונות יום, ביחס לקו הבסיס היומי שלך.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV השתמש ב-%1$d חלונות יום, אך עדיין אין קו בסיס יומי, ולכן הם לא קיבלו ציון.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">רק מעט חלונות HRV של שעות היום זמינים ליום זה, ולכן הקשר ה-HRV דל.</string>
+    <string name="stress_daytime_curve_title">עקומת HRV במהלך היום</string>
+    <string name="stress_daytime_curve_caption">חלונות שנמדדו כשהמפרק היה במנוחה, באחוזים מקו הבסיס היומי שלך (0 הוא קו הבסיס). הערכה, לא אבחנה.</string>
 </resources>

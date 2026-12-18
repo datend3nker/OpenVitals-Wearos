@@ -2336,6 +2336,11 @@
     <string name="stress_caveat_workout">Heute liegen erfasste Workouts oder aktive Minuten vor, daher ist dies kein ruhiger Ruhe-Stresswert.</string>
     <string name="stress_caveat_low_confidence">Die Konfidenz ist gering, weil nur ein Teil des HRV-/Ruhepuls-Kontexts verfügbar ist.</string>
     <string name="stress_caveat_sparse_hrv">Für diesen Tag gibt es nur einen HRV-Punkt, der HRV-Kontext ist also dünn.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV nutzte %1$d Tagesfenster, gemessen an deiner Tages-Baseline.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV nutzte %1$d Tagesfenster, aber es gibt noch keine Tages-Baseline, daher wurden sie nicht bewertet.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Für diesen Tag sind nur wenige HRV-Tagesfenster verfügbar, daher ist der HRV-Kontext dünn.</string>
+    <string name="stress_daytime_curve_title">HRV-Verlauf am Tag</string>
+    <string name="stress_daytime_curve_caption">Fenster, die gemessen wurden, während dein Handgelenk ruhig war, in Prozent von deiner Tages-Baseline (0 ist die Baseline). Eine Schätzung, keine Diagnose.</string>
     <string name="stress_label_resting">Ruhend</string>
     <string name="stress_label_low">Niedrig</string>
     <string name="stress_label_medium">Mittel</string>

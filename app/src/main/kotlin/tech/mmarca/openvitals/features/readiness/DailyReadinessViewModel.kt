@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 import tech.mmarca.healthcalculations.insights.BodyEnergyTimeline
 import tech.mmarca.healthcalculations.insights.DailyReadinessGoalInputs
 import tech.mmarca.healthcalculations.insights.DailyReadinessInsight
+import tech.mmarca.healthcalculations.insights.DaytimeStressPoint
 import tech.mmarca.healthcalculations.insights.MetricDailyGoalKey
 import tech.mmarca.healthcalculations.insights.calculateDailyReadiness
 import tech.mmarca.healthcalculations.model.DatePeriod
@@ -54,7 +55,10 @@ data class DailyReadinessUiState(
     val error: ScreenError? = null,
     val sleepWindow: SleepWindow = SleepWindow.Default,
     val activityWeekMode: ActivityWeekMode = ActivityWeekMode.MONDAY_TO_SUNDAY,
-)
+) {
+    /** The selected day's still daytime windows as percent from the daytime baseline; empty without any. */
+    val daytimeStressCurve: List<DaytimeStressPoint> get() = data?.daytimeStressCurve.orEmpty()
+}
 
 @HiltViewModel
 class DailyReadinessViewModel @Inject constructor(

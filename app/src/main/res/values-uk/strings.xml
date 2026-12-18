@@ -3355,6 +3355,11 @@
     <string name="stress_caveat_workout">Сьогодні є записані тренування або активні хвилини, тому це не можна читати як оцінку стресу у спокої.</string>
     <string name="stress_caveat_low_confidence">Впевненість низька, оскільки доступний лише частковий контекст ВСР/пульсу спокою.</string>
     <string name="stress_caveat_sparse_hrv">Для цього дня доступна лише одна точка ВСР, тому контекст ВСР тонкий.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV використала %1$d денних вікон, зіставлених з вашим денним базовим рівнем.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV використала %1$d денних вікон, але денного базового рівня ще немає, тому їх не оцінювали.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Для цього дня доступно лише кілька денних вікон HRV, тому контекст HRV бідний.</string>
+    <string name="stress_daytime_curve_title">Крива HRV протягом дня</string>
+    <string name="stress_daytime_curve_caption">Вікна, виміряні, коли зап\'ястя було нерухоме, у відсотках від вашого денного базового рівня (0 - базовий рівень). Оцінка, а не діагноз.</string>
     <string name="stress_label_resting">Спокій</string>
     <string name="stress_label_low">Низький</string>
     <string name="stress_label_medium">Середній</string>

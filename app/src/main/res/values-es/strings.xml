@@ -2339,6 +2339,11 @@
     <string name="stress_caveat_workout">Hoy hay entrenamientos o minutos activos registrados, así que no debe leerse como una puntuación de estrés en reposo.</string>
     <string name="stress_caveat_low_confidence">La confianza es baja porque solo hay parte del contexto de VFC/frecuencia en reposo.</string>
     <string name="stress_caveat_sparse_hrv">Solo hay un punto de VFC para este día, así que el contexto de VFC es escaso.</string>
+    <string name="stress_coverage_daytime_hrv_points">La VFC usó %1$d ventanas diurnas, comparadas con tu referencia diurna.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">La VFC usó %1$d ventanas diurnas, pero aún no hay referencia diurna, así que no se puntuaron.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Solo hay unas pocas ventanas diurnas de VFC para este día, así que el contexto de VFC es escaso.</string>
+    <string name="stress_daytime_curve_title">Curva de VFC durante el día</string>
+    <string name="stress_daytime_curve_caption">Ventanas medidas mientras tu muñeca estaba quieta, en porcentaje respecto a tu referencia diurna (0 es la referencia). Una estimación, no un diagnóstico.</string>
     <string name="stress_label_resting">En reposo</string>
     <string name="stress_label_low">Bajo</string>
     <string name="stress_label_medium">Medio</string>

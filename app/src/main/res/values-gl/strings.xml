@@ -3284,6 +3284,11 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="stress_caveat_workout">Hoxe hai adestramentos gravados ou minutos activos, así que isto non se debe ler como unha puntuación de estrés en repouso tranquilo.</string>
     <string name="stress_caveat_low_confidence">A confianza é baixa porque só está dispoñible parte do contexto de VFC/frecuencia cardíaca en repouso.</string>
     <string name="stress_caveat_sparse_hrv">Só hai un punto de VFC para este día, así que o contexto de VFC é escaso.</string>
+    <string name="stress_coverage_daytime_hrv_points">A VFC usou %1$d xanelas diúrnas, comparadas coa túa liña de base diúrna.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">A VFC usou %1$d xanelas diúrnas, pero aínda non hai liña de base diúrna, así que non se puntuaron.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Só hai poucas xanelas diúrnas de VFC para este día, así que o contexto de VFC é escaso.</string>
+    <string name="stress_daytime_curve_title">Curva de VFC durante o día</string>
+    <string name="stress_daytime_curve_caption">Xanelas medidas mentres o teu pulso estaba quieto, en porcentaxe respecto da túa liña de base diúrna (0 é a liña de base). Unha estimación, non un diagnóstico.</string>
     <string name="stress_label_resting">Repouso</string>
     <string name="stress_label_low">Baixo</string>
     <string name="stress_label_medium">Medio</string>

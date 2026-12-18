@@ -3295,6 +3295,11 @@
     <string name="stress_caveat_workout">Er zijn vandaag trainingen of actieve minuten geregistreerd, dus dit mag niet worden gelezen als een stressscore in rust.</string>
     <string name="stress_caveat_low_confidence">De betrouwbaarheid is laag omdat maar een deel van de HRV-/rusthartslagcontext beschikbaar is.</string>
     <string name="stress_caveat_sparse_hrv">Er is maar één HRV-punt beschikbaar voor deze dag, dus de HRV-context is beperkt.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV gebruikte %1$d vensters overdag, afgezet tegen je dagbasislijn.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV gebruikte %1$d vensters overdag, maar er is nog geen dagbasislijn, dus ze zijn niet beoordeeld.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Er zijn maar enkele HRV-vensters overdag beschikbaar voor deze dag, dus de HRV-context is beperkt.</string>
+    <string name="stress_daytime_curve_title">HRV-verloop overdag</string>
+    <string name="stress_daytime_curve_caption">Vensters gemeten terwijl je pols stilstond, in procenten ten opzichte van je dagbasislijn (0 is de basislijn). Een schatting, geen diagnose.</string>
     <string name="stress_label_resting">Rust</string>
     <string name="stress_label_low">Laag</string>
     <string name="stress_label_medium">Gemiddeld</string>

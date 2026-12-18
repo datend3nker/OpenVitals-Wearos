@@ -8,7 +8,9 @@ import tech.mmarca.openvitals.core.performance.HealthDataWriteEpoch
 import tech.mmarca.openvitals.data.mirror.sync.MirrorSync
 import tech.mmarca.openvitals.data.repository.PreferencesRepository
 import io.mockk.mockk
+import java.time.Instant
 import java.time.LocalDate
+import tech.mmarca.healthcalculations.insights.DaytimeStressPoint
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -161,6 +163,31 @@ class DailyReadinessViewModelTest {
 
         assertFalse(hydrationBehind())
         assertFalse(vm.uiState.value.countHydration)
+    }
+
+    @Test
+    fun `the day's daytime stress curve is the loaded one, empty without windows`() = runTest {
+        val curve = listOf(
+            DaytimeStressPoint(Instant.parse("2026-06-10T08:00:00Z"), -25.0),
+            DaytimeStressPoint(Instant.parse("2026-06-10T10:00:00Z"), 10.0),
+        )
+        val loader = mockk<DashboardDataLoader>()
+        coEvery { loader.loadDashboard(any<DashboardQuery>()) } coAnswers {
+            val date = firstArg<DashboardQuery>().date
+            DashboardData(
+                date = date,
+                daytimeStressCurve = if (date == today) curve else emptyList(),
+                loadedMetrics = setOf(DashboardMetric.HRV),
+            )
+        }
+        val vm = viewModel(loader)
+        advanceUntilIdle()
+        assertEquals(curve, vm.uiState.value.daytimeStressCurve)
+
+        vm.previousDay()
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.daytimeStressCurve.isEmpty())
+        assertTrue(DailyReadinessUiState().daytimeStressCurve.isEmpty())
     }
 
     @Test

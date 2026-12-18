@@ -3283,6 +3283,11 @@
     <string name="stress_caveat_all_day_model">Todellisen koko päivän stressimallin pitäisi käyttää lepojaksojen HRV-näytteitä; tämä näyttö käyttää nyt saatavilla olevia paikallisia signaaleja.</string>
     <string name="stress_caveat_low_confidence">Luotettavuus on matala, koska vain osa HRV:n ja leposykkeen tilanteesta on saatavilla.</string>
     <string name="stress_caveat_sparse_hrv">Tälle päivälle on vain yksi HRV-piste, joten HRV-tilanne on ohut.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV käytti %1$d päiväikkunaa verrattuna päivän perustasoosi.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV käytti %1$d päiväikkunaa, mutta päivän perustasoa ei vielä ole, joten niitä ei pisteytetty.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Tälle päivälle on saatavilla vain muutama päiväaikainen HRV-ikkuna, joten HRV-konteksti on niukka.</string>
+    <string name="stress_daytime_curve_title">HRV:n käyrä päivän aikana</string>
+    <string name="stress_daytime_curve_caption">Ikkunat mitattiin ranteen ollessa paikallaan, prosentteina päivän perustasostasi (0 on perustaso). Arvio, ei diagnoosi.</string>
     <string name="stress_label_resting">Lepo</string>
     <string name="stress_label_low">Matala</string>
     <string name="stress_label_medium">Keskitaso</string>

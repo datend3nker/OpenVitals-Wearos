@@ -2969,6 +2969,11 @@
     <string name="stress_caveat_workout">Dnes jsou zaznamenané tréninky nebo aktivní minuty, takže tohle nečtěte jako klidové skóre stresu.</string>
     <string name="stress_caveat_low_confidence">Spolehlivost je nízká, protože je k dispozici jen část kontextu HRV a klidového tepu.</string>
     <string name="stress_caveat_sparse_hrv">Pro tento den je k dispozici jen jeden bod HRV, takže je kontext HRV tenký.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV použila %1$d denních oken, porovnaných s vaší denní základní hodnotou.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV použila %1$d denních oken, ale zatím není denní základní hodnota, takže nebyla hodnocena.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Pro tento den je k dispozici jen několik denních oken HRV, takže kontext HRV je slabý.</string>
+    <string name="stress_daytime_curve_title">Průběh HRV během dne</string>
+    <string name="stress_daytime_curve_caption">Okna změřená, když bylo zápěstí v klidu, v procentech vůči vaší denní základní hodnotě (0 je základní hodnota). Odhad, ne diagnóza.</string>
     <string name="stress_label_resting">Klid</string>
     <string name="stress_label_low">Nízký</string>
     <string name="stress_label_medium">Střední</string>

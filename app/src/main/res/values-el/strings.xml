@@ -3298,6 +3298,11 @@
     <string name="stress_caveat_workout">Υπάρχουν καταγεγραμμένες προπονήσεις ή ενεργά λεπτά για σήμερα, επομένως αυτό δεν πρέπει να θεωρηθεί βαθμολογία στρες σε κατάσταση ηρεμίας.</string>
     <string name="stress_caveat_low_confidence">Η αξιοπιστία είναι χαμηλή, επειδή είναι διαθέσιμο μόνο μέρος των δεδομένων HRV και καρδιακού ρυθμού ηρεμίας.</string>
     <string name="stress_caveat_sparse_hrv">Υπάρχει μόνο μία μέτρηση HRV για αυτήν την ημέρα, επομένως τα δεδομένα HRV είναι περιορισμένα.</string>
+    <string name="stress_coverage_daytime_hrv_points">Η HRV χρησιμοποίησε %1$d ημερήσια παράθυρα, συγκριμένα με τη βάση αναφοράς σας για την ημέρα.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">Η HRV χρησιμοποίησε %1$d ημερήσια παράθυρα, αλλά δεν υπάρχει ακόμη ημερήσια βάση αναφοράς, οπότε δεν βαθμολογήθηκαν.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Υπάρχουν διαθέσιμα μόνο λίγα ημερήσια παράθυρα HRV για αυτή την ημέρα, οπότε το πλαίσιο HRV είναι περιορισμένο.</string>
+    <string name="stress_daytime_curve_title">Καμπύλη HRV κατά τη διάρκεια της ημέρας</string>
+    <string name="stress_daytime_curve_caption">Παράθυρα που μετρήθηκαν ενώ ο καρπός σας ήταν ακίνητος, ως ποσοστό από την ημερήσια βάση αναφοράς σας (το 0 είναι η βάση). Εκτίμηση, όχι διάγνωση.</string>
     <string name="stress_label_resting">Ηρεμία</string>
     <string name="stress_label_low">Χαμηλό</string>
     <string name="stress_label_medium">Μέτριο</string>

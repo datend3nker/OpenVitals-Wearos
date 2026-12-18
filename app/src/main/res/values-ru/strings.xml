@@ -3272,6 +3272,11 @@
     <string name="stress_caveat_workout">Сегодня есть записанные тренировки или активные минуты, поэтому эту оценку не следует воспринимать как показатель стресса в состоянии покоя.</string>
     <string name="stress_caveat_low_confidence">Надёжность низкая, поскольку доступна только часть данных о HRV и пульсе в покое.</string>
     <string name="stress_caveat_sparse_hrv">За этот день доступна только одна точка HRV, поэтому контекст HRV ограничен.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV использовала %1$d дневных окон, сопоставленных с вашим дневным базовым уровнем.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV использовала %1$d дневных окон, но дневного базового уровня пока нет, поэтому они не оценивались.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Для этого дня доступно лишь несколько дневных окон HRV, поэтому контекст HRV скуден.</string>
+    <string name="stress_daytime_curve_title">Кривая HRV в течение дня</string>
+    <string name="stress_daytime_curve_caption">Окна, измеренные при неподвижном запястье, в процентах от вашего дневного базового уровня (0 - базовый уровень). Оценка, а не диагноз.</string>
     <string name="stress_label_resting">Покой</string>
     <string name="stress_label_low">Низкий</string>
     <string name="stress_label_medium">Средний</string>
