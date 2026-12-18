@@ -4376,4 +4376,8 @@
     <string name="workout_figure_second_half">Tweede helft</string>
     <string name="workout_figure_decoupling">Ontkoppeling</string>
     <string name="workout_figure_sweat">Zweetverlies</string>
+    <string name="sleep_score_morning_rating">Ochtendbeoordeling</string>
+    <string name="sleep_score_morning_rating_value">%1$d van 5</string>
+    <string name="sleep_score_morning_rating_none">Niet beoordeeld</string>
+    <string name="sleep_score_morning_rating_average">Gemiddeld %1$s van 5</string>
 </resources>

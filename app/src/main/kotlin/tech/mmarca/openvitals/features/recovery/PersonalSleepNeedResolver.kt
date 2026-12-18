@@ -19,6 +19,7 @@ import tech.mmarca.openvitals.healthconnect.HealthConnectManager
 class PersonalSleepNeedResolver @Inject constructor(
     private val hc: HealthConnectManager,
     private val sleepNeedPreferences: SleepNeedPreferences,
+    private val sleepObservations: SleepObservations,
 ) {
     /** The need the score takes for the nights up to [end], or null for the age band. */
     suspend fun resolve(end: LocalDate, ageYears: Int?, sleepWindow: SleepWindow): SleepNeedRange? {
@@ -29,8 +30,14 @@ class PersonalSleepNeedResolver @Inject constructor(
         } else {
             hc.readSleepData(end.minusDays(SleepNeedHistoryDays - 1), end, sleepWindow).sessions
         }
+        val alarmSamples = if (stated != null) {
+            emptyList()
+        } else {
+            sleepObservations.alarmSamples(end.minusDays(SleepNeedHistoryDays - 1), end)
+        }
         return sleepInsightsFor(
             sessions = sessions,
+            alarmSamples = alarmSamples,
             end = end,
             ageYears = ageYears,
             statedNeedMinutes = stated,

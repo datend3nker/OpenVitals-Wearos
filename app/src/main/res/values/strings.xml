@@ -4479,4 +4479,8 @@
     <string name="workout_figure_second_half">Second half</string>
     <string name="workout_figure_decoupling">Decoupling</string>
     <string name="workout_figure_sweat">Sweat loss</string>
+    <string name="sleep_score_morning_rating">Morning rating</string>
+    <string name="sleep_score_morning_rating_value">%1$d of 5</string>
+    <string name="sleep_score_morning_rating_none">Not rated</string>
+    <string name="sleep_score_morning_rating_average">Average %1$s of 5</string>
 </resources>

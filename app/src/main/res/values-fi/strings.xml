@@ -4394,4 +4394,8 @@
     <string name="workout_figure_second_half">Toinen puolisko</string>
     <string name="workout_figure_decoupling">Irtikytkeytyminen</string>
     <string name="workout_figure_sweat">Hikoiluhävikki</string>
+    <string name="sleep_score_morning_rating">Aamuarvio</string>
+    <string name="sleep_score_morning_rating_value">%1$d / 5</string>
+    <string name="sleep_score_morning_rating_none">Ei arvioitu</string>
+    <string name="sleep_score_morning_rating_average">Keskiarvo %1$s / 5</string>
 </resources>

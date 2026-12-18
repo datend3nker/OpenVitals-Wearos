@@ -4489,4 +4489,8 @@
     <string name="workout_figure_second_half">Вторая половина</string>
     <string name="workout_figure_decoupling">Расхождение</string>
     <string name="workout_figure_sweat">Потеря пота</string>
+    <string name="sleep_score_morning_rating">Утренняя оценка</string>
+    <string name="sleep_score_morning_rating_value">%1$d из 5</string>
+    <string name="sleep_score_morning_rating_none">Нет оценки</string>
+    <string name="sleep_score_morning_rating_average">Среднее %1$s из 5</string>
 </resources>

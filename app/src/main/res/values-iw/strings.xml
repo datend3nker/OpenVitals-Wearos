@@ -433,4 +433,8 @@
     <string name="stress_caveat_sparse_daytime_hrv">רק מעט חלונות HRV של שעות היום זמינים ליום זה, ולכן הקשר ה-HRV דל.</string>
     <string name="stress_daytime_curve_title">עקומת HRV במהלך היום</string>
     <string name="stress_daytime_curve_caption">חלונות שנמדדו כשהמפרק היה במנוחה, באחוזים מקו הבסיס היומי שלך (0 הוא קו הבסיס). הערכה, לא אבחנה.</string>
+    <string name="sleep_score_morning_rating">דירוג הבוקר</string>
+    <string name="sleep_score_morning_rating_value">%1$d מתוך 5</string>
+    <string name="sleep_score_morning_rating_none">ללא דירוג</string>
+    <string name="sleep_score_morning_rating_average">ממוצע %1$s מתוך 5</string>
 </resources>

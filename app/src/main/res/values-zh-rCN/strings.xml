@@ -4381,4 +4381,8 @@
     <string name="workout_figure_second_half">后半程</string>
     <string name="workout_figure_decoupling">解耦</string>
     <string name="workout_figure_sweat">出汗量</string>
+    <string name="sleep_score_morning_rating">早晨评分</string>
+    <string name="sleep_score_morning_rating_value">%1$d / 5</string>
+    <string name="sleep_score_morning_rating_none">未评分</string>
+    <string name="sleep_score_morning_rating_average">平均 %1$s / 5</string>
 </resources>

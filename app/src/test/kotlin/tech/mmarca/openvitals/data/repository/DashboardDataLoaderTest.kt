@@ -77,6 +77,7 @@ import tech.mmarca.healthcalculations.model.SkinTemperatureEntry
 import tech.mmarca.healthcalculations.model.SleepData
 import tech.mmarca.openvitals.data.repository.contract.FakePreferences
 import tech.mmarca.openvitals.features.recovery.PersonalSleepNeedResolver
+import tech.mmarca.openvitals.features.recovery.SleepObservations
 import tech.mmarca.healthcalculations.model.SleepReadData
 import tech.mmarca.healthcalculations.model.SpO2Entry
 import tech.mmarca.healthcalculations.model.Vo2MaxEntry
@@ -334,9 +335,9 @@ class DashboardDataLoaderTest {
         )
         val ageBand = dashboardDataLoader(hc).loadDashboard(query).sleepScore
         val needs6h = FakePreferences().apply { sleepNeedMinutes = 6 * 60 }
-        val stated = dashboardDataLoader(hc, personalSleepNeed = PersonalSleepNeedResolver(hc, needs6h))
+        val stated = dashboardDataLoader(hc, personalSleepNeed = PersonalSleepNeedResolver(hc, needs6h, SleepObservations(FakeObservationRepository())))
             .loadDashboard(query).sleepScore
-        val unstated = dashboardDataLoader(hc, personalSleepNeed = PersonalSleepNeedResolver(hc, FakePreferences()))
+        val unstated = dashboardDataLoader(hc, personalSleepNeed = PersonalSleepNeedResolver(hc, FakePreferences(), SleepObservations(FakeObservationRepository())))
             .loadDashboard(query).sleepScore
 
         assertTrue(stated.score > ageBand.score)

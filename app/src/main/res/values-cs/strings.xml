@@ -4488,4 +4488,8 @@
     <string name="workout_figure_second_half">Druhá polovina</string>
     <string name="workout_figure_decoupling">Rozpojení</string>
     <string name="workout_figure_sweat">Ztráta potu</string>
+    <string name="sleep_score_morning_rating">Ranní hodnocení</string>
+    <string name="sleep_score_morning_rating_value">%1$d z 5</string>
+    <string name="sleep_score_morning_rating_none">Bez hodnocení</string>
+    <string name="sleep_score_morning_rating_average">Průměr %1$s z 5</string>
 </resources>

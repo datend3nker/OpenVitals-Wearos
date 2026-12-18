@@ -469,4 +469,8 @@
     <string name="stress_caveat_sparse_daytime_hrv">تتوفر نوافذ HRV نهارية قليلة فقط لهذا اليوم، لذا سياق HRV محدود.</string>
     <string name="stress_daytime_curve_title">منحنى HRV خلال النهار</string>
     <string name="stress_daytime_curve_caption">نوافذ قِيست أثناء ثبات معصمك، كنسبة مئوية من خط أساسك النهاري (0 هو خط الأساس). تقدير وليس تشخيصًا.</string>
+    <string name="sleep_score_morning_rating">تقييم الصباح</string>
+    <string name="sleep_score_morning_rating_value">%1$d من 5</string>
+    <string name="sleep_score_morning_rating_none">بلا تقييم</string>
+    <string name="sleep_score_morning_rating_average">المتوسط %1$s من 5</string>
 </resources>

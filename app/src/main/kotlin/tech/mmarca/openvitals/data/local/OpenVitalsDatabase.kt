@@ -33,6 +33,8 @@ import tech.mmarca.openvitals.data.local.medication.MedicationScheduleTimeEntity
 import tech.mmarca.openvitals.data.local.rundynamics.RunDynamicsDao
 import tech.mmarca.openvitals.data.local.rundynamics.RunDynamicsMinuteEntity
 import tech.mmarca.openvitals.data.local.sleep.SleepNoteDao
+import tech.mmarca.openvitals.data.local.observations.ObservationEntity
+import tech.mmarca.openvitals.data.local.observations.ObservationDao
 import tech.mmarca.openvitals.data.local.sleep.SleepNoteEntity
 import tech.mmarca.openvitals.data.local.syncorigin.SyncedRecordOriginDao
 import tech.mmarca.openvitals.data.local.syncorigin.SyncedRecordOriginEntity
@@ -62,6 +64,7 @@ import tech.mmarca.openvitals.data.local.bodyenergy.BodyEnergyCursorEntity
         VisitReminderEntity::class,
         RunDynamicsMinuteEntity::class,
         SleepNoteEntity::class,
+        ObservationEntity::class,
     ],
     version = OpenVitalsDatabase.VERSION,
     exportSchema = true,
@@ -93,10 +96,12 @@ abstract class OpenVitalsDatabase : RoomDatabase() {
 
     abstract fun sleepNoteDao(): SleepNoteDao
 
+    abstract fun observationDao(): ObservationDao
+
 
     companion object {
         /** Raise it with a new migration in [ALL_MIGRATIONS], and commit the schema file Room then writes. */
-        const val VERSION = 29
+        const val VERSION = 30
 
         val MIGRATION_1_3 = beverageMigration(1)
         val MIGRATION_2_3 = beverageMigration(2)
@@ -375,6 +380,13 @@ abstract class OpenVitalsDatabase : RoomDatabase() {
             }
         }
 
+        /** The observations OpenWatch hands over OpenLink. Creation only: nothing was kept before. */
+        val MIGRATION_29_30 = object : Migration(29, 30) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                createObservationsTable(db)
+            }
+        }
+
         /**
          * Every migration, in one place. The database builder takes this list, so a migration
          * cannot be written and then left out of it.
@@ -409,6 +421,7 @@ abstract class OpenVitalsDatabase : RoomDatabase() {
                 MIGRATION_26_27,
                 MIGRATION_27_28,
                 MIGRATION_28_29,
+                MIGRATION_29_30,
             )
 
         /** `ALTER TABLE ADD COLUMN`, skipped when an earlier creation already carries the column. */
