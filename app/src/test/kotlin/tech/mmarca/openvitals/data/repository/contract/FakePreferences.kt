@@ -80,6 +80,7 @@ class FakePreferences(
     HeartThresholdPreferences,
     BloodPressureTimeOfDayPreferences,
     HydrationGoalPreferences,
+    SleepNeedPreferences,
     BodyEnergyCalibrationPreferences,
     CaffeineModelPreferences,
     MindfulnessTimerPreferences,
@@ -100,6 +101,7 @@ class FakePreferences(
     private val profile = MutableStateFlow(initialProfile)
     private val calculatedCalories = MutableStateFlow(initialShowCalculatedCalories)
     private val sleep = MutableStateFlow(initialSleepWindow)
+    private val sleepNeed = MutableStateFlow<Int?>(null)
     private val nutritionBasis = MutableStateFlow(initialNutritionAverageBasis)
     private val guideline = MutableStateFlow(initialGuideline)
     private val bpTimeWindows = MutableStateFlow(initialBloodPressureTimeWindows)
@@ -176,6 +178,12 @@ class FakePreferences(
         set(value) { nutritionBasis.value = value }
 
     override val nutritionAverageBasisFlow: Flow<NutritionAverageBasis> = nutritionBasis
+
+    override var sleepNeedMinutes: Int?
+        get() = sleepNeed.value
+        set(value) { sleepNeed.value = value }
+
+    override val sleepNeedMinutesFlow: StateFlow<Int?> = sleepNeed
 
     override val hydrationGoalChoiceLitersFlow: StateFlow<Double?> = MutableStateFlow(null)
 

@@ -2,6 +2,9 @@ package tech.mmarca.openvitals.features.sleep
 
 import androidx.lifecycle.SavedStateHandle
 import tech.mmarca.openvitals.domain.usecase.LoadSleepPeriodUseCase
+import tech.mmarca.healthcalculations.model.SleepReadData
+import tech.mmarca.openvitals.features.recovery.PersonalSleepNeedResolver
+import tech.mmarca.openvitals.healthconnect.HealthConnectManager
 import tech.mmarca.openvitals.data.repository.contract.HeartRepository
 import tech.mmarca.openvitals.data.repository.contract.FakePreferences
 import tech.mmarca.openvitals.data.repository.contract.FakeSleepNoteRepository
@@ -54,10 +57,15 @@ class SleepViewModelTest {
         dailyGoalPreferences = preferences,
         sleepWindowPreferences = preferences,
         bodyProfilePreferences = preferences,
+        personalSleepNeed = PersonalSleepNeedResolver(noSleepHistory(), preferences),
         sleepNotes = notes,
         dispatchers = mainDispatcherRule.dispatcherProvider,
         savedStateHandle = SavedStateHandle(),
     )
+
+    private fun noSleepHistory() = mockk<HealthConnectManager>().also {
+        coEvery { it.readSleepData(any(), any(), any()) } returns SleepReadData(emptyList(), emptyList())
+    }
 
     private fun emptyRepo() = mockk<SleepRepository>().also { repo ->
         coEvery { repo.loadSleepSessions(any(), any()) } returns emptyList()
