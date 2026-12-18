@@ -458,6 +458,10 @@ class HealthConnectManager @Inject constructor(
     suspend fun readHrvSamples(start: Instant, end: Instant): List<HrvSample> =
         heartReader.readHrvSamples(start, end)
 
+    /** The watch's still daytime HRV windows of the range, never the night's readings. */
+    suspend fun readDaytimeHrvSamples(start: Instant, end: Instant): List<HrvSample> =
+        heartReader.readHrvSamplesByKind(start, end, longRead = true).daytime
+
     suspend fun readDailyHRV(startDate: LocalDate, endDate: LocalDate): List<DailyHrv> =
         heartReader.readDailyHRV(startDate, endDate)
 

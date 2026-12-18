@@ -582,6 +582,16 @@
     <string name="sleep_score_hrv_baseline">HRV lähtetase</string>
     <string name="sleep_score_duration_target">Kestuse eesmärk</string>
     <string name="sleep_score_regularity">Ajaline erinevus</string>
+    <string name="sleep_insights_title">Unevajadus, unevõlg ja regulaarsus</string>
+    <string name="sleep_insights_need">Unevajadus</string>
+    <string name="sleep_insights_debt">Unevõlg (7 ööd)</string>
+    <string name="sleep_insights_sri">Une regulaarsuse indeks</string>
+    <string name="sleep_insights_onset_spread">Uinumine, hajuvus</string>
+    <string name="sleep_insights_wake_spread">Ärkamine, hajuvus</string>
+    <string name="sleep_insights_need_stated">Vajadus, mille määrasid keha seadetes.</string>
+    <string name="sleep_insights_need_estimated">Hinnatud %1$s sinu vaba öö põhjal (praegu laupäevad ja pühapäevad).</string>
+    <string name="sleep_insights_need_age_band">Sinu east soovitatav vahemik. Vabu öid pole veel piisavalt, et hinnata sinu enda vajadust.</string>
+    <string name="sleep_insights_caveat">Hinnang sinu enda andmetest, mitte diagnoos. Unevajadus on inimestel erinev ja unevõlg ei tea, miks öö lühike oli.</string>
     <string name="sleep_score_baseline_nights">Võrdlusööd</string>
     <string name="sleep_score_stage_records">Unefaaside kirjed</string>
     <string name="sleep_score_quality_no_data">Hinde arvutamiseks ei ole piisavalt uneandmeid.</string>
@@ -1750,6 +1760,11 @@
     <string name="settings_nutrition_average_body">Toitumise keskmised jagatakse päevadega, mil sa toitu märkisid. Lülita välja, et jagada hoopis nädala, kuu või aasta iga päevaga.</string>
     <string name="settings_caffeine_title">Kofeiinimudel</string>
     <string name="settings_caffeine_body">Need väärtused isikupärastavad kofeiinitaset, magamaminekuprognoosi ja ohutu une ülevaateid. Kirjed jäävad Health Connectisse.</string>
+    <string name="settings_sleep_need_title">Unevajadus</string>
+    <string name="settings_sleep_need_body">Kui kaua sa magama pead. Automaatse puhul hindab OpenVitals seda sinu vabade ööde põhjal ja kasutab seni sinu east soovitatavat vahemikku. See määrab une skoori kestuseesmärgi ja unevõla.</string>
+    <string name="settings_sleep_need_value">%1$d h %2$02d min</string>
+    <string name="settings_sleep_need_automatic">Automaatne</string>
+    <string name="settings_sleep_need_use_automatic">Kasuta automaatset</string>
     <string name="settings_body_profile_title">Kehaprofiil</string>
     <string name="settings_body_profile_body">Vanus, kaal ja pulss isikupärastavad kehaenergia ja kofeiini hinnanguid. Kõik väljad on valikulised.</string>
     <string name="settings_body_profile_weight">Kaal</string>
@@ -2338,6 +2353,11 @@
     <string name="stress_caveat_workout">Täna on salvestatud treeninguid või aktiivseid minuteid, seega ei tasu seda lugeda rahuliku puhkeoleku stressiskoorina.</string>
     <string name="stress_caveat_low_confidence">Usaldusväärsus on madal, sest HRV/puhkepulsi kontekstist on olemas vaid osa.</string>
     <string name="stress_caveat_sparse_hrv">Selle päeva kohta on vaid üks HRV punkt, seega on HRV kontekst õhuke.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV kasutas %1$d päevast akent, võrreldes teie päevase võrdlustasemega.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV kasutas %1$d päevast akent, kuid päevast võrdlustaset veel pole, seega neid ei hinnatud.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Sellel päeval on saadaval vaid mõni päevane HRV aken, seega on HRV kontekst napp.</string>
+    <string name="stress_daytime_curve_title">HRV kõver päeva jooksul</string>
+    <string name="stress_daytime_curve_caption">Aknad, mis mõõdeti, kui ranne liikumatu oli, protsentides teie päevasest võrdlustasemest (0 on võrdlustase). Hinnang, mitte diagnoos.</string>
     <string name="stress_label_resting">Puhkeseisund</string>
     <string name="stress_label_low">Madal</string>
     <string name="stress_label_medium">Keskmine</string>
@@ -3122,6 +3142,10 @@
     <string name="workout_plans_imported">%1$d plaani imporditud</string>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Kiireim tempo /km</string>
+    <string name="workout_plan_step_pace_slow_label">Aeglaseim tempo /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Seeriad</string>
     <string name="workout_plan_step_set_rest_label">Puhkus pärast iga seeriat</string>
@@ -3129,6 +3153,7 @@
     <string name="workout_plan_error_step_sets">Seeriaid peab olema 1 kuni 99</string>
     <string name="workout_plan_error_step_set_rest">Puhkus pärast iga seeriat peab olema 0 või rohkem, kuni 24 tundi</string>
     <string name="workout_plan_error_step_weight">Sisesta raskus, mis on üle 0 ja kuni %1$s</string>
+    <string name="workout_plan_error_step_pace">Sisesta mõlemad tempod minutites:sekundites km kohta, nt 4:15, kiirem enne</string>
     <string name="hc_exercise_type_badminton">Sulgpall</string>
     <string name="hc_exercise_type_baseball">Pesapall</string>
     <string name="hc_exercise_type_basketball">Korvpall</string>
@@ -4035,6 +4060,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Salvesta seadmes %1$s</string>
     <string name="watch_workout_switch_body">Kell salvestab selle treeningu, GPS-iga, kui see on olemas, ja OpenWatch salvestab selle Health Connectisse. See rakendus ainult juhib seda.</string>
+    <string name="watch_workout_plan_label">Plaan (valikuline)</string>
+    <string name="watch_workout_plan_hint">Sammud komade või ridadega eraldatud: vahemaa (km, m) või aeg (min, s), koos @ ja hoitava tempoga (4:xx on 4:00 kuni 4:59, 4:15-4:45 vahemik). 2x(…) kordab. Kuni 20 sammu; vahemaa või tempo vajab kella GPS-i.</string>
+    <string name="watch_workout_plan_invalid">Kell ei saa seda plaani järgida. Kirjuta iga samm kujul 2km või 10min, tempo jaoks @4:xx.</string>
     <string name="watch_workout_running_hint">Kell jätkab salvestamist ka siis, kui sa selle rakenduse sulged. Peata või lõpeta siin või kellas.</string>
     <string name="watch_workout_running_no_gps">Kellal pole veel GPS-i. Ava kellas OpenWatch ja kontrolli seal, et asukoht on sisse lülitatud ja OpenWatch tohib seda kasutada.</string>
     <string name="watch_workout_phase_starting">Kellas käivitamine…</string>
@@ -4425,4 +4453,8 @@
     </plurals>
     <string name="recovery_time_spike_note">Pikendatud, sest selle nädala koormus tõusis järsult.</string>
     <string name="recovery_time_disclaimer">Umbkaudne hinnang selle treeningu koormuse põhjal võrreldes sinu %1$d varasema treeninguga, pulsi taastumise ja puhkepulsiga. Pole meditsiiniline nõuanne.</string>
+    <string name="sleep_score_morning_rating">Hommikune hinnang</string>
+    <string name="sleep_score_morning_rating_value">%1$d 5-st</string>
+    <string name="sleep_score_morning_rating_none">Hindamata</string>
+    <string name="sleep_score_morning_rating_average">Keskmine %1$s 5-st</string>
 </resources>

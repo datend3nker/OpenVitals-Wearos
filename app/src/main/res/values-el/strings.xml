@@ -796,6 +796,10 @@
     <string name="workout_plans_imported">Εισήχθησαν %1$d προγράμματα</string>
     <string name="workout_plan_goal_seconds_short">δευτ.</string>
     <string name="workout_plan_goal_minutes_short">λεπ.</string>
+    <string name="workout_plan_goal_km_short">χλμ</string>
+    <string name="workout_plan_step_pace_fast_label">Ταχύτερος ρυθμός /χλμ</string>
+    <string name="workout_plan_step_pace_slow_label">Πιο αργός ρυθμός /χλμ</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d λεπ.</string>
     <string name="workout_plan_step_sets_label">Σετ</string>
     <string name="workout_plan_step_set_rest_label">Διάλειμμα μετά από κάθε σετ</string>
@@ -803,6 +807,7 @@
     <string name="workout_plan_error_step_sets">Τα σετ πρέπει να είναι από 1 έως 99</string>
     <string name="workout_plan_error_step_set_rest">Ο χρόνος ανάπαυσης μετά από κάθε σετ πρέπει να είναι τουλάχιστον 0 και έως 24 ώρες</string>
     <string name="workout_plan_error_step_weight">Εισαγάγετε βάρος μεγαλύτερο από 0 και έως %1$s</string>
+    <string name="workout_plan_error_step_pace">Εισάγετε και τους δύο ρυθμούς ως λεπτά:δευτερόλεπτα ανά χλμ, π.χ. 4:15, πρώτα ο ταχύτερος</string>
     <string name="hc_exercise_type_badminton">Τύποι συνεδρίας άσκησης στο Health Connect</string>
     <string name="hc_exercise_type_baseball">Μπέιζμπολ</string>
     <string name="hc_exercise_type_basketball">Καλαθοσφαίριση</string>
@@ -3302,6 +3307,11 @@
     <string name="stress_caveat_workout">Υπάρχουν καταγεγραμμένες προπονήσεις ή ενεργά λεπτά για σήμερα, επομένως αυτό δεν πρέπει να θεωρηθεί βαθμολογία στρες σε κατάσταση ηρεμίας.</string>
     <string name="stress_caveat_low_confidence">Η αξιοπιστία είναι χαμηλή, επειδή είναι διαθέσιμο μόνο μέρος των δεδομένων HRV και καρδιακού ρυθμού ηρεμίας.</string>
     <string name="stress_caveat_sparse_hrv">Υπάρχει μόνο μία μέτρηση HRV για αυτήν την ημέρα, επομένως τα δεδομένα HRV είναι περιορισμένα.</string>
+    <string name="stress_coverage_daytime_hrv_points">Η HRV χρησιμοποίησε %1$d ημερήσια παράθυρα, συγκριμένα με τη βάση αναφοράς σας για την ημέρα.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">Η HRV χρησιμοποίησε %1$d ημερήσια παράθυρα, αλλά δεν υπάρχει ακόμη ημερήσια βάση αναφοράς, οπότε δεν βαθμολογήθηκαν.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Υπάρχουν διαθέσιμα μόνο λίγα ημερήσια παράθυρα HRV για αυτή την ημέρα, οπότε το πλαίσιο HRV είναι περιορισμένο.</string>
+    <string name="stress_daytime_curve_title">Καμπύλη HRV κατά τη διάρκεια της ημέρας</string>
+    <string name="stress_daytime_curve_caption">Παράθυρα που μετρήθηκαν ενώ ο καρπός σας ήταν ακίνητος, ως ποσοστό από την ημερήσια βάση αναφοράς σας (το 0 είναι η βάση). Εκτίμηση, όχι διάγνωση.</string>
     <string name="stress_label_resting">Ηρεμία</string>
     <string name="stress_label_low">Χαμηλό</string>
     <string name="stress_label_medium">Μέτριο</string>
@@ -3699,4 +3709,8 @@
     </plurals>
     <string name="recovery_time_spike_note">Παρατάθηκε επειδή το φορτίο αυτής της εβδομάδας αυξήθηκε απότομα.</string>
     <string name="recovery_time_disclaimer">Πρόχειρη εκτίμηση από το φορτίο αυτής της προπόνησης σε σχέση με τις %1$d προηγούμενες προπονήσεις σου, την ανάκαμψη των παλμών και τους παλμούς ηρεμίας. Όχι ιατρική συμβουλή.</string>
+    <string name="sleep_score_morning_rating">Πρωινή βαθμολογία</string>
+    <string name="sleep_score_morning_rating_value">%1$d από 5</string>
+    <string name="sleep_score_morning_rating_none">Χωρίς βαθμολογία</string>
+    <string name="sleep_score_morning_rating_average">Μέσος όρος %1$s από 5</string>
 </resources>

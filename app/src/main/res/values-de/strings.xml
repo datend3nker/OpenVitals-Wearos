@@ -581,6 +581,16 @@
     <string name="sleep_score_hrv_baseline">HRV-Basislinie</string>
     <string name="sleep_score_duration_target">Dauerziel</string>
     <string name="sleep_score_regularity">Timing-Abweichung</string>
+    <string name="sleep_insights_title">Schlafbedarf, Schlafschuld und Regelmäßigkeit</string>
+    <string name="sleep_insights_need">Schlafbedarf</string>
+    <string name="sleep_insights_debt">Schlafschuld (7 Nächte)</string>
+    <string name="sleep_insights_sri">Schlafregelmäßigkeits-Index</string>
+    <string name="sleep_insights_onset_spread">Einschlafen, Streuung</string>
+    <string name="sleep_insights_wake_spread">Aufwachen, Streuung</string>
+    <string name="sleep_insights_need_stated">Der Bedarf, den du in den Körpereinstellungen festgelegt hast.</string>
+    <string name="sleep_insights_need_estimated">Geschätzt aus %1$s deiner eigenen freien Nächte (derzeit Samstage und Sonntage).</string>
+    <string name="sleep_insights_need_age_band">Der empfohlene Bereich für dein Alter. Es gibt noch nicht genug freie Nächte, um deinen eigenen Bedarf zu schätzen.</string>
+    <string name="sleep_insights_caveat">Eine Schätzung aus deinen eigenen Daten, keine Diagnose. Der Schlafbedarf ist von Mensch zu Mensch verschieden, und die Schuld weiß nicht, warum eine Nacht kurz war.</string>
     <string name="sleep_score_baseline_nights">Basisnächte</string>
     <string name="sleep_score_stage_records">Phasendatensätze</string>
     <string name="sleep_score_quality_no_data">Unzureichende Schlafdaten für einen Wert.</string>
@@ -1588,6 +1598,9 @@
     <string name="medical_report_failed">Konnte nicht gelesen werden: %1$s.</string>
     <string name="medical_report_disclaimer">Medizinische Unterlagen werden so gezeigt, wie sie ankommen. OpenVitals deutet sie nicht.</string>
     <string name="medical_report_option_body">Allergien, Erkrankungen und Medikamente wie erfasst, dazu Impfungen und Laborwerte im Zeitraum. Nutzt den Zugriff auf medizinische Unterlagen, den du schon gegeben hast.</string>
+    <string name="medical_ecg_title">EKG</string>
+    <string name="medical_ecg_row_body">Auf deiner Uhr aufgezeichnet, aus OpenWatch gelesen</string>
+    <string name="medical_ecg_empty">Noch kein EKG. Zeichne eins auf der Uhr auf und synchronisiere es mit OpenWatch.</string>
     <string name="medical_documents_title">Gespeicherte Dokumente</string>
     <string name="medical_documents_keep">Eine Kopie dieses Dokuments auf dem Telefon behalten</string>
     <string name="medical_documents_keep_sizes">Diese Datei: %1$s · Gespeicherte Dokumente: %2$s</string>
@@ -1742,6 +1755,11 @@
     <string name="settings_nutrition_average_body">Ernährungsdurchschnitte teilen durch die Tage, an denen du Essen erfasst hast. Schalte es aus, um stattdessen durch jeden Tag der Woche, des Monats oder des Jahres zu teilen.</string>
     <string name="settings_caffeine_title">Koffeinmodell</string>
     <string name="settings_caffeine_body">Diese Werte personalisieren Koffeinspiegel, Schlafenszeitprognose und sichere Schlafhinweise. Einträge bleiben in Health Connect.</string>
+    <string name="settings_sleep_need_title">Schlafbedarf</string>
+    <string name="settings_sleep_need_body">Wie lange du schlafen musst. Auf „Automatisch“ schätzt OpenVitals den Bedarf aus deinen eigenen freien Nächten und nutzt bis dahin den empfohlenen Bereich für dein Alter. Er legt das Dauerziel des Schlafscores und die Schlafschuld fest.</string>
+    <string name="settings_sleep_need_value">%1$d Std. %2$02d Min.</string>
+    <string name="settings_sleep_need_automatic">Automatisch</string>
+    <string name="settings_sleep_need_use_automatic">Automatisch verwenden</string>
     <string name="settings_body_profile_title">Körperprofil</string>
     <string name="settings_body_profile_body">Alter, Gewicht und Herzfrequenz personalisieren die Schätzungen für Körperenergie und Koffein. Alle Felder sind optional.</string>
     <string name="settings_body_profile_weight">Gewicht</string>
@@ -2327,6 +2345,11 @@
     <string name="stress_caveat_workout">Heute liegen erfasste Workouts oder aktive Minuten vor, daher ist dies kein ruhiger Ruhe-Stresswert.</string>
     <string name="stress_caveat_low_confidence">Die Konfidenz ist gering, weil nur ein Teil des HRV-/Ruhepuls-Kontexts verfügbar ist.</string>
     <string name="stress_caveat_sparse_hrv">Für diesen Tag gibt es nur einen HRV-Punkt, der HRV-Kontext ist also dünn.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV nutzte %1$d Tagesfenster, gemessen an deiner Tages-Baseline.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV nutzte %1$d Tagesfenster, aber es gibt noch keine Tages-Baseline, daher wurden sie nicht bewertet.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Für diesen Tag sind nur wenige HRV-Tagesfenster verfügbar, daher ist der HRV-Kontext dünn.</string>
+    <string name="stress_daytime_curve_title">HRV-Verlauf am Tag</string>
+    <string name="stress_daytime_curve_caption">Fenster, die gemessen wurden, während dein Handgelenk ruhig war, in Prozent von deiner Tages-Baseline (0 ist die Baseline). Eine Schätzung, keine Diagnose.</string>
     <string name="stress_label_resting">Ruhend</string>
     <string name="stress_label_low">Niedrig</string>
     <string name="stress_label_medium">Mittel</string>
@@ -3096,6 +3119,24 @@
     <string name="workout_plans_imported">%1$d Pläne importiert</string>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Von (schneller)</string>
+    <string name="workout_plan_step_pace_slow_label">Bis (langsamer)</string>
+    <string name="workout_plan_step_pace_suffix">/km</string>
+    <string name="workout_plan_step_pace_hint">Die Uhr meldet sich, wenn du außerhalb dieses Bereichs läufst. Beide Felder leer lassen für kein Tempo-Ziel.</string>
+    <string name="workout_plan_step_target_title">Ziel (optional)</string>
+    <string name="workout_plan_step_target_none">Keins</string>
+    <string name="workout_plan_step_target_pace">Tempo</string>
+    <string name="workout_plan_step_target_heart_rate">Puls</string>
+    <string name="workout_plan_step_heart_low_label">Von</string>
+    <string name="workout_plan_step_heart_high_label">Bis</string>
+    <string name="workout_plan_step_heart_placeholder">140</string>
+    <string name="workout_plan_step_heart_suffix">bpm</string>
+    <string name="workout_plan_step_heart_hint">Die Uhr meldet sich, wenn dein Puls außerhalb dieses Bereichs liegt.</string>
+    <string name="workout_plan_step_pace_takes">≈ %1$s–%2$s für diese Strecke</string>
+    <string name="workout_plan_step_pace_covers">≈ %1$s–%2$s km in dieser Zeit</string>
+    <string name="workout_plan_error_step_heart_rate">Beide als ganze Schläge pro Minute eingeben, z. B. 140, den niedrigeren zuerst</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Sätze</string>
     <string name="workout_plan_step_set_rest_label">Pause nach jedem Satz</string>
@@ -3103,6 +3144,7 @@
     <string name="workout_plan_error_step_sets">Sätze müssen zwischen 1 und 99 liegen</string>
     <string name="workout_plan_error_step_set_rest">Die Pause nach jedem Satz muss zwischen 0 und 24 Stunden liegen</string>
     <string name="workout_plan_error_step_weight">Gib ein Gewicht über 0 und bis %1$s ein</string>
+    <string name="workout_plan_error_step_pace">Beide Tempi als Minuten:Sekunden pro km eingeben, z. B. 4:15, das schnellere zuerst</string>
     <string name="hc_exercise_type_badminton">Badminton</string>
     <string name="hc_exercise_type_baseball">Baseball</string>
     <string name="hc_exercise_type_basketball">Basketball</string>
@@ -4035,6 +4077,9 @@
     <!-- Ein Training, das eine Uhr für OpenVitals über OpenWatch aufzeichnet -->
     <string name="watch_workout_switch_title">Auf %1$s aufzeichnen</string>
     <string name="watch_workout_switch_body">Die Uhr zeichnet dieses Training auf, mit GPS, wo sie welches hat, und OpenWatch speichert es in Health Connect. Diese App steuert es nur.</string>
+    <string name="watch_workout_plan_label">Plan (optional)</string>
+    <string name="watch_workout_plan_hint">Schritte durch Komma oder Zeilen getrennt: eine Strecke (km, m) oder eine Zeit (min, s), mit @ und einem Tempo, das gehalten werden soll (4:xx ist 4:00 bis 4:59, 4:15-4:45 ein Bereich). 2x(…) wiederholt. Bis zu 20 Schritte; Strecke oder Tempo braucht das GPS der Uhr.</string>
+    <string name="watch_workout_plan_invalid">Die Uhr kann diesem Plan nicht folgen. Schreibe jeden Schritt als 2km oder 10min, mit @4:xx für ein Tempo.</string>
     <string name="watch_workout_running_hint">Die Uhr zeichnet weiter auf, wenn du diese App schließt. Pausiere oder beende hier oder auf der Uhr.</string>
     <string name="watch_workout_running_no_gps">Die Uhr hat noch kein GPS. Öffne OpenWatch auf der Uhr und prüfe dort, ob der Standort eingeschaltet ist und OpenWatch ihn verwenden darf.</string>
     <string name="watch_workout_phase_starting">Startet auf deiner Uhr …</string>
@@ -4383,6 +4428,8 @@
     <string name="report_ecg_rhythm_regular">gleichmäßige Schläge, keine P-Welle erkannt</string>
     <string name="report_ecg_rhythm_irregular">ungleichmäßige Abstände zwischen den Schlägen</string>
     <string name="report_ecg_rhythm_unclear">Rhythmus unklar</string>
+    <string name="recording_goal_pace">%1$d km in %2$d Min.</string>
+    <string name="recording_goal_interval">%1$d × %2$d s schnell, %3$d s locker</string>
     <string name="activity_run_dynamics_tap_hint">Tippe auf einen Wert für sein Diagramm und seine Bedeutung.</string>
     <string name="activity_run_dynamics_legend_mean">Schnitt dieses Laufs</string>
     <string name="activity_run_dynamics_guide_note">Kein Wert ist für alle richtig, und nichts davon ist medizinischer Rat. Vergleiche Läufe mit ähnlichem Tempo auf ähnlicher Strecke, über Wochen; bei Schmerzen, die wiederkommen, frag eine Fachperson.</string>
@@ -4425,4 +4472,8 @@
     </plurals>
     <string name="recovery_time_spike_note">Verlängert, weil die Belastung dieser Woche stark gestiegen ist.</string>
     <string name="recovery_time_disclaimer">Eine grobe Schätzung aus der Belastung dieser Einheit im Vergleich zu deinen %1$d früheren Einheiten, deiner Herzfrequenz-Erholung und der Ruheherzfrequenz. Kein medizinischer Rat.</string>
+    <string name="sleep_score_morning_rating">Morgenbewertung</string>
+    <string name="sleep_score_morning_rating_value">%1$d von 5</string>
+    <string name="sleep_score_morning_rating_none">Nicht bewertet</string>
+    <string name="sleep_score_morning_rating_average">Durchschnitt %1$s von 5</string>
 </resources>

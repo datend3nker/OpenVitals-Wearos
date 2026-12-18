@@ -15,6 +15,7 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -25,6 +26,8 @@ import tech.mmarca.healthcalculations.preferences.CaffeinePreferences
 import tech.mmarca.healthcalculations.preferences.SleepWindow
 import tech.mmarca.openvitals.data.repository.PreferencesRepository
 import tech.mmarca.openvitals.data.repository.contract.BodyRepository
+import tech.mmarca.openvitals.data.repository.contract.FakePreferences
+import tech.mmarca.openvitals.data.repository.contract.SleepNeedPreferences
 import tech.mmarca.openvitals.data.sync.BmrEstimateService
 import tech.mmarca.openvitals.data.sync.BodyEnergyChainSyncService
 import tech.mmarca.openvitals.data.sync.DerivedMetricsResetService
@@ -61,6 +64,23 @@ class BodySettingsViewModelTest {
         assertEquals(false, vm.uiState.value.countHydration)
         verify { prefs.hydrationCountsInReadiness = false }
         assertEquals(false, viewModel(preferencesRepository = prefs).uiState.value.countHydration)
+    }
+
+    @Test fun `the sleep need starts unset, steps from eight hours, stays in bounds and clears`() = runTest {
+        val store = FakePreferences()
+        val vm = viewModel(sleepNeedPreferences = store)
+        assertNull(vm.uiState.value.sleepNeedMinutes)
+
+        vm.stepSleepNeed(1)
+        assertEquals(8 * 60 + SleepNeedPreferences.STEP_MINUTES, vm.uiState.value.sleepNeedMinutes)
+        assertEquals(8 * 60 + SleepNeedPreferences.STEP_MINUTES, store.sleepNeedMinutes)
+
+        repeat(100) { vm.stepSleepNeed(-1) }
+        assertEquals(SleepNeedPreferences.MIN_MINUTES, vm.uiState.value.sleepNeedMinutes)
+
+        vm.clearSleepNeed()
+        assertNull(vm.uiState.value.sleepNeedMinutes)
+        assertNull(store.sleepNeedMinutes)
     }
 
     @Test fun `night window hours persist wrapped onto the 24-hour clock`() = runTest {
@@ -200,6 +220,7 @@ class BodySettingsViewModelTest {
         bodyEnergyChainSyncService: BodyEnergyChainSyncService = mockk(relaxed = true),
         derivedMetricsResetService: DerivedMetricsResetService = mockk(relaxed = true),
         bmrEstimateService: BmrEstimateService = mockk(relaxed = true),
+        sleepNeedPreferences: SleepNeedPreferences = FakePreferences(),
     ): BodySettingsViewModel =
         BodySettingsViewModel(
             preferencesRepository = preferencesRepository,
@@ -207,6 +228,7 @@ class BodySettingsViewModelTest {
             bodyEnergyChainSyncService = bodyEnergyChainSyncService,
             derivedMetricsResetService = derivedMetricsResetService,
             bmrEstimateService = bmrEstimateService,
+            sleepNeedPreferences = sleepNeedPreferences,
         )
 
     private fun bodyRepo(): BodyRepository =

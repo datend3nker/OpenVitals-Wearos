@@ -38,6 +38,7 @@ import tech.mmarca.openvitals.data.repository.contract.NutritionDisplayPreferenc
 import tech.mmarca.openvitals.data.repository.contract.PeriodPreferences
 import tech.mmarca.openvitals.data.repository.contract.ScreenshotPreferences
 import tech.mmarca.openvitals.data.repository.contract.SessionDistancePreferences
+import tech.mmarca.openvitals.data.repository.contract.SleepNeedPreferences
 import tech.mmarca.openvitals.data.repository.contract.SleepWindowPreferences
 import tech.mmarca.openvitals.data.repository.contract.WatchDrinkSizesPreferences
 
@@ -67,6 +68,10 @@ abstract class PreferencesModule {
 
     @Binds
     abstract fun bindSleepWindowPreferences(impl: PreferencesRepository): SleepWindowPreferences
+
+    /** In the main preferences file, so a backup carries it; its own class so the repository does not grow. */
+    @Binds
+    abstract fun bindSleepNeedPreferences(impl: tech.mmarca.openvitals.data.repository.SleepNeedStore): SleepNeedPreferences
 
     @Binds
     abstract fun bindNutritionDisplayPreferences(impl: PreferencesRepository): NutritionDisplayPreferences

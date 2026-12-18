@@ -281,6 +281,7 @@ sealed class Screen(
     }
     data object MedicalSources : Screen("medical_records/sources", R.string.medical_sources_title)
     data object MedicalDocuments : Screen("medical_records/documents", R.string.medical_documents_title)
+    data object MedicalEcg : Screen("medical_records/ecg", R.string.medical_ecg_title)
 
     /** Adds a manual record, or edits one when [MEDICAL_ENTRY_ID_ARG] names it. The screen titles itself. */
     data object MedicalRecordEntry : Screen("medical_records/entry/{$MEDICAL_ENTRY_KIND_ARG}", R.string.medical_entry_add_action) {
@@ -391,6 +392,7 @@ sealed class Screen(
                 MedicalRecordDetail,
                 MedicalSources,
                 MedicalDocuments,
+                MedicalEcg,
                 MedicalRecordEntry,
                 SettingsMedicalImport,
                 Medications,

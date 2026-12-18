@@ -586,6 +586,16 @@
     <string name="sleep_score_hrv_baseline">Valor promedio personalizado de variabilidad de la frecuencia cardíaca</string>
     <string name="sleep_score_duration_target">Objetivo de duración del sueño</string>
     <string name="sleep_score_regularity">Diferencia horaria</string>
+    <string name="sleep_insights_title">Necesidad de sueño, deuda y regularidad</string>
+    <string name="sleep_insights_need">Necesidad de sueño</string>
+    <string name="sleep_insights_debt">Deuda de sueño (7 noches)</string>
+    <string name="sleep_insights_sri">Índice de regularidad del sueño</string>
+    <string name="sleep_insights_onset_spread">Conciliar el sueño, dispersión</string>
+    <string name="sleep_insights_wake_spread">Despertar, dispersión</string>
+    <string name="sleep_insights_need_stated">La necesidad que fijaste en los ajustes corporales.</string>
+    <string name="sleep_insights_need_estimated">Estimada a partir de %1$s de tus propias noches libres (por ahora, sábados y domingos).</string>
+    <string name="sleep_insights_need_age_band">El intervalo recomendado para tu edad. Aún no hay suficientes noches libres para estimar la tuya.</string>
+    <string name="sleep_insights_caveat">Una estimación a partir de tus propios datos, no un diagnóstico. Las necesidades de sueño varían, y la deuda no sabe por qué una noche fue corta.</string>
     <string name="sleep_score_baseline_nights">Noches base</string>
     <string name="sleep_score_stage_records">Registros de fases</string>
     <string name="sleep_score_quality_no_data">Datos de sueño insuficientes para calcular una puntuación.</string>
@@ -1766,6 +1776,11 @@
     <string name="settings_nutrition_average_body">Las medias de nutrición dividen entre los días en que registraste comida. Desactívalo para dividir entre todos los días de la semana, el mes o el año.</string>
     <string name="settings_caffeine_title">Modelo de cafeína</string>
     <string name="settings_caffeine_body">Estos valores personalizan el nivel de cafeína, la previsión de hora de dormir y los avisos de sueño seguro. Las entradas permanecen en Health Connect.</string>
+    <string name="settings_sleep_need_title">Necesidad de sueño</string>
+    <string name="settings_sleep_need_body">Cuánto necesitas dormir. En automático, OpenVitals la estima a partir de tus propias noches libres y usa el intervalo recomendado para tu edad hasta que pueda. Determina el objetivo de duración de la puntuación de sueño y la deuda de sueño.</string>
+    <string name="settings_sleep_need_value">%1$d h %2$02d min</string>
+    <string name="settings_sleep_need_automatic">Automático</string>
+    <string name="settings_sleep_need_use_automatic">Usar automático</string>
     <string name="settings_body_profile_title">Perfil corporal</string>
     <string name="settings_body_profile_body">La edad, el peso y la frecuencia cardíaca personalizan las estimaciones de energía corporal y cafeína. Todos los campos son opcionales.</string>
     <string name="settings_body_profile_weight">Peso</string>
@@ -2333,6 +2348,11 @@
     <string name="stress_caveat_workout">Hoy hay entrenamientos o minutos activos registrados, así que no debe leerse como una puntuación de estrés en reposo.</string>
     <string name="stress_caveat_low_confidence">La confianza es baja porque solo hay parte del contexto de VFC/frecuencia en reposo.</string>
     <string name="stress_caveat_sparse_hrv">Solo hay un punto de VFC para este día, así que el contexto de VFC es escaso.</string>
+    <string name="stress_coverage_daytime_hrv_points">La VFC usó %1$d ventanas diurnas, comparadas con tu referencia diurna.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">La VFC usó %1$d ventanas diurnas, pero aún no hay referencia diurna, así que no se puntuaron.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Solo hay unas pocas ventanas diurnas de VFC para este día, así que el contexto de VFC es escaso.</string>
+    <string name="stress_daytime_curve_title">Curva de VFC durante el día</string>
+    <string name="stress_daytime_curve_caption">Ventanas medidas mientras tu muñeca estaba quieta, en porcentaje respecto a tu referencia diurna (0 es la referencia). Una estimación, no un diagnóstico.</string>
     <string name="stress_label_resting">En reposo</string>
     <string name="stress_label_low">Bajo</string>
     <string name="stress_label_medium">Medio</string>
@@ -3297,6 +3317,10 @@
     <string name="activity_entry_set_weight_label">Peso (%1$s)</string>
     <string name="workout_plan_goal_seconds_short">segundo</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Ritmo más rápido /km</string>
+    <string name="workout_plan_step_pace_slow_label">Ritmo más lento /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Conjuntos</string>
     <string name="workout_plan_step_set_rest_label">Descansa después de cada serie</string>
@@ -3311,6 +3335,7 @@
     <string name="detail_weight">Peso</string>
     <string name="workout_plan_error_step_set_rest">El descanso después de cada serie debe ser de 0 o más, hasta 24 horas</string>
     <string name="workout_plan_error_step_weight">Introduce un peso superior a 0 y hasta %1$s</string>
+    <string name="workout_plan_error_step_pace">Introduce ambos ritmos como minutos:segundos por km, por ejemplo 4:15, el más rápido primero</string>
     <string name="settings_elevation_title">Corrección de elevación</string>
     <string name="settings_elevation_body">Reemplaza la altitud en los archivos GPX, TCX, KML y FIT importados, en las actividades del reloj y en las actividades registradas en este teléfono con los valores de los mosaicos de elevación guardadas aquí.</string>
     <string name="settings_elevation_toggle_title">Corrección de altitud con teselas</string>
@@ -4077,6 +4102,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Grabar en %1$s</string>
     <string name="watch_workout_switch_body">El reloj graba este entrenamiento, con GPS si lo tiene, y OpenWatch lo guarda en Health Connect. Esta app solo lo controla.</string>
+    <string name="watch_workout_plan_label">Plan (opcional)</string>
+    <string name="watch_workout_plan_hint">Pasos separados por comas o líneas: una distancia (km, m) o un tiempo (min, s), con @ y un ritmo a mantener (4:xx es de 4:00 a 4:59, 4:15-4:45 un rango). 2x(…) repite. Hasta 20 pasos; una distancia o un ritmo necesita el GPS del reloj.</string>
+    <string name="watch_workout_plan_invalid">El reloj no puede seguir este plan. Escribe cada paso como 2km o 10min, con @4:xx para un ritmo.</string>
     <string name="watch_workout_running_hint">El reloj sigue grabando si cierras esta app. Pausa o termina aquí o en el reloj.</string>
     <string name="watch_workout_running_no_gps">El reloj aún no tiene GPS. Abre OpenWatch en el reloj y comprueba allí que la ubicación está activada y que OpenWatch puede usarla.</string>
     <string name="watch_workout_phase_starting">Iniciando en tu reloj…</string>
@@ -4472,4 +4500,8 @@
     </plurals>
     <string name="recovery_time_spike_note">Alargado porque la carga de esta semana ha subido bruscamente.</string>
     <string name="recovery_time_disclaimer">Estimación aproximada a partir de la carga de esta sesión frente a tus %1$d sesiones anteriores, tu recuperación de la frecuencia cardíaca y tu frecuencia en reposo. No es consejo médico.</string>
+    <string name="sleep_score_morning_rating">Valoración de la mañana</string>
+    <string name="sleep_score_morning_rating_value">%1$d de 5</string>
+    <string name="sleep_score_morning_rating_none">Sin valorar</string>
+    <string name="sleep_score_morning_rating_average">Media %1$s de 5</string>
 </resources>

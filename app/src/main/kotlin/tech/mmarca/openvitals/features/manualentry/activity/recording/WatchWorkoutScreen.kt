@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,6 +47,20 @@ internal fun RecordOnWatchSwitch(
         }
         Switch(checked = checked, onCheckedChange = onCheckedChange)
     }
+}
+
+/** An optional plan for the watch to follow ([WatchWorkoutPlan]): typed as text, with its error under it. */
+@Composable
+internal fun WatchWorkoutPlanField(text: String, invalid: Boolean, onTextChange: (String) -> Unit, modifier: Modifier = Modifier) {
+    OutlinedTextField(
+        value = text,
+        onValueChange = onTextChange,
+        isError = invalid,
+        label = { Text(stringResource(R.string.watch_workout_plan_label)) },
+        placeholder = { Text("2km, 2x(3km@4:xx, 2km)") },
+        supportingText = { Text(stringResource(if (invalid) R.string.watch_workout_plan_invalid else R.string.watch_workout_plan_hint)) },
+        modifier = modifier.fillMaxWidth(),
+    )
 }
 
 /**

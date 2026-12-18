@@ -19,7 +19,7 @@ class WatchWorkoutViewModel @Inject constructor(
 
     fun deviceFor(devices: List<OpenLinkDevice>, exerciseType: Int): OpenLinkDevice? = recordingDeviceFor(devices, exerciseType)
 
-    fun start(deviceId: String, exerciseType: Int) = workout.start(deviceId, exerciseType)
+    fun start(deviceId: String, exerciseType: Int, goal: String? = null) = workout.start(deviceId, exerciseType, goal)
     fun pause() = workout.pause()
     fun resume() = workout.resume()
     fun finish() = workout.stop()

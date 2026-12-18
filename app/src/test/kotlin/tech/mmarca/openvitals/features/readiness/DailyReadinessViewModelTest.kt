@@ -2,8 +2,15 @@ package tech.mmarca.openvitals.features.readiness
 
 import tech.mmarca.openvitals.data.repository.contract.FakePreferences
 import io.mockk.coEvery
+import io.mockk.every
+import kotlinx.coroutines.flow.MutableSharedFlow
+import tech.mmarca.openvitals.core.performance.HealthDataWriteEpoch
+import tech.mmarca.openvitals.data.mirror.sync.MirrorSync
+import tech.mmarca.openvitals.data.repository.PreferencesRepository
 import io.mockk.mockk
+import java.time.Instant
 import java.time.LocalDate
+import tech.mmarca.healthcalculations.insights.DaytimeStressPoint
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -67,6 +74,9 @@ class DailyReadinessViewModelTest {
     private fun viewModel(
         loader: DashboardDataLoader,
         preferences: FakePreferences = prefs(),
+        mirrorSync: MirrorSync? = null,
+        writeEpoch: HealthDataWriteEpoch? = null,
+        preferencesRepository: PreferencesRepository? = null,
     ): DailyReadinessViewModel =
         preferences.let { preferences ->
             DailyReadinessViewModel(
@@ -77,8 +87,40 @@ class DailyReadinessViewModelTest {
                 hydrationGoalPreferences = preferences,
                 calibrationPreferences = preferences,
                 bodyEnergyRepository = bodyEnergyRepo(),
+                mirrorSync = mirrorSync,
+                writeEpoch = writeEpoch,
+                preferencesRepository = preferencesRepository,
             )
         }
+
+    @Test
+    fun `a resume keeps a fresh day, and the copy or a write reloads it`() = runTest {
+        val loader = RecordingLoader()
+        val changes = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
+        val writeEpoch = HealthDataWriteEpoch()
+        val preferences = mockk<PreferencesRepository> { every { changeEpoch } returns 0L }
+        val vm = viewModel(
+            loader.mock(),
+            mirrorSync = mockk { every { dataChanged } returns changes },
+            writeEpoch = writeEpoch,
+            preferencesRepository = preferences,
+        )
+        advanceUntilIdle()
+        assertEquals(1, loader.queries.size)
+
+        vm.resumeCurrentDay()
+        advanceUntilIdle()
+        assertEquals(1, loader.queries.size)
+
+        changes.tryEmit(Unit)
+        advanceUntilIdle()
+        assertEquals(2, loader.queries.size)
+
+        writeEpoch.bump()
+        vm.resumeCurrentDay()
+        advanceUntilIdle()
+        assertEquals(3, loader.queries.size)
+    }
 
     @Test
     fun `load publishes the insight for the loaded day`() = runTest {
@@ -121,6 +163,51 @@ class DailyReadinessViewModelTest {
 
         assertFalse(hydrationBehind())
         assertFalse(vm.uiState.value.countHydration)
+    }
+
+    @Test
+    fun `the day's daytime stress curve is the loaded one, empty without windows`() = runTest {
+        val curve = listOf(
+            DaytimeStressPoint(Instant.parse("2026-06-10T08:00:00Z"), -25.0),
+            DaytimeStressPoint(Instant.parse("2026-06-10T10:00:00Z"), 10.0),
+        )
+        val loader = mockk<DashboardDataLoader>()
+        coEvery { loader.loadDashboard(any<DashboardQuery>()) } coAnswers {
+            val date = firstArg<DashboardQuery>().date
+            DashboardData(
+                date = date,
+                daytimeStressCurve = if (date == today) curve else emptyList(),
+                loadedMetrics = setOf(DashboardMetric.HRV),
+            )
+        }
+        val vm = viewModel(loader)
+        advanceUntilIdle()
+        assertEquals(curve, vm.uiState.value.daytimeStressCurve)
+
+        vm.previousDay()
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.daytimeStressCurve.isEmpty())
+        assertTrue(DailyReadinessUiState().daytimeStressCurve.isEmpty())
+    }
+
+    @Test
+    fun `a day whose load failed shows no curve of another day`() = runTest {
+        val curve = listOf(DaytimeStressPoint(Instant.parse("2026-06-10T08:00:00Z"), -25.0))
+        val loader = mockk<DashboardDataLoader>()
+        coEvery { loader.loadDashboard(any<DashboardQuery>()) } coAnswers {
+            val date = firstArg<DashboardQuery>().date
+            if (date != today) throw IllegalStateException("boom")
+            DashboardData(date = date, daytimeStressCurve = curve, loadedMetrics = setOf(DashboardMetric.HRV))
+        }
+        val vm = viewModel(loader)
+        advanceUntilIdle()
+        assertEquals(curve, vm.uiState.value.daytimeStressCurve)
+
+        vm.previousDay()
+        advanceUntilIdle()
+
+        assertEquals(today.minusDays(1), vm.uiState.value.selectedDate)
+        assertTrue(vm.uiState.value.daytimeStressCurve.isEmpty())
     }
 
     @Test

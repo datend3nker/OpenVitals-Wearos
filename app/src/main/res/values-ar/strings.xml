@@ -480,4 +480,13 @@
     </plurals>
     <string name="recovery_time_spike_note">تم تمديده لأن حمل هذا الأسبوع ارتفع بحدة.</string>
     <string name="recovery_time_disclaimer">تقدير تقريبي من حمل هذه الحصة مقارنةً بحصصك السابقة (%1$d)، وتعافي معدل النبض، ونبض الراحة. ليس نصيحة طبية.</string>
+    <string name="stress_coverage_daytime_hrv_points">استخدم HRV ‏%1$d نافذة نهارية، قورنت بخط أساسك النهاري.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">استخدم HRV ‏%1$d نافذة نهارية، لكن لا يوجد خط أساس نهاري بعد، لذلك لم تُقيَّم.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">تتوفر نوافذ HRV نهارية قليلة فقط لهذا اليوم، لذا سياق HRV محدود.</string>
+    <string name="stress_daytime_curve_title">منحنى HRV خلال النهار</string>
+    <string name="stress_daytime_curve_caption">نوافذ قِيست أثناء ثبات معصمك، كنسبة مئوية من خط أساسك النهاري (0 هو خط الأساس). تقدير وليس تشخيصًا.</string>
+    <string name="sleep_score_morning_rating">تقييم الصباح</string>
+    <string name="sleep_score_morning_rating_value">%1$d من 5</string>
+    <string name="sleep_score_morning_rating_none">بلا تقييم</string>
+    <string name="sleep_score_morning_rating_average">المتوسط %1$s من 5</string>
 </resources>

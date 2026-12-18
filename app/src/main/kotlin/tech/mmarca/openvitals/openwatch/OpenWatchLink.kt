@@ -37,6 +37,7 @@ import tech.mmarca.openvitals.BuildConfig
 import tech.mmarca.openvitals.R
 import tech.mmarca.openvitals.core.performance.AppForegroundGate
 import tech.mmarca.openvitals.data.repository.contract.BodyProfilePreferences
+import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
 import tech.mmarca.openvitals.data.repository.contract.RunDynamicsRepository
 import tech.mmarca.openvitals.features.manualentry.activity.recording.ActivityRecordingController
 import tech.mmarca.openvitals.sensors.ble.BleSensorCoordinator
@@ -48,11 +49,15 @@ import tech.mmarca.openvitals.sensors.ble.BleSensorCoordinator
  * - the body profile, both ways, last writer wins;
  * - the daily water goal, both ways, the later change winning, and the units, from here only
  *   ([OpenWatchSharedSettings]);
+ * - the run plans among the workout plans, to OpenWatch only ([OpenWatchSharedPlans]), which gives them
+ *   to a watch to run without the phone;
  * - the elevation tiles imported here, to OpenWatch only, while altitude correction is on
  *   ([OpenWatchElevationTiles]);
  * - the paired watches for the dashboard tile, and "sync now";
  * - the runs' dynamics a watch worked out, read on connecting and when OpenWatch tells of a
  *   workout's write, kept in [RunDynamicsRepository];
+ * - the observations OpenWatch notes (the morning sleep rating, whether an alarm was set), read on
+ *   connecting and when OpenWatch tells of any write, kept in [ObservationRepository];
  * - the ECGs a Wear OS watch recorded, with their traces, read only when a report includes them
  *   and never kept here ([ecgRecordings]);
  * - while an activity records, a session that keeps the watch streaming, and its live
@@ -71,6 +76,8 @@ class OpenWatchLink @Inject constructor(
     private val sharedSettings: OpenWatchSharedSettings,
     private val elevationTiles: OpenWatchElevationTiles,
     private val runDynamics: RunDynamicsRepository,
+    private val observations: ObservationRepository,
+    private val sharedPlans: OpenWatchSharedPlans,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -152,6 +159,8 @@ class OpenWatchLink @Inject constructor(
         }
         scope.launch { sharedSettings.offers.collect { client.setSettings(it) } }
         scope.launch { client.hostSettings.collect(sharedSettings::onHostSettings) }
+        // The run plans, whole each time: the watch takes the list as it stands.
+        scope.launch { sharedPlans.offers.collect { client.setPlans(it) } }
         // Every tile is named; the library hands over the files OpenWatch says it lacks.
         scope.launch { elevationTiles.offers.collect { client.setElevationTiles(it, elevationTiles::open) } }
         scope.launch {
@@ -171,7 +180,16 @@ class OpenWatchLink @Inject constructor(
             merge(
                 client.status.filter { it is OpenLinkStatus.Connected }.map { },
                 client.dataWritten.filter { EXERCISE_SESSION in it.recordTypes }.map { },
-            ).collectLatest { readRunDynamics() }
+            ).collectLatest {
+                readRunDynamics()
+            }
+        }
+        scope.launch {
+            // Nothing announces an observation; a write of any kind is the nearest sign of a sync after which the alarm was sampled.
+            merge(
+                client.status.filter { it is OpenLinkStatus.Connected }.map { },
+                client.dataWritten.map { },
+            ).collectLatest { readObservations() }
         }
         scope.launch {
             client.liveBatches.collect { batch ->
@@ -201,6 +219,22 @@ class OpenWatchLink @Inject constructor(
             runDynamics.store(runs)
             if (runs.isNotEmpty()) Log.i(TAG, "kept ${runs.size} run(s) of dynamics")
         }.onFailure { if (it is CancellationException) throw it else Log.w(TAG, "run dynamics not kept", it) }
+    }
+
+    /**
+     * The observations of the keys this app knows, each from its cursor: the newest time kept
+     * (less a millisecond, so a second observation at that same time is not missed; the store
+     * replaces the one kept again). Without the capability (an older OpenWatch, or not granted)
+     * the host lists no key and nothing is read.
+     */
+    private suspend fun readObservations() {
+        runCatching {
+            val kept = ObservationReader(observations).read(
+                offered = client.observationKeys().map { it.key },
+                fetch = client::observations,
+            )
+            if (kept > 0) Log.i(TAG, "kept $kept observation(s)")
+        }.onFailure { if (it is CancellationException) throw it else Log.w(TAG, "observations not kept", it) }
     }
 
     /** Whether OpenWatch lets this app read the ECGs its watches recorded (OpenLink version 5). */

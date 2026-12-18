@@ -17,6 +17,7 @@ import tech.mmarca.openvitals.core.performance.DispatcherProvider
 import tech.mmarca.openvitals.core.performance.LoadCoordinator
 import tech.mmarca.openvitals.core.presentation.isPermissionFailure
 import tech.mmarca.openvitals.data.repository.contract.MedicalDocumentsRepository
+import tech.mmarca.openvitals.features.reports.ReportEcgLoader
 import tech.mmarca.openvitals.data.repository.contract.MedicalRecordsPreferences
 import tech.mmarca.openvitals.data.repository.contract.MedicalRecordsRepository
 import tech.mmarca.openvitals.domain.model.MedicalCategory
@@ -43,6 +44,8 @@ data class MedicalRecordsHomeUiState(
     val ownSourceCount: Int = 0,
     val documentCount: Int = 0,
     val documentsBytes: Long = 0,
+    /** OpenWatch lets this app read its watches' ECGs, so the list offers them. */
+    val ecgAvailable: Boolean = false,
 )
 
 /** The records home: one row per category, with its count. The tile opens it. */
@@ -52,6 +55,7 @@ class MedicalRecordsHomeViewModel @Inject constructor(
     private val preferences: MedicalRecordsPreferences,
     private val dispatchers: DispatcherProvider,
     private val documents: MedicalDocumentsRepository? = null,
+    private val ecg: ReportEcgLoader? = null,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -88,6 +92,7 @@ class MedicalRecordsHomeViewModel @Inject constructor(
                     ownSourceCount = ownSources,
                     documentCount = kept.size,
                     documentsBytes = kept.sumOf { document -> document.sizeBytes },
+                    ecgAvailable = ecg?.isAvailable() == true,
                 )
             }
         }

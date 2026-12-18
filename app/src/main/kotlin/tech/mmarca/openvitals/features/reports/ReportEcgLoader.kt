@@ -28,6 +28,20 @@ class ReportEcgLoader @Inject constructor(
     /** Whether OpenWatch lets this app read its watches' ECGs, so the builder can offer them; it follows the grant. */
     val availability: Flow<Boolean> get() = link.ecgGrants
 
+    /** Whether OpenWatch lets this app read its watches' ECGs right now. */
+    fun isAvailable(): Boolean = link.ecgGranted()
+
+    /** Every ECG OpenWatch holds, newest first, for the records screen. Throws when OpenWatch could not be read. */
+    suspend fun all(): List<ReportEcgRecording> {
+        val recordings = link.ecgRecordings(0L)
+        return withContext(Dispatchers.Default) {
+            recordings
+                .filter { it.sampleRateHz > 0 && it.microvolts.hasSample() }
+                .map { ReportEcgRecording(Instant.ofEpochMilli(it.startMillis), it.sampleRateHz, flattenedEcg(it.microvolts, it.sampleRateHz), it.bpm, it.rhythm) }
+                .sortedByDescending { it.start }
+        }
+    }
+
     /**
      * The ECGs recorded on the days [start] to [end] in [zone], oldest first. Throws when OpenWatch
      * could not be read, so the report fails instead of saying no ECG was recorded.

@@ -765,6 +765,24 @@
     <string name="workout_plans_imported">%1$d plans imported</string>
     <string name="workout_plan_goal_seconds_short">sec</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">From (faster)</string>
+    <string name="workout_plan_step_pace_slow_label">To (slower)</string>
+    <string name="workout_plan_step_pace_suffix">/km</string>
+    <string name="workout_plan_step_pace_hint">The watch warns you when you run outside this range. Leave both empty for no pace target.</string>
+    <string name="workout_plan_step_target_title">Target (optional)</string>
+    <string name="workout_plan_step_target_none">None</string>
+    <string name="workout_plan_step_target_pace">Pace</string>
+    <string name="workout_plan_step_target_heart_rate">Heart rate</string>
+    <string name="workout_plan_step_heart_low_label">From</string>
+    <string name="workout_plan_step_heart_high_label">To</string>
+    <string name="workout_plan_step_heart_placeholder">140</string>
+    <string name="workout_plan_step_heart_suffix">bpm</string>
+    <string name="workout_plan_step_heart_hint">The watch warns you when your heart rate leaves this range.</string>
+    <string name="workout_plan_step_pace_takes">≈ %1$s–%2$s for this distance</string>
+    <string name="workout_plan_step_pace_covers">≈ %1$s–%2$s km in this time</string>
+    <string name="workout_plan_error_step_heart_rate">Enter both as whole beats per minute, like 140, the lower first</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Sets</string>
     <string name="workout_plan_step_set_rest_label">Rest after each set</string>
@@ -772,6 +790,7 @@
     <string name="workout_plan_error_step_sets">Sets must be between 1 and 99</string>
     <string name="workout_plan_error_step_set_rest">Rest after each set must be 0 or more, up to 24 hours</string>
     <string name="workout_plan_error_step_weight">Enter a weight above 0 and up to %1$s</string>
+    <string name="workout_plan_error_step_pace">Enter both paces as minutes:seconds per km, like 4:15, the fastest first</string>
     <!-- Health Connect exercise session types -->
     <string name="hc_exercise_type_badminton">Badminton</string>
     <string name="hc_exercise_type_baseball">Baseball</string>
@@ -971,6 +990,16 @@
     <string name="sleep_score_hrv_baseline">HRV baseline</string>
     <string name="sleep_score_duration_target">Duration target</string>
     <string name="sleep_score_regularity">Timing difference</string>
+    <string name="sleep_insights_title">Sleep need, debt and regularity</string>
+    <string name="sleep_insights_need">Sleep need</string>
+    <string name="sleep_insights_debt">Sleep debt (7 nights)</string>
+    <string name="sleep_insights_sri">Sleep Regularity Index</string>
+    <string name="sleep_insights_onset_spread">Falling asleep, spread</string>
+    <string name="sleep_insights_wake_spread">Waking up, spread</string>
+    <string name="sleep_insights_need_stated">The need you set in the body settings.</string>
+    <string name="sleep_insights_need_estimated">Estimated from %1$s of your own free nights (for now, Saturdays and Sundays).</string>
+    <string name="sleep_insights_need_age_band">The recommended band for your age. There are not yet enough free nights to estimate your own.</string>
+    <string name="sleep_insights_caveat">An estimate from your own data, not a diagnosis. Sleep needs differ, and the debt does not know why a night was short.</string>
     <string name="sleep_score_baseline_nights">Baseline nights</string>
     <string name="sleep_score_stage_records">Stage records</string>
     <string name="sleep_score_quality_no_data">Insufficient sleep data for a score.</string>
@@ -2194,6 +2223,9 @@
     <string name="medical_report_failed">Couldn\'t be read: %1$s.</string>
     <string name="medical_report_disclaimer">Medical records are shown as they were received. OpenVitals does not interpret them.</string>
     <string name="medical_report_option_body">Allergies, conditions and medications as recorded, and vaccines and lab results in the range. It uses the medical access you already gave.</string>
+    <string name="medical_ecg_title">ECG</string>
+    <string name="medical_ecg_row_body">Recorded on your watch, read from OpenWatch</string>
+    <string name="medical_ecg_empty">No ECG yet. Record one on your watch and sync it to OpenWatch.</string>
     <string name="medical_documents_title">Saved documents</string>
     <string name="medical_documents_keep">Keep a copy of this document on the phone</string>
     <string name="medical_documents_keep_sizes">This file: %1$s · Saved documents: %2$s</string>
@@ -2386,6 +2418,11 @@
     <string name="settings_nutrition_average_body">Nutrition averages divide by the days you logged food. Turn off to divide by every day of the week, month or year instead.</string>
     <string name="settings_caffeine_title">Caffeine model</string>
     <string name="settings_caffeine_body">These values personalize caffeine level, bedtime forecast, and safe-sleep insights. Entries remain in Health Connect.</string>
+    <string name="settings_sleep_need_title">Sleep need</string>
+    <string name="settings_sleep_need_body">How long you need to sleep. Left on automatic, OpenVitals estimates it from your own free nights and uses the recommended band for your age until it can. It sets the sleep score\'s duration target and the sleep debt.</string>
+    <string name="settings_sleep_need_value">%1$d h %2$02d min</string>
+    <string name="settings_sleep_need_automatic">Automatic</string>
+    <string name="settings_sleep_need_use_automatic">Use automatic</string>
     <string name="settings_sleep_night_start_title">Night starts at</string>
     <string name="settings_sleep_night_start_body">Evening hour a night begins. Sleep from here until the morning hour is one night; earlier sessions are daytime naps.</string>
     <string name="settings_sleep_night_end_title">Night ends at</string>
@@ -3317,6 +3354,8 @@
     <string name="stress_coverage_hrv_single">HRV used 1 RMSSD point %1$s; confidence is lower until more points arrive.</string>
     <string name="stress_coverage_hrv_avg_only">HRV average is available, but raw same-day sample coverage was not available.</string>
     <string name="stress_coverage_hrv_none">No HRV points were available for this day.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV used %1$d daytime windows, held against your daytime baseline.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV used %1$d daytime windows, but there is no daytime baseline yet, so they were not scored.</string>
     <string name="stress_window_day">for this day</string>
     <string name="stress_window_at">at %1$s</string>
     <string name="stress_window_range">from %1$s to %2$s</string>
@@ -3327,6 +3366,9 @@
     <string name="stress_caveat_workout">Recorded workouts or active minutes are present today, so this should not be read as a quiet resting stress score.</string>
     <string name="stress_caveat_low_confidence">Confidence is low because only part of the HRV/resting-heart-rate context is available.</string>
     <string name="stress_caveat_sparse_hrv">Only one HRV point is available for this day, so HRV context is thin.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Only a few daytime HRV windows are available for this day, so HRV context is thin.</string>
+    <string name="stress_daytime_curve_title">Daytime HRV curve</string>
+    <string name="stress_daytime_curve_caption">Windows measured while your wrist was still, as percent from your daytime baseline (0 is the baseline). An estimate, not a diagnosis.</string>
     <string name="stress_label_resting">Resting</string>
     <string name="stress_label_low">Low</string>
     <string name="stress_label_medium">Medium</string>
@@ -4097,6 +4139,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Record on %1$s</string>
     <string name="watch_workout_switch_body">The watch records this workout, with GPS where it has one, and OpenWatch saves it to Health Connect. This app only controls it.</string>
+    <string name="watch_workout_plan_label">Plan (optional)</string>
+    <string name="watch_workout_plan_hint">Steps separated by commas or lines: a distance (km, m) or a time (min, s), with @ and a pace to hold (4:xx is 4:00 to 4:59, 4:15-4:45 a range). 2x(…) repeats. Up to 20 steps; a distance or a pace needs the watch\'s GPS.</string>
+    <string name="watch_workout_plan_invalid">The watch cannot follow this plan. Write each step as 2km or 10min, with @4:xx for a pace.</string>
     <string name="watch_workout_running_hint">The watch keeps recording if you close this app. Pause or finish here or on the watch.</string>
     <string name="watch_workout_running_no_gps">No GPS on the watch yet. Open OpenWatch on the watch, and check there that Location is on and OpenWatch may use it.</string>
     <string name="watch_workout_phase_starting">Starting on your watch…</string>
@@ -4418,10 +4463,14 @@
     <string name="recording_goal_title">Goal</string>
     <string name="recording_goal_hard">Hard</string>
     <string name="recording_goal_easy">Easy</string>
+    <string name="recording_goal_distance">Distance</string>
     <string name="recording_goal_time">Time</string>
     <string name="recording_goal_kind_zone">Zone</string>
     <string name="recording_goal_kind_pace">Pace</string>
+    <string name="recording_goal_kind_calories">Calories</string>
     <string name="recording_goal_kind_interval">Intervals</string>
+    <string name="recording_goal_less">Less</string>
+    <string name="recording_goal_more">More</string>
     <string name="recording_goal_minutes">%1$d min</string>
     <string name="recording_goal_km">%1$d km</string>
     <string name="recording_goal_progress">Goal %1$d%%</string>
@@ -4445,6 +4494,8 @@
     <string name="report_ecg_rhythm_regular">even beats, no P wave made out</string>
     <string name="report_ecg_rhythm_irregular">uneven beat-to-beat times</string>
     <string name="report_ecg_rhythm_unclear">rhythm unclear</string>
+    <string name="recording_goal_pace">%1$d km in %2$d min</string>
+    <string name="recording_goal_interval">%1$d × %2$d s hard, %3$d s easy</string>
     <string name="activity_run_dynamics_tap_hint">Tap a figure for its chart and what it means.</string>
     <string name="activity_run_dynamics_legend_mean">Average of this run</string>
     <string name="activity_run_dynamics_guide_note">No figure has a value that is right for everyone, and none of this is medical advice. Compare runs at a similar pace on a similar route, over weeks; with pain that keeps coming back, ask a professional.</string>
@@ -4487,4 +4538,8 @@
     </plurals>
     <string name="recovery_time_spike_note">Lengthened because this week\'s load rose sharply.</string>
     <string name="recovery_time_disclaimer">A rough estimate from this session\'s load compared with your %1$d earlier sessions, your heart rate recovery and resting heart rate. Not medical advice.</string>
+    <string name="sleep_score_morning_rating">Morning rating</string>
+    <string name="sleep_score_morning_rating_value">%1$d of 5</string>
+    <string name="sleep_score_morning_rating_none">Not rated</string>
+    <string name="sleep_score_morning_rating_average">Average %1$s of 5</string>
 </resources>

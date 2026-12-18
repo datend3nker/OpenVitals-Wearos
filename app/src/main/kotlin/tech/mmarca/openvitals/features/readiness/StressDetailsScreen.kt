@@ -54,6 +54,7 @@ import tech.mmarca.openvitals.ui.components.WithHealthConnectFeatureScreen
 import tech.mmarca.openvitals.ui.theme.HeartColor
 import tech.mmarca.openvitals.ui.theme.MindfulnessColor
 import tech.mmarca.openvitals.ui.theme.SleepColor
+import tech.mmarca.openvitals.ui.theme.Spacing
 import tech.mmarca.openvitals.ui.theme.VitalsColor
 import tech.mmarca.openvitals.ui.theme.WorkoutColor
 
@@ -145,6 +146,15 @@ internal fun StressDetailsContent(
                     stress = stress,
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
+            }
+            if (state.daytimeStressCurve.isNotEmpty()) {
+                item {
+                    DaytimeStressCurveCard(
+                        curve = state.daytimeStressCurve,
+                        date = state.selectedDate,
+                        modifier = Modifier.padding(horizontal = Spacing.lg),
+                    )
+                }
             }
             item {
                 StressExplanationCard(

@@ -245,6 +245,7 @@ fun WorkoutPlanStepChoice.toRepetitionSetInput(): ActivityRepetitionSetInput =
         repetitionsText = when (defaultGoal) {
             WorkoutPlanGoalType.REPETITIONS -> WorkoutPlanStepInput.DefaultRepetitions.toString()
             WorkoutPlanGoalType.DURATION -> WorkoutPlanStepInput.DefaultActiveSeconds.toString()
+            WorkoutPlanGoalType.DISTANCE -> WorkoutPlanStepInput.DefaultActiveKm
         },
         segmentType = segmentType,
         label = description,

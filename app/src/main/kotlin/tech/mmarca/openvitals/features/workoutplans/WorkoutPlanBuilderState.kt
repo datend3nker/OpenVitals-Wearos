@@ -12,6 +12,16 @@ import tech.mmarca.openvitals.domain.model.PlannedExerciseStepData
 enum class WorkoutPlanGoalType {
     REPETITIONS,
     DURATION,
+
+    /** Kilometres, typed as such; the plan stores metres. */
+    DISTANCE,
+}
+
+/** What a timed or distance step asks the wearer to hold: nothing, a pace, or a heart rate, as a range. */
+enum class WorkoutPlanTargetKind {
+    NONE,
+    PACE,
+    HEART_RATE,
 }
 
 /** How a duration field is typed; the plan always stores seconds. */
@@ -43,6 +53,14 @@ data class WorkoutPlanStepInput(
     /** Rest after every set; blank or 0 for none. */
     val setRestText: String = "",
     val setRestUnit: WorkoutPlanDurationUnit = WorkoutPlanDurationUnit.SECONDS,
+    /** What a timed or distance step holds; the range fields of the other kinds are ignored. */
+    val targetKind: WorkoutPlanTargetKind = WorkoutPlanTargetKind.NONE,
+    /** The pace to hold, `m:ss` per km, fastest and slowest. Stored as a speed target. */
+    val paceFastText: String = "",
+    val paceSlowText: String = "",
+    /** The heart rate to hold, whole beats a minute, lowest and highest. Stored as a heart rate target. */
+    val heartLowText: String = "",
+    val heartHighText: String = "",
     /** Load for an active step, kg; blank for none. Stored as a weight target. */
     val weightKgText: String = "",
     val raw: PlannedExerciseStepData? = null,
@@ -71,12 +89,14 @@ data class WorkoutPlanStepInput(
                 goalValueText = when (choice.defaultGoal) {
                     WorkoutPlanGoalType.REPETITIONS -> DefaultRepetitions.toString()
                     WorkoutPlanGoalType.DURATION -> DefaultActiveSeconds.toString()
+                    WorkoutPlanGoalType.DISTANCE -> DefaultActiveKm
                 },
             )
 
         const val DefaultRestSeconds = 60L
         const val DefaultRepetitions = 10
         const val DefaultActiveSeconds = 30L
+        const val DefaultActiveKm = "1"
     }
 }
 
@@ -116,6 +136,8 @@ enum class WorkoutPlanValidationErrorKind {
     STEP_SETS_INVALID,
     STEP_SET_REST_INVALID,
     STEP_WEIGHT_INVALID,
+    STEP_PACE_INVALID,
+    STEP_HEART_RATE_INVALID,
     NO_ACTIVE_STEP,
 }
 

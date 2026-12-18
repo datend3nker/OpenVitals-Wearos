@@ -2,6 +2,7 @@ package tech.mmarca.openvitals.healthconnect
 
 import android.util.Log
 import androidx.health.connect.client.records.HeartRateRecord
+import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord
 import androidx.health.connect.client.records.metadata.Device
 import androidx.health.connect.client.records.metadata.Metadata
 import androidx.health.connect.client.testing.FakeHealthConnectClient
@@ -112,5 +113,40 @@ class HeartRateReadBoundsTest {
             ),
             "tech.mmarca.openvitals",
         )
+    }
+
+    @Test
+    fun `daytime hrv windows are read apart by client record id and kept out of the night`() = runTest {
+        val inner = FakeHealthConnectClient()
+        fun hrv(minutes: Long, clientId: String?, ms: Double) = HeartRateVariabilityRmssdRecord(
+            time = start.plus(Duration.ofMinutes(minutes)),
+            zoneOffset = ZoneOffset.UTC,
+            heartRateVariabilityMillis = ms,
+            metadata = if (clientId == null) {
+                Metadata.activelyRecorded(device = Device(type = Device.TYPE_WATCH))
+            } else {
+                Metadata.activelyRecorded(device = Device(type = Device.TYPE_WATCH), clientRecordId = clientId)
+            },
+        )
+        inner.setPackageName("tech.mmarca.openwatch")
+        inner.insertRecords(
+            listOf(
+                hrv(1, "wearos_hrvday_100", 40.0),
+                hrv(2, "wearos_hrvday_200@salt", 42.0),
+                hrv(3, "wearos_hrv_300", 60.0),
+                hrv(4, null, 65.0),
+            ),
+        )
+        // Another app writing the same id is no still-wrist window: an ordinary reading.
+        inner.setPackageName("com.example.other")
+        inner.insertRecords(listOf(hrv(5, "wearos_hrvday_999", 70.0)))
+        val reader = reader(AggregatingFakeHealthConnectClient(inner))
+        val end = start.plus(Duration.ofHours(1))
+
+        val split = reader.readHrvSamplesByKind(start, end)
+
+        assertThat(split.daytime.map { it.rmssdMs }).containsExactly(40.0, 42.0).inOrder()
+        assertThat(split.night.map { it.rmssdMs }).containsExactly(60.0, 65.0, 70.0).inOrder()
+        assertThat(reader.readHrvSamples(start, end).map { it.rmssdMs }).containsExactly(60.0, 65.0, 70.0).inOrder()
     }
 }

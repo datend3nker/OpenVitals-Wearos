@@ -788,6 +788,10 @@
     <string name="workout_plans_imported">%1$d suunnitelmaa tuotu</string>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Nopein vauhti /km</string>
+    <string name="workout_plan_step_pace_slow_label">Hitain vauhti /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Sarjat</string>
     <string name="workout_plan_step_set_rest_label">Lepo jokaisen sarjan jälkeen</string>
@@ -795,6 +799,7 @@
     <string name="workout_plan_error_step_sets">Sarjoja on oltava 1–99</string>
     <string name="workout_plan_error_step_set_rest">Levon jokaisen sarjan jälkeen on oltava vähintään 0 ja enintään 24 tuntia</string>
     <string name="workout_plan_error_step_weight">Anna paino, joka on yli 0 ja enintään %1$s</string>
+    <string name="workout_plan_error_step_pace">Anna molemmat vauhdit muodossa minuutit:sekunnit per km, esim. 4:15, nopeampi ensin</string>
     <string name="hc_exercise_type_badminton">Sulkapallo</string>
     <string name="hc_exercise_type_baseball">Baseball</string>
     <string name="hc_exercise_type_basketball">Koripallo</string>
@@ -990,6 +995,16 @@
     <string name="sleep_score_hrv_baseline">HRV-perustaso</string>
     <string name="sleep_score_duration_target">Kestotavoite</string>
     <string name="sleep_score_regularity">Ajoituksen ero</string>
+    <string name="sleep_insights_title">Unentarve, univelka ja säännöllisyys</string>
+    <string name="sleep_insights_need">Unentarve</string>
+    <string name="sleep_insights_debt">Univelka (7 yötä)</string>
+    <string name="sleep_insights_sri">Unen säännöllisyysindeksi</string>
+    <string name="sleep_insights_onset_spread">Nukahtaminen, hajonta</string>
+    <string name="sleep_insights_wake_spread">Herääminen, hajonta</string>
+    <string name="sleep_insights_need_stated">Tarve, jonka asetit kehoasetuksissa.</string>
+    <string name="sleep_insights_need_estimated">Arvioitu %1$s vapaan yösi perusteella (toistaiseksi lauantait ja sunnuntait).</string>
+    <string name="sleep_insights_need_age_band">Ikäsi mukainen suositeltu vaihteluväli. Vapaita öitä ei vielä ole tarpeeksi oman tarpeesi arviointiin.</string>
+    <string name="sleep_insights_caveat">Arvio omista tiedoistasi, ei diagnoosi. Unentarve vaihtelee, eikä univelka tiedä, miksi yö jäi lyhyeksi.</string>
     <string name="sleep_score_baseline_nights">Perustason yöt</string>
     <string name="sleep_score_stage_records">Vaihetietueet</string>
     <string name="sleep_score_quality_no_data">Ei riittävästi unitietoja pisteytykseen.</string>
@@ -2376,6 +2391,11 @@
     <string name="settings_nutrition_average_body">Ravinnon keskiarvot jaetaan päivillä, joina kirjasit ruokaa. Kytke pois jakaaksesi sen sijaan viikon, kuukauden tai vuoden jokaisella päivällä.</string>
     <string name="settings_caffeine_title">Kofeiinimalli</string>
     <string name="settings_caffeine_body">Nämä arvot yksilöivät kofeiinitason, nukkumaanmenon ennusteen ja turvallisen unen havainnot. Merkinnät pysyvät Health Connectissa.</string>
+    <string name="settings_sleep_need_title">Unentarve</string>
+    <string name="settings_sleep_need_body">Kuinka kauan tarvitset unta. Automaattisena OpenVitals arvioi sen vapaiden öidesi perusteella ja käyttää siihen asti ikäsi mukaista suositeltua vaihteluväliä. Se määrää unipisteiden kestotavoitteen ja univelan.</string>
+    <string name="settings_sleep_need_value">%1$d t %2$02d min</string>
+    <string name="settings_sleep_need_automatic">Automaattinen</string>
+    <string name="settings_sleep_need_use_automatic">Käytä automaattista</string>
     <string name="settings_sleep_night_start_title">Yö alkaa klo</string>
     <string name="settings_sleep_night_start_body">Illan tunti, jolloin yö alkaa. Uni tästä aamun tuntiin asti on yksi yö; aiemmat jaksot ovat päiväunia.</string>
     <string name="settings_sleep_night_end_title">Yö päättyy klo</string>
@@ -3274,6 +3294,11 @@
     <string name="stress_caveat_all_day_model">Todellisen koko päivän stressimallin pitäisi käyttää lepojaksojen HRV-näytteitä; tämä näyttö käyttää nyt saatavilla olevia paikallisia signaaleja.</string>
     <string name="stress_caveat_low_confidence">Luotettavuus on matala, koska vain osa HRV:n ja leposykkeen tilanteesta on saatavilla.</string>
     <string name="stress_caveat_sparse_hrv">Tälle päivälle on vain yksi HRV-piste, joten HRV-tilanne on ohut.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV käytti %1$d päiväikkunaa verrattuna päivän perustasoosi.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV käytti %1$d päiväikkunaa, mutta päivän perustasoa ei vielä ole, joten niitä ei pisteytetty.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Tälle päivälle on saatavilla vain muutama päiväaikainen HRV-ikkuna, joten HRV-konteksti on niukka.</string>
+    <string name="stress_daytime_curve_title">HRV:n käyrä päivän aikana</string>
+    <string name="stress_daytime_curve_caption">Ikkunat mitattiin ranteen ollessa paikallaan, prosentteina päivän perustasostasi (0 on perustaso). Arvio, ei diagnoosi.</string>
     <string name="stress_label_resting">Lepo</string>
     <string name="stress_label_low">Matala</string>
     <string name="stress_label_medium">Keskitaso</string>
@@ -4035,6 +4060,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Tallenna laitteella %1$s</string>
     <string name="watch_workout_switch_body">Kello tallentaa tämän treenin, GPS:n kanssa jos siinä on sellainen, ja OpenWatch tallentaa sen Health Connectiin. Tämä sovellus vain ohjaa sitä.</string>
+    <string name="watch_workout_plan_label">Suunnitelma (valinnainen)</string>
+    <string name="watch_workout_plan_hint">Vaiheet pilkuilla tai riveillä erotettuna: matka (km, m) tai aika (min, s), sekä @ ja pidettävä vauhti (4:xx on 4:00–4:59, 4:15-4:45 on väli). 2x(…) toistaa. Enintään 20 vaihetta; matka tai vauhti vaatii kellon GPS:n.</string>
+    <string name="watch_workout_plan_invalid">Kello ei voi seurata tätä suunnitelmaa. Kirjoita jokainen vaihe muodossa 2km tai 10min, vauhti muodossa @4:xx.</string>
     <string name="watch_workout_running_hint">Kello jatkaa tallennusta, vaikka suljet tämän sovelluksen. Keskeytä tai lopeta täällä tai kellossa.</string>
     <string name="watch_workout_running_no_gps">Kellossa ei ole vielä GPS:ää. Avaa OpenWatch kellossa ja tarkista sieltä, että sijainti on päällä ja että OpenWatch saa käyttää sitä.</string>
     <string name="watch_workout_phase_starting">Käynnistetään kellossa…</string>
@@ -4425,4 +4453,8 @@
     </plurals>
     <string name="recovery_time_spike_note">Pidennetty, koska tämän viikon kuorma nousi jyrkästi.</string>
     <string name="recovery_time_disclaimer">Karkea arvio tämän harjoituksen kuormasta verrattuna %1$d aiempaan harjoitukseesi, sykkeen palautumiseen ja leposykkeeseen. Ei lääketieteellinen neuvo.</string>
+    <string name="sleep_score_morning_rating">Aamuarvio</string>
+    <string name="sleep_score_morning_rating_value">%1$d / 5</string>
+    <string name="sleep_score_morning_rating_none">Ei arvioitu</string>
+    <string name="sleep_score_morning_rating_average">Keskiarvo %1$s / 5</string>
 </resources>

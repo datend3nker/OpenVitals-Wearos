@@ -724,6 +724,10 @@
     <string name="workout_plans_imported">%1$d 件のプランをインポートしました</string>
     <string name="workout_plan_goal_seconds_short">秒</string>
     <string name="workout_plan_goal_minutes_short">分</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">最速ペース /km</string>
+    <string name="workout_plan_step_pace_slow_label">最遅ペース /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d 分</string>
     <string name="workout_plan_step_sets_label">セット数</string>
     <string name="workout_plan_step_set_rest_label">各セット後の休憩</string>
@@ -731,6 +735,7 @@
     <string name="workout_plan_error_step_sets">セット数は 1 から 99 の間にしてください</string>
     <string name="workout_plan_error_step_set_rest">各セット後の休憩は 0 以上、24 時間以内にしてください</string>
     <string name="workout_plan_error_step_weight">0 より大きく %1$s 以下の重量を入力してください</string>
+    <string name="workout_plan_error_step_pace">両方のペースを1kmあたりの「分:秒」で入力してください（例: 4:15）。速い方を先に</string>
     <string name="hc_exercise_type_badminton">バドミントン</string>
     <string name="hc_exercise_type_baseball">野球</string>
     <string name="hc_exercise_type_basketball">バスケットボール</string>
@@ -926,6 +931,16 @@
     <string name="sleep_score_hrv_baseline">HRV ベースライン</string>
     <string name="sleep_score_duration_target">時間の目標</string>
     <string name="sleep_score_regularity">時刻のずれ</string>
+    <string name="sleep_insights_title">睡眠必要量、睡眠負債、規則性</string>
+    <string name="sleep_insights_need">睡眠必要量</string>
+    <string name="sleep_insights_debt">睡眠負債（7 夜）</string>
+    <string name="sleep_insights_sri">睡眠規則性指数</string>
+    <string name="sleep_insights_onset_spread">入眠のばらつき</string>
+    <string name="sleep_insights_wake_spread">起床のばらつき</string>
+    <string name="sleep_insights_need_stated">身体設定で設定した必要量です。</string>
+    <string name="sleep_insights_need_estimated">自由に過ごせた夜 %1$s 晩のデータから推定しています（現在は土曜と日曜）。</string>
+    <string name="sleep_insights_need_age_band">年齢に応じた推奨範囲です。ご自身の必要量を推定するための自由な夜がまだ足りません。</string>
+    <string name="sleep_insights_caveat">ご自身のデータからの推定であり、診断ではありません。睡眠の必要量には個人差があり、睡眠負債は夜が短かった理由を判断できません。</string>
     <string name="sleep_score_baseline_nights">ベースラインの夜数</string>
     <string name="sleep_score_stage_records">ステージ記録</string>
     <string name="sleep_score_quality_no_data">スコアを出すには睡眠データが不十分です。</string>
@@ -2351,6 +2366,11 @@
     <string name="settings_nutrition_average_body">栄養の平均は食事を記録した日数で割ります。オフにすると週・月・年のすべての日で割ります。</string>
     <string name="settings_caffeine_title">カフェインモデル</string>
     <string name="settings_caffeine_body">これらの値はカフェイン量、就寝予測、安全な睡眠のインサイトをパーソナライズします。記録は Health Connect に残ります。</string>
+    <string name="settings_sleep_need_title">睡眠必要量</string>
+    <string name="settings_sleep_need_body">必要な睡眠時間です。自動にすると、OpenVitals は自由に過ごせる夜のデータから推定し、推定できるまでは年齢に応じた推奨範囲を使います。睡眠スコアの時間の目標と睡眠負債の基準になります。</string>
+    <string name="settings_sleep_need_value">%1$d 時間 %2$02d 分</string>
+    <string name="settings_sleep_need_automatic">自動</string>
+    <string name="settings_sleep_need_use_automatic">自動を使用</string>
     <string name="settings_sleep_night_start_title">夜の開始</string>
     <string name="settings_sleep_night_start_body">夜が始まる夕方の時刻。ここから朝の時刻までの睡眠は 1 つの夜として扱い、それより前のセッションは昼寝です。</string>
     <string name="settings_sleep_night_end_title">夜の終了</string>
@@ -3261,6 +3281,11 @@
     <string name="stress_caveat_workout">今日は記録されたワークアウトや活動時間があるため、静かな安静時のストレススコアとして読むべきではありません。</string>
     <string name="stress_caveat_low_confidence">HRV / 安静時心拍数の状況の一部しか利用できないため、信頼度は低めです。</string>
     <string name="stress_caveat_sparse_hrv">この日の HRV ポイントは 1 個だけなので、HRV の状況は乏しいです。</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV は日中のウィンドウ %1$d 件を使用し、日中のベースラインと比較しました。</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV は日中のウィンドウ %1$d 件を使用しましたが、日中のベースラインがまだないため、スコア化されていません。</string>
+    <string name="stress_caveat_sparse_daytime_hrv">この日の日中の HRV ウィンドウは数件しかないため、HRV の状況は乏しいです。</string>
+    <string name="stress_daytime_curve_title">日中の HRV の推移</string>
+    <string name="stress_daytime_curve_caption">手首が静止していたときに測定したウィンドウを、日中のベースラインからの割合で示します（0 がベースライン）。推定であり、診断ではありません。</string>
     <string name="stress_label_resting">安静</string>
     <string name="stress_label_low">低</string>
     <string name="stress_label_medium">中</string>
@@ -4092,6 +4117,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">%1$s で記録</string>
     <string name="watch_workout_switch_body">このワークアウトはウォッチが記録し（GPS があれば使用）、OpenWatch が Health Connect に保存します。このアプリは操作のみを行います。</string>
+    <string name="watch_workout_plan_label">プラン（任意）</string>
+    <string name="watch_workout_plan_hint">ステップはカンマまたは改行で区切ります。距離（km、m）または時間（min、s）に、保つペースを @ で添えます（4:xx は 4:00〜4:59、4:15-4:45 は範囲）。2x(…) は繰り返しです。最大20ステップ。距離やペースには時計のGPSが必要です。</string>
+    <string name="watch_workout_plan_invalid">時計はこのプランに従えません。各ステップは 2km や 10min のように書き、ペースは @4:xx で指定してください。</string>
     <string name="watch_workout_running_hint">このアプリを閉じてもウォッチは記録を続けます。一時停止や終了はここでもウォッチでもできます。</string>
     <string name="watch_workout_running_no_gps">ウォッチはまだ GPS を使えていません。ウォッチで OpenWatch を開き、位置情報がオンで、OpenWatch に使用が許可されていることを確認してください。</string>
     <string name="watch_workout_phase_starting">ウォッチで開始しています…</string>
@@ -4478,4 +4506,8 @@
     </plurals>
     <string name="recovery_time_spike_note">今週の負荷が急に上がったため、長めにしています。</string>
     <string name="recovery_time_disclaimer">このセッションの負荷を、これまでの%1$d回のセッション、心拍回復、安静時心拍と比べた概算です。医学的助言ではありません。</string>
+    <string name="sleep_score_morning_rating">朝の評価</string>
+    <string name="sleep_score_morning_rating_value">5段階中%1$d</string>
+    <string name="sleep_score_morning_rating_none">未評価</string>
+    <string name="sleep_score_morning_rating_average">平均 %1$s(5段階)</string>
 </resources>

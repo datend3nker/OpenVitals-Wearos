@@ -9,18 +9,24 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import tech.mmarca.healthcalculations.insights.BodyEnergyTimeline
 import tech.mmarca.healthcalculations.insights.DailyReadinessGoalInputs
 import tech.mmarca.healthcalculations.insights.DailyReadinessInsight
+import tech.mmarca.healthcalculations.insights.DaytimeStressPoint
 import tech.mmarca.healthcalculations.insights.MetricDailyGoalKey
 import tech.mmarca.healthcalculations.insights.calculateDailyReadiness
 import tech.mmarca.healthcalculations.model.DatePeriod
 import tech.mmarca.healthcalculations.preferences.SleepWindow
 import tech.mmarca.openvitals.R
+import tech.mmarca.openvitals.core.performance.HealthDataWriteEpoch
 import tech.mmarca.openvitals.core.performance.LoadCoordinator
+import tech.mmarca.openvitals.core.performance.ResumeFreshness
 import tech.mmarca.openvitals.core.period.TimeRange
 import tech.mmarca.openvitals.core.presentation.ScreenError
 import tech.mmarca.openvitals.core.presentation.toScreenError
+import tech.mmarca.openvitals.data.mirror.sync.MirrorSync
+import tech.mmarca.openvitals.data.repository.PreferencesRepository
 import tech.mmarca.openvitals.data.repository.contract.BodyEnergyCalibrationPreferences
 import tech.mmarca.openvitals.data.repository.contract.BodyEnergyRepository
 import tech.mmarca.openvitals.data.repository.contract.BodyEnergyTimelineQuery
@@ -35,6 +41,7 @@ import tech.mmarca.openvitals.domain.model.RefreshMode
 import tech.mmarca.openvitals.domain.model.toDaySignals
 import tech.mmarca.openvitals.domain.preferences.ActivityWeekMode
 import tech.mmarca.openvitals.domain.usecase.LoadDashboardDayUseCase
+import tech.mmarca.openvitals.healthconnect.withHealthConnectReadOutcome
 
 @Immutable
 data class DailyReadinessUiState(
@@ -48,7 +55,14 @@ data class DailyReadinessUiState(
     val error: ScreenError? = null,
     val sleepWindow: SleepWindow = SleepWindow.Default,
     val activityWeekMode: ActivityWeekMode = ActivityWeekMode.MONDAY_TO_SUNDAY,
-)
+) {
+    /**
+     * The selected day's still daytime windows as percent from the daytime baseline; empty without any,
+     * and while the data on hand belongs to another day (a switch in flight, or its load failed).
+     */
+    val daytimeStressCurve: List<DaytimeStressPoint>
+        get() = data?.takeIf { it.date == selectedDate }?.daytimeStressCurve.orEmpty()
+}
 
 @HiltViewModel
 class DailyReadinessViewModel @Inject constructor(
@@ -60,6 +74,10 @@ class DailyReadinessViewModel @Inject constructor(
     private val calibrationPreferences: BodyEnergyCalibrationPreferences,
     // Loaded beside the dashboard day: readiness needs the measured battery.
     private val bodyEnergyRepository: BodyEnergyRepository,
+    private val mirrorSync: MirrorSync? = null,
+    // With both, a resume keeps a recent day; without, every resume reloads.
+    private val writeEpoch: HealthDataWriteEpoch? = null,
+    private val preferencesRepository: PreferencesRepository? = null,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -73,9 +91,23 @@ class DailyReadinessViewModel @Inject constructor(
     val uiState: StateFlow<DailyReadinessUiState> = _uiState.asStateFlow()
     private val loadCoordinator = LoadCoordinator()
     private var userPinnedPastDay = false
+    private val resumeFreshness = if (writeEpoch != null && preferencesRepository != null) {
+        ResumeFreshness({ writeEpoch.value + preferencesRepository.changeEpoch })
+    } else {
+        null
+    }
 
     init {
+        observeMirror()
         load(_uiState.value.selectedDate)
+    }
+
+    /** A pull of the local copy brought something new: the day on screen is read again from it. */
+    private fun observeMirror() {
+        val sync = mirrorSync ?: return
+        viewModelScope.launch {
+            sync.dataChanged.collect { load(_uiState.value.selectedDate) }
+        }
     }
 
     fun refresh() {
@@ -114,9 +146,12 @@ class DailyReadinessViewModel @Inject constructor(
 
     fun resumeCurrentDay() {
         refreshPreferences()
-        // Reload on return to today: ON_RESUME is the only signal data may have changed.
+        // A return to today reloads unless this app changed nothing since a recent load:
+        // see [ResumeFreshness]. Other apps' writes arrive through the copy's pull.
         if (!userPinnedPastDay) {
-            load(LocalDate.now())
+            val today = LocalDate.now()
+            if (_uiState.value.selectedDate == today && resumeFreshness?.isFresh(today) == true) return
+            load(today)
         }
     }
 
@@ -144,6 +179,8 @@ class DailyReadinessViewModel @Inject constructor(
 
     fun load(date: LocalDate, refreshMode: RefreshMode = RefreshMode.NORMAL) {
         val clampedDate = date.coerceAtMost(LocalDate.now())
+        // Taken before the first read, so a change during the load counts.
+        val freshnessStamp = resumeFreshness?.begin(clampedDate)
         loadCoordinator.launch(viewModelScope) load@{
             val sleepWindow = sleepWindowPreferences.sleepWindow
             val activityWeekMode = periodPreferences.activityWeekMode
@@ -159,18 +196,20 @@ class DailyReadinessViewModel @Inject constructor(
                 error = null,
             )
             runCatching {
-                loadDashboardDayUseCase(
-                    DashboardQuery(
-                        date = clampedDate,
-                        sleepWindow = sleepWindow,
-                        activityWeekMode = activityWeekMode,
-                        visibleMetrics = DailyReadinessMetrics,
+                withHealthConnectReadOutcome {
+                    loadDashboardDayUseCase(
+                        DashboardQuery(
+                            date = clampedDate,
+                            sleepWindow = sleepWindow,
+                            activityWeekMode = activityWeekMode,
+                            visibleMetrics = DailyReadinessMetrics,
+                        )
                     )
-                )
+                }
             }
-                .onSuccess { loaded ->
+                .onSuccess { read ->
                     if (!isCurrent) return@load
-                    val data = loaded.copy(
+                    val data = read.value.copy(
                         bodyEnergyTimeline = loadBodyEnergyTimeline(clampedDate, refreshMode),
                     )
                     if (!isCurrent) return@load
@@ -179,6 +218,8 @@ class DailyReadinessViewModel @Inject constructor(
                         insight = calculateDailyReadiness(data.toDaySignals(countHydration), goals),
                         isLoading = false,
                     )
+                    // A read Health Connect skipped or refused is not worth keeping on a resume.
+                    if (freshnessStamp != null && !read.degraded) resumeFreshness.settle(freshnessStamp)
                 }
                 .onFailure { error ->
                     if (!isCurrent) return@load

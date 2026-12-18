@@ -39,6 +39,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
 import org.junit.Assert.fail
 import org.junit.Before
@@ -74,6 +75,9 @@ import tech.mmarca.healthcalculations.model.RespiratoryRateEntry
 import tech.mmarca.healthcalculations.model.RestingHeartRateSample
 import tech.mmarca.healthcalculations.model.SkinTemperatureEntry
 import tech.mmarca.healthcalculations.model.SleepData
+import tech.mmarca.openvitals.data.repository.contract.FakePreferences
+import tech.mmarca.openvitals.features.recovery.PersonalSleepNeedResolver
+import tech.mmarca.openvitals.features.recovery.SleepObservations
 import tech.mmarca.healthcalculations.model.SleepReadData
 import tech.mmarca.healthcalculations.model.SpO2Entry
 import tech.mmarca.healthcalculations.model.Vo2MaxEntry
@@ -309,6 +313,36 @@ class DashboardDataLoaderTest {
         assertEquals(eveningSleep.startTime, sleep!!.startTime)
         assertEquals(nextDaySleep.endTime, sleep.endTime)
         assertEquals(Duration.ofHours(7).plusMinutes(38).toMillis(), sleep.durationMs)
+    }
+
+    @Test fun `loadDashboard scores sleep against the need the user states`() = runTest {
+        val date = LocalDate.of(2026, 5, 4)
+        val night = sleep(
+            id = "short",
+            start = "2026-05-03T23:00:00Z",
+            end = "2026-05-04T05:00:00Z",
+            duration = Duration.ofHours(6),
+        )
+        val hc = grantingHc(granted = setOf(sleepPermission))
+        coEvery { hc.readSleepData(any(), any(), any()) } returns SleepReadData(
+            sessions = listOf(night),
+            dailyAggregateDurations = emptyList(),
+        )
+        val query = DashboardQuery(
+            date = date,
+            sleepWindow = SleepWindow.Default,
+            visibleMetrics = setOf(DashboardMetric.SLEEP),
+        )
+        val ageBand = dashboardDataLoader(hc).loadDashboard(query).sleepScore
+        val needs6h = FakePreferences().apply { sleepNeedMinutes = 6 * 60 }
+        val stated = dashboardDataLoader(hc, personalSleepNeed = PersonalSleepNeedResolver(hc, needs6h, SleepObservations(FakeObservationRepository())))
+            .loadDashboard(query).sleepScore
+        val unstated = dashboardDataLoader(hc, personalSleepNeed = PersonalSleepNeedResolver(hc, FakePreferences(), SleepObservations(FakeObservationRepository())))
+            .loadDashboard(query).sleepScore
+
+        assertTrue(stated.score > ageBand.score)
+        // One night is no estimate: the age band stays, so the score does not move.
+        assertEquals(ageBand.score, unstated.score)
     }
 
     @Test fun `loadDashboard prefers Health Connect aggregate sleep duration`() = runTest {
@@ -1049,6 +1083,96 @@ class DashboardDataLoaderTest {
     )
 
     /** A manager whose overnight reads honor the window they are handed, so a day-clamped read returns nothing. */
+    @Test fun `loadDashboard reads the daytime HRV of the day against the daytime baseline`() = runTest {
+        val date = LocalDate.of(2026, 6, 10)
+        val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0, 34.0), historyDays = 8)
+
+        val data = dashboardDataLoader(hc).loadDashboard(
+            DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
+        )
+
+        assertEquals(32.0, data.daytimeHrvRmssdMs ?: 0.0, 0.01)
+        assertEquals(40.0, data.daytimeHrvBaselineRmssdMs ?: 0.0, 0.01)
+        assertEquals(3, data.daytimeHrvSampleCount)
+        // The curve is percent from the baseline, oldest first; the history days are not in it.
+        assertEquals(listOf(-25.0, -20.0, -15.0), data.daytimeStressCurve.map { it.percentFromBaseline })
+        // The night path is untouched by the daytime windows.
+        assertNull(data.hrvRmssdMs)
+        assertNull(data.hrvBaselineRmssdMs)
+    }
+
+    @Test fun `loadDashboard leaves the daytime value out below the minimum windows per day`() = runTest {
+        val date = LocalDate.of(2026, 6, 10)
+        val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0), historyDays = 8)
+
+        val data = dashboardDataLoader(hc).loadDashboard(
+            DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
+        )
+
+        assertNull(data.daytimeHrvRmssdMs)
+        assertEquals(0, data.daytimeHrvSampleCount)
+        assertEquals(40.0, data.daytimeHrvBaselineRmssdMs ?: 0.0, 0.01)
+    }
+
+    @Test fun `loadDashboard gives no daytime baseline or curve with too few history days`() = runTest {
+        val date = LocalDate.of(2026, 6, 10)
+        val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0, 34.0), historyDays = 3)
+
+        val data = dashboardDataLoader(hc).loadDashboard(
+            DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
+        )
+
+        assertEquals(32.0, data.daytimeHrvRmssdMs ?: 0.0, 0.01)
+        assertEquals(3, data.daytimeHrvSampleCount)
+        assertNull(data.daytimeHrvBaselineRmssdMs)
+        assertTrue(data.daytimeStressCurve.isEmpty())
+    }
+
+    @Test fun `loadDashboard without daytime windows leaves the daytime fields empty`() = runTest {
+        val date = LocalDate.of(2026, 6, 10)
+        val hc = daytimeHrvHc(date, today = emptyList(), historyDays = 0)
+
+        val data = dashboardDataLoader(hc).loadDashboard(
+            DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
+        )
+
+        assertNull(data.daytimeHrvRmssdMs)
+        assertNull(data.daytimeHrvBaselineRmssdMs)
+        assertEquals(0, data.daytimeHrvSampleCount)
+        assertTrue(data.daytimeStressCurve.isEmpty())
+    }
+
+    @Test fun `loadDashboard reads no daytime HRV without the HRV permission`() = runTest {
+        val date = LocalDate.of(2026, 6, 10)
+        val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0, 34.0), historyDays = 8, granted = emptySet())
+
+        val data = dashboardDataLoader(hc).loadDashboard(
+            DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
+        )
+
+        assertNull(data.daytimeHrvRmssdMs)
+        coVerify(exactly = 0) { hc.readDaytimeHrvSamples(any(), any()) }
+    }
+
+    /** Daytime windows of [today] and a flat 40 ms on each of the [historyDays] days before it. */
+    private fun daytimeHrvHc(
+        date: LocalDate,
+        today: List<Double>,
+        historyDays: Int,
+        granted: Set<String> = setOf(hrvPermission),
+    ): HealthConnectManager {
+        val hc = grantingHc(granted = granted)
+        coEvery { hc.readHrvSamples(any(), any()) } returns emptyList()
+        coEvery { hc.readDailyHRV(any(), any()) } returns emptyList()
+        val windows = (1..historyDays).flatMap { back ->
+            List(3) { index -> HrvSample(atLocal(date.minusDays(back.toLong()), 10 + index), 40.0, "watch") }
+        } + today.mapIndexed { index, rmssd -> HrvSample(atLocal(date, 10 + index), rmssd, "watch") }
+        coEvery { hc.readDaytimeHrvSamples(any(), any()) } answers {
+            windows.filter { !it.time.isBefore(firstArg()) && it.time.isBefore(secondArg()) }
+        }
+        return hc
+    }
+
     private fun overnightVitalsHc(readings: List<VitalsReading>): HealthConnectManager {
         val hc = grantingHc(granted = overnightPermissions)
         every { hc.isSkinTemperatureAvailable() } returns true
@@ -1137,9 +1261,11 @@ private fun dashboardDataLoader(
     hc: HealthConnectManager,
     dispatchers: DispatcherProvider = DefaultDispatcherProvider,
     preferencesRepository: PreferencesRepository? = null,
+    personalSleepNeed: PersonalSleepNeedResolver? = null,
 ): DashboardDataLoader =
     DashboardDataLoader(
         hc = hc,
         dispatchers = dispatchers,
         preferencesRepository = preferencesRepository,
+        personalSleepNeed = personalSleepNeed,
     )

@@ -77,8 +77,12 @@ class OpenWatchRecordedWorkout @Inject constructor(
         restore()
     }
 
-    /** Asks the watch [deviceId] to record [exerciseType] now. */
-    fun start(deviceId: String, exerciseType: Int, nowMillis: Long = System.currentTimeMillis()) {
+    /**
+     * Asks the watch [deviceId] to record [exerciseType] now, with [goal], an OpenLink goal such as a plan
+     * ([WatchWorkoutPlan]); a watch that cannot follow it records without. A repeated start after a restart
+     * of the app names the session only: the watch holds the goal.
+     */
+    fun start(deviceId: String, exerciseType: Int, goal: String? = null, nowMillis: Long = System.currentTimeMillis()) {
         if (_state.value?.phase?.isOver == false) return
         val held = WatchWorkoutState(
             sessionId = SESSION_PREFIX + nowMillis,
@@ -91,7 +95,7 @@ class OpenWatchRecordedWorkout @Inject constructor(
         )
         _state.value = held
         persist(held)
-        send(held)
+        send(held, goal)
     }
 
     fun pause() = _state.value?.let { link.pauseRecording(it.sessionId) }
@@ -135,13 +139,14 @@ class OpenWatchRecordedWorkout @Inject constructor(
         send(held)
     }
 
-    private fun send(held: WatchWorkoutState) = link.startRecording(
+    private fun send(held: WatchWorkoutState, goal: String? = null) = link.startRecording(
         OpenLinkRecordingRequest(
             sessionId = held.sessionId,
             exerciseType = held.exerciseType,
             startedAtMillis = held.startedAtMillis,
             deviceId = held.deviceId,
             mode = OpenLinkRecordingMode.RECORD,
+            goal = goal,
         ),
     )
 

@@ -132,7 +132,15 @@ class WorkoutPlanBuilderViewModel(
     }
 
     fun updateStepGoalType(blockId: String, stepId: String, goalType: WorkoutPlanGoalType) =
-        updateStep(blockId, stepId) { copy(goalType = goalType) }
+        updateStep(blockId, stepId) {
+            if (goalType == this.goalType) return@updateStep this
+            // A number typed as km, reps or seconds means nothing in the other units: start again from the default.
+            val default = when (goalType) {
+                WorkoutPlanGoalType.DISTANCE -> WorkoutPlanStepInput.DefaultActiveKm
+                else -> if (this.goalType == WorkoutPlanGoalType.DISTANCE) WorkoutPlanStepInput.DefaultActiveSeconds.toString() else goalValueText
+            }
+            copy(goalType = goalType, goalValueText = default)
+        }
 
     fun updateStepGoalValue(blockId: String, stepId: String, text: String) =
         updateStep(blockId, stepId) { copy(goalValueText = text) }
@@ -142,6 +150,15 @@ class WorkoutPlanBuilderViewModel(
 
     fun updateStepDurationUnit(blockId: String, stepId: String, unit: WorkoutPlanDurationUnit) =
         updateStep(blockId, stepId) { copy(durationUnit = unit) }
+
+    fun updateStepTargetKind(blockId: String, stepId: String, kind: WorkoutPlanTargetKind) =
+        updateStep(blockId, stepId) { copy(targetKind = kind) }
+
+    fun updateStepHeartRate(blockId: String, stepId: String, lowText: String, highText: String) =
+        updateStep(blockId, stepId) { copy(heartLowText = lowText, heartHighText = highText) }
+
+    fun updateStepPace(blockId: String, stepId: String, fastText: String, slowText: String) =
+        updateStep(blockId, stepId) { copy(paceFastText = fastText, paceSlowText = slowText) }
 
     fun updateStepSets(blockId: String, stepId: String, text: String) =
         updateStep(blockId, stepId) { copy(setsText = text) }

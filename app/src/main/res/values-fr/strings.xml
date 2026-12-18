@@ -663,6 +663,16 @@
     <string name="sleep_score_hrv_baseline">VFC de référence</string>
     <string name="sleep_score_duration_target">Objectif de durée</string>
     <string name="sleep_score_regularity">Écart d\'horaire</string>
+    <string name="sleep_insights_title">Besoin de sommeil, dette et régularité</string>
+    <string name="sleep_insights_need">Besoin de sommeil</string>
+    <string name="sleep_insights_debt">Dette de sommeil (7 nuits)</string>
+    <string name="sleep_insights_sri">Indice de régularité du sommeil</string>
+    <string name="sleep_insights_onset_spread">Endormissement, dispersion</string>
+    <string name="sleep_insights_wake_spread">Réveil, dispersion</string>
+    <string name="sleep_insights_need_stated">Le besoin que vous avez défini dans les réglages corporels.</string>
+    <string name="sleep_insights_need_estimated">Estimé à partir de %1$s de vos nuits libres (pour l\'instant, les samedis et dimanches).</string>
+    <string name="sleep_insights_need_age_band">La fourchette recommandée pour votre âge. Il n\'y a pas encore assez de nuits libres pour estimer le vôtre.</string>
+    <string name="sleep_insights_caveat">Une estimation tirée de vos propres données, pas un diagnostic. Les besoins de sommeil varient, et la dette ignore pourquoi une nuit a été courte.</string>
     <string name="sleep_score_baseline_nights">Nuits de référence</string>
     <string name="sleep_score_stage_records">Enregistrements de phases</string>
     <string name="sleep_score_quality_no_data">Données de sommeil insuffisantes pour calculer un score.</string>
@@ -2041,6 +2051,11 @@
     <string name="settings_nutrition_average_body">Les moyennes nutritionnelles sont divisées par les jours où vous avez saisi des aliments. Désactivez pour diviser par tous les jours de la semaine, du mois ou de l\'année.</string>
     <string name="settings_caffeine_title">Modèle de caféine</string>
     <string name="settings_caffeine_body">Ces valeurs personnalisent le niveau de caféine, la prévision de coucher et les conseils de sommeil. Les entrées restent dans Santé Connect.</string>
+    <string name="settings_sleep_need_title">Besoin de sommeil</string>
+    <string name="settings_sleep_need_body">Le temps dont vous avez besoin pour dormir. En mode automatique, OpenVitals l\'estime à partir de vos nuits libres et utilise la fourchette recommandée pour votre âge tant qu\'il ne le peut pas. Il fixe l\'objectif de durée du score de sommeil et la dette de sommeil.</string>
+    <string name="settings_sleep_need_value">%1$d h %2$02d min</string>
+    <string name="settings_sleep_need_automatic">Automatique</string>
+    <string name="settings_sleep_need_use_automatic">Utiliser l\'automatique</string>
     <string name="settings_sleep_night_start_title">La nuit commence à</string>
     <string name="settings_sleep_night_start_body">Heure du soir à laquelle commence une nuit. Le sommeil entre cette heure et l\'heure du matin compte comme une nuit ; les sessions plus tôt sont des siestes.</string>
     <string name="settings_sleep_night_end_title">La nuit se termine à</string>
@@ -2949,6 +2964,11 @@
     <string name="stress_caveat_workout">Des entraînements enregistrés ou des minutes actives sont présents aujourd\'hui ; ne lisez donc pas ceci comme un score de stress au repos.</string>
     <string name="stress_caveat_low_confidence">La confiance est faible, car seule une partie du contexte VFC/fréquence cardiaque au repos est disponible.</string>
     <string name="stress_caveat_sparse_hrv">Un seul point de VFC est disponible pour cette journée, le contexte VFC est donc limité.</string>
+    <string name="stress_coverage_daytime_hrv_points">La VFC a utilisé %1$d fenêtres de journée, comparées à votre référence de journée.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">La VFC a utilisé %1$d fenêtres de journée, mais il n\'y a pas encore de référence de journée, elles n\'ont donc pas été notées.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Seules quelques fenêtres de VFC de journée sont disponibles pour ce jour, le contexte de VFC est donc limité.</string>
+    <string name="stress_daytime_curve_title">Courbe de VFC en journée</string>
+    <string name="stress_daytime_curve_caption">Fenêtres mesurées lorsque votre poignet était immobile, en pourcentage par rapport à votre référence de journée (0 est la référence). Une estimation, pas un diagnostic.</string>
     <string name="stress_label_resting">Repos</string>
     <string name="stress_label_low">Faible</string>
     <string name="stress_label_medium">Moyen</string>
@@ -3158,6 +3178,10 @@
     <string name="workout_plans_imported">%1$d plans importés</string>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
+    <string name="workout_plan_goal_km_short">km</string>
+    <string name="workout_plan_step_pace_fast_label">Allure la plus rapide /km</string>
+    <string name="workout_plan_step_pace_slow_label">Allure la plus lente /km</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Séries</string>
     <string name="workout_plan_step_set_rest_label">Repos après chaque série</string>
@@ -3165,6 +3189,7 @@
     <string name="workout_plan_error_step_sets">Le nombre de séries doit être compris entre 1 et 99</string>
     <string name="workout_plan_error_step_set_rest">Le repos après chaque série doit être de 0 ou plus, jusqu\'à 24 heures</string>
     <string name="workout_plan_error_step_weight">Saisissez une charge supérieure à 0, jusqu\'à %1$s</string>
+    <string name="workout_plan_error_step_pace">Saisis les deux allures en minutes:secondes par km, par exemple 4:15, la plus rapide d\'abord</string>
     <string name="hc_exercise_type_badminton">Badminton</string>
     <string name="hc_exercise_type_baseball">Baseball</string>
     <string name="hc_exercise_type_basketball">Basket-ball</string>
@@ -4079,6 +4104,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Enregistrer sur %1$s</string>
     <string name="watch_workout_switch_body">La montre enregistre cet entraînement, avec le GPS si elle en a un, et OpenWatch l\'enregistre dans Santé Connect. Cette app ne fait que le piloter.</string>
+    <string name="watch_workout_plan_label">Plan (facultatif)</string>
+    <string name="watch_workout_plan_hint">Étapes séparées par des virgules ou des lignes : une distance (km, m) ou une durée (min, s), avec @ et une allure à tenir (4:xx va de 4:00 à 4:59, 4:15-4:45 est une plage). 2x(…) répète. Jusqu\'à 20 étapes ; une distance ou une allure demande le GPS de la montre.</string>
+    <string name="watch_workout_plan_invalid">La montre ne peut pas suivre ce plan. Écris chaque étape comme 2km ou 10min, avec @4:xx pour une allure.</string>
     <string name="watch_workout_running_hint">La montre continue d\'enregistrer si vous fermez cette app. Mettez en pause ou terminez ici ou sur la montre.</string>
     <string name="watch_workout_running_no_gps">La montre n\'a pas encore de GPS. Ouvrez OpenWatch sur la montre et vérifiez-y que la localisation est activée et qu\'OpenWatch peut l\'utiliser.</string>
     <string name="watch_workout_phase_starting">Démarrage sur votre montre…</string>
@@ -4472,4 +4500,8 @@
     </plurals>
     <string name="recovery_time_spike_note">Allongé parce que la charge de cette semaine a fortement augmenté.</string>
     <string name="recovery_time_disclaimer">Estimation approximative à partir de la charge de cette séance par rapport à tes %1$d séances précédentes, à ta récupération cardiaque et à ta fréquence cardiaque au repos. Pas un avis médical.</string>
+    <string name="sleep_score_morning_rating">Note du matin</string>
+    <string name="sleep_score_morning_rating_value">%1$d sur 5</string>
+    <string name="sleep_score_morning_rating_none">Sans note</string>
+    <string name="sleep_score_morning_rating_average">Moyenne %1$s sur 5</string>
 </resources>

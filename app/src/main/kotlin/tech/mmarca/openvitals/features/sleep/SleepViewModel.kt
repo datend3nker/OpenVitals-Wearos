@@ -28,6 +28,7 @@ import tech.mmarca.openvitals.data.repository.contract.SleepNoteRepository
 import tech.mmarca.openvitals.data.repository.contract.SleepWindowPreferences
 import tech.mmarca.openvitals.domain.model.noteTextFor
 import tech.mmarca.openvitals.domain.usecase.LoadSleepPeriodUseCase
+import tech.mmarca.openvitals.features.recovery.PersonalSleepNeedResolver
 import java.time.Instant
 import java.time.LocalDate
 import javax.inject.Inject
@@ -67,6 +68,7 @@ class SleepViewModel @Inject constructor(
     private val dailyGoalPreferences: DailyGoalPreferences,
     private val sleepWindowPreferences: SleepWindowPreferences,
     private val bodyProfilePreferences: BodyProfilePreferences,
+    private val personalSleepNeed: PersonalSleepNeedResolver,
     private val sleepNotes: SleepNoteRepository,
     private val mirrorSync: MirrorSync? = null,
     private val dispatchers: DispatcherProvider = DefaultDispatcherProvider,
@@ -175,6 +177,9 @@ class SleepViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(dailyGoalHours = goal)
     }
 
+    private suspend fun personalNeedFor(date: LocalDate, sleepWindow: SleepWindow) =
+        personalSleepNeed.resolve(date, bodyProfilePreferences.bodyProfile().ageYears(date), sleepWindow)
+
     fun load() {
         loadCoordinator.launch(viewModelScope) load@{
             val query = PeriodLoadQuery(
@@ -186,9 +191,9 @@ class SleepViewModel @Inject constructor(
             val sleepWindow = _uiState.value.sleepWindow
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             runCatching {
-                loadSleepPeriodUseCase(query, sleepWindow)
+                loadSleepPeriodUseCase(query, sleepWindow) to personalNeedFor(date, sleepWindow)
             }
-                .onSuccess { result ->
+                .onSuccess { (result, personalNeed) ->
                     if (!isCurrent) return@load
                     val display = withContext(dispatchers.default) {
                         SleepPresentationMapper.build(
@@ -202,6 +207,7 @@ class SleepViewModel @Inject constructor(
                             baselineDailyDurations = result.baselineDailyDurations,
                             crossDailyHrv = result.crossDailyHrv,
                             ageYears = bodyProfilePreferences.bodyProfile().ageYears(date),
+                            personalNeed = personalNeed,
                         )
                     }
                     if (!isCurrent) return@load

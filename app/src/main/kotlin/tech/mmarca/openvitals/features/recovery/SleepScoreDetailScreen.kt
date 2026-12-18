@@ -30,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -51,6 +52,7 @@ import tech.mmarca.openvitals.ui.components.OpenVitalsSectionSpacing
 import tech.mmarca.openvitals.ui.components.SharedMetricTile
 import tech.mmarca.openvitals.ui.components.localizedDayTitle
 import tech.mmarca.openvitals.ui.theme.SleepColor
+import tech.mmarca.openvitals.ui.theme.Spacing
 
 private const val AasmSleepDurationUrl =
     "https://aasm.org/advocacy/position-statements/adult-sleep-duration-health-advisory/"
@@ -84,8 +86,10 @@ fun SleepScoreDetailScreen(
             )
             else -> SleepScoreDetailContent(
                 day = state.today,
+                insights = state.insights,
                 unitFormatter = unitFormatter,
                 dateTimeFormatterProvider = dateTimeFormatterProvider,
+                averageRating = state.averageRating,
             )
         }
     }
@@ -94,8 +98,10 @@ fun SleepScoreDetailScreen(
 @Composable
 internal fun SleepScoreDetailContent(
     day: RecoveryDay,
+    insights: SleepInsights,
     unitFormatter: UnitFormatter,
     dateTimeFormatterProvider: DateTimeFormatterProvider,
+    averageRating: Double? = null,
 ) {
     var showCalculation by rememberSaveable { mutableStateOf(false) }
 
@@ -113,6 +119,7 @@ internal fun SleepScoreDetailContent(
                 SleepScoreSummaryCard(
                     day = day,
                     unitFormatter = unitFormatter,
+                    averageRating = averageRating,
                     modifier = detailCardModifier(),
                 )
             }
@@ -128,8 +135,17 @@ internal fun SleepScoreDetailContent(
             item {
                 SleepScoreNumbersCard(
                     day = day,
+                    insights = insights,
                     unitFormatter = unitFormatter,
                     dateTimeFormatterProvider = dateTimeFormatterProvider,
+                    modifier = detailCardModifier(),
+                )
+            }
+            item { SectionHeader(stringResource(R.string.sleep_insights_title)) }
+            item {
+                SleepInsightsCard(
+                    insights = insights,
+                    unitFormatter = unitFormatter,
                     modifier = detailCardModifier(),
                 )
             }
@@ -144,6 +160,7 @@ internal fun SleepScoreDetailContent(
 private fun SleepScoreSummaryCard(
     day: RecoveryDay,
     unitFormatter: UnitFormatter,
+    averageRating: Double? = null,
     modifier: Modifier = Modifier,
 ) {
     val estimate = day.sleepScore
@@ -178,6 +195,34 @@ private fun SleepScoreSummaryCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+        }
+        if (day.morningRating != null || averageRating != null) {
+            Spacer(Modifier.height(Spacing.md))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(R.string.sleep_score_morning_rating),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(
+                        text = day.morningRating?.let { stringResource(R.string.sleep_score_morning_rating_value, it) }
+                            ?: stringResource(R.string.sleep_score_morning_rating_none),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    if (averageRating != null) {
+                        Text(
+                            text = stringResource(
+                                R.string.sleep_score_morning_rating_average,
+                                String.format(LocalLocale.current.platformLocale, "%.1f", averageRating),
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
             }
         }
         Spacer(Modifier.height(16.dp))
@@ -239,6 +284,7 @@ private fun SleepScoreExplanationCard(
 @Composable
 private fun SleepScoreNumbersCard(
     day: RecoveryDay,
+    insights: SleepInsights,
     unitFormatter: UnitFormatter,
     dateTimeFormatterProvider: DateTimeFormatterProvider,
     modifier: Modifier = Modifier,
@@ -340,11 +386,13 @@ private fun SleepScoreNumbersCard(
                     )
                 }
                 estimate.durationTarget?.let { target ->
+                    // A personal range is rarely whole hours; the age band always is.
+                    val decimals = if (insights.needSource == SleepNeedSource.AGE_BAND) 0 else 1
                     add(
                         DetailMetric(
                             title = stringResource(R.string.sleep_score_duration_target),
                             value = DisplayValue(
-                                "${unitFormatter.decimal(target.idealMinHours, 0)}–${unitFormatter.decimal(target.idealMaxHours, 0)}",
+                                "${unitFormatter.decimal(target.idealMinHours, decimals)}–${unitFormatter.decimal(target.idealMaxHours, decimals)}",
                                 "h",
                             ),
                         ),
@@ -381,6 +429,72 @@ private fun SleepScoreNumbersCard(
         Spacer(Modifier.height(12.dp))
         Text(
             text = sleepScoreDataQualityLabel(estimate),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun SleepInsightsCard(
+    insights: SleepInsights,
+    unitFormatter: UnitFormatter,
+    modifier: Modifier = Modifier,
+) {
+    val noData = DisplayValue(stringResource(R.string.no_data), "")
+    DetailCard(modifier = modifier) {
+        DetailMetricGrid(
+            items = listOf(
+                DetailMetric(
+                    title = stringResource(R.string.sleep_insights_need),
+                    value = DisplayValue(
+                        "${unitFormatter.decimal(insights.needLowMinutes / 60.0, 1)}–" +
+                            unitFormatter.decimal(insights.needHighMinutes / 60.0, 1),
+                        "h",
+                    ),
+                ),
+                DetailMetric(
+                    title = stringResource(R.string.sleep_insights_debt),
+                    value = insights.debt
+                        ?.let { DisplayValue(unitFormatter.duration((it.debtMinutes * 60_000).roundToLong()), "") }
+                        ?: noData,
+                ),
+                DetailMetric(
+                    title = stringResource(R.string.sleep_insights_sri),
+                    value = insights.regularity
+                        ?.let { DisplayValue(unitFormatter.decimal(it.index, 0), "") }
+                        ?: noData,
+                ),
+                DetailMetric(
+                    title = stringResource(R.string.sleep_insights_onset_spread),
+                    value = insights.timing
+                        ?.let { DisplayValue("±" + unitFormatter.count(it.onsetSdMinutes.roundToLong()), "min") }
+                        ?: noData,
+                ),
+                DetailMetric(
+                    title = stringResource(R.string.sleep_insights_wake_spread),
+                    value = insights.timing
+                        ?.let { DisplayValue("±" + unitFormatter.count(it.wakeSdMinutes.roundToLong()), "min") }
+                        ?: noData,
+                ),
+            ),
+        )
+        Spacer(Modifier.height(Spacing.md))
+        Text(
+            text = when (insights.needSource) {
+                SleepNeedSource.STATED -> stringResource(R.string.sleep_insights_need_stated)
+                SleepNeedSource.ESTIMATED -> stringResource(
+                    R.string.sleep_insights_need_estimated,
+                    unitFormatter.count(insights.qualifyingNights),
+                )
+                SleepNeedSource.AGE_BAND -> stringResource(R.string.sleep_insights_need_age_band)
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(Spacing.xs))
+        Text(
+            text = stringResource(R.string.sleep_insights_caveat),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

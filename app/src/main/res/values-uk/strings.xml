@@ -771,6 +771,10 @@
     <string name="workout_plans_imported">%1$d планів імпортовано</string>
     <string name="workout_plan_goal_seconds_short">с</string>
     <string name="workout_plan_goal_minutes_short">хв</string>
+    <string name="workout_plan_goal_km_short">км</string>
+    <string name="workout_plan_step_pace_fast_label">Найшвидший темп /км</string>
+    <string name="workout_plan_step_pace_slow_label">Найповільніший темп /км</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d хв</string>
     <string name="workout_plan_step_sets_label">Підходи</string>
     <string name="workout_plan_step_set_rest_label">Відпочинок після кожного підходу</string>
@@ -778,6 +782,7 @@
     <string name="workout_plan_error_step_sets">Підходів має бути від 1 до 99</string>
     <string name="workout_plan_error_step_set_rest">Відпочинок після кожного підходу має бути від 0 до 24 годин</string>
     <string name="workout_plan_error_step_weight">Введіть вагу більшу за 0 і не більшу за %1$s</string>
+    <string name="workout_plan_error_step_pace">Введіть обидва темпи як хвилини:секунди на км, наприклад 4:15, спершу швидший</string>
     <string name="hc_exercise_type_badminton">Бадмінтон</string>
     <string name="hc_exercise_type_baseball">Бейсбол</string>
     <string name="hc_exercise_type_basketball">Баскетбол</string>
@@ -973,6 +978,16 @@
     <string name="sleep_score_hrv_baseline">Базова ВСР</string>
     <string name="sleep_score_duration_target">Ціль тривалості</string>
     <string name="sleep_score_regularity">Різниця в часі</string>
+    <string name="sleep_insights_title">Потреба у сні, дефіцит і регулярність</string>
+    <string name="sleep_insights_need">Потреба у сні</string>
+    <string name="sleep_insights_debt">Дефіцит сну (7 ночей)</string>
+    <string name="sleep_insights_sri">Індекс регулярності сну</string>
+    <string name="sleep_insights_onset_spread">Засинання, розкид</string>
+    <string name="sleep_insights_wake_spread">Пробудження, розкид</string>
+    <string name="sleep_insights_need_stated">Потреба, яку ви задали в налаштуваннях тіла.</string>
+    <string name="sleep_insights_need_estimated">Оцінка за %1$s вашими вільними ночами (поки що за суботами й неділями).</string>
+    <string name="sleep_insights_need_age_band">Рекомендований діапазон для вашого віку. Вільних ночей поки замало, щоб оцінити вашу власну потребу.</string>
+    <string name="sleep_insights_caveat">Оцінка за вашими даними, а не діагноз. Потреба у сні в усіх різна, а дефіцит не знає, чому ніч була короткою.</string>
     <string name="sleep_score_baseline_nights">Ночей у базі</string>
     <string name="sleep_score_stage_records">Записи стадій</string>
     <string name="sleep_score_quality_no_data">Недостатньо даних сну для оцінки.</string>
@@ -2420,6 +2435,11 @@
     <string name="settings_nutrition_average_body">У середніх значеннях харчування ділиться на кількість днів, коли ви записували їжу. Вимкніть, щоб ділити на всі дні тижня, місяця чи року.</string>
     <string name="settings_caffeine_title">Модель кофеїну</string>
     <string name="settings_caffeine_body">Ці значення персоналізують рівень кофеїну, прогноз часу засинання та висновки про безпечний сон. Записи залишаються в Health Connect.</string>
+    <string name="settings_sleep_need_title">Потреба у сні</string>
+    <string name="settings_sleep_need_body">Скільки вам потрібно спати. В автоматичному режимі OpenVitals оцінює її за вашими вільними ночами, а поки не може, використовує рекомендований діапазон для вашого віку. Вона задає ціль за тривалістю в оцінці сну та дефіцит сну.</string>
+    <string name="settings_sleep_need_value">%1$d год %2$02d хв</string>
+    <string name="settings_sleep_need_automatic">Автоматично</string>
+    <string name="settings_sleep_need_use_automatic">Використовувати автоматично</string>
     <string name="settings_sleep_night_start_title">Ніч починається о</string>
     <string name="settings_sleep_night_start_body">Вечірня година початку ночі. Сон звідси до ранкової години є однією ніччю; більш ранні сесії є денним сном.</string>
     <string name="settings_sleep_night_end_title">Ніч закінчується о</string>
@@ -3346,6 +3366,11 @@
     <string name="stress_caveat_workout">Сьогодні є записані тренування або активні хвилини, тому це не можна читати як оцінку стресу у спокої.</string>
     <string name="stress_caveat_low_confidence">Впевненість низька, оскільки доступний лише частковий контекст ВСР/пульсу спокою.</string>
     <string name="stress_caveat_sparse_hrv">Для цього дня доступна лише одна точка ВСР, тому контекст ВСР тонкий.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV, кількість денних вікон: %1$d, зіставлених з вашим денним базовим рівнем.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV, кількість денних вікон: %1$d, але денного базового рівня ще немає, тому їх не оцінювали.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Для цього дня доступно лише кілька денних вікон HRV, тому контекст HRV бідний.</string>
+    <string name="stress_daytime_curve_title">Крива HRV протягом дня</string>
+    <string name="stress_daytime_curve_caption">Вікна, виміряні, коли зап\'ястя було нерухоме, у відсотках від вашого денного базового рівня (0 - базовий рівень). Оцінка, а не діагноз.</string>
     <string name="stress_label_resting">Спокій</string>
     <string name="stress_label_low">Низький</string>
     <string name="stress_label_medium">Середній</string>
@@ -4122,6 +4147,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">Записувати на %1$s</string>
     <string name="watch_workout_switch_body">Годинник записує це тренування, з GPS, якщо він є, а OpenWatch зберігає його в Health Connect. Цей застосунок лише керує ним.</string>
+    <string name="watch_workout_plan_label">План (необов’язково)</string>
+    <string name="watch_workout_plan_hint">Кроки через кому або з нового рядка: відстань (km, m) або час (min, s), з @ і темпом, який треба тримати (4:xx — від 4:00 до 4:59, 4:15-4:45 — діапазон). 2x(…) повторює. До 20 кроків; для відстані або темпу потрібен GPS годинника.</string>
+    <string name="watch_workout_plan_invalid">Годинник не може виконати цей план. Пишіть кожен крок як 2km або 10min, з @4:xx для темпу.</string>
     <string name="watch_workout_running_hint">Годинник продовжить запис, якщо ви закриєте цей застосунок. Призупиніть або завершіть тут чи на годиннику.</string>
     <string name="watch_workout_running_no_gps">Годинник поки не має GPS. Відкрийте OpenWatch на годиннику й перевірте там, що геолокацію ввімкнено і OpenWatch може її використовувати.</string>
     <string name="watch_workout_phase_starting">Запуск на годиннику…</string>
@@ -4520,4 +4548,8 @@
     </plurals>
     <string name="recovery_time_spike_note">Збільшено, бо навантаження цього тижня різко зросло.</string>
     <string name="recovery_time_disclaimer">Груба оцінка за навантаженням цього тренування порівняно з вашими %1$d попередніми тренуваннями, відновленням пульсу та пульсом спокою. Не медична порада.</string>
+    <string name="sleep_score_morning_rating">Ранкова оцінка</string>
+    <string name="sleep_score_morning_rating_value">%1$d з 5</string>
+    <string name="sleep_score_morning_rating_none">Без оцінки</string>
+    <string name="sleep_score_morning_rating_average">Середнє %1$s з 5</string>
 </resources>

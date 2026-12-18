@@ -17,7 +17,7 @@ class CatalogCoverageTest {
     )
     private val openVitals = OpenVitalsReads(
         mockk(), mockk(), mockk(), mockk(), mockk(), mockk(), mockk(), mockk(), mockk(), mockk(), mockk(), mockk(),
-        mockk(), mockk(),
+        mockk(), mockk(), mockk(),
     )
 
     @Test

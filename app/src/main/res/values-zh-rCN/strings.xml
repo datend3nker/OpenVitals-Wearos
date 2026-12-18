@@ -656,6 +656,16 @@
     <string name="sleep_score_hrv_baseline">HRV 基线</string>
     <string name="sleep_score_duration_target">时长目标</string>
     <string name="sleep_score_regularity">时间差异</string>
+    <string name="sleep_insights_title">睡眠需求、睡眠债务与规律性</string>
+    <string name="sleep_insights_need">睡眠需求</string>
+    <string name="sleep_insights_debt">睡眠债务（7 晚）</string>
+    <string name="sleep_insights_sri">睡眠规律指数</string>
+    <string name="sleep_insights_onset_spread">入睡时间离散度</string>
+    <string name="sleep_insights_wake_spread">起床时间离散度</string>
+    <string name="sleep_insights_need_stated">你在身体设置中设定的需求。</string>
+    <string name="sleep_insights_need_estimated">根据你自己的 %1$s 个自由夜晚估算（目前为周六和周日）。</string>
+    <string name="sleep_insights_need_age_band">适合你年龄的推荐范围。自由夜晚还不够多，无法估算你自己的需求。</string>
+    <string name="sleep_insights_caveat">这是根据你自己的数据得出的估算，并非诊断。睡眠需求因人而异，睡眠债务也无法得知某晚睡得少的原因。</string>
     <string name="sleep_score_baseline_nights">基线夜数</string>
     <string name="sleep_score_stage_records">分期记录</string>
     <string name="sleep_score_quality_no_data">睡眠数据不足以评分。</string>
@@ -2015,6 +2025,11 @@
     <string name="settings_nutrition_average_body">营养平均值按你记录食物的天数计算。关闭则按周、月或年的每一天计算。</string>
     <string name="settings_caffeine_title">咖啡因模型</string>
     <string name="settings_caffeine_body">这些值用于个性化咖啡因水平、就寝时间预测和安全睡眠洞察。记录保留在 Health Connect 中。</string>
+    <string name="settings_sleep_need_title">睡眠需求</string>
+    <string name="settings_sleep_need_body">你需要睡多久。设为自动时，OpenVitals 会根据你自己的自由夜晚估算，在估算出之前使用适合你年龄的推荐范围。它决定睡眠评分的时长目标和睡眠债务。</string>
+    <string name="settings_sleep_need_value">%1$d 小时 %2$02d 分钟</string>
+    <string name="settings_sleep_need_automatic">自动</string>
+    <string name="settings_sleep_need_use_automatic">使用自动</string>
     <string name="settings_sleep_night_start_title">夜晚开始于</string>
     <string name="settings_sleep_night_start_body">夜晚开始的傍晚小时。从此到早晨小时之间的睡眠为一晚；更早的会话为白天小憩。</string>
     <string name="settings_sleep_night_end_title">夜晚结束于</string>
@@ -2925,6 +2940,11 @@
     <string name="stress_caveat_workout">今日有已记录锻炼或活动分钟，因此不应解读为安静静息压力评分。</string>
     <string name="stress_caveat_low_confidence">可信度低，因为只有部分 HRV/静息心率背景可用。</string>
     <string name="stress_caveat_sparse_hrv">当日仅有一个 HRV 点，因此 HRV 背景薄弱。</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV 使用了 %1$d 个日间窗口，并与你的日间基线对比。</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV 使用了 %1$d 个日间窗口，但目前还没有日间基线，因此未评分。</string>
+    <string name="stress_caveat_sparse_daytime_hrv">这一天只有少数日间 HRV 窗口，因此 HRV 背景信息不足。</string>
+    <string name="stress_daytime_curve_title">日间 HRV 曲线</string>
+    <string name="stress_daytime_curve_caption">手腕静止时测得的窗口，以相对日间基线的百分比表示（0 为基线）。这是估算，不是诊断。</string>
     <string name="stress_label_resting">静息</string>
     <string name="stress_label_low">低</string>
     <string name="stress_label_medium">中</string>
@@ -3133,6 +3153,10 @@
     <string name="workout_plans_imported">已导入 %1$d 个计划</string>
     <string name="workout_plan_goal_seconds_short">秒</string>
     <string name="workout_plan_goal_minutes_short">分钟</string>
+    <string name="workout_plan_goal_km_short">公里</string>
+    <string name="workout_plan_step_pace_fast_label">最快配速 /公里</string>
+    <string name="workout_plan_step_pace_slow_label">最慢配速 /公里</string>
+    <string name="workout_plan_step_pace_placeholder">4:15</string>
     <string name="workout_plan_preview_minutes">%1$d 分钟</string>
     <string name="workout_plan_step_sets_label">组数</string>
     <string name="workout_plan_step_set_rest_label">每组后休息</string>
@@ -3140,6 +3164,7 @@
     <string name="workout_plan_error_step_sets">组数须在 1 到 99 之间</string>
     <string name="workout_plan_error_step_set_rest">每组后休息须为 0 或以上，最长 24 小时</string>
     <string name="workout_plan_error_step_weight">请输入大于 0 且不超过 %1$s 的重量</string>
+    <string name="workout_plan_error_step_pace">请以每公里“分:秒”输入两个配速，例如 4:15，快的在前</string>
     <string name="hc_exercise_type_badminton">羽毛球</string>
     <string name="hc_exercise_type_baseball">棒球</string>
     <string name="hc_exercise_type_basketball">篮球</string>
@@ -4025,6 +4050,9 @@
     <!-- A workout a watch records for OpenVitals through OpenWatch -->
     <string name="watch_workout_switch_title">在 %1$s 上记录</string>
     <string name="watch_workout_switch_body">手表记录这次锻炼（有 GPS 时使用 GPS），OpenWatch 将其保存到 Health Connect。此应用仅负责控制。</string>
+    <string name="watch_workout_plan_label">计划（可选）</string>
+    <string name="watch_workout_plan_hint">步骤用逗号或换行分隔：距离（km、m）或时间（min、s），用 @ 加要保持的配速（4:xx 表示 4:00 到 4:59，4:15-4:45 为范围）。2x(…) 表示重复。最多 20 个步骤；距离或配速需要手表的 GPS。</string>
+    <string name="watch_workout_plan_invalid">手表无法执行此计划。每个步骤请写成 2km 或 10min，配速用 @4:xx。</string>
     <string name="watch_workout_running_hint">关闭此应用后，手表会继续记录。可在此处或手表上暂停或结束。</string>
     <string name="watch_workout_running_no_gps">手表尚无 GPS。请在手表上打开 OpenWatch，并在手表上确认位置信息已开启且允许 OpenWatch 使用。</string>
     <string name="watch_workout_phase_starting">正在手表上开始…</string>
@@ -4411,4 +4439,8 @@
     </plurals>
     <string name="recovery_time_spike_note">因本周负荷急剧上升而延长。</string>
     <string name="recovery_time_disclaimer">根据本次训练的负荷与你此前 %1$d 次训练、心率恢复和静息心率粗略估算。不构成医疗建议。</string>
+    <string name="sleep_score_morning_rating">早晨评分</string>
+    <string name="sleep_score_morning_rating_value">%1$d / 5</string>
+    <string name="sleep_score_morning_rating_none">未评分</string>
+    <string name="sleep_score_morning_rating_average">平均 %1$s / 5</string>
 </resources>
