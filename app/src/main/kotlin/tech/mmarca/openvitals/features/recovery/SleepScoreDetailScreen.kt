@@ -479,7 +479,7 @@ private fun SleepInsightsCard(
                 ),
             ),
         )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Spacing.md))
         Text(
             text = when (insights.needSource) {
                 SleepNeedSource.STATED -> stringResource(R.string.sleep_insights_need_stated)
@@ -492,7 +492,7 @@ private fun SleepInsightsCard(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(Spacing.xs))
         Text(
             text = stringResource(R.string.sleep_insights_caveat),
             style = MaterialTheme.typography.bodySmall,

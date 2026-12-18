@@ -78,7 +78,6 @@ class ReportExportService @Inject constructor(
     /** Whether any medication is tracked in the app, so the builder can offer their section. */
     suspend fun medicationsAvailable(): Boolean = medicationReport.isAvailable()
 
-    /** Whether OpenWatch lets this app read its watches' ECGs, so the builder can offer them. */
     /** Whether OpenWatch lets the report read its ECGs, as the grant changes. */
     val ecgAvailability: Flow<Boolean> get() = ecgReport.availability
 

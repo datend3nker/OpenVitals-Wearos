@@ -110,7 +110,6 @@ class ReportBuilderViewModel @Inject constructor(
         val supported = exportService.supportedMetrics()
             .sortedWith(compareBy({ it.section.ordinal }, { it.ordinal }))
         val medicalAvailable = exportService.medicalRecordsAvailable()
-        val ecgAvailable = exportService.ecgAvailable()
         _uiState.update { state ->
             state.copy(
                 supportedMetrics = supported,
@@ -118,7 +117,6 @@ class ReportBuilderViewModel @Inject constructor(
                 medicalAvailable = medicalAvailable,
                 includeMedical = state.includeMedical && medicalAvailable,
                 bloodPressureTimeWindows = exportService.bloodPressureTimeWindows(),
-                ecgAvailable = ecgAvailable,
             )
         }
     }
