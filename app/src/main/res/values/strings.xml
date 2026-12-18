@@ -3356,6 +3356,8 @@
     <string name="stress_caveat_low_confidence">Confidence is low because only part of the HRV/resting-heart-rate context is available.</string>
     <string name="stress_caveat_sparse_hrv">Only one HRV point is available for this day, so HRV context is thin.</string>
     <string name="stress_caveat_sparse_daytime_hrv">Only a few daytime HRV windows are available for this day, so HRV context is thin.</string>
+    <string name="stress_daytime_curve_title">Daytime HRV curve</string>
+    <string name="stress_daytime_curve_caption">Windows measured while your wrist was still, as percent from your daytime baseline (0 is the baseline). An estimate, not a diagnosis.</string>
     <string name="stress_label_resting">Resting</string>
     <string name="stress_label_low">Low</string>
     <string name="stress_label_medium">Medium</string>

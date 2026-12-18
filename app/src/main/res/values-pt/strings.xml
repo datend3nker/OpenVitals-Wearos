@@ -2834,6 +2834,11 @@
     <string name="stress_caveat_workout">Há treinos registados ou minutos ativos hoje, por isso isto não deve ser lido como uma pontuação de stress em repouso tranquilo.</string>
     <string name="stress_caveat_low_confidence">A confiança é baixa porque só parte do contexto de VFC/frequência cardíaca em repouso está disponível.</string>
     <string name="stress_caveat_sparse_hrv">Só há um ponto de VFC para este dia, pelo que o contexto de VFC é escasso.</string>
+    <string name="stress_coverage_daytime_hrv_points">A VFC usou %1$d janelas diurnas, comparadas com a sua linha de base diurna.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">A VFC usou %1$d janelas diurnas, mas ainda não há linha de base diurna, por isso não foram pontuadas.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Apenas algumas janelas diurnas de VFC estão disponíveis para este dia, por isso o contexto de VFC é limitado.</string>
+    <string name="stress_daytime_curve_title">Curva de VFC durante o dia</string>
+    <string name="stress_daytime_curve_caption">Janelas medidas enquanto o pulso estava parado, em percentagem face à sua linha de base diurna (0 é a linha de base). Uma estimativa, não um diagnóstico.</string>
     <string name="stress_label_resting">Em repouso</string>
     <string name="stress_label_low">Baixo</string>
     <string name="stress_label_medium">Médio</string>

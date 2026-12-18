@@ -2929,6 +2929,11 @@
     <string name="stress_caveat_workout">今日有已记录锻炼或活动分钟，因此不应解读为安静静息压力评分。</string>
     <string name="stress_caveat_low_confidence">可信度低，因为只有部分 HRV/静息心率背景可用。</string>
     <string name="stress_caveat_sparse_hrv">当日仅有一个 HRV 点，因此 HRV 背景薄弱。</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV 使用了 %1$d 个日间窗口，并与你的日间基线对比。</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV 使用了 %1$d 个日间窗口，但目前还没有日间基线，因此未评分。</string>
+    <string name="stress_caveat_sparse_daytime_hrv">这一天只有少数日间 HRV 窗口，因此 HRV 背景信息不足。</string>
+    <string name="stress_daytime_curve_title">日间 HRV 曲线</string>
+    <string name="stress_daytime_curve_caption">手腕静止时测得的窗口，以相对日间基线的百分比表示（0 为基线）。这是估算，不是诊断。</string>
     <string name="stress_label_resting">静息</string>
     <string name="stress_label_low">低</string>
     <string name="stress_label_medium">中</string>

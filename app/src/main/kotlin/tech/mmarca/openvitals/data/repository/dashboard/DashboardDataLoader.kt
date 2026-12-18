@@ -435,6 +435,9 @@ class DashboardDataLoader @Inject constructor(
                 .filter { it > 0.0 }
                 .medianDoubleValuesOrNull()
         }
+        val daytimeHrv = readIfNeeded(calculateDerivedMetrics && wants(DashboardMetric.HRV), readHrvPermission, "daytime HRV") {
+            hc.readDaytimeHrvDay(date, zone, effectiveDayEnd, query.includeHistoricalBaselines)
+        }
         val bloodPressure = readIfNeeded(
             wants(DashboardMetric.BLOOD_PRESSURE),
             readBloodPressurePermission,
@@ -579,6 +582,7 @@ class DashboardDataLoader @Inject constructor(
         val dayHrvRmssd = dayHrvSamples
             .timeBucketedAverageOrNull(time = { it.time }, value = { it.rmssdMs })
         val dayHrvBaselineRmssd = hrvBaseline?.await()
+        val dayDaytimeHrv = daytimeHrv?.await()
         val latestBodyFatPercent = bodyFat?.await()
         val overnightHrv = overnightHrvInput(dayHrvRmssd, dayHrvBaselineRmssd)
         val sleepScore = when {
@@ -672,6 +676,10 @@ class DashboardDataLoader @Inject constructor(
             hrvRmssdMs = if (calculateDerivedMetrics) dayHrvRmssd else null,
             hrvBaselineRmssdMs = dayHrvBaselineRmssd,
             hrvSampleCount = dayHrvSamples.size,
+            daytimeHrvRmssdMs = dayDaytimeHrv?.rmssdMs,
+            daytimeHrvBaselineRmssdMs = dayDaytimeHrv?.baselineRmssdMs,
+            daytimeHrvSampleCount = dayDaytimeHrv?.windowCount ?: 0,
+            daytimeStressCurve = dayDaytimeHrv?.curve.orEmpty(),
             hrvSampleStartTime = dayHrvSamples.firstOrNull()?.time,
             hrvSampleEndTime = dayHrvSamples.lastOrNull()?.time,
             latestSystolicMmHg = latestBloodPressure?.systolicMmHg,

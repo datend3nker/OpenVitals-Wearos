@@ -165,6 +165,10 @@ fun stressListItemLine(item: StressListItem): String {
 
         StressItemTemplate.COVERAGE_HRV_SINGLE_POINT -> stringResource(res, windowText(args))
 
+        StressItemTemplate.COVERAGE_DAYTIME_HRV_POINTS,
+        StressItemTemplate.COVERAGE_DAYTIME_HRV_NO_BASELINE,
+        -> stringResource(res, args.intArg(0))
+
         else -> stringResource(res)
     }
 }

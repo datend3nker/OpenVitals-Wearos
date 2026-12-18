@@ -1083,6 +1083,96 @@ class DashboardDataLoaderTest {
     )
 
     /** A manager whose overnight reads honor the window they are handed, so a day-clamped read returns nothing. */
+    @Test fun `loadDashboard reads the daytime HRV of the day against the daytime baseline`() = runTest {
+        val date = LocalDate.of(2026, 6, 10)
+        val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0, 34.0), historyDays = 8)
+
+        val data = dashboardDataLoader(hc).loadDashboard(
+            DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
+        )
+
+        assertEquals(32.0, data.daytimeHrvRmssdMs ?: 0.0, 0.01)
+        assertEquals(40.0, data.daytimeHrvBaselineRmssdMs ?: 0.0, 0.01)
+        assertEquals(3, data.daytimeHrvSampleCount)
+        // The curve is percent from the baseline, oldest first; the history days are not in it.
+        assertEquals(listOf(-25.0, -20.0, -15.0), data.daytimeStressCurve.map { it.percentFromBaseline })
+        // The night path is untouched by the daytime windows.
+        assertNull(data.hrvRmssdMs)
+        assertNull(data.hrvBaselineRmssdMs)
+    }
+
+    @Test fun `loadDashboard leaves the daytime value out below the minimum windows per day`() = runTest {
+        val date = LocalDate.of(2026, 6, 10)
+        val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0), historyDays = 8)
+
+        val data = dashboardDataLoader(hc).loadDashboard(
+            DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
+        )
+
+        assertNull(data.daytimeHrvRmssdMs)
+        assertEquals(0, data.daytimeHrvSampleCount)
+        assertEquals(40.0, data.daytimeHrvBaselineRmssdMs ?: 0.0, 0.01)
+    }
+
+    @Test fun `loadDashboard gives no daytime baseline or curve with too few history days`() = runTest {
+        val date = LocalDate.of(2026, 6, 10)
+        val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0, 34.0), historyDays = 3)
+
+        val data = dashboardDataLoader(hc).loadDashboard(
+            DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
+        )
+
+        assertEquals(32.0, data.daytimeHrvRmssdMs ?: 0.0, 0.01)
+        assertEquals(3, data.daytimeHrvSampleCount)
+        assertNull(data.daytimeHrvBaselineRmssdMs)
+        assertTrue(data.daytimeStressCurve.isEmpty())
+    }
+
+    @Test fun `loadDashboard without daytime windows leaves the daytime fields empty`() = runTest {
+        val date = LocalDate.of(2026, 6, 10)
+        val hc = daytimeHrvHc(date, today = emptyList(), historyDays = 0)
+
+        val data = dashboardDataLoader(hc).loadDashboard(
+            DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
+        )
+
+        assertNull(data.daytimeHrvRmssdMs)
+        assertNull(data.daytimeHrvBaselineRmssdMs)
+        assertEquals(0, data.daytimeHrvSampleCount)
+        assertTrue(data.daytimeStressCurve.isEmpty())
+    }
+
+    @Test fun `loadDashboard reads no daytime HRV without the HRV permission`() = runTest {
+        val date = LocalDate.of(2026, 6, 10)
+        val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0, 34.0), historyDays = 8, granted = emptySet())
+
+        val data = dashboardDataLoader(hc).loadDashboard(
+            DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
+        )
+
+        assertNull(data.daytimeHrvRmssdMs)
+        coVerify(exactly = 0) { hc.readDaytimeHrvSamples(any(), any()) }
+    }
+
+    /** Daytime windows of [today] and a flat 40 ms on each of the [historyDays] days before it. */
+    private fun daytimeHrvHc(
+        date: LocalDate,
+        today: List<Double>,
+        historyDays: Int,
+        granted: Set<String> = setOf(hrvPermission),
+    ): HealthConnectManager {
+        val hc = grantingHc(granted = granted)
+        coEvery { hc.readHrvSamples(any(), any()) } returns emptyList()
+        coEvery { hc.readDailyHRV(any(), any()) } returns emptyList()
+        val windows = (1..historyDays).flatMap { back ->
+            List(3) { index -> HrvSample(atLocal(date.minusDays(back.toLong()), 10 + index), 40.0, "watch") }
+        } + today.mapIndexed { index, rmssd -> HrvSample(atLocal(date, 10 + index), rmssd, "watch") }
+        coEvery { hc.readDaytimeHrvSamples(any(), any()) } answers {
+            windows.filter { !it.time.isBefore(firstArg()) && it.time.isBefore(secondArg()) }
+        }
+        return hc
+    }
+
     private fun overnightVitalsHc(readings: List<VitalsReading>): HealthConnectManager {
         val hc = grantingHc(granted = overnightPermissions)
         every { hc.isSkinTemperatureAvailable() } returns true
