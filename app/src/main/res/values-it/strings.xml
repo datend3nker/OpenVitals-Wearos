@@ -4501,4 +4501,11 @@
     <string name="sleep_score_morning_rating_value">%1$d su 5</string>
     <string name="sleep_score_morning_rating_none">Non valutato</string>
     <string name="sleep_score_morning_rating_average">Media %1$s su 5</string>
+    <string name="stress_patterns_title">Il tuo schema di stress</string>
+    <string name="stress_patterns_caption">Uno schema dei tuoi ultimi giorni, non una diagnosi. Ore e giorni della settimana sono confrontati con la tua HRV diurna abituale.</string>
+    <string name="stress_patterns_empty">Non ci sono ancora abbastanza giorni con HRV diurna per mostrare uno schema. Ne servono circa quattro.</string>
+    <string name="stress_patterns_basis">Su %1$d giorni. Queste ore e giorni si distinguono dal solito:</string>
+    <string name="stress_patterns_none">Su %1$d giorni, nessuna ora o giorno si distingue dal solito.</string>
+    <string name="stress_patterns_row_strained">%1$s: %2$d punti più teso del solito (%3$d giorni)</string>
+    <string name="stress_patterns_row_calm">%1$s: %2$d punti più calmo del solito (%3$d giorni)</string>
 </resources>

@@ -4510,4 +4510,11 @@
     <string name="sleep_score_morning_rating_value">5段階中%1$d</string>
     <string name="sleep_score_morning_rating_none">未評価</string>
     <string name="sleep_score_morning_rating_average">平均 %1$s(5段階)</string>
+    <string name="stress_patterns_title">ストレスのパターン</string>
+    <string name="stress_patterns_caption">あなた自身の最近の日々のパターンであり、診断ではありません。時間帯と曜日を、日中のいつものHRVと比較しています。</string>
+    <string name="stress_patterns_empty">日中のHRVがある日がまだ足りず、パターンを表示できません。約4日分が必要です。</string>
+    <string name="stress_patterns_basis">%1$d日分に基づく。次の時間帯と曜日がいつもと異なります:</string>
+    <string name="stress_patterns_none">%1$d日分に基づくと、いつもと異なる時間帯や曜日はありません。</string>
+    <string name="stress_patterns_row_strained">%1$s: いつもより%2$dポイント緊張気味（%3$d日）</string>
+    <string name="stress_patterns_row_calm">%1$s: いつもより%2$dポイント穏やか（%3$d日）</string>
 </resources>

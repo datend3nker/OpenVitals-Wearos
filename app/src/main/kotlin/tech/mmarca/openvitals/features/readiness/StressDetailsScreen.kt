@@ -156,6 +156,14 @@ internal fun StressDetailsContent(
                     )
                 }
             }
+            if (state.stressPatterns != StressPatternsState.Loading) {
+                item {
+                    StressPatternsCard(
+                        state = state.stressPatterns,
+                        modifier = Modifier.padding(horizontal = Spacing.lg),
+                    )
+                }
+            }
             item {
                 StressExplanationCard(
                     stress = stress,

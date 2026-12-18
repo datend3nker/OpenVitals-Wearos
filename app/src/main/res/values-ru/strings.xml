@@ -4554,4 +4554,11 @@
     <string name="sleep_score_morning_rating_value">%1$d из 5</string>
     <string name="sleep_score_morning_rating_none">Нет оценки</string>
     <string name="sleep_score_morning_rating_average">Среднее %1$s из 5</string>
+    <string name="stress_patterns_title">Ваш паттерн стресса</string>
+    <string name="stress_patterns_caption">Паттерн ваших собственных последних дней, а не диагноз. Часы и дни недели сравниваются с вашей обычной дневной ВСР.</string>
+    <string name="stress_patterns_empty">Пока недостаточно дней с дневной ВСР для паттерна. Нужно около четырёх.</string>
+    <string name="stress_patterns_basis">По данным за %1$d дн. Эти часы и дни недели выделяются на фоне обычного:</string>
+    <string name="stress_patterns_none">По данным за %1$d дн. ни один час и ни один день недели не выделяется на фоне обычного.</string>
+    <string name="stress_patterns_row_strained">%1$s: на %2$d п. напряжённее обычного (%3$d дн.)</string>
+    <string name="stress_patterns_row_calm">%1$s: на %2$d п. спокойнее обычного (%3$d дн.)</string>
 </resources>

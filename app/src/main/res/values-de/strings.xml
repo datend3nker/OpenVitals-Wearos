@@ -4476,4 +4476,11 @@
     <string name="sleep_score_morning_rating_value">%1$d von 5</string>
     <string name="sleep_score_morning_rating_none">Nicht bewertet</string>
     <string name="sleep_score_morning_rating_average">Durchschnitt %1$s von 5</string>
+    <string name="stress_patterns_title">Dein Stressmuster</string>
+    <string name="stress_patterns_caption">Ein Muster deiner eigenen letzten Tage, keine Diagnose. Stunden und Wochentage werden mit deiner üblichen HRV am Tag verglichen.</string>
+    <string name="stress_patterns_empty">Noch nicht genug Tage mit HRV am Tag für ein Muster. Es braucht etwa vier Tage.</string>
+    <string name="stress_patterns_basis">Basierend auf %1$d Tagen. Diese Stunden und Wochentage weichen von deinem Üblichen ab:</string>
+    <string name="stress_patterns_none">Basierend auf %1$d Tagen weicht keine Stunde und kein Wochentag von deinem Üblichen ab.</string>
+    <string name="stress_patterns_row_strained">%1$s: %2$d Punkte angespannter als üblich (%3$d Tage)</string>
+    <string name="stress_patterns_row_calm">%1$s: %2$d Punkte entspannter als üblich (%3$d Tage)</string>
 </resources>

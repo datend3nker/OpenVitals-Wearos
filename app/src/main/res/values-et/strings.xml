@@ -4457,4 +4457,11 @@
     <string name="sleep_score_morning_rating_value">%1$d 5-st</string>
     <string name="sleep_score_morning_rating_none">Hindamata</string>
     <string name="sleep_score_morning_rating_average">Keskmine %1$s 5-st</string>
+    <string name="stress_patterns_title">Sinu stressimuster</string>
+    <string name="stress_patterns_caption">Muster sinu enda viimastest päevadest, mitte diagnoos. Tunde ja nädalapäevi võrreldakse sinu tavalise päevase HRV-ga.</string>
+    <string name="stress_patterns_empty">Päevase HRV-ga päevi pole mustri jaoks veel piisavalt. Vaja on umbes nelja.</string>
+    <string name="stress_patterns_basis">%1$d päeva põhjal. Need tunnid ja nädalapäevad erinevad tavapärasest:</string>
+    <string name="stress_patterns_none">%1$d päeva põhjal ei erine ükski tund ega nädalapäev tavapärasest.</string>
+    <string name="stress_patterns_row_strained">%1$s: %2$d punkti pingelisem kui tavaliselt (%3$d päeva)</string>
+    <string name="stress_patterns_row_calm">%1$s: %2$d punkti rahulikum kui tavaliselt (%3$d päeva)</string>
 </resources>
