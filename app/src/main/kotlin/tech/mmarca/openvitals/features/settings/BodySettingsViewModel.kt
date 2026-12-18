@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import tech.mmarca.openvitals.data.repository.PreferencesRepository
 import tech.mmarca.openvitals.data.repository.contract.BodyRepository
+import tech.mmarca.openvitals.data.repository.contract.SleepNeedPreferences
 import tech.mmarca.openvitals.data.sync.BmrEstimateService
 import tech.mmarca.openvitals.data.sync.BodyEnergyChainSyncService
 import tech.mmarca.openvitals.data.sync.DerivedMetricsResetService
@@ -44,6 +45,8 @@ data class BodySettingsUiState(
     val caffeinePreferences: CaffeinePreferences = CaffeinePreferences(),
     val nightStartHour: Int = SleepWindow.Default.startHour,
     val nightEndHour: Int = SleepWindow.Default.endHour,
+    /** The sleep need the user set, minutes; null means the estimate or the age band. */
+    val sleepNeedMinutes: Int? = null,
     val highHeartRateThresholdBpm: Int = HeartRateThresholds.DEFAULT_HIGH_BPM,
     val lowHeartRateThresholdBpm: Int = HeartRateThresholds.DEFAULT_LOW_BPM,
     val bodyEnergyCalibration: BodyEnergyCalibration = BodyEnergyCalibration.Automatic,
@@ -70,6 +73,7 @@ class BodySettingsViewModel @Inject constructor(
     private val bodyEnergyChainSyncService: BodyEnergyChainSyncService,
     private val derivedMetricsResetService: DerivedMetricsResetService,
     private val bmrEstimateService: BmrEstimateService,
+    private val sleepNeedPreferences: SleepNeedPreferences,
     private val openWatchLink: tech.mmarca.openvitals.openwatch.OpenWatchLink? = null,
 ) : ViewModel() {
     companion object {
@@ -111,6 +115,7 @@ class BodySettingsViewModel @Inject constructor(
             caffeinePreferences = preferencesRepository.caffeinePreferences(),
             nightStartHour = preferencesRepository.nightStartHour,
             nightEndHour = preferencesRepository.nightEndHour,
+            sleepNeedMinutes = sleepNeedPreferences.sleepNeedMinutes,
             highHeartRateThresholdBpm = preferencesRepository.highHeartRateThresholdBpm,
             lowHeartRateThresholdBpm = preferencesRepository.lowHeartRateThresholdBpm,
             bodyEnergyCalibration = preferencesRepository.bodyEnergyCalibration(),
@@ -211,6 +216,20 @@ class BodySettingsViewModel @Inject constructor(
         val hour = Math.floorMod(value, 24)
         preferencesRepository.nightEndHour = hour
         _uiState.value = _uiState.value.copy(nightEndHour = hour)
+    }
+
+    /** One step up or down from the need set, or from [SleepNeedPreferences.STEPPER_START_MINUTES] while none is. */
+    fun stepSleepNeed(steps: Int) {
+        val current = sleepNeedPreferences.sleepNeedMinutes ?: SleepNeedPreferences.STEPPER_START_MINUTES
+        val next = (current + steps * SleepNeedPreferences.STEP_MINUTES)
+            .coerceIn(SleepNeedPreferences.MIN_MINUTES, SleepNeedPreferences.MAX_MINUTES)
+        sleepNeedPreferences.sleepNeedMinutes = next
+        _uiState.value = _uiState.value.copy(sleepNeedMinutes = sleepNeedPreferences.sleepNeedMinutes)
+    }
+
+    fun clearSleepNeed() {
+        sleepNeedPreferences.sleepNeedMinutes = null
+        _uiState.value = _uiState.value.copy(sleepNeedMinutes = null)
     }
 
     fun setHighHeartRateThresholdBpm(value: Int) {

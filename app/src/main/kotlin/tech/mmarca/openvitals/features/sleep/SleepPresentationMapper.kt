@@ -6,6 +6,7 @@ import tech.mmarca.openvitals.core.period.baselinePeriodBefore
 import tech.mmarca.openvitals.core.period.displayPeriodFor
 import tech.mmarca.openvitals.core.period.previousPeriodFor
 import tech.mmarca.healthcalculations.insights.CrossMetricValue
+import tech.mmarca.healthcalculations.insights.SleepNeedRange
 import tech.mmarca.healthcalculations.insights.SleepScoreConfidence
 import tech.mmarca.healthcalculations.insights.SleepScoreLookbackDays
 import tech.mmarca.healthcalculations.insights.calculateSleepScoreForDate
@@ -46,6 +47,7 @@ object SleepPresentationMapper {
         baselineDailyDurations: List<DailySleepDuration> = emptyList(),
         crossDailyHrv: List<DailyHrv>,
         ageYears: Int? = null,
+        personalNeed: SleepNeedRange? = null,
     ): SleepDisplayState {
         val selectedPeriod = displayPeriodFor(
             range = query.range,
@@ -92,6 +94,7 @@ object SleepPresentationMapper {
             sleepWindow = sleepWindow,
             crossDailyHrv = crossDailyHrv,
             ageYears = ageYears,
+            personalNeed = personalNeed,
         )
 
         return SleepDisplayState(
@@ -147,6 +150,7 @@ private fun sleepOverviewDays(
     sleepWindow: SleepWindow,
     crossDailyHrv: List<DailyHrv>,
     ageYears: Int?,
+    personalNeed: SleepNeedRange?,
 ): List<SleepOverviewDay> {
     val zone = ZoneId.systemDefault()
     val dates = datesInPeriod(period)
@@ -177,6 +181,7 @@ private fun sleepOverviewDays(
                 zone = zone,
                 ageYears = ageYears,
                 overnightHrv = overnightHrvByDate[date],
+                personalNeed = personalNeed,
             ),
         )
     }

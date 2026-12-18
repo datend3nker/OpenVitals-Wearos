@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -16,6 +17,7 @@ import tech.mmarca.healthcalculations.model.HeartRateThresholds
 import tech.mmarca.healthcalculations.preferences.BodyEnergyCalibration
 import tech.mmarca.openvitals.R
 import tech.mmarca.openvitals.features.bodyenergy.BodyEnergyCalibrationCard
+import tech.mmarca.openvitals.ui.components.OpenVitalsOutlinedButton
 import tech.mmarca.openvitals.ui.components.SectionHeader
 import tech.mmarca.openvitals.ui.theme.LayoutMetrics
 
@@ -82,6 +84,29 @@ private fun LazyListScope.recoverySettingsCards(
             onHourChange = viewModel::setNightEndHour,
             modifier = Modifier.padding(horizontal = LayoutMetrics.screenGutter),
         )
+    }
+    item { SettingsCardSpacer() }
+    item {
+        SettingsStepperCard(
+            title = stringResource(R.string.settings_sleep_need_title),
+            body = stringResource(R.string.settings_sleep_need_body),
+            valueLabel = state.sleepNeedMinutes
+                ?.let { stringResource(R.string.settings_sleep_need_value, it / 60, it % 60) }
+                ?: stringResource(R.string.settings_sleep_need_automatic),
+            onIncrease = { viewModel.stepSleepNeed(1) },
+            onDecrease = { viewModel.stepSleepNeed(-1) },
+            modifier = Modifier.padding(horizontal = LayoutMetrics.screenGutter),
+        )
+    }
+    if (state.sleepNeedMinutes != null) {
+        item {
+            OpenVitalsOutlinedButton(
+                onClick = viewModel::clearSleepNeed,
+                modifier = Modifier.padding(horizontal = LayoutMetrics.screenGutter),
+            ) {
+                Text(stringResource(R.string.settings_sleep_need_use_automatic))
+            }
+        }
     }
     item { SettingsCardSpacer() }
     item {

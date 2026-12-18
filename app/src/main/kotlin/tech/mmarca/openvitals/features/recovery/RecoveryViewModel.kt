@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
+import tech.mmarca.healthcalculations.insights.SleepNeedRange
 import tech.mmarca.healthcalculations.insights.SleepScoreEstimate
 import tech.mmarca.healthcalculations.insights.calculateSleepScoresByDate
 import tech.mmarca.healthcalculations.insights.overnightHrvInputsByDate
@@ -26,8 +27,11 @@ import tech.mmarca.healthcalculations.model.HrvSample
 import tech.mmarca.healthcalculations.model.SleepData
 import tech.mmarca.healthcalculations.model.SleepStage
 import tech.mmarca.healthcalculations.model.sleepDurationMsFromStages
+import tech.mmarca.healthcalculations.preferences.SleepWindow
 import tech.mmarca.openvitals.data.repository.contract.BodyProfilePreferences
 import tech.mmarca.openvitals.data.repository.contract.HeartRepository
+import tech.mmarca.openvitals.data.repository.contract.SleepNeedPreferences
+import tech.mmarca.openvitals.data.repository.contract.SleepWindowPreferences
 import tech.mmarca.openvitals.data.repository.contract.SleepRepository
 import tech.mmarca.openvitals.navigation.selectedDayOrNull
 
@@ -57,6 +61,7 @@ data class RecoveryUiState(
     val isLoading: Boolean = true,
     val selectedDate: LocalDate = LocalDate.now(),
     val days: List<RecoveryDay> = emptyList(),
+    val insights: SleepInsights = SleepInsights(),
     val error: ScreenError? = null,
 ) {
     val today: RecoveryDay
@@ -71,6 +76,8 @@ class RecoveryViewModel @Inject constructor(
     private val sleepRepository: SleepRepository,
     private val heartRepository: HeartRepository,
     private val bodyProfilePreferences: BodyProfilePreferences,
+    private val sleepNeedPreferences: SleepNeedPreferences,
+    private val sleepWindowPreferences: SleepWindowPreferences,
     savedStateHandle: SavedStateHandle,
     private val dispatchers: DispatcherProvider = DefaultDispatcherProvider,
 ) : ViewModel() {
@@ -96,7 +103,9 @@ class RecoveryViewModel @Inject constructor(
             )
             runCatching {
                 coroutineScope {
-                    val sessionsDeferred = async { sleepRepository.loadSleepSessions(start, today) }
+                    val sessionsDeferred = async {
+                        sleepRepository.loadSleepSessions(today.minusDays(SleepNeedHistoryDays - 1), today)
+                    }
                     val hrvDeferred = async {
                         val zone = ZoneId.systemDefault()
                         val windowStart = start.atStartOfDay(zone).toInstant()
@@ -109,23 +118,34 @@ class RecoveryViewModel @Inject constructor(
                         sessions = sessionsDeferred.await(),
                         hrvSamples = hrvDeferred.await(),
                         ageYears = bodyProfilePreferences.bodyProfile().ageYears(today),
+                        statedNeedMinutes = sleepNeedPreferences.sleepNeedMinutes,
+                        sleepWindow = sleepWindowPreferences.sleepWindow,
                     )
                 }
             }.onSuccess { inputs ->
                 if (!isCurrent) return@load
-                val days = withContext(dispatchers.default) {
+                val (days, insights) = withContext(dispatchers.default) {
+                    val insights = sleepInsightsFor(
+                        sessions = inputs.sessions,
+                        end = today,
+                        ageYears = inputs.ageYears,
+                        statedNeedMinutes = inputs.statedNeedMinutes,
+                        sleepWindow = inputs.sleepWindow,
+                    )
                     inputs.sessions.toRecoveryDays(
                         start = start,
                         end = today,
                         ageYears = inputs.ageYears,
                         hrvSamples = inputs.hrvSamples,
-                    )
+                        personalNeed = insights.personalNeed,
+                    ) to insights
                 }
                 if (!isCurrent) return@load
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     selectedDate = today,
                     days = days,
+                    insights = insights,
                 )
             }.onFailure { error ->
                 if (!isCurrent) return@load
@@ -143,6 +163,8 @@ private data class LoadedRecoveryInputs(
     val sessions: List<SleepData>,
     val hrvSamples: List<HrvSample>,
     val ageYears: Int?,
+    val statedNeedMinutes: Int?,
+    val sleepWindow: SleepWindow,
 )
 
 private fun List<SleepData>.toRecoveryDays(
@@ -150,6 +172,7 @@ private fun List<SleepData>.toRecoveryDays(
     end: LocalDate,
     ageYears: Int?,
     hrvSamples: List<HrvSample>,
+    personalNeed: SleepNeedRange?,
 ): List<RecoveryDay> {
     val zone = ZoneId.systemDefault()
     val sessionsByDate = groupBy { it.endTime.atZone(zone).toLocalDate() }
@@ -167,6 +190,7 @@ private fun List<SleepData>.toRecoveryDays(
         zone = zone,
         ageYears = ageYears,
         overnightHrvByDate = overnightHrvByDate,
+        personalNeed = personalNeed,
     )
     return generateSequence(start) { date ->
         date.plusDays(1).takeUnless { it.isAfter(end) }

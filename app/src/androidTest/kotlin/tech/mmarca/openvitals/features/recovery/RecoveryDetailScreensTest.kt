@@ -39,6 +39,7 @@ class RecoveryDetailScreensTest {
         composeRule.setContent {
             OpenVitalsTheme {
                 SleepScoreDetailContent(
+                    insights = tech.mmarca.openvitals.features.recovery.SleepInsights(),
                     day = emptyDay(),
                     unitFormatter = FORMATTER,
                     dateTimeFormatterProvider = DateTimeFormatterProvider(),
@@ -71,6 +72,7 @@ class RecoveryDetailScreensTest {
         composeRule.setContent {
             OpenVitalsTheme {
                 SleepScoreDetailContent(
+                    insights = tech.mmarca.openvitals.features.recovery.SleepInsights(),
                     day = emptyDay(),
                     unitFormatter = FORMATTER,
                     dateTimeFormatterProvider = DateTimeFormatterProvider(),
@@ -128,6 +130,7 @@ class RecoveryDetailScreensTest {
         composeRule.setContent {
             OpenVitalsTheme {
                 SleepScoreDetailContent(
+                    insights = tech.mmarca.openvitals.features.recovery.SleepInsights(),
                     day = scoredDay(),
                     unitFormatter = FORMATTER,
                     dateTimeFormatterProvider = DateTimeFormatterProvider(),
