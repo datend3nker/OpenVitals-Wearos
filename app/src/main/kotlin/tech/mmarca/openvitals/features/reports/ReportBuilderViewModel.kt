@@ -100,6 +100,10 @@ class ReportBuilderViewModel @Inject constructor(
             val available = runCatching { exportService.medicationsAvailable() }.getOrElse { if (it is CancellationException) throw it else false }
             _uiState.update { it.copy(medicationsAvailable = available) }
         }
+        // OpenWatch's grant can come or go while the builder is open, and the link connects after it opens.
+        viewModelScope.launch {
+            exportService.ecgAvailability.collect { available -> _uiState.update { it.copy(ecgAvailable = available) } }
+        }
     }
 
     private fun refreshSupportedMetrics() {

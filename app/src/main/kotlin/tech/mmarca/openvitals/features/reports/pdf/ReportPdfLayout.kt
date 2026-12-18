@@ -52,8 +52,11 @@ sealed interface ReportBlock {
     /** One-line status body for EMPTY / FAILED / SKIPPED / MISSING_PERMISSION. */
     data class StatusLine(val text: String) : ReportBlock
 
-    /** A row of an ECG's trace on ECG paper: [count] samples from [from] ([EcgPaper]). */
-    data class EcgStrip(val recording: ReportEcgRecording, val from: Int, val count: Int) : ReportBlock
+    /**
+     * A row of an ECG's trace on ECG paper: [count] samples from [from] ([EcgPaper]), their height
+     * times [fit], which the whole recording shares so its largest swing stays inside the row.
+     */
+    data class EcgStrip(val recording: ReportEcgRecording, val from: Int, val count: Int, val fit: Float = 1f) : ReportBlock
 }
 
 /** The generic bucket table's column split: period wide, three value columns. */

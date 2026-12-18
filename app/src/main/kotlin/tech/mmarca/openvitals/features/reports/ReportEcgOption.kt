@@ -18,8 +18,8 @@ import tech.mmarca.openvitals.ui.components.OpenVitalsCard
 import tech.mmarca.openvitals.ui.theme.Spacing
 
 /**
- * Adds the ECGs OpenWatch's watches recorded in the range, each strip at the clinical scale. They
- * are read from OpenWatch when the report is built.
+ * Adds the ECGs OpenWatch's watches recorded in the range, each strip at 25 mm/s with a relative
+ * height. They are read from OpenWatch when the report is built.
  */
 @Composable
 internal fun ReportEcgOption(checked: Boolean, onToggle: () -> Unit) {

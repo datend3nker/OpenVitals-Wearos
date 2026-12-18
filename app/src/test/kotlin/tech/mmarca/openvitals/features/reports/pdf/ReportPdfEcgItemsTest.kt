@@ -41,10 +41,21 @@ class ReportPdfEcgItemsTest {
     }
 
     @Test
-    fun `a row is 150 mm by 30 mm, at the clinical scale`() {
+    fun `a row is 150 mm by 30 mm`() {
         assertThat(EcgPaper.ROW_WIDTH / EcgPaper.POINTS_PER_MM).isWithin(0.01f).of(150f)
         assertThat(EcgPaper.ROW_HEIGHT / EcgPaper.POINTS_PER_MM).isWithin(0.01f).of(30f)
         assertThat(EcgPaper.ROW_WIDTH).isAtMost(PdfPageMetrics.ContentWidth)
+    }
+
+    @Test
+    fun `a recording whose largest swing leaves its row is drawn smaller, all of it alike`() {
+        val tall = ReportEcgRecording(Instant.ofEpochSecond(100), 500, ShortArray(3_000) { if (it == 250) 2_850 else if (it == 7) Short.MIN_VALUE else 0 }, 62, null)
+        val fits = tall.copy(microvolts = ShortArray(3_000) { if (it == 250) 1_200 else 0 })
+
+        assertThat(tall.rowFit()).isWithin(0.001f).of(0.5f)
+        assertThat(fits.rowFit()).isEqualTo(1f)
+        val strips = items(ReportEcgSection(listOf(tall))).mapNotNull { it.block as? ReportBlock.EcgStrip }
+        assertThat(strips.map { it.fit }.distinct()).containsExactly(tall.rowFit())
     }
 
     @Test

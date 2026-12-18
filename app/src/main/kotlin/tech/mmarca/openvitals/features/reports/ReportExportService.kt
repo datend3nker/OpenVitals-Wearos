@@ -16,6 +16,7 @@ import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import tech.mmarca.openvitals.R
 import tech.mmarca.openvitals.core.export.stageExport
@@ -78,7 +79,8 @@ class ReportExportService @Inject constructor(
     suspend fun medicationsAvailable(): Boolean = medicationReport.isAvailable()
 
     /** Whether OpenWatch lets this app read its watches' ECGs, so the builder can offer them. */
-    fun ecgAvailable(): Boolean = ecgReport.isAvailable()
+    /** Whether OpenWatch lets the report read its ECGs, as the grant changes. */
+    val ecgAvailability: Flow<Boolean> get() = ecgReport.availability
 
     fun requestablePermissionsFor(metrics: Set<ReportMetric>): Set<String> =
         loader.requestablePermissionsFor(metrics)

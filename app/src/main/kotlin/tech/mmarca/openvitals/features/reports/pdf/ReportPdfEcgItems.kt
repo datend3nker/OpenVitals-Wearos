@@ -19,8 +19,10 @@ data class ReportPdfEcgLabels(
 )
 
 /**
- * ECG paper at its clinical scale: 25 mm a second, 10 mm a millivolt, on a 1 mm grid with a bold
- * line every 5 mm. A PDF point is 1/72 inch, so a printout at 100 % measures true.
+ * ECG paper: 25 mm a second on a 1 mm grid with a bold line every 5 mm. A PDF point is 1/72 inch,
+ * so a printout at 100 % measures true in time. The height is relative, not a voltage: the trace
+ * comes flattened with a typical beat at 1.2 of its units, drawn 10 mm to the unit, and a recording
+ * whose largest swing would leave its row is drawn smaller ([rowFit]).
  */
 internal object EcgPaper {
     const val POINTS_PER_MM = 72f / 25.4f
@@ -30,7 +32,7 @@ internal object EcgPaper {
     /** Six seconds a row: 150 mm, within the page's 182 mm. */
     const val SECONDS_PER_ROW = 6
 
-    /** Three millivolts a row, the baseline at its middle: 30 mm. */
+    /** Three units a row, the baseline at its middle: 30 mm. */
     const val MILLIVOLTS_PER_ROW = 3f
 
     const val ROW_WIDTH = SECONDS_PER_ROW * MM_PER_SECOND * POINTS_PER_MM
@@ -59,13 +61,31 @@ internal fun ecgItems(
         items += lineItem(labels.heading(recording.start, recording.bpm, recording.rhythm)).copy(keepWithNext = true)
         val perRow = EcgPaper.SECONDS_PER_ROW * recording.sampleRateHz
         val rows = (recording.microvolts.size + perRow - 1) / perRow
+        val fit = recording.rowFit()
         for (row in 0 until rows) {
             val gap = if (row == rows - 1) EcgPaper.LAST_ROW_GAP else EcgPaper.ROW_GAP
-            items += LayoutItem(ReportBlock.EcgStrip(recording, row * perRow, perRow), EcgPaper.ROW_HEIGHT + gap)
+            items += LayoutItem(ReportBlock.EcgStrip(recording, row * perRow, perRow, fit), EcgPaper.ROW_HEIGHT + gap)
         }
     }
     return items
 }
+
+/**
+ * The share of its height a recording is drawn at, so its largest swing, an extra beat taller
+ * than the rest among them, stays inside the row instead of being cut flat at the edge. The
+ * whole recording shares it, so its beats keep their sizes to each other. 1 when it fits.
+ */
+internal fun ReportEcgRecording.rowFit(): Float {
+    var largest = 0
+    for (v in microvolts) {
+        if (v != ReportEcgRecording.MISSING_SAMPLE) largest = maxOf(largest, kotlin.math.abs(v.toInt()))
+    }
+    // Half a row from the baseline, less a little for the stroke's width.
+    val room = EcgPaper.MILLIVOLTS_PER_ROW / 2 * 1_000f * ROW_FILL
+    return if (largest > room) room / largest else 1f
+}
+
+private const val ROW_FILL = 0.95f
 
 /** The paper's and the trace's ink; an object, so the paints are made when a strip is first drawn. */
 private object EcgInk {
@@ -101,7 +121,7 @@ internal fun drawEcgStrip(canvas: Canvas, block: ReportBlock.EcgStrip, x: Float,
     val samples = block.recording.microvolts
     val rate = block.recording.sampleRateHz
     val pointsPerSample = EcgPaper.MM_PER_SECOND * mm / rate
-    val pointsPerMicrovolt = EcgPaper.MM_PER_MILLIVOLT * mm / 1_000f
+    val pointsPerMicrovolt = EcgPaper.MM_PER_MILLIVOLT * mm / 1_000f * block.fit
     val baseline = y + EcgPaper.ROW_HEIGHT / 2
     val path = Path()
     var drawing = false
