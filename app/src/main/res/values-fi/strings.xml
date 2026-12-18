@@ -4432,6 +4432,27 @@
     <string name="workout_figure_second_half">Toinen puolisko</string>
     <string name="workout_figure_decoupling">Irtikytkeytyminen</string>
     <string name="workout_figure_sweat">Hikoiluhävikki</string>
+    <string name="training_load_week_title">Tämän viikon harjoituskuorma</string>
+    <string name="training_load_week_acute">Tämä viikko</string>
+    <string name="training_load_week_chronic">Tavallinen viikko</string>
+    <string name="training_load_week_ratio">Suhde</string>
+    <string name="training_load_week_verdict_none">Liian vähän historiaa</string>
+    <string name="training_load_verdict_detraining">Tavallista alhaisempi</string>
+    <string name="training_load_verdict_steady">Tasainen</string>
+    <string name="training_load_verdict_building">Kasvava</string>
+    <string name="training_load_verdict_spike">Jyrkkä nousu</string>
+    <string name="training_load_verdict_detraining_explanation">Tämän viikon kuorma on selvästi alle neljän viime viikon keskiarvosi.</string>
+    <string name="training_load_verdict_steady_explanation">Tämän viikon kuorma vastaa neljän viime viikon keskiarvoasi.</string>
+    <string name="training_load_verdict_building_explanation">Tämän viikon kuorma on neljän viime viikon keskiarvoasi korkeampi.</string>
+    <string name="training_load_verdict_spike_explanation">Tämän viikon kuorma on selvästi neljän viime viikon keskiarvoasi korkeampi. Näin jyrkän nousun jälkeen kannattaa edetä rauhallisesti.</string>
+    <string name="training_load_week_disclaimer">Vertaa viimeisiä 7 päivää viimeisten 28 päivän viikkokeskiarvoosi (akuutti ja krooninen kuorma). Nyrkkisääntö, ei vammojen ennuste; ihanteellinen vaihteluväli on kiistanalainen.</string>
+    <string name="recovery_time_title">Palautumisaika</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="one">noin %d tunti</item>
+        <item quantity="other">noin %d tuntia</item>
+    </plurals>
+    <string name="recovery_time_spike_note">Pidennetty, koska tämän viikon kuorma nousi jyrkästi.</string>
+    <string name="recovery_time_disclaimer">Karkea arvio tämän harjoituksen kuormasta verrattuna %1$d aiempaan harjoitukseesi, sykkeen palautumiseen ja leposykkeeseen. Ei lääketieteellinen neuvo.</string>
     <string name="sleep_score_morning_rating">Aamuarvio</string>
     <string name="sleep_score_morning_rating_value">%1$d / 5</string>
     <string name="sleep_score_morning_rating_none">Ei arvioitu</string>

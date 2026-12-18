@@ -4486,6 +4486,26 @@
     <string name="workout_figure_second_half">後半</string>
     <string name="workout_figure_decoupling">デカップリング</string>
     <string name="workout_figure_sweat">発汗量</string>
+    <string name="training_load_week_title">今週のトレーニング負荷</string>
+    <string name="training_load_week_acute">今週</string>
+    <string name="training_load_week_chronic">通常の週</string>
+    <string name="training_load_week_ratio">比率</string>
+    <string name="training_load_week_verdict_none">履歴が不足しています</string>
+    <string name="training_load_verdict_detraining">通常より低め</string>
+    <string name="training_load_verdict_steady">安定</string>
+    <string name="training_load_verdict_building">増加中</string>
+    <string name="training_load_verdict_spike">急上昇</string>
+    <string name="training_load_verdict_detraining_explanation">今週の負荷は、直近4週間の平均を大きく下回っています。</string>
+    <string name="training_load_verdict_steady_explanation">今週の負荷は、直近4週間の平均と同程度です。</string>
+    <string name="training_load_verdict_building_explanation">今週の負荷は、直近4週間の平均を上回っています。</string>
+    <string name="training_load_verdict_spike_explanation">今週の負荷は、直近4週間の平均を大きく上回っています。これほどの上昇の後は、無理なく再開しましょう。</string>
+    <string name="training_load_week_disclaimer">直近7日間を、直近28日間の週平均と比較します(急性負荷と慢性負荷の比)。目安であり、けがの予測ではありません。理想的な範囲には議論があります。</string>
+    <string name="recovery_time_title">回復時間</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="other">約%d時間</item>
+    </plurals>
+    <string name="recovery_time_spike_note">今週の負荷が急に上がったため、長めにしています。</string>
+    <string name="recovery_time_disclaimer">このセッションの負荷を、これまでの%1$d回のセッション、心拍回復、安静時心拍と比べた概算です。医学的助言ではありません。</string>
     <string name="sleep_score_morning_rating">朝の評価</string>
     <string name="sleep_score_morning_rating_value">5段階中%1$d</string>
     <string name="sleep_score_morning_rating_none">未評価</string>

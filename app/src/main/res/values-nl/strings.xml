@@ -4429,6 +4429,27 @@
     <string name="workout_figure_second_half">Tweede helft</string>
     <string name="workout_figure_decoupling">Ontkoppeling</string>
     <string name="workout_figure_sweat">Zweetverlies</string>
+    <string name="training_load_week_title">Trainingsbelasting deze week</string>
+    <string name="training_load_week_acute">Deze week</string>
+    <string name="training_load_week_chronic">Gebruikelijke week</string>
+    <string name="training_load_week_ratio">Verhouding</string>
+    <string name="training_load_week_verdict_none">Te weinig geschiedenis</string>
+    <string name="training_load_verdict_detraining">Onder je gebruikelijke niveau</string>
+    <string name="training_load_verdict_steady">Stabiel</string>
+    <string name="training_load_verdict_building">Opbouwend</string>
+    <string name="training_load_verdict_spike">Sterke stijging</string>
+    <string name="training_load_verdict_detraining_explanation">De belasting van deze week ligt ruim onder je gemiddelde van de afgelopen vier weken.</string>
+    <string name="training_load_verdict_steady_explanation">De belasting van deze week komt overeen met je gemiddelde van de afgelopen vier weken.</string>
+    <string name="training_load_verdict_building_explanation">De belasting van deze week ligt boven je gemiddelde van de afgelopen vier weken.</string>
+    <string name="training_load_verdict_spike_explanation">De belasting van deze week ligt ver boven je gemiddelde van de afgelopen vier weken. Na zo\'n stijging is rustig opbouwen verstandig.</string>
+    <string name="training_load_week_disclaimer">Vergelijkt de laatste 7 dagen met je weekgemiddelde van de laatste 28 dagen (acute tegenover chronische belasting). Een vuistregel, geen voorspelling van blessures; het ideale bereik is omstreden.</string>
+    <string name="recovery_time_title">Hersteltijd</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="one">ongeveer %d uur</item>
+        <item quantity="other">ongeveer %d uur</item>
+    </plurals>
+    <string name="recovery_time_spike_note">Verlengd omdat de belasting van deze week sterk is gestegen.</string>
+    <string name="recovery_time_disclaimer">Een ruwe schatting op basis van de belasting van deze training ten opzichte van je %1$d eerdere trainingen, je hartslagherstel en je rusthartslag. Geen medisch advies.</string>
     <string name="sleep_score_morning_rating">Ochtendbeoordeling</string>
     <string name="sleep_score_morning_rating_value">%1$d van 5</string>
     <string name="sleep_score_morning_rating_none">Niet beoordeeld</string>

@@ -47,6 +47,7 @@ import tech.mmarca.openvitals.navigation.ACTIVITY_DETAIL_ID_ARG
 import javax.inject.Inject
 import java.time.Duration
 import java.time.ZoneId
+import tech.mmarca.healthcalculations.stats.lowerMedianOrNull
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -107,6 +108,9 @@ internal data class ActivityDetailUiState(
     /** The workout against the mean of the ones like it before it; null with fewer than three. */
     val comparison: WorkoutComparison? = null,
 
+    /** A rough recovery time after the session, read after the screen has opened; null without enough earlier sessions. */
+    val recoveryTime: RecoveryTimeEstimate? = null,
+
     /** What the workout's own data says, a few plain observations. */
     val insights: List<WorkoutInsight> = emptyList(),
 
@@ -136,6 +140,7 @@ internal class ActivityDetailViewModel @Inject constructor(
     val uiState: StateFlow<ActivityDetailUiState> = _uiState.asStateFlow()
     private val loadCoordinator = LoadCoordinator()
     private var comparisonJob: Job? = null
+    private var recoveryJob: Job? = null
 
     init {
         load()
@@ -168,7 +173,10 @@ internal class ActivityDetailViewModel @Inject constructor(
                 .onSuccess { loaded ->
                     if (!isCurrent) return@load
                     _uiState.value = loaded
-                    loaded.workout?.let { launchComparison(it) }
+                    loaded.workout?.let {
+                        launchComparison(it)
+                        launchRecoveryTime(it, loaded.heartRateRecovery)
+                    }
                 }
                 .onFailure {
                     if (!isCurrent) return@load
@@ -307,6 +315,53 @@ internal class ActivityDetailViewModel @Inject constructor(
             }
         }
     }
+
+    /**
+     * The recovery time after [workout], after the screen has opened: it reads the heart rate of the last
+     * four weeks. A failure leaves the screen without it; a new load cancels the one still running.
+     */
+    private fun launchRecoveryTime(workout: ExerciseData, recovery: HeartRateRecoveryReading?) {
+        recoveryJob?.cancel()
+        recoveryJob = viewModelScope.launch {
+            val estimate = runCatchingCancellable { loadRecoveryTime(workout, recovery) }.getOrNull() ?: return@launch
+            _uiState.update { current ->
+                if (current.workout?.id != workout.id) current else current.copy(recoveryTime = estimate)
+            }
+        }
+    }
+
+    private suspend fun loadRecoveryTime(workout: ExerciseData, recovery: HeartRateRecoveryReading?): RecoveryTimeEstimate? =
+        coroutineScope {
+            val heartRepository = heartRepository ?: return@coroutineScope null
+            val zone = ZoneId.systemDefault()
+            val day = workout.startTime.atZone(zone).toLocalDate()
+            val start = day.recoveryLookbackStart()
+            val earlier = async {
+                repository.loadWorkouts(start, day).filter { it.id != workout.id && it.endTime <= workout.startTime }
+            }
+            val samples = async { heartRepository.loadHeartRateSamples(start.atStartOfDay(zone).toInstant(), workout.endTime) }
+            val restingDays = async { heartRepository.loadDailyRestingHR(start, day) }
+            val zoneRates = loadZoneHeartRates(workout)
+            val profile = bodyProfilePreferences.bodyProfile()
+            val resting = restingDays.await()
+            val baseline = resting.filter { it.date != day }.map { it.bpm }.lowerMedianOrNull()
+            val today = resting.firstOrNull { it.date == day }?.bpm
+            val restingBpm = zoneRates.nightRestingBpm?.toLong() ?: today ?: baseline ?: return@coroutineScope null
+            val maxBpm = profile.maxHeartRateBpm?.toLong() ?: zoneRates.observedMaxBpm?.toLong() ?: return@coroutineScope null
+            val inputs = RecoveryInputs(
+                restingBpm = restingBpm,
+                maxBpm = maxBpm,
+                sex = profile.sex,
+                restingDeltaPercent = if (today != null && baseline != null && baseline > 0L) {
+                    (today - baseline).toDouble() / baseline * PERCENT
+                } else {
+                    null
+                },
+            )
+            withContext(dispatchers.default) {
+                estimateRecoveryTime(workout, earlier.await(), samples.await(), inputs, recovery, zone)
+            }
+        }
 
     /**
      * The latest workouts like [workout] before it, read the way [workout] was ([ActivityRepository.loadWorkout]),
@@ -486,6 +541,8 @@ private fun heartRateZoneTime(
     val bounds = HeartRateZones.boundsOf(manual, basis) ?: return null
     return ActivityHeartRateZoneTime(bounds, HeartRateZones.timeInZones(samples, bounds.lowerBpm))
 }
+
+private const val PERCENT = 100.0
 
 /** How many earlier workouts like this one the comparison's mean is taken over. */
 private const val COMPARED_WORKOUTS = 8

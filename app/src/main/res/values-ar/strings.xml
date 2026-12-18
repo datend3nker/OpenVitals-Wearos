@@ -459,6 +459,27 @@
     <string name="medical_repeat_note">عند انقضاء يوم هذه الزيارة، تُخطَّط الزيارة التالية بالتذكير نفسه.</string>
     <string name="settings_block_screenshots_title">حظر لقطات الشاشة</string>
     <string name="settings_block_screenshots_body">لا يظهر OpenVitals في لقطات الشاشة ولا في تسجيلات الشاشة. ولا تعرض قائمة التطبيقات الأخيرة معاينة له أيضًا.</string>
+    <string name="training_load_week_title">حمل التدريب هذا الأسبوع</string>
+    <string name="training_load_week_acute">هذا الأسبوع</string>
+    <string name="training_load_week_chronic">الأسبوع المعتاد</string>
+    <string name="training_load_week_ratio">النسبة</string>
+    <string name="training_load_week_verdict_none">السجل غير كافٍ</string>
+    <string name="training_load_verdict_detraining">أقل من المعتاد</string>
+    <string name="training_load_verdict_steady">مستقر</string>
+    <string name="training_load_verdict_building">في ازدياد</string>
+    <string name="training_load_verdict_spike">ارتفاع حاد</string>
+    <string name="training_load_verdict_detraining_explanation">حمل هذا الأسبوع أقل بوضوح من متوسطك في الأسابيع الأربعة الأخيرة.</string>
+    <string name="training_load_verdict_steady_explanation">حمل هذا الأسبوع يطابق متوسطك في الأسابيع الأربعة الأخيرة.</string>
+    <string name="training_load_verdict_building_explanation">حمل هذا الأسبوع أعلى من متوسطك في الأسابيع الأربعة الأخيرة.</string>
+    <string name="training_load_verdict_spike_explanation">حمل هذا الأسبوع أعلى بكثير من متوسطك في الأسابيع الأربعة الأخيرة. بعد ارتفاع كهذا من الأفضل العودة بهدوء.</string>
+    <string name="training_load_week_disclaimer">يقارن آخر 7 أيام بمتوسطك الأسبوعي في آخر 28 يومًا (الحمل الحاد إلى المزمن). قاعدة تقريبية وليست تنبؤًا بالإصابة؛ والنطاق المثالي محل جدل.</string>
+    <string name="recovery_time_title">وقت التعافي</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="one">حوالي %d ساعة</item>
+        <item quantity="other">حوالي %d ساعات</item>
+    </plurals>
+    <string name="recovery_time_spike_note">تم تمديده لأن حمل هذا الأسبوع ارتفع بحدة.</string>
+    <string name="recovery_time_disclaimer">تقدير تقريبي من حمل هذه الحصة مقارنةً بحصصك السابقة (%1$d)، وتعافي معدل النبض، ونبض الراحة. ليس نصيحة طبية.</string>
     <string name="stress_coverage_daytime_hrv_points">استخدم HRV ‏%1$d نافذة نهارية، قورنت بخط أساسك النهاري.</string>
     <string name="stress_coverage_daytime_hrv_no_baseline">استخدم HRV ‏%1$d نافذة نهارية، لكن لا يوجد خط أساس نهاري بعد، لذلك لم تُقيَّم.</string>
     <string name="stress_caveat_sparse_daytime_hrv">تتوفر نوافذ HRV نهارية قليلة فقط لهذا اليوم، لذا سياق HRV محدود.</string>

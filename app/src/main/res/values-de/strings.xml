@@ -4451,6 +4451,27 @@
     <string name="workout_figure_second_half">Zweite Hälfte</string>
     <string name="workout_figure_decoupling">Entkopplung</string>
     <string name="workout_figure_sweat">Schweißverlust</string>
+    <string name="training_load_week_title">Trainingsbelastung diese Woche</string>
+    <string name="training_load_week_acute">Diese Woche</string>
+    <string name="training_load_week_chronic">Übliche Woche</string>
+    <string name="training_load_week_ratio">Verhältnis</string>
+    <string name="training_load_week_verdict_none">Zu wenig Verlauf</string>
+    <string name="training_load_verdict_detraining">Unter deinem Üblichen</string>
+    <string name="training_load_verdict_steady">Stabil</string>
+    <string name="training_load_verdict_building">Im Aufbau</string>
+    <string name="training_load_verdict_spike">Starker Anstieg</string>
+    <string name="training_load_verdict_detraining_explanation">Die Belastung dieser Woche liegt deutlich unter deinem Durchschnitt der letzten vier Wochen.</string>
+    <string name="training_load_verdict_steady_explanation">Die Belastung dieser Woche entspricht deinem Durchschnitt der letzten vier Wochen.</string>
+    <string name="training_load_verdict_building_explanation">Die Belastung dieser Woche liegt über deinem Durchschnitt der letzten vier Wochen.</string>
+    <string name="training_load_verdict_spike_explanation">Die Belastung dieser Woche liegt weit über deinem Durchschnitt der letzten vier Wochen. Bei so einem Anstieg lohnt sich ein sanfter Einstieg.</string>
+    <string name="training_load_week_disclaimer">Vergleicht die letzten 7 Tage mit deinem Wochendurchschnitt der letzten 28 Tage (akute zu chronischer Belastung). Eine Faustregel, keine Verletzungsvorhersage; der ideale Bereich ist umstritten.</string>
+    <string name="recovery_time_title">Erholungszeit</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="one">etwa %d Stunde</item>
+        <item quantity="other">etwa %d Stunden</item>
+    </plurals>
+    <string name="recovery_time_spike_note">Verlängert, weil die Belastung dieser Woche stark gestiegen ist.</string>
+    <string name="recovery_time_disclaimer">Eine grobe Schätzung aus der Belastung dieser Einheit im Vergleich zu deinen %1$d früheren Einheiten, deiner Herzfrequenz-Erholung und der Ruheherzfrequenz. Kein medizinischer Rat.</string>
     <string name="sleep_score_morning_rating">Morgenbewertung</string>
     <string name="sleep_score_morning_rating_value">%1$d von 5</string>
     <string name="sleep_score_morning_rating_none">Nicht bewertet</string>
