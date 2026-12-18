@@ -300,15 +300,25 @@ internal class HeartHealthReader(
         }
     }
 
+    /**
+     * The night's HRV windows: every reading but the watch's daytime windows
+     * ([DaytimeHrvClientIdPrefix]), so a still daytime window never lands in a night.
+     */
     suspend fun readHrvSamples(start: Instant, end: Instant): List<HrvSample> =
-        support.withLogging("readHrvSamples[$start..$end]", emptyList()) {
+        readHrvSamplesByKind(start, end).night
+
+    /** The HRV readings of the window, the watch's daytime windows apart from the rest. */
+    suspend fun readHrvSamplesByKind(start: Instant, end: Instant): HrvSamplesByKind =
+        support.withLogging("readHrvSamples[$start..$end]", HrvSamplesByKind(emptyList(), emptyList())) {
+            val night = mutableListOf<HrvSample>()
+            val daytime = mutableListOf<HrvSample>()
             support.client().readRecordsPaged(
                 recordType = HeartRateVariabilityRmssdRecord::class,
                 timeRangeFilter = TimeRangeFilter.between(start, end),
                 ascendingOrder = true,
                 pageSize = 100,
-            ).map { record ->
-                HrvSample(
+            ).forEach { record ->
+                val sample = HrvSample(
                     time = record.time,
                     rmssdMs = record.heartRateVariabilityMillis,
                     source = SyncedSourceOverlay.displaySource(record.metadata),
@@ -318,7 +328,9 @@ internal class HeartHealthReader(
                         appPackageName,
                     ),
                 )
+                if (isDaytimeHrvClientId(record.metadata.clientRecordId)) daytime += sample else night += sample
             }
+            HrvSamplesByKind(night = night, daytime = daytime)
         }
 
     suspend fun readDailyHRV(startDate: LocalDate, endDate: LocalDate): List<DailyHrv> {
@@ -343,3 +355,12 @@ internal class HeartHealthReader(
         }
     }
 }
+
+/** The `clientRecordId` prefix of the watch's still daytime HRV windows; an id may end in `@<salt>`. */
+internal const val DaytimeHrvClientIdPrefix = "wearos_hrvday_"
+
+internal fun isDaytimeHrvClientId(clientRecordId: String?): Boolean =
+    clientRecordId?.startsWith(DaytimeHrvClientIdPrefix) == true
+
+/** HRV readings split by the `clientRecordId` of their record: [night] (anything else) and [daytime]. */
+internal data class HrvSamplesByKind(val night: List<HrvSample>, val daytime: List<HrvSample>)

@@ -3,7 +3,7 @@ package tech.mmarca.openvitals.openwatch
 import kotlin.math.roundToInt
 
 /**
- * A plan for a workout the watch records, typed as text and sent as OpenLink's goal (`steps:d2000:d3000p240-299:d2000`):
+ * A plan for a workout the watch records, typed as text and sent as OpenLink's goal (`plan:d2000:d3000p240-299:d2000`):
  * steps separated by commas, semicolons or lines, each a distance (`2km`, `500m`) or a time (`10min`, `90s`) and,
  * after `@`, a pace to hold: `4:xx` is 4:00 to 4:59 a kilometre, `4:15-4:45` a range, `4:30` that pace within ten
  * seconds. `2x(3km@4:xx, 2km)` repeats what is in the brackets. The watch takes up to [MAX_STEPS] steps.
@@ -32,7 +32,7 @@ internal object WatchWorkoutPlan {
         val reader = Reader(source)
         val steps = reader.list(depth = 0)
         if (steps == null || reader.i != source.length || steps.isEmpty() || steps.size > MAX_STEPS) return Parsed.Invalid
-        return Parsed.Plan("steps:" + steps.joinToString(":") { it.token })
+        return Parsed.Plan("plan:" + steps.joinToString(":") { it.token })
     }
 
     private class Reader(val s: String) {

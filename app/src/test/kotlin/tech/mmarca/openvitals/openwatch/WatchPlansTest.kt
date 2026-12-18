@@ -70,7 +70,7 @@ class WatchPlansTest {
             block(2, run(3_000.0, 240, 299), run(2_000.0)),
         )
 
-        assertEquals("steps:d2000:d3000p240-299:d2000:d3000p240-299:d2000", WatchPlans.goalOf(plan))
+        assertEquals("plan:d2000:d3000p240-299:d2000:d3000p240-299:d2000", WatchPlans.goalOf(plan))
     }
 
     @Test
@@ -83,7 +83,7 @@ class WatchPlansTest {
             performanceTargets = listOf(PlannedExercisePerformanceTarget.Speed(1000.0 / 330, 1000.0 / 300)),
         )
 
-        assertEquals("steps:t600p300-330:t90:d1000", WatchPlans.goalOf(plan("Mix", block(1, timed, restPlanStep(90), run(1_000.0)))))
+        assertEquals("plan:t600p300-330:t90:d1000", WatchPlans.goalOf(plan("Mix", block(1, timed, restPlanStep(90), run(1_000.0)))))
     }
 
     @Test
@@ -101,9 +101,9 @@ class WatchPlansTest {
         val both = step(PlannedExerciseCompletion.DurationSeconds(300), PlannedExercisePerformanceTarget.Speed(1000.0 / 299, 1000.0 / 240), heart)
         val half = step(PlannedExerciseCompletion.DurationSeconds(300), PlannedExercisePerformanceTarget.HeartRate(140.5, 155.0))
 
-        assertEquals("steps:t300h140-155:d3000h140-155", WatchPlans.goalOf(plan("Puls", block(1, timed, far))))
-        assertEquals("steps:t300p240-299", WatchPlans.goalOf(plan("Beides", block(1, both))))
-        assertEquals("steps:t300", WatchPlans.goalOf(plan("Halb", block(1, half))))
+        assertEquals("plan:t300h140-155:d3000h140-155", WatchPlans.goalOf(plan("Puls", block(1, timed, far))))
+        assertEquals("plan:t300p240-299", WatchPlans.goalOf(plan("Beides", block(1, both))))
+        assertEquals("plan:t300", WatchPlans.goalOf(plan("Halb", block(1, half))))
     }
 
     @Test
@@ -119,7 +119,7 @@ class WatchPlansTest {
         val twenty = plan("Twenty", block(20, run(500.0)))
 
         assertNull(WatchPlans.goalOf(tooMany))
-        assertEquals(20, WatchPlans.goalOf(twenty)!!.removePrefix("steps:").split(':').size)
+        assertEquals(20, WatchPlans.goalOf(twenty)!!.removePrefix("plan:").split(':').size)
         assertNull(WatchPlans.goalOf(plan("Far", block(1, run(2_000_000.0)))))
         assertNull(WatchPlans.goalOf(plan("Odd", block(1, run(1_609.344)))))
     }
@@ -140,7 +140,7 @@ class WatchPlansTest {
         )
 
         assertEquals(listOf("Today", "Later", "Old", "Older"), offers.plans.map { it.name })
-        assertEquals("steps:d1000", offers.plans.first().goal)
+        assertEquals("plan:d1000", offers.plans.first().goal)
     }
 
     @Test

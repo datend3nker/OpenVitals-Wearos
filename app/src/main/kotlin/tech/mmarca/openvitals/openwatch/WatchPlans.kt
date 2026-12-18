@@ -22,7 +22,7 @@ internal object WatchPlans {
     private const val MAX_SECONDS = 86_400L
 
     /**
-     * The goal id of [plan] as a plan of steps (`steps:d2000:d3000p240-299:t300h140-155:d2000`), blocks unrolled by their
+     * The goal id of [plan] as a plan of steps (`plan:d2000:d3000p240-299:t300h140-155:d2000`), blocks unrolled by their
      * rounds, or null when it is not a run the watch can take: no step, a step the watch cannot run, or
      * more than 20 steps once unrolled.
      */
@@ -37,7 +37,7 @@ internal object WatchPlans {
                 }
             }
         }
-        return steps.takeIf { it.isNotEmpty() }?.joinToString(separator = ":", prefix = "steps:")
+        return steps.takeIf { it.isNotEmpty() }?.joinToString(separator = ":", prefix = "plan:")
     }
 
     /**

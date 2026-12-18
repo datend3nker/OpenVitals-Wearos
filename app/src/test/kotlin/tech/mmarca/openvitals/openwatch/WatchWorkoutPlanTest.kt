@@ -10,7 +10,7 @@ class WatchWorkoutPlanTest {
 
     @Test
     fun `the plan of 2 easy, 2 blocks at 4 xx with 2 easy between, and 2 to cool down`() {
-        val expected = "steps:d2000:d3000p240-299:d2000:d3000p240-299:d2000"
+        val expected = "plan:d2000:d3000p240-299:d2000:d3000p240-299:d2000"
         assertEquals(expected, goal("2km, 3km@4:xx, 2km, 3km@4:xx, 2km"))
         assertEquals(expected, goal("2km, 2x(3km@4:xx, 2km)"))
         assertEquals(expected, goal("2 km\n3 km @ 4:xx\n2 km\n3 km @ 4:xx\n2 km"))
@@ -18,11 +18,11 @@ class WatchWorkoutPlanTest {
 
     @Test
     fun `a step is a distance or a time, with a range, an exact pace or a minute`() {
-        assertEquals("steps:t600:d500:t90", goal("10min; 500m; 90s"))
-        assertEquals("steps:d1500", goal("1.5km"))
-        assertEquals("steps:d400p270-285", goal("400m@4:30-4:45"))
-        assertEquals("steps:d400p270-285", goal("400m@4:45-4:30"))
-        assertEquals("steps:d1000p260-280", goal("1km@4:30"))
+        assertEquals("plan:t600:d500:t90", goal("10min; 500m; 90s"))
+        assertEquals("plan:d1500", goal("1.5km"))
+        assertEquals("plan:d400p270-285", goal("400m@4:30-4:45"))
+        assertEquals("plan:d400p270-285", goal("400m@4:45-4:30"))
+        assertEquals("plan:d1000p260-280", goal("1km@4:30"))
     }
 
     @Test

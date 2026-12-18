@@ -3343,6 +3343,8 @@
     <string name="stress_coverage_hrv_single">HRV used 1 RMSSD point %1$s; confidence is lower until more points arrive.</string>
     <string name="stress_coverage_hrv_avg_only">HRV average is available, but raw same-day sample coverage was not available.</string>
     <string name="stress_coverage_hrv_none">No HRV points were available for this day.</string>
+    <string name="stress_coverage_daytime_hrv_points">HRV used %1$d daytime windows, held against your daytime baseline.</string>
+    <string name="stress_coverage_daytime_hrv_no_baseline">HRV used %1$d daytime windows, but there is no daytime baseline yet, so they were not scored.</string>
     <string name="stress_window_day">for this day</string>
     <string name="stress_window_at">at %1$s</string>
     <string name="stress_window_range">from %1$s to %2$s</string>
@@ -3353,6 +3355,7 @@
     <string name="stress_caveat_workout">Recorded workouts or active minutes are present today, so this should not be read as a quiet resting stress score.</string>
     <string name="stress_caveat_low_confidence">Confidence is low because only part of the HRV/resting-heart-rate context is available.</string>
     <string name="stress_caveat_sparse_hrv">Only one HRV point is available for this day, so HRV context is thin.</string>
+    <string name="stress_caveat_sparse_daytime_hrv">Only a few daytime HRV windows are available for this day, so HRV context is thin.</string>
     <string name="stress_label_resting">Resting</string>
     <string name="stress_label_low">Low</string>
     <string name="stress_label_medium">Medium</string>

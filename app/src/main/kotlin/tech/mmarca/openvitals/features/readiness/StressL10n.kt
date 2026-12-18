@@ -122,6 +122,8 @@ fun stressTemplateRes(template: StressItemTemplate): Int = when (template) {
     StressItemTemplate.COVERAGE_HRV_SINGLE_POINT -> R.string.stress_coverage_hrv_single
     StressItemTemplate.COVERAGE_HRV_AVERAGE_ONLY -> R.string.stress_coverage_hrv_avg_only
     StressItemTemplate.COVERAGE_HRV_NONE -> R.string.stress_coverage_hrv_none
+    StressItemTemplate.COVERAGE_DAYTIME_HRV_POINTS -> R.string.stress_coverage_daytime_hrv_points
+    StressItemTemplate.COVERAGE_DAYTIME_HRV_NO_BASELINE -> R.string.stress_coverage_daytime_hrv_no_baseline
     StressItemTemplate.CAVEAT_NOT_MENTAL_STRESS -> R.string.stress_caveat_not_mental
     StressItemTemplate.CAVEAT_NO_HEALTH_CONNECT_SCORE -> R.string.stress_caveat_no_hc_score
     StressItemTemplate.CAVEAT_CONFOUNDERS -> R.string.stress_caveat_confounders
@@ -129,6 +131,7 @@ fun stressTemplateRes(template: StressItemTemplate): Int = when (template) {
     StressItemTemplate.CAVEAT_WORKOUT_INFLUENCE -> R.string.stress_caveat_workout
     StressItemTemplate.CAVEAT_LOW_CONFIDENCE -> R.string.stress_caveat_low_confidence
     StressItemTemplate.CAVEAT_SPARSE_HRV -> R.string.stress_caveat_sparse_hrv
+    StressItemTemplate.CAVEAT_SPARSE_DAYTIME_HRV -> R.string.stress_caveat_sparse_daytime_hrv
 }
 
 @Composable
