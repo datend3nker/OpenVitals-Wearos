@@ -34,7 +34,7 @@ interface ObservationDao {
     @Query("SELECT MAX(at_millis) FROM observations WHERE `key` = :key")
     suspend fun newestAt(key: String): Long?
 
-    /** The observations of [key] from [fromMillis] up to, not including, [toMillis], oldest first. */
-    @Query("SELECT * FROM observations WHERE `key` = :key AND at_millis >= :fromMillis AND at_millis < :toMillis ORDER BY at_millis")
+    /** The observations of [key] from [fromMillis] up to, not including, [toMillis], oldest first, and at the same time by device id. */
+    @Query("SELECT * FROM observations WHERE `key` = :key AND at_millis >= :fromMillis AND at_millis < :toMillis ORDER BY at_millis, device_id")
     suspend fun between(key: String, fromMillis: Long, toMillis: Long): List<ObservationEntity>
 }

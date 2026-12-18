@@ -1,0 +1,37 @@
+package tech.mmarca.openvitals.features.recovery
+
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import tech.mmarca.openlink.OpenLinkObservation
+import tech.mmarca.openvitals.data.repository.FakeObservationRepository
+
+class SleepObservationsTest {
+    private val day = LocalDate.of(2026, 12, 1)
+    private val noon = day.atStartOfDay(ZoneOffset.UTC).toInstant().plusSeconds(12 * 3600).toEpochMilli()
+
+    private fun rating(at: Long, value: Double, device: String) =
+        OpenLinkObservation("sleep.rating", at, value, deviceId = device)
+
+    private suspend fun ratings(vararg rows: OpenLinkObservation) =
+        SleepObservations(FakeObservationRepository(rows.toList())).ratingsByDate(day, day, ZoneOffset.UTC)
+
+    @Test
+    fun `two ratings at the same instant from two devices give the same result in either order`() = runTest {
+        val a = rating(noon, 2.0, "w1")
+        val b = rating(noon, 5.0, "w2")
+
+        assertEquals(mapOf(day to 5), ratings(a, b))
+        assertEquals(mapOf(day to 5), ratings(b, a))
+    }
+
+    @Test
+    fun `a later rating beats an earlier one whatever its device`() = runTest {
+        val result = ratings(rating(noon + 1_000, 3.0, "w1"), rating(noon, 4.0, "w2"))
+
+        assertEquals(mapOf(day to 3), result)
+    }
+}

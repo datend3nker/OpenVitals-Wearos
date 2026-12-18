@@ -60,4 +60,12 @@ class ObservationRepositoryImplTest {
         val kept = repository.between("sleep.rating", Instant.ofEpochMilli(1_000), Instant.ofEpochMilli(3_000))
         assertEquals(listOf(1.0, 2.0), kept.map { it.value })
     }
+
+    @Test
+    fun `rows of the same time come back ordered by device id`() = runTest {
+        repository.store(listOf(rating(1_000, 2.0, "w2"), rating(1_000, 4.0, "w1")))
+
+        val kept = repository.between("sleep.rating", Instant.ofEpochMilli(0), Instant.ofEpochMilli(10_000))
+        assertEquals(listOf("w1", "w2"), kept.map { it.deviceId })
+    }
 }
