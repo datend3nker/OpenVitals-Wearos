@@ -4466,4 +4466,25 @@
     <string name="workout_figure_second_half">Second half</string>
     <string name="workout_figure_decoupling">Decoupling</string>
     <string name="workout_figure_sweat">Sweat loss</string>
+    <string name="training_load_week_title">Training load this week</string>
+    <string name="training_load_week_acute">This week</string>
+    <string name="training_load_week_chronic">Usual week</string>
+    <string name="training_load_week_ratio">Ratio</string>
+    <string name="training_load_week_verdict_none">Not enough history</string>
+    <string name="training_load_verdict_detraining">Below your usual</string>
+    <string name="training_load_verdict_steady">Steady</string>
+    <string name="training_load_verdict_building">Building up</string>
+    <string name="training_load_verdict_spike">Sharp rise</string>
+    <string name="training_load_verdict_detraining_explanation">This week\'s load is well below your average of the last four weeks.</string>
+    <string name="training_load_verdict_steady_explanation">This week\'s load matches your average of the last four weeks.</string>
+    <string name="training_load_verdict_building_explanation">This week\'s load is above your average of the last four weeks.</string>
+    <string name="training_load_verdict_spike_explanation">This week\'s load is far above your average of the last four weeks. A rise this steep is worth easing into.</string>
+    <string name="training_load_week_disclaimer">Compares the last 7 days with your weekly average of the last 28 days (acute to chronic load). A rule of thumb, not a prediction of injury; the ideal range is debated.</string>
+    <string name="recovery_time_title">Recovery time</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="one">about %d hour</item>
+        <item quantity="other">about %d hours</item>
+    </plurals>
+    <string name="recovery_time_spike_note">Lengthened because this week\'s load rose sharply.</string>
+    <string name="recovery_time_disclaimer">A rough estimate from this session\'s load compared with your %1$d earlier sessions, your heart rate recovery and resting heart rate. Not medical advice.</string>
 </resources>

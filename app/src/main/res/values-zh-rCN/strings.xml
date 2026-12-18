@@ -4391,4 +4391,24 @@
     <string name="workout_figure_second_half">后半程</string>
     <string name="workout_figure_decoupling">解耦</string>
     <string name="workout_figure_sweat">出汗量</string>
+    <string name="training_load_week_title">本周训练负荷</string>
+    <string name="training_load_week_acute">本周</string>
+    <string name="training_load_week_chronic">常规一周</string>
+    <string name="training_load_week_ratio">比值</string>
+    <string name="training_load_week_verdict_none">历史数据不足</string>
+    <string name="training_load_verdict_detraining">低于你的常态</string>
+    <string name="training_load_verdict_steady">稳定</string>
+    <string name="training_load_verdict_building">逐步增加</string>
+    <string name="training_load_verdict_spike">急剧上升</string>
+    <string name="training_load_verdict_detraining_explanation">本周的负荷明显低于你最近四周的平均水平。</string>
+    <string name="training_load_verdict_steady_explanation">本周的负荷与你最近四周的平均水平相当。</string>
+    <string name="training_load_verdict_building_explanation">本周的负荷高于你最近四周的平均水平。</string>
+    <string name="training_load_verdict_spike_explanation">本周的负荷远高于你最近四周的平均水平。如此陡增之后,建议循序渐进。</string>
+    <string name="training_load_week_disclaimer">将最近 7 天与你最近 28 天的周平均值相比较(急性负荷与慢性负荷之比)。仅为经验法则,并非损伤预测;理想范围尚有争议。</string>
+    <string name="recovery_time_title">恢复时间</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="other">约 %d 小时</item>
+    </plurals>
+    <string name="recovery_time_spike_note">因本周负荷急剧上升而延长。</string>
+    <string name="recovery_time_disclaimer">根据本次训练的负荷与你此前 %1$d 次训练、心率恢复和静息心率粗略估算。不构成医疗建议。</string>
 </resources>

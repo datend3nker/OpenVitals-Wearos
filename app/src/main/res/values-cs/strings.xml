@@ -4498,4 +4498,27 @@
     <string name="workout_figure_second_half">Druhá polovina</string>
     <string name="workout_figure_decoupling">Rozpojení</string>
     <string name="workout_figure_sweat">Ztráta potu</string>
+    <string name="training_load_week_title">Tréninková zátěž tento týden</string>
+    <string name="training_load_week_acute">Tento týden</string>
+    <string name="training_load_week_chronic">Obvyklý týden</string>
+    <string name="training_load_week_ratio">Poměr</string>
+    <string name="training_load_week_verdict_none">Málo dat</string>
+    <string name="training_load_verdict_detraining">Pod tvým obvyklým</string>
+    <string name="training_load_verdict_steady">Stabilní</string>
+    <string name="training_load_verdict_building">Narůstá</string>
+    <string name="training_load_verdict_spike">Prudký nárůst</string>
+    <string name="training_load_verdict_detraining_explanation">Zátěž tohoto týdne je výrazně pod tvým průměrem za poslední čtyři týdny.</string>
+    <string name="training_load_verdict_steady_explanation">Zátěž tohoto týdne odpovídá tvému průměru za poslední čtyři týdny.</string>
+    <string name="training_load_verdict_building_explanation">Zátěž tohoto týdne je nad tvým průměrem za poslední čtyři týdny.</string>
+    <string name="training_load_verdict_spike_explanation">Zátěž tohoto týdne je daleko nad tvým průměrem za poslední čtyři týdny. Po tak prudkém nárůstu je dobré začít zlehka.</string>
+    <string name="training_load_week_disclaimer">Porovnává posledních 7 dní s tvým týdenním průměrem za posledních 28 dní (akutní a chronická zátěž). Orientační pravidlo, ne předpověď zranění; ideální rozsah je sporný.</string>
+    <string name="recovery_time_title">Doba regenerace</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="one">asi %d hodina</item>
+        <item quantity="few">asi %d hodiny</item>
+        <item quantity="many">asi %d hodiny</item>
+        <item quantity="other">asi %d hodin</item>
+    </plurals>
+    <string name="recovery_time_spike_note">Prodlouženo, protože zátěž tohoto týdne prudce vzrostla.</string>
+    <string name="recovery_time_disclaimer">Hrubý odhad podle zátěže tohoto tréninku v porovnání s tvými %1$d dřívějšími tréninky, návratem tepové frekvence a klidovou tepovou frekvencí. Není to lékařská rada.</string>
 </resources>

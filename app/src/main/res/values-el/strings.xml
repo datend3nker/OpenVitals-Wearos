@@ -3678,4 +3678,25 @@
     <string name="workout_figure_second_half">Δεύτερο μισό</string>
     <string name="workout_figure_decoupling">Αποσύζευξη</string>
     <string name="workout_figure_sweat">Απώλεια ιδρώτα</string>
+    <string name="training_load_week_title">Προπονητικό φορτίο αυτής της εβδομάδας</string>
+    <string name="training_load_week_acute">Αυτή την εβδομάδα</string>
+    <string name="training_load_week_chronic">Συνηθισμένη εβδομάδα</string>
+    <string name="training_load_week_ratio">Αναλογία</string>
+    <string name="training_load_week_verdict_none">Ανεπαρκές ιστορικό</string>
+    <string name="training_load_verdict_detraining">Κάτω από το συνηθισμένο</string>
+    <string name="training_load_verdict_steady">Σταθερό</string>
+    <string name="training_load_verdict_building">Σε άνοδο</string>
+    <string name="training_load_verdict_spike">Απότομη αύξηση</string>
+    <string name="training_load_verdict_detraining_explanation">Το φορτίο αυτής της εβδομάδας είναι πολύ χαμηλότερο από τον μέσο όρο των τεσσάρων τελευταίων εβδομάδων.</string>
+    <string name="training_load_verdict_steady_explanation">Το φορτίο αυτής της εβδομάδας ταιριάζει με τον μέσο όρο των τεσσάρων τελευταίων εβδομάδων.</string>
+    <string name="training_load_verdict_building_explanation">Το φορτίο αυτής της εβδομάδας είναι υψηλότερο από τον μέσο όρο των τεσσάρων τελευταίων εβδομάδων.</string>
+    <string name="training_load_verdict_spike_explanation">Το φορτίο αυτής της εβδομάδας είναι πολύ υψηλότερο από τον μέσο όρο των τεσσάρων τελευταίων εβδομάδων. Μετά από τέτοια αύξηση αξίζει να επανέλθεις ήρεμα.</string>
+    <string name="training_load_week_disclaimer">Συγκρίνει τις τελευταίες 7 ημέρες με τον εβδομαδιαίο μέσο όρο των τελευταίων 28 ημερών (οξύ προς χρόνιο φορτίο). Εμπειρικός κανόνας, όχι πρόβλεψη τραυματισμού· το ιδανικό εύρος είναι αμφισβητούμενο.</string>
+    <string name="recovery_time_title">Χρόνος αποκατάστασης</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="one">περίπου %d ώρα</item>
+        <item quantity="other">περίπου %d ώρες</item>
+    </plurals>
+    <string name="recovery_time_spike_note">Παρατάθηκε επειδή το φορτίο αυτής της εβδομάδας αυξήθηκε απότομα.</string>
+    <string name="recovery_time_disclaimer">Πρόχειρη εκτίμηση από το φορτίο αυτής της προπόνησης σε σχέση με τις %1$d προηγούμενες προπονήσεις σου, την ανάκαμψη των παλμών και τους παλμούς ηρεμίας. Όχι ιατρική συμβουλή.</string>
 </resources>

@@ -56,6 +56,7 @@ import tech.mmarca.openvitals.ui.components.SharedMetricTile
 import tech.mmarca.openvitals.ui.components.localizedDayTitle
 import tech.mmarca.openvitals.ui.theme.HeartColor
 import tech.mmarca.openvitals.ui.theme.Spacing
+import tech.mmarca.healthcalculations.insights.AcuteChronicLoad
 import kotlin.math.roundToLong
 
 private const val HealthConnectWorkoutUrl =
@@ -78,6 +79,7 @@ fun CardioLoadDetailScreen(
             state.error != null && state.days.isEmpty() -> ErrorMessage(state.error?.resolve() ?: stringResource(R.string.unknown_error))
             else -> CardioLoadDetailContent(
                 day = state.today,
+                trainingLoad = state.trainingLoadWeek(),
                 unitFormatter = unitFormatter,
             )
         }
@@ -87,6 +89,7 @@ fun CardioLoadDetailScreen(
 @Composable
 private fun CardioLoadDetailContent(
     day: ActivityOverviewDay,
+    trainingLoad: AcuteChronicLoad?,
     unitFormatter: UnitFormatter,
 ) {
     var showCalculation by rememberSaveable { mutableStateOf(false) }
@@ -107,6 +110,14 @@ private fun CardioLoadDetailContent(
                     unitFormatter = unitFormatter,
                     modifier = detailCardModifier(),
                 )
+            }
+            if (trainingLoad != null) {
+                item {
+                    TrainingLoadWeekCard(
+                        load = trainingLoad,
+                        modifier = detailCardModifier(),
+                    )
+                }
             }
             item { SectionHeader(stringResource(R.string.cardio_load_calculation_title)) }
             item {

@@ -4475,4 +4475,25 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="workout_figure_second_half">Segunda metade</string>
     <string name="workout_figure_decoupling">Desacoplamento</string>
     <string name="workout_figure_sweat">Perda de suor</string>
+    <string name="training_load_week_title">Carga de adestramento desta semana</string>
+    <string name="training_load_week_acute">Esta semana</string>
+    <string name="training_load_week_chronic">Semana habitual</string>
+    <string name="training_load_week_ratio">Proporción</string>
+    <string name="training_load_week_verdict_none">Historial insuficiente</string>
+    <string name="training_load_verdict_detraining">Por baixo do habitual</string>
+    <string name="training_load_verdict_steady">Estable</string>
+    <string name="training_load_verdict_building">En aumento</string>
+    <string name="training_load_verdict_spike">Subida brusca</string>
+    <string name="training_load_verdict_detraining_explanation">A carga desta semana está moi por baixo da túa media das últimas catro semanas.</string>
+    <string name="training_load_verdict_steady_explanation">A carga desta semana coincide coa túa media das últimas catro semanas.</string>
+    <string name="training_load_verdict_building_explanation">A carga desta semana supera a túa media das últimas catro semanas.</string>
+    <string name="training_load_verdict_spike_explanation">A carga desta semana supera con moito a túa media das últimas catro semanas. Tras unha subida así convén retomar con calma.</string>
+    <string name="training_load_week_disclaimer">Compara os últimos 7 días coa túa media semanal dos últimos 28 días (carga aguda fronte a crónica). Unha regra xeral, non unha predición de lesións; o rango ideal é debatido.</string>
+    <string name="recovery_time_title">Tempo de recuperación</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="one">preto de %d hora</item>
+        <item quantity="other">preto de %d horas</item>
+    </plurals>
+    <string name="recovery_time_spike_note">Alongado porque a carga desta semana subiu bruscamente.</string>
+    <string name="recovery_time_disclaimer">Estimación aproximada a partir da carga desta sesión fronte ás túas %1$d sesións anteriores, a túa recuperación da frecuencia cardíaca e a frecuencia en repouso. Non é consello médico.</string>
 </resources>

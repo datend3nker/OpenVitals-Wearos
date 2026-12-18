@@ -218,6 +218,7 @@ internal fun ActivityDetailScreen(
             runDynamics = state.runDynamics,
             vo2Max = state.vo2Max,
             comparison = state.comparison,
+            recoveryTime = state.recoveryTime,
             insights = state.insights,
             markers = state.markers,
             coMapsSamples = state.coMapsSamples,
@@ -274,6 +275,7 @@ internal fun ActivityDetailContent(
     runDynamics: ActivityRunDynamics? = null,
     vo2Max: Double? = null,
     comparison: WorkoutComparison? = null,
+    recoveryTime: RecoveryTimeEstimate? = null,
     insights: List<WorkoutInsight> = emptyList(),
     markers: List<ActivityRecordingMarker>,
     coMapsSamples: List<CoMapsNavigationSnapshot> = emptyList(),
@@ -446,6 +448,16 @@ internal fun ActivityDetailContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
+        }
+        if (recoveryTime != null) {
+            item(key = "recovery-time") {
+                RecoveryTimeCard(
+                    estimate = recoveryTime,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
                 )
             }
         }

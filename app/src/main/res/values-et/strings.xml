@@ -4404,4 +4404,25 @@
     <string name="workout_figure_second_half">Teine pool</string>
     <string name="workout_figure_decoupling">Lahknemine</string>
     <string name="workout_figure_sweat">Higikadu</string>
+    <string name="training_load_week_title">Selle nädala treeningkoormus</string>
+    <string name="training_load_week_acute">See nädal</string>
+    <string name="training_load_week_chronic">Tavanädal</string>
+    <string name="training_load_week_ratio">Suhe</string>
+    <string name="training_load_week_verdict_none">Liiga vähe andmeid</string>
+    <string name="training_load_verdict_detraining">Tavapärasest madalam</string>
+    <string name="training_load_verdict_steady">Stabiilne</string>
+    <string name="training_load_verdict_building">Kasvamas</string>
+    <string name="training_load_verdict_spike">Järsk tõus</string>
+    <string name="training_load_verdict_detraining_explanation">Selle nädala koormus on selgelt allpool sinu viimase nelja nädala keskmist.</string>
+    <string name="training_load_verdict_steady_explanation">Selle nädala koormus vastab sinu viimase nelja nädala keskmisele.</string>
+    <string name="training_load_verdict_building_explanation">Selle nädala koormus on sinu viimase nelja nädala keskmisest kõrgem.</string>
+    <string name="training_load_verdict_spike_explanation">Selle nädala koormus on sinu viimase nelja nädala keskmisest palju kõrgem. Nii järsu tõusu järel tasub rahulikult jätkata.</string>
+    <string name="training_load_week_disclaimer">Võrdleb viimast 7 päeva sinu viimase 28 päeva nädalakeskmisega (äge ja krooniline koormus). Rusikareegel, mitte vigastuse ennustus; ideaalne vahemik on vaieldav.</string>
+    <string name="recovery_time_title">Taastumisaeg</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="one">umbes %d tund</item>
+        <item quantity="other">umbes %d tundi</item>
+    </plurals>
+    <string name="recovery_time_spike_note">Pikendatud, sest selle nädala koormus tõusis järsult.</string>
+    <string name="recovery_time_disclaimer">Umbkaudne hinnang selle treeningu koormuse põhjal võrreldes sinu %1$d varasema treeninguga, pulsi taastumise ja puhkepulsiga. Pole meditsiiniline nõuanne.</string>
 </resources>

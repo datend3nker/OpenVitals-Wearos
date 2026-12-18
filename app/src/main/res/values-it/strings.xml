@@ -4447,4 +4447,26 @@
     <string name="workout_figure_second_half">Seconda metà</string>
     <string name="workout_figure_decoupling">Disaccoppiamento</string>
     <string name="workout_figure_sweat">Perdita di sudore</string>
+    <string name="training_load_week_title">Carico di allenamento di questa settimana</string>
+    <string name="training_load_week_acute">Questa settimana</string>
+    <string name="training_load_week_chronic">Settimana abituale</string>
+    <string name="training_load_week_ratio">Rapporto</string>
+    <string name="training_load_week_verdict_none">Storico insufficiente</string>
+    <string name="training_load_verdict_detraining">Sotto il tuo solito</string>
+    <string name="training_load_verdict_steady">Stabile</string>
+    <string name="training_load_verdict_building">In crescita</string>
+    <string name="training_load_verdict_spike">Forte aumento</string>
+    <string name="training_load_verdict_detraining_explanation">Il carico di questa settimana è ben sotto la tua media delle ultime quattro settimane.</string>
+    <string name="training_load_verdict_steady_explanation">Il carico di questa settimana corrisponde alla tua media delle ultime quattro settimane.</string>
+    <string name="training_load_verdict_building_explanation">Il carico di questa settimana supera la tua media delle ultime quattro settimane.</string>
+    <string name="training_load_verdict_spike_explanation">Il carico di questa settimana supera di molto la tua media delle ultime quattro settimane. Dopo un aumento così è meglio riprendere con calma.</string>
+    <string name="training_load_week_disclaimer">Confronta gli ultimi 7 giorni con la tua media settimanale degli ultimi 28 giorni (carico acuto su cronico). Una regola empirica, non una previsione di infortuni; l\'intervallo ideale è discusso.</string>
+    <string name="recovery_time_title">Tempo di recupero</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="one">circa %d ora</item>
+        <item quantity="many">circa %d di ore</item>
+        <item quantity="other">circa %d ore</item>
+    </plurals>
+    <string name="recovery_time_spike_note">Allungato perché il carico di questa settimana è salito bruscamente.</string>
+    <string name="recovery_time_disclaimer">Stima approssimativa dal carico di questa sessione rispetto alle tue %1$d sessioni precedenti, al recupero della frequenza cardiaca e alla frequenza a riposo. Non è un parere medico.</string>
 </resources>

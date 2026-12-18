@@ -423,4 +423,26 @@
     <string name="medical_repeat_note">כשיום הביקור הזה עובר, הביקור הבא מתוכנן עם אותה תזכורת.</string>
     <string name="settings_block_screenshots_title">חסימת צילומי מסך</string>
     <string name="settings_block_screenshots_body">OpenVitals לא יופיע בצילומי מסך ובהקלטות מסך. גם ברשימת האפליקציות האחרונות לא תוצג תצוגה מקדימה.</string>
+    <string name="training_load_week_title">עומס האימונים השבוע</string>
+    <string name="training_load_week_acute">השבוע</string>
+    <string name="training_load_week_chronic">שבוע רגיל</string>
+    <string name="training_load_week_ratio">יחס</string>
+    <string name="training_load_week_verdict_none">אין מספיק היסטוריה</string>
+    <string name="training_load_verdict_detraining">מתחת לרגיל</string>
+    <string name="training_load_verdict_steady">יציב</string>
+    <string name="training_load_verdict_building">בעלייה</string>
+    <string name="training_load_verdict_spike">עלייה חדה</string>
+    <string name="training_load_verdict_detraining_explanation">העומס השבוע נמוך בבירור מהממוצע שלך בארבעת השבועות האחרונים.</string>
+    <string name="training_load_verdict_steady_explanation">העומס השבוע תואם את הממוצע שלך בארבעת השבועות האחרונים.</string>
+    <string name="training_load_verdict_building_explanation">העומס השבוע גבוה מהממוצע שלך בארבעת השבועות האחרונים.</string>
+    <string name="training_load_verdict_spike_explanation">העומס השבוע גבוה בהרבה מהממוצע שלך בארבעת השבועות האחרונים. אחרי עלייה כזו כדאי לחזור לאט.</string>
+    <string name="training_load_week_disclaimer">משווה את 7 הימים האחרונים לממוצע השבועי שלך ב-28 הימים האחרונים (עומס חריף מול כרוני). כלל אצבע, לא תחזית לפציעה; הטווח האידיאלי שנוי במחלוקת.</string>
+    <string name="recovery_time_title">זמן התאוששות</string>
+    <plurals name="recovery_time_hours">
+        <item quantity="one">כ-%d שעה</item>
+        <item quantity="two">כ-%d שעות</item>
+        <item quantity="other">כ-%d שעות</item>
+    </plurals>
+    <string name="recovery_time_spike_note">הוארך כי העומס השבוע עלה בחדות.</string>
+    <string name="recovery_time_disclaimer">הערכה גסה לפי עומס האימון הזה בהשוואה ל-%1$d האימונים הקודמים שלך, התאוששות הדופק ודופק המנוחה. אינה ייעוץ רפואי.</string>
 </resources>
