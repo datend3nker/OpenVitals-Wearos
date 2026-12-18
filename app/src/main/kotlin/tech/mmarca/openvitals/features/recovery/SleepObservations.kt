@@ -52,13 +52,17 @@ class SleepObservations @Inject constructor(
             to.plusDays(1).atStartOfDay(zone).toInstant(),
         ).map { AlarmSample(it.at, it.value >= 0.5) }
 
-    /** The latest rating (1 to 5) entered on each local day from [from] to [to]. */
+    /**
+     * The latest rating (1 to 5) entered on each local day from [from] to [to]. Two ratings at the same
+     * instant from different devices: the one from the greater device id wins, whatever order [between] answers in.
+     */
     suspend fun ratingsByDate(from: LocalDate, to: LocalDate, zone: ZoneId = ZoneId.systemDefault()): Map<LocalDate, Int> =
         observations.between(
             ObservationRepository.SLEEP_RATING,
             from.atStartOfDay(zone).toInstant(),
             to.plusDays(1).atStartOfDay(zone).toInstant(),
         ).filter { it.value in 1.0..5.0 }
+            .sortedWith(compareBy<ObservationRepository.Observed> { it.at }.thenBy { it.deviceId.orEmpty() })
             .associate { it.at.atZone(zone).toLocalDate() to it.value.toInt() }
-    // associate keeps the last of a day; between answers oldest first.
+    // associate keeps the last of a day: the newest, and at a tie the greatest device id.
 }
