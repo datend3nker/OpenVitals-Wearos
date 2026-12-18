@@ -4421,4 +4421,8 @@
     <string name="workout_figure_second_half">後半</string>
     <string name="workout_figure_decoupling">デカップリング</string>
     <string name="workout_figure_sweat">発汗量</string>
+    <string name="sleep_score_morning_rating">朝の評価</string>
+    <string name="sleep_score_morning_rating_value">5段階中%1$d</string>
+    <string name="sleep_score_morning_rating_none">未評価</string>
+    <string name="sleep_score_morning_rating_average">平均 %1$s(5段階)</string>
 </resources>

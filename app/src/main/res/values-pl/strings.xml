@@ -4458,4 +4458,8 @@
     <string name="workout_figure_second_half">Druga połowa</string>
     <string name="workout_figure_decoupling">Rozprzężenie</string>
     <string name="workout_figure_sweat">Utrata potu</string>
+    <string name="sleep_score_morning_rating">Poranna ocena</string>
+    <string name="sleep_score_morning_rating_value">%1$d z 5</string>
+    <string name="sleep_score_morning_rating_none">Bez oceny</string>
+    <string name="sleep_score_morning_rating_average">Średnia %1$s z 5</string>
 </resources>

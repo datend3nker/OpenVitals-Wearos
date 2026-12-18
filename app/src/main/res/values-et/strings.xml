@@ -4366,4 +4366,8 @@
     <string name="workout_figure_second_half">Teine pool</string>
     <string name="workout_figure_decoupling">Lahknemine</string>
     <string name="workout_figure_sweat">Higikadu</string>
+    <string name="sleep_score_morning_rating">Hommikune hinnang</string>
+    <string name="sleep_score_morning_rating_value">%1$d 5-st</string>
+    <string name="sleep_score_morning_rating_none">Hindamata</string>
+    <string name="sleep_score_morning_rating_average">Keskmine %1$s 5-st</string>
 </resources>

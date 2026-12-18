@@ -4406,4 +4406,8 @@
     <string name="workout_figure_second_half">Segunda metade</string>
     <string name="workout_figure_decoupling">Desacoplamento</string>
     <string name="workout_figure_sweat">Perda de suor</string>
+    <string name="sleep_score_morning_rating">Avaliação da manhã</string>
+    <string name="sleep_score_morning_rating_value">%1$d de 5</string>
+    <string name="sleep_score_morning_rating_none">Sem avaliação</string>
+    <string name="sleep_score_morning_rating_average">Média %1$s de 5</string>
 </resources>

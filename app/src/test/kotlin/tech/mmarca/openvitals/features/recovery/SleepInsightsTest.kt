@@ -41,6 +41,57 @@ class SleepInsightsTest {
         assertEquals(listOf(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY), free)
     }
 
+    private fun wake(date: LocalDate, hour: Int = 7) = date.atTime(hour, 0).toInstant(ZoneOffset.UTC)
+
+    private val monday = LocalDate.of(2026, 12, 14)
+
+    @Test
+    fun `a night is unconstrained when the latest alarm sample before its wake-up says none`() {
+        val rule = alarmUnconstrainedNights(
+            sessions = listOf(night(monday, 8)),
+            samples = listOf(
+                AlarmSample(wake(monday).minusSeconds(7200), alarmSet = true),
+                AlarmSample(wake(monday).minusSeconds(3600), alarmSet = false),
+            ),
+            zone = ZoneOffset.UTC,
+        )
+
+        assertTrue(rule(monday))
+    }
+
+    @Test
+    fun `an alarm sample makes a Saturday constrained against the weekend rule`() {
+        val saturday = LocalDate.of(2026, 12, 19)
+        val rule = alarmUnconstrainedNights(
+            listOf(night(saturday, 8)), listOf(AlarmSample(wake(saturday).minusSeconds(3600), alarmSet = true)), ZoneOffset.UTC,
+        )
+
+        assertFalse(rule(saturday))
+    }
+
+    @Test
+    fun `a sample after the wake-up or too old does not count and the weekend rule decides`() {
+        val saturday = LocalDate.of(2026, 12, 19)
+        val after = AlarmSample(wake(saturday).plusSeconds(60), alarmSet = true)
+        val old = AlarmSample(wake(monday).minus(AlarmSampleReach).minusSeconds(1), alarmSet = false)
+        val rule = alarmUnconstrainedNights(
+            listOf(night(saturday, 8), night(monday, 8)), listOf(after, old), ZoneOffset.UTC,
+        )
+
+        assertTrue(rule(saturday))
+        assertFalse(rule(monday))
+    }
+
+    @Test
+    fun `without any sample or a session the weekend rule is the answer`() {
+        val none = alarmUnconstrainedNights(listOf(night(monday, 8)), emptyList(), ZoneOffset.UTC)
+        val noSession = alarmUnconstrainedNights(emptyList(), listOf(AlarmSample(wake(monday), false)), ZoneOffset.UTC)
+
+        assertFalse(none(monday))
+        assertFalse(noSession(monday))
+        assertTrue(none(LocalDate.of(2026, 12, 20)))
+    }
+
     @Test
     fun `no sleep gives the age band, no debt and no regularity`() {
         val result = insights(emptyList())
