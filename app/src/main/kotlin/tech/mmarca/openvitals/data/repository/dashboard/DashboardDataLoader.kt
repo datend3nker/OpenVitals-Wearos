@@ -41,6 +41,7 @@ import tech.mmarca.openvitals.data.repository.contract.CycleRepository
 import tech.mmarca.healthcalculations.insights.CardioLoadConfidence
 import tech.mmarca.healthcalculations.insights.CardioLoadEstimate
 import tech.mmarca.healthcalculations.insights.CardioLoadTimeWindow
+import tech.mmarca.healthcalculations.insights.SleepNeedRange
 import tech.mmarca.healthcalculations.insights.IntensityMinutesConfidence
 import tech.mmarca.healthcalculations.insights.IntensityMinutesEstimate
 import tech.mmarca.healthcalculations.insights.IntensityWorkoutInput
@@ -101,6 +102,7 @@ import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.roundToInt
+import tech.mmarca.openvitals.features.recovery.PersonalSleepNeedResolver
 import tech.mmarca.openvitals.healthconnect.HealthConnectManager
 import tech.mmarca.healthcalculations.stats.lowerMedianOrNull
 
@@ -110,6 +112,7 @@ class DashboardDataLoader @Inject constructor(
     private val dispatchers: DispatcherProvider = DefaultDispatcherProvider,
     private val preferencesRepository: PreferencesRepository? = null,
     private val cycleRepository: CycleRepository? = null,
+    private val personalSleepNeed: PersonalSleepNeedResolver? = null,
 ) {
     private val tileDetailLoader = DashboardTileDetailLoader(hc)
 
@@ -287,11 +290,13 @@ class DashboardDataLoader @Inject constructor(
             hc.readExerciseSessions(dayStart, dayEnd)
         }
         val sleep = readIfNeeded(wants(DashboardMetric.SLEEP), readSleepPermission, "sleep") {
+            val ageYears = preferencesRepository?.bodyProfile()?.ageYears(date)
             readDashboardSleep(
                 date = date,
                 sleepWindow = sleepWindow,
                 calculateSleepScore = calculateDerivedMetrics,
-                ageYears = preferencesRepository?.bodyProfile()?.ageYears(date),
+                ageYears = ageYears,
+                personalNeed = if (calculateDerivedMetrics) personalSleepNeed?.resolve(date, ageYears, sleepWindow) else null,
             )
         }
         val calories = readIfNeeded(wants(DashboardMetric.CALORIES_OUT), readCaloriesPermission, "calories") {
@@ -586,6 +591,7 @@ class DashboardDataLoader @Inject constructor(
                 sleepWindow = sleepWindow,
                 ageYears = preferencesRepository?.bodyProfile()?.ageYears(date),
                 overnightHrv = overnightHrv,
+                personalNeed = dashboardSleep.personalNeed,
             )
         }
 
@@ -720,6 +726,7 @@ class DashboardDataLoader @Inject constructor(
         sleepWindow: SleepWindow,
         calculateSleepScore: Boolean = true,
         ageYears: Int? = null,
+        personalNeed: SleepNeedRange? = null,
     ): DashboardSleepData {
         val zone = ZoneId.systemDefault()
         val sleepData = hc.readSleepData(
@@ -752,12 +759,14 @@ class DashboardDataLoader @Inject constructor(
                     sleepWindow = sleepWindow,
                     zone = zone,
                     ageYears = ageYears,
+                    personalNeed = personalNeed,
                 )
             } else {
                 SleepScoreEstimate.NoData
             },
             hasRecentSessions = sessions.isNotEmpty(),
             scoreSessions = sessions,
+            personalNeed = personalNeed,
         )
     }
 
@@ -1001,6 +1010,7 @@ private data class DashboardSleepData(
     val sleepScore: SleepScoreEstimate,
     val hasRecentSessions: Boolean,
     val scoreSessions: List<SleepData> = emptyList(),
+    val personalNeed: SleepNeedRange? = null,
 )
 
 private data class DashboardWeeklyTrainingSignals(

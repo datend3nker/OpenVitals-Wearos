@@ -39,6 +39,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
 import org.junit.Assert.fail
 import org.junit.Before
@@ -74,6 +75,8 @@ import tech.mmarca.healthcalculations.model.RespiratoryRateEntry
 import tech.mmarca.healthcalculations.model.RestingHeartRateSample
 import tech.mmarca.healthcalculations.model.SkinTemperatureEntry
 import tech.mmarca.healthcalculations.model.SleepData
+import tech.mmarca.openvitals.data.repository.contract.FakePreferences
+import tech.mmarca.openvitals.features.recovery.PersonalSleepNeedResolver
 import tech.mmarca.healthcalculations.model.SleepReadData
 import tech.mmarca.healthcalculations.model.SpO2Entry
 import tech.mmarca.healthcalculations.model.Vo2MaxEntry
@@ -309,6 +312,36 @@ class DashboardDataLoaderTest {
         assertEquals(eveningSleep.startTime, sleep!!.startTime)
         assertEquals(nextDaySleep.endTime, sleep.endTime)
         assertEquals(Duration.ofHours(7).plusMinutes(38).toMillis(), sleep.durationMs)
+    }
+
+    @Test fun `loadDashboard scores sleep against the need the user states`() = runTest {
+        val date = LocalDate.of(2026, 5, 4)
+        val night = sleep(
+            id = "short",
+            start = "2026-05-03T23:00:00Z",
+            end = "2026-05-04T05:00:00Z",
+            duration = Duration.ofHours(6),
+        )
+        val hc = grantingHc(granted = setOf(sleepPermission))
+        coEvery { hc.readSleepData(any(), any(), any()) } returns SleepReadData(
+            sessions = listOf(night),
+            dailyAggregateDurations = emptyList(),
+        )
+        val query = DashboardQuery(
+            date = date,
+            sleepWindow = SleepWindow.Default,
+            visibleMetrics = setOf(DashboardMetric.SLEEP),
+        )
+        val ageBand = dashboardDataLoader(hc).loadDashboard(query).sleepScore
+        val needs6h = FakePreferences().apply { sleepNeedMinutes = 6 * 60 }
+        val stated = dashboardDataLoader(hc, personalSleepNeed = PersonalSleepNeedResolver(hc, needs6h))
+            .loadDashboard(query).sleepScore
+        val unstated = dashboardDataLoader(hc, personalSleepNeed = PersonalSleepNeedResolver(hc, FakePreferences()))
+            .loadDashboard(query).sleepScore
+
+        assertTrue(stated.score > ageBand.score)
+        // One night is no estimate: the age band stays, so the score does not move.
+        assertEquals(ageBand.score, unstated.score)
     }
 
     @Test fun `loadDashboard prefers Health Connect aggregate sleep duration`() = runTest {
@@ -1137,9 +1170,11 @@ private fun dashboardDataLoader(
     hc: HealthConnectManager,
     dispatchers: DispatcherProvider = DefaultDispatcherProvider,
     preferencesRepository: PreferencesRepository? = null,
+    personalSleepNeed: PersonalSleepNeedResolver? = null,
 ): DashboardDataLoader =
     DashboardDataLoader(
         hc = hc,
         dispatchers = dispatchers,
         preferencesRepository = preferencesRepository,
+        personalSleepNeed = personalSleepNeed,
     )

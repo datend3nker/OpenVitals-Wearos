@@ -38,6 +38,7 @@ import tech.mmarca.healthcalculations.model.ExerciseData
 import tech.mmarca.healthcalculations.model.ExerciseRouteStatus
 import tech.mmarca.healthcalculations.model.movingDurationMs
 import tech.mmarca.openvitals.domain.preferences.ActivitySplitDistance
+import tech.mmarca.openvitals.features.recovery.PersonalSleepNeedResolver
 import tech.mmarca.openvitals.healthconnect.HealthConnectManager
 import tech.mmarca.openvitals.sharing.contract.DataSharingGroup
 import tech.mmarca.openvitals.sharing.contract.DataSharingOrigin
@@ -59,6 +60,7 @@ internal class OpenVitalsReads @Inject constructor(
     private val bodyEnergyStore: BodyEnergyTimelineStore,
     private val sleepWindowPreferences: SleepWindowPreferences,
     private val bodyProfilePreferences: BodyProfilePreferences,
+    private val personalSleepNeed: PersonalSleepNeedResolver,
     private val cyclePreferences: CyclePreferences,
     private val caffeinePreferences: CaffeineModelPreferences,
     private val splitPreferences: ActivitySplitPreferences,
@@ -159,7 +161,8 @@ internal class OpenVitalsReads @Inject constructor(
             emptyList()
         }
         val dailyHrv = if (readsHrv) hc.readDailyHRV(start.minusDays(HrvBaselineDays), end.minusDays(1)) else emptyList()
-        sleepScoreRows(sessions, hrvSamples, dailyHrv, start, end, window, zone, profile::ageYears, Instant.now())
+        val personalNeed = personalSleepNeed.resolve(end, profile.ageYears(end), window)
+        sleepScoreRows(sessions, hrvSamples, dailyHrv, start, end, window, zone, profile::ageYears, Instant.now(), personalNeed)
     }
 
     /** The days the app last computed, read as stored. */

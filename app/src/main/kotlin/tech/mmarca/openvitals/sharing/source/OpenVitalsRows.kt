@@ -19,6 +19,7 @@ import tech.mmarca.healthcalculations.insights.SleepScoreConfidence
 import tech.mmarca.healthcalculations.insights.adjustedFatFreeMassIndex
 import tech.mmarca.healthcalculations.insights.basalMetabolicRateKcal
 import tech.mmarca.healthcalculations.insights.bodyMassIndex
+import tech.mmarca.healthcalculations.insights.SleepNeedRange
 import tech.mmarca.healthcalculations.insights.calculateSleepScoreForDate
 import tech.mmarca.healthcalculations.insights.overnightHrvInput
 import tech.mmarca.healthcalculations.insights.dailyMaxHeartRate
@@ -64,6 +65,7 @@ internal fun sleepScoreRows(
     zone: ZoneId,
     ageFor: (LocalDate) -> Int?,
     now: Instant,
+    personalNeed: SleepNeedRange? = null,
 ): List<DailyRow> {
     val hrvByDay = dailyHrv.filter { it.rmssdMs > 0.0 }.associate { it.date to it.rmssdMs }
     val sortedHrv = hrvSamples.sortedBy { it.time }
@@ -80,6 +82,7 @@ internal fun sleepScoreRows(
             zone = zone,
             ageYears = ageFor(day),
             overnightHrv = overnightHrvInput(nightHrv, baseline),
+            personalNeed = personalNeed,
         )
         if (score.confidence == SleepScoreConfidence.NO_DATA) return@flatMap emptySequence()
         val night = sleepSessionsForRange(sessions, day, sleepWindow, zone)
