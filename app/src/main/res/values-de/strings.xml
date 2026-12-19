@@ -4483,4 +4483,13 @@
     <string name="stress_patterns_none">Basierend auf %1$d Tagen weicht keine Stunde und kein Wochentag von deinem Üblichen ab.</string>
     <string name="stress_patterns_row_strained">%1$s: %2$d Punkte angespannter als üblich (%3$d Tage)</string>
     <string name="stress_patterns_row_calm">%1$s: %2$d Punkte entspannter als üblich (%3$d Tage)</string>
+    <string name="activity_ski_lifts_title">Lifte und Abfahrten</string>
+    <string name="activity_ski_lifts_lifts">Lifte</string>
+    <string name="activity_ski_lifts_runs">Abfahrten</string>
+    <string name="activity_ski_lifts_lift_time">Im Lift</string>
+    <string name="activity_ski_lifts_lift_climb">Lift-Höhenmeter</string>
+    <string name="activity_ski_lifts_descent">Abfahrt</string>
+    <string name="activity_ski_lifts_note">Aus Höhenanstieg und Schritten pro Minute geschätzt, nicht gemessen. Ein zweiteiliger Lift kann als einer erscheinen, eine Pause unter 25 Minuten als Abfahrt.</string>
+    <string name="activity_ski_lifts_empty">Keine Minutenreihen: Training vor dem Update oder Freigabe fehlt.</string>
+    <string name="activity_ski_lifts_empty_hint">Wurde es nach dem Update aufgezeichnet, prüfe in OpenWatch unter verbundene Apps, ob OpenVitals Beobachtungen lesen darf.</string>
 </resources>

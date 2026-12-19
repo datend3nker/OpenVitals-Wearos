@@ -496,4 +496,13 @@
     <string name="stress_patterns_none">عدد الأيام المعتمدة: %1$d. لا توجد ساعة أو يوم يختلف عن المعتاد.</string>
     <string name="stress_patterns_row_strained">%1$s: أكثر توترًا بمقدار %2$d نقطة من المعتاد (عدد الأيام: %3$d)</string>
     <string name="stress_patterns_row_calm">%1$s: أكثر هدوءًا بمقدار %2$d نقطة من المعتاد (عدد الأيام: %3$d)</string>
+    <string name="activity_ski_lifts_title">المصاعد والنزلات</string>
+    <string name="activity_ski_lifts_lifts">المصاعد</string>
+    <string name="activity_ski_lifts_runs">النزلات</string>
+    <string name="activity_ski_lifts_lift_time">على المصعد</string>
+    <string name="activity_ski_lifts_lift_climb">الصعود بالمصعد</string>
+    <string name="activity_ski_lifts_descent">النزول</string>
+    <string name="activity_ski_lifts_note">تقدير من الصعود وخطوات الدقيقة وليس قياسًا. قد يُحتسب مصعد من جزأين كمصعد واحد، واستراحة أقل من 25 دقيقة كنزلة.</string>
+    <string name="activity_ski_lifts_empty">لا توجد سلاسل دقيقة: تمرين قبل التحديث أو المشاركة متوقفة.</string>
+    <string name="activity_ski_lifts_empty_hint">إن سُجّل بعد التحديث، تحقّق في OpenWatch ضمن التطبيقات المتصلة من أن OpenVitals يستطيع قراءة الملاحظات.</string>
 </resources>

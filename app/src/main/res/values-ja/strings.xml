@@ -4517,4 +4517,13 @@
     <string name="stress_patterns_none">%1$d日分に基づくと、いつもと異なる時間帯や曜日はありません。</string>
     <string name="stress_patterns_row_strained">%1$s: いつもより%2$dポイント緊張気味（%3$d日）</string>
     <string name="stress_patterns_row_calm">%1$s: いつもより%2$dポイント穏やか（%3$d日）</string>
+    <string name="activity_ski_lifts_title">リフトと滑走</string>
+    <string name="activity_ski_lifts_lifts">リフト</string>
+    <string name="activity_ski_lifts_runs">滑走</string>
+    <string name="activity_ski_lifts_lift_time">リフト乗車時間</string>
+    <string name="activity_ski_lifts_lift_climb">リフトでの上昇</string>
+    <string name="activity_ski_lifts_descent">下降</string>
+    <string name="activity_ski_lifts_note">上昇量と毎分の歩数からの推定で、実測ではありません。2区間のリフトが1本に、25分未満の休憩が滑走に見えることがあります。</string>
+    <string name="activity_ski_lifts_empty">分単位のデータがありません：アップデート前のワークアウトか、共有が許可されていません。</string>
+    <string name="activity_ski_lifts_empty_hint">アップデート後の記録なら、OpenWatchの連携アプリでOpenVitalsが観測値を読めるか確認してください。</string>
 </resources>

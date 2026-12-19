@@ -56,7 +56,7 @@ import tech.mmarca.openvitals.sensors.ble.BleSensorCoordinator
  * - the paired watches for the dashboard tile, and "sync now";
  * - the runs' dynamics a watch worked out, read on connecting and when OpenWatch tells of a
  *   workout's write, kept in [RunDynamicsRepository];
- * - the observations OpenWatch notes (the morning sleep rating, whether an alarm was set), read on
+ * - the observations OpenWatch notes (the morning sleep rating, whether an alarm was set, a ski workout's climb and steps per minute), read on
  *   connecting and when OpenWatch tells of any write, kept in [ObservationRepository];
  * - the ECGs a Wear OS watch recorded, with their traces, read only when a report includes them
  *   and never kept here ([ecgRecordings]);

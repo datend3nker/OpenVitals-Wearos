@@ -4464,4 +4464,13 @@
     <string name="stress_patterns_none">%1$d päivän perusteella mikään tunti tai viikonpäivä ei poikkea tavallisesta.</string>
     <string name="stress_patterns_row_strained">%1$s: %2$d pistettä tavallista kuormittuneempi (%3$d päivää)</string>
     <string name="stress_patterns_row_calm">%1$s: %2$d pistettä tavallista rauhallisempi (%3$d päivää)</string>
+    <string name="activity_ski_lifts_title">Hissit ja laskut</string>
+    <string name="activity_ski_lifts_lifts">Hissit</string>
+    <string name="activity_ski_lifts_runs">Laskut</string>
+    <string name="activity_ski_lifts_lift_time">Hississä</string>
+    <string name="activity_ski_lifts_lift_climb">Hisseillä noustu</string>
+    <string name="activity_ski_lifts_descent">Lasku</string>
+    <string name="activity_ski_lifts_note">Arvio nousun ja askelten perusteella minuutissa, ei mitattu. Kaksiosainen hissi voi näkyä yhtenä ja alle 25 minuutin tauko laskuna.</string>
+    <string name="activity_ski_lifts_empty">Ei minuuttisarjoja: harjoitus ennen päivitystä tai lupa puuttuu.</string>
+    <string name="activity_ski_lifts_empty_hint">Jos tallennus on päivityksen jälkeen, tarkista OpenWatchissa yhdistetyistä sovelluksista, että OpenVitals saa lukea havaintoja.</string>
 </resources>

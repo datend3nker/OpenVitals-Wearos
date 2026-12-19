@@ -216,6 +216,7 @@ internal fun ActivityDetailScreen(
             cadenceSamples = state.cadenceSamples,
             powerSamples = state.powerSamples,
             runDynamics = state.runDynamics,
+            skiLifts = state.skiLifts,
             vo2Max = state.vo2Max,
             comparison = state.comparison,
             recoveryTime = state.recoveryTime,
@@ -273,6 +274,7 @@ internal fun ActivityDetailContent(
     cadenceSamples: List<ActivityCadenceSample>,
     powerSamples: List<PowerSample> = emptyList(),
     runDynamics: ActivityRunDynamics? = null,
+    skiLifts: ActivitySkiLifts? = null,
     vo2Max: Double? = null,
     comparison: WorkoutComparison? = null,
     recoveryTime: RecoveryTimeEstimate? = null,
@@ -531,6 +533,17 @@ internal fun ActivityDetailContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
+        }
+        if (skiLifts != null) {
+            item(key = "ski-lifts") {
+                ActivitySkiLiftsCard(
+                    lifts = skiLifts,
+                    unitFormatter = unitFormatter,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
                 )
             }
         }

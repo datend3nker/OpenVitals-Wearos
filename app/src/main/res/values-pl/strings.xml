@@ -4560,4 +4560,13 @@
     <string name="stress_patterns_none">Na podstawie %1$d dni żadna godzina ani dzień tygodnia nie odbiega od Twojej normy.</string>
     <string name="stress_patterns_row_strained">%1$s: %2$d pkt bardziej obciążony niż zwykle (%3$d dni)</string>
     <string name="stress_patterns_row_calm">%1$s: %2$d pkt spokojniej niż zwykle (%3$d dni)</string>
+    <string name="activity_ski_lifts_title">Wyciągi i zjazdy</string>
+    <string name="activity_ski_lifts_lifts">Wyciągi</string>
+    <string name="activity_ski_lifts_runs">Zjazdy</string>
+    <string name="activity_ski_lifts_lift_time">Na wyciągu</string>
+    <string name="activity_ski_lifts_lift_climb">Przewyższenie wyciągów</string>
+    <string name="activity_ski_lifts_descent">Zjazd</string>
+    <string name="activity_ski_lifts_note">Oszacowano ze wzniosu i kroków na minutę, bez pomiaru. Dwuczęściowy wyciąg może liczyć się jako jeden, a przerwa poniżej 25 minut jako zjazd.</string>
+    <string name="activity_ski_lifts_empty">Brak serii minutowych: trening sprzed aktualizacji lub brak zgody.</string>
+    <string name="activity_ski_lifts_empty_hint">Jeśli nagrano go po aktualizacji, sprawdź w OpenWatch w połączonych aplikacjach, czy OpenVitals może czytać obserwacje.</string>
 </resources>

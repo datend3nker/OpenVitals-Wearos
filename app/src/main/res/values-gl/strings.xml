@@ -4535,4 +4535,13 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="stress_patterns_none">Baseado en %1$d días, ningunha hora nin día destaca do habitual.</string>
     <string name="stress_patterns_row_strained">%1$s: %2$d puntos máis tenso do habitual (%3$d días)</string>
     <string name="stress_patterns_row_calm">%1$s: %2$d puntos máis tranquilo do habitual (%3$d días)</string>
+    <string name="activity_ski_lifts_title">Remontes e baixadas</string>
+    <string name="activity_ski_lifts_lifts">Remontes</string>
+    <string name="activity_ski_lifts_runs">Baixadas</string>
+    <string name="activity_ski_lifts_lift_time">En remonte</string>
+    <string name="activity_ski_lifts_lift_climb">Desnivel subido</string>
+    <string name="activity_ski_lifts_descent">Descenso</string>
+    <string name="activity_ski_lifts_note">Estimado a partir da subida e dos pasos por minuto, non medido. Un remonte en dúas partes pode contar como un e unha pausa de menos de 25 minutos como baixada.</string>
+    <string name="activity_ski_lifts_empty">Sen series por minuto: adestramento anterior á actualización ou falta o permiso.</string>
+    <string name="activity_ski_lifts_empty_hint">Se se gravou despois da actualización, comproba en OpenWatch, en apps conectadas, que OpenVitals pode ler observacións.</string>
 </resources>

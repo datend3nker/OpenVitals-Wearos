@@ -27,6 +27,12 @@ interface ObservationRepository {
         /** 1.0 when an alarm was set at its time, 0.0 when none; sampled after each device sync. */
         const val SLEEP_ALARM_SET = "sleep.alarm_set"
 
-        val KNOWN_KEYS: Set<String> = setOf(SLEEP_RATING, SLEEP_ALARM_SET)
+        /** Metres climbed in the minute that starts at its time (0.1 m resolution); ski workouts only. */
+        const val ASCENT_MINUTE = "ascent.minute"
+
+        /** Steps taken in the minute that starts at its time; ski workouts only. */
+        const val STEPS_MINUTE = "steps.minute"
+
+        val KNOWN_KEYS: Set<String> = setOf(SLEEP_RATING, SLEEP_ALARM_SET, ASCENT_MINUTE, STEPS_MINUTE)
     }
 }

@@ -3720,4 +3720,13 @@
     <string name="stress_patterns_none">Με βάση %1$d ημέρες, καμία ώρα ή ημέρα δεν ξεχωρίζει από το συνηθισμένο.</string>
     <string name="stress_patterns_row_strained">%1$s: %2$d μονάδες πιο τεταμένος από το συνηθισμένο (%3$d ημέρες)</string>
     <string name="stress_patterns_row_calm">%1$s: %2$d μονάδες πιο ήρεμος από το συνηθισμένο (%3$d ημέρες)</string>
+    <string name="activity_ski_lifts_title">Αναβατήρες και κατηφόρες</string>
+    <string name="activity_ski_lifts_lifts">Αναβατήρες</string>
+    <string name="activity_ski_lifts_runs">Κατηφόρες</string>
+    <string name="activity_ski_lifts_lift_time">Σε αναβατήρα</string>
+    <string name="activity_ski_lifts_lift_climb">Υψομετρική άνοδος</string>
+    <string name="activity_ski_lifts_descent">Κατάβαση</string>
+    <string name="activity_ski_lifts_note">Εκτίμηση από την άνοδο και τα βήματα ανά λεπτό, όχι μέτρηση. Ένας αναβατήρας δύο τμημάτων μπορεί να μετράει ως ένας και ένα διάλειμμα κάτω των 25 λεπτών ως κατηφόρα.</string>
+    <string name="activity_ski_lifts_empty">Χωρίς σειρές λεπτού: προπόνηση πριν από την ενημέρωση ή λείπει η άδεια.</string>
+    <string name="activity_ski_lifts_empty_hint">Αν καταγράφηκε μετά την ενημέρωση, έλεγξε στο OpenWatch, στις συνδεδεμένες εφαρμογές, ότι το OpenVitals μπορεί να διαβάζει παρατηρήσεις.</string>
 </resources>

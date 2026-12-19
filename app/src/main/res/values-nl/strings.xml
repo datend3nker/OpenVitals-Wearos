@@ -4461,4 +4461,13 @@
     <string name="stress_patterns_none">Gebaseerd op %1$d dagen valt geen uur of weekdag op ten opzichte van je gebruikelijke waarde.</string>
     <string name="stress_patterns_row_strained">%1$s: %2$d punten gespannener dan gebruikelijk (%3$d dagen)</string>
     <string name="stress_patterns_row_calm">%1$s: %2$d punten rustiger dan gebruikelijk (%3$d dagen)</string>
+    <string name="activity_ski_lifts_title">Liften en afdalingen</string>
+    <string name="activity_ski_lifts_lifts">Liften</string>
+    <string name="activity_ski_lifts_runs">Afdalingen</string>
+    <string name="activity_ski_lifts_lift_time">In de lift</string>
+    <string name="activity_ski_lifts_lift_climb">Hoogtemeters lift</string>
+    <string name="activity_ski_lifts_descent">Afdaling</string>
+    <string name="activity_ski_lifts_note">Geschat uit stijging en stappen per minuut, niet gemeten. Een lift in twee delen kan als één tellen, een pauze onder 25 minuten als afdaling.</string>
+    <string name="activity_ski_lifts_empty">Geen minuutreeksen: training van vóór de update, of delen staat uit.</string>
+    <string name="activity_ski_lifts_empty_hint">Is het na de update opgenomen, controleer dan in OpenWatch onder gekoppelde apps of OpenVitals waarnemingen mag lezen.</string>
 </resources>
