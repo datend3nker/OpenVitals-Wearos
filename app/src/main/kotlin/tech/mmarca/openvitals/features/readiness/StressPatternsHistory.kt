@@ -69,3 +69,7 @@ internal fun stressPatternsState(
     endDate: LocalDate,
     zone: ZoneId,
 ): StressPatternsState = stressPatterns(stressCurvesByDay(windows, endDate, zone), zone).toState()
+
+/** The patterns only for the day they were read for, so a switch of day never shows the old day's rows. */
+internal fun DailyReadinessUiState.stressPatternsForSelectedDay(): StressPatternsState =
+    if (stressPatternsDate == selectedDate) stressPatterns else StressPatternsState.Loading

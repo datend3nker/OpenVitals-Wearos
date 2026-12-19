@@ -4530,7 +4530,7 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="sleep_score_morning_rating_average">Media %1$s de 5</string>
     <string name="stress_patterns_title">O teu patrón de estrés</string>
     <string name="stress_patterns_caption">Un patrón dos teus propios días recentes, non un diagnóstico. As horas e os días da semana compáranse coa túa VFC diúrna habitual.</string>
-    <string name="stress_patterns_empty">Aínda non hai días suficientes con VFC diúrna para mostrar un patrón. Fan falta uns catro.</string>
+    <string name="stress_patterns_empty">Aínda non hai días suficientes con VFC diúrna para mostrar un patrón. Fan falta uns once días de datos (unha base dos días anteriores e uns días para comparar).</string>
     <string name="stress_patterns_basis">Baseado en %1$d días. Estas horas e días destacan do habitual:</string>
     <string name="stress_patterns_none">Baseado en %1$d días, ningunha hora nin día destaca do habitual.</string>
     <string name="stress_patterns_row_strained">%1$s: %2$d puntos máis tenso do habitual (%3$d días)</string>

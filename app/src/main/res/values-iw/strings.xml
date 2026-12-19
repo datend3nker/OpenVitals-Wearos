@@ -456,7 +456,7 @@
     <string name="sleep_score_morning_rating_average">ממוצע %1$s מתוך 5</string>
     <string name="stress_patterns_title">דפוס הלחץ שלך</string>
     <string name="stress_patterns_caption">דפוס בימים האחרונים שלך, לא אבחנה. שעות וימי שבוע מושווים ל-HRV הרגיל שלך ביום.</string>
-    <string name="stress_patterns_empty">עדיין אין מספיק ימים עם HRV ביום להצגת דפוס. נדרשים כארבעה ימים.</string>
+    <string name="stress_patterns_empty">עדיין אין מספיק ימים עם HRV ביום להצגת דפוס. נדרשים כאחד עשר ימי נתונים (בסיס מהימים הקודמים ואז כמה ימים להשוואה).</string>
     <string name="stress_patterns_basis">על סמך %1$d ימים. השעות והימים האלה בולטים ביחס לרגיל:</string>
     <string name="stress_patterns_none">על סמך %1$d ימים, אף שעה או יום לא בולטים ביחס לרגיל.</string>
     <string name="stress_patterns_row_strained">%1$s: %2$d נקודות יותר מתוח מהרגיל (%3$d ימים)</string>

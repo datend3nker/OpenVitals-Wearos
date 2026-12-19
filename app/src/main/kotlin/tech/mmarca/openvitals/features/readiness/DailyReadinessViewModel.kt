@@ -60,6 +60,8 @@ data class DailyReadinessUiState(
     val sleepWindow: SleepWindow = SleepWindow.Default,
     val activityWeekMode: ActivityWeekMode = ActivityWeekMode.MONDAY_TO_SUNDAY,
     val stressPatterns: StressPatternsState = StressPatternsState.Loading,
+    /** The day [stressPatterns] was read for; the card shows it only while this is the selected day. */
+    val stressPatternsDate: LocalDate? = null,
 ) {
     /**
      * The selected day's still daytime windows as percent from the daytime baseline; empty without any,
@@ -186,9 +188,14 @@ class DailyReadinessViewModel @Inject constructor(
 
     private var patternsJob: Job? = null
 
-    private fun loadStressPatterns(date: LocalDate) {
+    /**
+     * Reads the weeks of daytime HRV behind the stress patterns. Only the stress screen asks for it, so
+     * the other screens on this view model never scan that history; the previous day's rows go first.
+     */
+    fun loadStressPatterns(date: LocalDate) {
         val manager = healthConnectManager
         patternsJob?.cancel()
+        _uiState.value = _uiState.value.copy(stressPatterns = StressPatternsState.Loading, stressPatternsDate = date)
         patternsJob = viewModelScope.launch {
             val zone = ZoneId.systemDefault()
             val state = if (manager == null) {
@@ -203,13 +210,12 @@ class DailyReadinessViewModel @Inject constructor(
                     StressPatternsState.NotEnoughData
                 }
             }
-            _uiState.value = _uiState.value.copy(stressPatterns = state)
+            _uiState.value = _uiState.value.copy(stressPatterns = state, stressPatternsDate = date)
         }
     }
 
     fun load(date: LocalDate, refreshMode: RefreshMode = RefreshMode.NORMAL) {
         val clampedDate = date.coerceAtMost(LocalDate.now())
-        loadStressPatterns(clampedDate)
         // Taken before the first read, so a change during the load counts.
         val freshnessStamp = resumeFreshness?.begin(clampedDate)
         loadCoordinator.launch(viewModelScope) load@{

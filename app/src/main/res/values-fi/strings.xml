@@ -4459,7 +4459,7 @@
     <string name="sleep_score_morning_rating_average">Keskiarvo %1$s / 5</string>
     <string name="stress_patterns_title">Stressikuviosi</string>
     <string name="stress_patterns_caption">Kuvio omista viime päivistäsi, ei diagnoosi. Tunteja ja viikonpäiviä verrataan tavalliseen päiväsaikaiseen HRV:hesi.</string>
-    <string name="stress_patterns_empty">Päiväsaikaista HRV:tä sisältäviä päiviä ei ole vielä tarpeeksi kuvioon. Tarvitaan noin neljä.</string>
+    <string name="stress_patterns_empty">Päiväsaikaista HRV:tä sisältäviä päiviä ei ole vielä tarpeeksi kuvioon. Tarvitaan noin yksitoista päivää dataa (vertailukohta aiemmista päivistä ja muutama päivä vertailtavaksi).</string>
     <string name="stress_patterns_basis">%1$d päivän perusteella. Nämä tunnit ja viikonpäivät poikkeavat tavallisesta:</string>
     <string name="stress_patterns_none">%1$d päivän perusteella mikään tunti tai viikonpäivä ei poikkea tavallisesta.</string>
     <string name="stress_patterns_row_strained">%1$s: %2$d pistettä tavallista kuormittuneempi (%3$d päivää)</string>

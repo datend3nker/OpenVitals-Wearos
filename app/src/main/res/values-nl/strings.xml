@@ -4456,7 +4456,7 @@
     <string name="sleep_score_morning_rating_average">Gemiddeld %1$s van 5</string>
     <string name="stress_patterns_title">Jouw stresspatroon</string>
     <string name="stress_patterns_caption">Een patroon in je eigen recente dagen, geen diagnose. Uren en weekdagen worden vergeleken met je gebruikelijke HRV overdag.</string>
-    <string name="stress_patterns_empty">Nog niet genoeg dagen met HRV overdag voor een patroon. Er zijn ongeveer vier dagen nodig.</string>
+    <string name="stress_patterns_empty">Nog niet genoeg dagen met HRV overdag voor een patroon. Er zijn ongeveer elf dagen aan gegevens nodig (een basislijn uit de dagen ervoor en daarna enkele dagen om te vergelijken).</string>
     <string name="stress_patterns_basis">Gebaseerd op %1$d dagen. Deze uren en weekdagen vallen op ten opzichte van je gebruikelijke waarde:</string>
     <string name="stress_patterns_none">Gebaseerd op %1$d dagen valt geen uur of weekdag op ten opzichte van je gebruikelijke waarde.</string>
     <string name="stress_patterns_row_strained">%1$s: %2$d punten gespannener dan gebruikelijk (%3$d dagen)</string>
