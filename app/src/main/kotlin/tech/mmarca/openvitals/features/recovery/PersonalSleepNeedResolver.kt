@@ -1,6 +1,7 @@
 package tech.mmarca.openvitals.features.recovery
 
 import java.time.LocalDate
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -29,16 +30,22 @@ class PersonalSleepNeedResolver @Inject constructor(
     suspend fun resolve(end: LocalDate, ageYears: Int?, sleepWindow: SleepWindow): SleepNeedRange? {
         val stated = sleepNeedPreferences.sleepNeedMinutes
         // A stated need is a point: no history is read for it.
-        val sessions = if (stated != null) {
-            emptyList()
+        // The estimate is an extra: a refused history read leaves the age band, it never takes the
+        // score's own rows with it.
+        val history = if (stated != null) {
+            null
         } else {
-            hc.readSleepData(end.minusDays(SleepNeedHistoryDays - 1), end, sleepWindow).sessions
+            try {
+                val from = end.minusDays(SleepNeedHistoryDays - 1)
+                hc.readSleepData(from, end, sleepWindow).sessions to sleepObservations.alarmSamples(from, end)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                return null
+            }
         }
-        val alarmSamples = if (stated != null) {
-            emptyList()
-        } else {
-            sleepObservations.alarmSamples(end.minusDays(SleepNeedHistoryDays - 1), end)
-        }
+        val sessions = history?.first.orEmpty()
+        val alarmSamples = history?.second.orEmpty()
         // The callers run on the main dispatcher; the figures over weeks of nights are CPU work.
         return withContext(dispatchers.default) {
             sleepInsightsFor(
