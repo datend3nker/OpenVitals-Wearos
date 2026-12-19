@@ -1,10 +1,13 @@
 package tech.mmarca.openvitals.features.recovery
 
 import java.time.LocalDate
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 import tech.mmarca.healthcalculations.insights.SleepNeedRange
 import tech.mmarca.healthcalculations.preferences.SleepWindow
+import tech.mmarca.openvitals.core.performance.DefaultDispatcherProvider
+import tech.mmarca.openvitals.core.performance.DispatcherProvider
 import tech.mmarca.openvitals.data.repository.contract.SleepNeedPreferences
 import tech.mmarca.openvitals.healthconnect.HealthConnectManager
 
@@ -20,6 +23,7 @@ class PersonalSleepNeedResolver @Inject constructor(
     private val hc: HealthConnectManager,
     private val sleepNeedPreferences: SleepNeedPreferences,
     private val sleepObservations: SleepObservations,
+    private val dispatchers: DispatcherProvider = DefaultDispatcherProvider,
 ) {
     /** The need the score takes for the nights up to [end], or null for the age band. */
     suspend fun resolve(end: LocalDate, ageYears: Int?, sleepWindow: SleepWindow): SleepNeedRange? {
@@ -35,13 +39,16 @@ class PersonalSleepNeedResolver @Inject constructor(
         } else {
             sleepObservations.alarmSamples(end.minusDays(SleepNeedHistoryDays - 1), end)
         }
-        return sleepInsightsFor(
-            sessions = sessions,
-            alarmSamples = alarmSamples,
-            end = end,
-            ageYears = ageYears,
-            statedNeedMinutes = stated,
-            sleepWindow = sleepWindow,
-        ).personalNeed
+        // The callers run on the main dispatcher; the figures over weeks of nights are CPU work.
+        return withContext(dispatchers.default) {
+            sleepInsightsFor(
+                sessions = sessions,
+                alarmSamples = alarmSamples,
+                end = end,
+                ageYears = ageYears,
+                statedNeedMinutes = stated,
+                sleepWindow = sleepWindow,
+            ).personalNeed
+        }
     }
 }
