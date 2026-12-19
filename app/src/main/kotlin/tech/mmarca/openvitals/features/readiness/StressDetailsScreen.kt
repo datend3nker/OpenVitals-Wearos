@@ -72,6 +72,10 @@ fun StressDetailsScreen(
         }
     }
 
+    LaunchedEffect(selectedDate) {
+        viewModel.loadStressPatterns(selectedDate)
+    }
+
     WithHealthConnectFeatureScreen(
         feature = HealthConnectFeature.READINESS,
         isLoading = state.isLoading,
@@ -152,6 +156,14 @@ internal fun StressDetailsContent(
                     DaytimeStressCurveCard(
                         curve = state.daytimeStressCurve,
                         date = state.selectedDate,
+                        modifier = Modifier.padding(horizontal = Spacing.lg),
+                    )
+                }
+            }
+            if (state.stressPatternsForSelectedDay() != StressPatternsState.Loading) {
+                item {
+                    StressPatternsCard(
+                        state = state.stressPatternsForSelectedDay(),
                         modifier = Modifier.padding(horizontal = Spacing.lg),
                     )
                 }

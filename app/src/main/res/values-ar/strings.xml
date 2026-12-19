@@ -489,4 +489,11 @@
     <string name="sleep_score_morning_rating_value">%1$d من 5</string>
     <string name="sleep_score_morning_rating_none">بلا تقييم</string>
     <string name="sleep_score_morning_rating_average">المتوسط %1$s من 5</string>
+    <string name="stress_patterns_title">نمط التوتر لديك</string>
+    <string name="stress_patterns_caption">نمط من أيامك الأخيرة، وليس تشخيصًا. تُقارن الساعات وأيام الأسبوع بتقلب معدل ضربات القلب المعتاد لديك نهارًا.</string>
+    <string name="stress_patterns_empty">لا توجد أيام كافية بقياس نهاري بعد لإظهار نمط. يلزم نحو أحد عشر يومًا من البيانات (خط أساس من الأيام السابقة ثم بضعة أيام للمقارنة).</string>
+    <string name="stress_patterns_basis">عدد الأيام المعتمدة: %1$d. هذه الساعات والأيام تختلف عن المعتاد:</string>
+    <string name="stress_patterns_none">عدد الأيام المعتمدة: %1$d. لا توجد ساعة أو يوم يختلف عن المعتاد.</string>
+    <string name="stress_patterns_row_strained">%1$s: أكثر توترًا بمقدار %2$d نقطة من المعتاد (عدد الأيام: %3$d)</string>
+    <string name="stress_patterns_row_calm">%1$s: أكثر هدوءًا بمقدار %2$d نقطة من المعتاد (عدد الأيام: %3$d)</string>
 </resources>

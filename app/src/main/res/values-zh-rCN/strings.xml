@@ -4443,4 +4443,11 @@
     <string name="sleep_score_morning_rating_value">%1$d / 5</string>
     <string name="sleep_score_morning_rating_none">未评分</string>
     <string name="sleep_score_morning_rating_average">平均 %1$s / 5</string>
+    <string name="stress_patterns_title">你的压力模式</string>
+    <string name="stress_patterns_caption">你自己最近几天的模式，不是诊断。将各时段和星期几与你日间惯常的 HRV 作比较。</string>
+    <string name="stress_patterns_empty">日间 HRV 的天数还不够，无法显示模式。大约需要 11 天的数据（先用此前的天数建立基线，再用几天来比较）。</string>
+    <string name="stress_patterns_basis">基于 %1$d 天。以下时段和星期几与你的惯常水平不同：</string>
+    <string name="stress_patterns_none">基于 %1$d 天，没有时段或星期几与你的惯常水平不同。</string>
+    <string name="stress_patterns_row_strained">%1$s：比平时紧张 %2$d 点（%3$d 天）</string>
+    <string name="stress_patterns_row_calm">%1$s：比平时平静 %2$d 点（%3$d 天）</string>
 </resources>

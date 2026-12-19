@@ -3713,4 +3713,11 @@
     <string name="sleep_score_morning_rating_value">%1$d από 5</string>
     <string name="sleep_score_morning_rating_none">Χωρίς βαθμολογία</string>
     <string name="sleep_score_morning_rating_average">Μέσος όρος %1$s από 5</string>
+    <string name="stress_patterns_title">Το μοτίβο στρες σας</string>
+    <string name="stress_patterns_caption">Ένα μοτίβο των δικών σας τελευταίων ημερών, όχι διάγνωση. Οι ώρες και οι ημέρες της εβδομάδας συγκρίνονται με τη συνηθισμένη σας HRV τη μέρα.</string>
+    <string name="stress_patterns_empty">Δεν υπάρχουν ακόμη αρκετές ημέρες με HRV την ημέρα για μοτίβο. Χρειάζονται περίπου έντεκα ημέρες δεδομένων (μια βάση από τις προηγούμενες ημέρες και λίγες ημέρες για σύγκριση).</string>
+    <string name="stress_patterns_basis">Με βάση %1$d ημέρες. Αυτές οι ώρες και ημέρες ξεχωρίζουν από το συνηθισμένο:</string>
+    <string name="stress_patterns_none">Με βάση %1$d ημέρες, καμία ώρα ή ημέρα δεν ξεχωρίζει από το συνηθισμένο.</string>
+    <string name="stress_patterns_row_strained">%1$s: %2$d μονάδες πιο τεταμένος από το συνηθισμένο (%3$d ημέρες)</string>
+    <string name="stress_patterns_row_calm">%1$s: %2$d μονάδες πιο ήρεμος από το συνηθισμένο (%3$d ημέρες)</string>
 </resources>

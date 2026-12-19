@@ -4542,4 +4542,11 @@
     <string name="sleep_score_morning_rating_value">%1$d of 5</string>
     <string name="sleep_score_morning_rating_none">Not rated</string>
     <string name="sleep_score_morning_rating_average">Average %1$s of 5</string>
+    <string name="stress_patterns_title">Your stress pattern</string>
+    <string name="stress_patterns_caption">A pattern in your own recent days, not a diagnosis. Hours and weekdays are compared with your usual daytime HRV.</string>
+    <string name="stress_patterns_empty">Not enough days with daytime HRV yet to show a pattern. It needs about eleven days of data (a baseline from the days before, then a few days to compare).</string>
+    <string name="stress_patterns_basis">Based on %1$d days. These hours and weekdays stand out from your usual:</string>
+    <string name="stress_patterns_none">Based on %1$d days, no hour or weekday stands out from your usual.</string>
+    <string name="stress_patterns_row_strained">%1$s: %2$d points more strained than usual (%3$d days)</string>
+    <string name="stress_patterns_row_calm">%1$s: %2$d points calmer than usual (%3$d days)</string>
 </resources>
