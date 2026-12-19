@@ -971,7 +971,7 @@
     <string name="sleep_score_day_numbers_title">Today values</string>
     <string name="sleep_score_calculation_summary">OpenVitals scores objective sleep health from duration, quality, and overnight recovery — the same three pillars Garmin describes, grounded in NSF and AASM sleep-science references. It does not diagnose sleep disorders.</string>
     <string name="sleep_score_formula">Sleep score = duration 40 + quality 40 + overnight recovery 20</string>
-    <string name="sleep_score_formula_body">Duration uses age-banded NSF recommendations (adults 7–9 h; older adults 7–8 h). Quality combines sleep efficiency, wake after sleep onset / continuity, and restorative deep + REM balance when stages are available. Overnight recovery compares night HRV RMSSD with your recent personal baseline.</string>
+    <string name="sleep_score_formula_body">Duration is measured against your sleep need: the one you set, else an estimate from your own free nights, else the age-banded NSF recommendation (adults 7–9 h; older adults 7–8 h). Quality combines sleep efficiency, wake after sleep onset / continuity, and restorative deep + REM balance when stages are available. Overnight recovery compares night HRV RMSSD with your recent personal baseline.</string>
     <string name="sleep_score_components_body">Missing stage or HRV inputs stay neutral and lower confidence rather than inventing values. Sleep midpoint regularity is shown for context but is not a scored pillar. Consumer stage estimates vary, so stage balance is a modest share of quality.</string>
     <string name="sleep_score_not_diagnostic">This score is a daily guide from Health Connect records, not a diagnosis or treatment recommendation.</string>
     <string name="sleep_score_component_duration">Duration</string>
@@ -996,8 +996,8 @@
     <string name="sleep_insights_sri">Sleep Regularity Index</string>
     <string name="sleep_insights_onset_spread">Falling asleep, spread</string>
     <string name="sleep_insights_wake_spread">Waking up, spread</string>
-    <string name="sleep_insights_need_stated">The need you set in the body settings.</string>
-    <string name="sleep_insights_need_estimated">Estimated from %1$s of your own free nights (for now, Saturdays and Sundays).</string>
+    <string name="sleep_insights_need_stated">The need you set in the recovery settings.</string>
+    <string name="sleep_insights_need_estimated">Estimated from %1$s of your own free nights (for now, nights that end on a Saturday or a Sunday).</string>
     <string name="sleep_insights_need_age_band">The recommended band for your age. There are not yet enough free nights to estimate your own.</string>
     <string name="sleep_insights_caveat">An estimate from your own data, not a diagnosis. Sleep needs differ, and the debt does not know why a night was short.</string>
     <string name="sleep_score_baseline_nights">Baseline nights</string>
