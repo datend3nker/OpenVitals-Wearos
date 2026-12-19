@@ -5,6 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
+import java.time.ZoneId
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -41,6 +44,7 @@ import tech.mmarca.openvitals.domain.model.RefreshMode
 import tech.mmarca.openvitals.domain.model.toDaySignals
 import tech.mmarca.openvitals.domain.preferences.ActivityWeekMode
 import tech.mmarca.openvitals.domain.usecase.LoadDashboardDayUseCase
+import tech.mmarca.openvitals.healthconnect.HealthConnectManager
 import tech.mmarca.openvitals.healthconnect.withHealthConnectReadOutcome
 
 @Immutable
@@ -55,6 +59,9 @@ data class DailyReadinessUiState(
     val error: ScreenError? = null,
     val sleepWindow: SleepWindow = SleepWindow.Default,
     val activityWeekMode: ActivityWeekMode = ActivityWeekMode.MONDAY_TO_SUNDAY,
+    val stressPatterns: StressPatternsState = StressPatternsState.Loading,
+    /** The day [stressPatterns] was read for; the card shows it only while this is the selected day. */
+    val stressPatternsDate: LocalDate? = null,
 ) {
     /**
      * The selected day's still daytime windows as percent from the daytime baseline; empty without any,
@@ -78,6 +85,8 @@ class DailyReadinessViewModel @Inject constructor(
     // With both, a resume keeps a recent day; without, every resume reloads.
     private val writeEpoch: HealthDataWriteEpoch? = null,
     private val preferencesRepository: PreferencesRepository? = null,
+    // Reads the weeks of daytime HRV windows behind the stress patterns; without it the card has no data.
+    private val healthConnectManager: HealthConnectManager? = null,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -175,6 +184,34 @@ class DailyReadinessViewModel @Inject constructor(
         val clampedDate = date.coerceAtMost(today)
         userPinnedPastDay = clampedDate.isBefore(today)
         load(clampedDate)
+    }
+
+    private var patternsJob: Job? = null
+
+    /**
+     * Reads the weeks of daytime HRV behind the stress patterns. Only the stress screen asks for it, so
+     * the other screens on this view model never scan that history; the previous day's rows go first.
+     */
+    fun loadStressPatterns(date: LocalDate) {
+        val manager = healthConnectManager
+        patternsJob?.cancel()
+        _uiState.value = _uiState.value.copy(stressPatterns = StressPatternsState.Loading, stressPatternsDate = date)
+        patternsJob = viewModelScope.launch {
+            val zone = ZoneId.systemDefault()
+            val state = if (manager == null) {
+                StressPatternsState.NotEnoughData
+            } else {
+                runCatching {
+                    val start = date.minusDays(StressPatternsReadDays.toLong()).atStartOfDay(zone).toInstant()
+                    val end = date.plusDays(1).atStartOfDay(zone).toInstant()
+                    stressPatternsState(manager.readDaytimeHrvSamples(start, end), date, zone)
+                }.getOrElse { error ->
+                    if (error is CancellationException) throw error
+                    StressPatternsState.NotEnoughData
+                }
+            }
+            _uiState.value = _uiState.value.copy(stressPatterns = state, stressPatternsDate = date)
+        }
     }
 
     fun load(date: LocalDate, refreshMode: RefreshMode = RefreshMode.NORMAL) {

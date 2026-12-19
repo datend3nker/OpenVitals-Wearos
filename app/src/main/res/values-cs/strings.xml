@@ -4553,4 +4553,11 @@
     <string name="sleep_score_morning_rating_value">%1$d z 5</string>
     <string name="sleep_score_morning_rating_none">Bez hodnocení</string>
     <string name="sleep_score_morning_rating_average">Průměr %1$s z 5</string>
+    <string name="stress_patterns_title">Váš vzorec stresu</string>
+    <string name="stress_patterns_caption">Vzorec z vašich vlastních posledních dnů, ne diagnóza. Hodiny a dny v týdnu se porovnávají s vaší obvyklou HRV přes den.</string>
+    <string name="stress_patterns_empty">Zatím není dost dní s HRV přes den na zobrazení vzorce. Je potřeba asi jedenáct dní dat (základ z předchozích dní a pak několik dní k porovnání).</string>
+    <string name="stress_patterns_basis">Na základě %1$d dnů. Tyto hodiny a dny se liší od vaší obvyklé hodnoty:</string>
+    <string name="stress_patterns_none">Na základě %1$d dnů se žádná hodina ani den neliší od vaší obvyklé hodnoty.</string>
+    <string name="stress_patterns_row_strained">%1$s: o %2$d bodů víc zatížen než obvykle (počet dnů: %3$d)</string>
+    <string name="stress_patterns_row_calm">%1$s: o %2$d bodů klidnější než obvykle (počet dnů: %3$d)</string>
 </resources>

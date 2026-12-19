@@ -4504,4 +4504,11 @@
     <string name="sleep_score_morning_rating_value">%1$d de 5</string>
     <string name="sleep_score_morning_rating_none">Sin valorar</string>
     <string name="sleep_score_morning_rating_average">Media %1$s de 5</string>
+    <string name="stress_patterns_title">Tu patrón de estrés</string>
+    <string name="stress_patterns_caption">Un patrón de tus propios días recientes, no un diagnóstico. Las horas y los días de la semana se comparan con tu VFC diurna habitual.</string>
+    <string name="stress_patterns_empty">Aún no hay suficientes días con VFC diurna para mostrar un patrón. Hacen falta unos once días de datos (una base de los días anteriores y unos días para comparar).</string>
+    <string name="stress_patterns_basis">Basado en %1$d días. Estas horas y días destacan de lo habitual:</string>
+    <string name="stress_patterns_none">Basado en %1$d días, ninguna hora ni día destaca de lo habitual.</string>
+    <string name="stress_patterns_row_strained">%1$s: %2$d puntos más tenso de lo habitual (%3$d días)</string>
+    <string name="stress_patterns_row_calm">%1$s: %2$d puntos más tranquilo de lo habitual (%3$d días)</string>
 </resources>
