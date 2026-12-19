@@ -14,6 +14,7 @@ import tech.mmarca.openvitals.core.performance.LoadCoordinator
 import tech.mmarca.openvitals.core.performance.runCatchingCancellable
 import tech.mmarca.openvitals.data.mirror.sync.MirrorSync
 import tech.mmarca.openvitals.data.repository.ActivityMarkerRepository
+import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
 import tech.mmarca.openvitals.data.repository.contract.RunDynamicsRepository
 import tech.mmarca.openvitals.data.repository.contract.VitalsRepository
 import tech.mmarca.openvitals.data.repository.contract.ActivitySplitPreferences
@@ -102,6 +103,9 @@ internal data class ActivityDetailUiState(
     /** The run's dynamics from a watch's motion sensors (OpenWatch); null for most sessions. */
     val runDynamics: ActivityRunDynamics? = null,
 
+    /** A ski workout's lifts and runs (OpenWatch's minutes); null when it is no ski workout of OpenWatch's. */
+    val skiLifts: ActivitySkiLifts? = null,
+
     /** The VO2 max a device measured during the session or just after it; null for most sessions. */
     val vo2Max: Double? = null,
 
@@ -127,6 +131,7 @@ internal class ActivityDetailViewModel @Inject constructor(
     private val splitPreferences: ActivitySplitPreferences,
     private val coMapsNavigationRepository: CoMapsNavigationRepository? = null,
     private val runDynamicsRepository: RunDynamicsRepository? = null,
+    private val observationRepository: ObservationRepository? = null,
     private val vitalsRepository: VitalsRepository? = null,
     private val mirrorSync: MirrorSync? = null,
     private val dispatchers: DispatcherProvider = DefaultDispatcherProvider,
@@ -235,6 +240,13 @@ internal class ActivityDetailViewModel @Inject constructor(
                     runCatchingCancellable { loadActivityRunDynamics(repo, workout.startTime, workout.endTime) }.getOrNull()
                 }
             }
+            val skiLifts = async(dispatchers.io) {
+                observationRepository?.let { repo ->
+                    runCatchingCancellable {
+                        loadActivitySkiLifts(repo, workout.exerciseType, workout.source, workout.startTime, workout.endTime)
+                    }.getOrNull()
+                }
+            }
             val vo2Max = async {
                 vitalsRepository?.let { repo -> runCatchingCancellable { loadSessionVo2Max(repo, workout) }.getOrNull() }
             }
@@ -275,6 +287,7 @@ internal class ActivityDetailViewModel @Inject constructor(
                     heartRateZones = zoneTime,
                     linkedPlan = plan,
                     runDynamics = runDynamics.await(),
+                    skiLifts = skiLifts.await(),
                     vo2Max = vo2Max.await(),
                 ).withSplitsCutAt(splitDistanceMeters)
             }

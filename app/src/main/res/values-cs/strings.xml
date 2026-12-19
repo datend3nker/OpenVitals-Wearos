@@ -4560,4 +4560,13 @@
     <string name="stress_patterns_none">Na základě %1$d dnů se žádná hodina ani den neliší od vaší obvyklé hodnoty.</string>
     <string name="stress_patterns_row_strained">%1$s: o %2$d bodů víc zatížen než obvykle (počet dnů: %3$d)</string>
     <string name="stress_patterns_row_calm">%1$s: o %2$d bodů klidnější než obvykle (počet dnů: %3$d)</string>
+    <string name="activity_ski_lifts_title">Vleky a sjezdy</string>
+    <string name="activity_ski_lifts_lifts">Vleky</string>
+    <string name="activity_ski_lifts_runs">Sjezdy</string>
+    <string name="activity_ski_lifts_lift_time">Na vleku</string>
+    <string name="activity_ski_lifts_lift_climb">Převýšení vleků</string>
+    <string name="activity_ski_lifts_descent">Sjezd</string>
+    <string name="activity_ski_lifts_note">Odhad z stoupání a kroků za minutu, ne měření. Dvoudílný vlek se může počítat jako jeden, pauza do 25 minut jako sjezd.</string>
+    <string name="activity_ski_lifts_empty">Žádné minutové řady: trénink před aktualizací nebo chybí povolení.</string>
+    <string name="activity_ski_lifts_empty_hint">Pokud byl zaznamenán po aktualizaci, zkontroluj v OpenWatch u propojených aplikací, že OpenVitals smí číst pozorování.</string>
 </resources>

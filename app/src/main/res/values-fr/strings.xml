@@ -4511,4 +4511,13 @@
     <string name="stress_patterns_none">Sur %1$d jours, aucune heure ni aucun jour ne se démarque de votre habitude.</string>
     <string name="stress_patterns_row_strained">%1$s : %2$d points plus tendu que d’habitude (%3$d jours)</string>
     <string name="stress_patterns_row_calm">%1$s : %2$d points plus calme que d’habitude (%3$d jours)</string>
+    <string name="activity_ski_lifts_title">Remontées et descentes</string>
+    <string name="activity_ski_lifts_lifts">Remontées</string>
+    <string name="activity_ski_lifts_runs">Descentes</string>
+    <string name="activity_ski_lifts_lift_time">En remontée</string>
+    <string name="activity_ski_lifts_lift_climb">Dénivelé monté</string>
+    <string name="activity_ski_lifts_descent">Descente</string>
+    <string name="activity_ski_lifts_note">Estimé d\'après la montée et les pas par minute, non mesuré. Une remontée en deux parties peut compter pour une, une pause de moins de 25 minutes pour une descente.</string>
+    <string name="activity_ski_lifts_empty">Aucune série par minute : séance avant la mise à jour, ou partage désactivé.</string>
+    <string name="activity_ski_lifts_empty_hint">Si elle date d\'après la mise à jour, vérifie dans OpenWatch, sous les applis connectées, qu\'OpenVitals peut lire les observations.</string>
 </resources>

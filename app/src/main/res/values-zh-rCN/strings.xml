@@ -4450,4 +4450,13 @@
     <string name="stress_patterns_none">基于 %1$d 天，没有时段或星期几与你的惯常水平不同。</string>
     <string name="stress_patterns_row_strained">%1$s：比平时紧张 %2$d 点（%3$d 天）</string>
     <string name="stress_patterns_row_calm">%1$s：比平时平静 %2$d 点（%3$d 天）</string>
+    <string name="activity_ski_lifts_title">缆车与滑行</string>
+    <string name="activity_ski_lifts_lifts">缆车</string>
+    <string name="activity_ski_lifts_runs">滑行</string>
+    <string name="activity_ski_lifts_lift_time">缆车用时</string>
+    <string name="activity_ski_lifts_lift_climb">缆车爬升</string>
+    <string name="activity_ski_lifts_descent">下降</string>
+    <string name="activity_ski_lifts_note">根据爬升和每分钟步数估算，并非实测。分两段的缆车可能算作一次，短于25分钟的休息可能算作一次滑行。</string>
+    <string name="activity_ski_lifts_empty">没有分钟序列：更新前的训练，或未开启共享。</string>
+    <string name="activity_ski_lifts_empty_hint">若是更新后记录的，请在 OpenWatch 的已连接应用中检查 OpenVitals 是否可读取观测数据。</string>
 </resources>

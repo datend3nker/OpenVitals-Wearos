@@ -45,4 +45,18 @@ class ObservationReaderTest {
         assertEquals(listOf(0L, 1_999L), sinces)
         assertEquals(3, repo.size)
     }
+
+    @Test
+    fun `the ski minute series are asked for with their own cursors`() = runTest {
+        val repo = FakeObservationRepository()
+        repo.store(listOf(obs("ascent.minute", 120_000L)))
+        val asked = mutableListOf<Pair<String, Long>>()
+
+        ObservationReader(repo).read(listOf("ascent.minute", "steps.minute")) { key, since ->
+            asked += key to since
+            emptyList()
+        }
+
+        assertEquals(listOf("ascent.minute" to 119_999L, "steps.minute" to 0L), asked)
+    }
 }

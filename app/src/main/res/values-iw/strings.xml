@@ -461,4 +461,13 @@
     <string name="stress_patterns_none">על סמך %1$d ימים, אף שעה או יום לא בולטים ביחס לרגיל.</string>
     <string name="stress_patterns_row_strained">%1$s: %2$d נקודות יותר מתוח מהרגיל (%3$d ימים)</string>
     <string name="stress_patterns_row_calm">%1$s: %2$d נקודות רגוע יותר מהרגיל (%3$d ימים)</string>
+    <string name="activity_ski_lifts_title">מעליות וירידות</string>
+    <string name="activity_ski_lifts_lifts">מעליות</string>
+    <string name="activity_ski_lifts_runs">ירידות</string>
+    <string name="activity_ski_lifts_lift_time">במעלית</string>
+    <string name="activity_ski_lifts_lift_climb">עלייה במעלית</string>
+    <string name="activity_ski_lifts_descent">ירידה</string>
+    <string name="activity_ski_lifts_note">הערכה לפי העלייה והצעדים בדקה, לא מדידה. מעלית דו-חלקית עשויה להיספר כאחת, והפסקה של פחות מ-25 דקות כירידה.</string>
+    <string name="activity_ski_lifts_empty">אין סדרות דקה: אימון מלפני העדכון או שהשיתוף כבוי.</string>
+    <string name="activity_ski_lifts_empty_hint">אם הוקלט אחרי העדכון, בדוק ב-OpenWatch באפליקציות המחוברות ש-OpenVitals רשאית לקרוא תצפיות.</string>
 </resources>

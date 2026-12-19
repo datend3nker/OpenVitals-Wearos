@@ -4464,4 +4464,13 @@
     <string name="stress_patterns_none">%1$d päeva põhjal ei erine ükski tund ega nädalapäev tavapärasest.</string>
     <string name="stress_patterns_row_strained">%1$s: %2$d punkti pingelisem kui tavaliselt (%3$d päeva)</string>
     <string name="stress_patterns_row_calm">%1$s: %2$d punkti rahulikum kui tavaliselt (%3$d päeva)</string>
+    <string name="activity_ski_lifts_title">Tõstukid ja laskumised</string>
+    <string name="activity_ski_lifts_lifts">Tõstukid</string>
+    <string name="activity_ski_lifts_runs">Laskumised</string>
+    <string name="activity_ski_lifts_lift_time">Tõstukil</string>
+    <string name="activity_ski_lifts_lift_climb">Tõstukitega tõusnud</string>
+    <string name="activity_ski_lifts_descent">Laskumine</string>
+    <string name="activity_ski_lifts_note">Hinnang tõusu ja sammude põhjal minutis, mitte mõõdetud. Kaheosaline tõstuk võib lugeda ühena ja alla 25-minutine paus laskumisena.</string>
+    <string name="activity_ski_lifts_empty">Minutiridu pole: treening enne uuendust või luba puudub.</string>
+    <string name="activity_ski_lifts_empty_hint">Kui salvestus on pärast uuendust, kontrolli OpenWatchis ühendatud rakendustes, et OpenVitals võib vaatlusi lugeda.</string>
 </resources>

@@ -4561,4 +4561,13 @@
     <string name="stress_patterns_none">По данным за %1$d дн. ни один час и ни один день недели не выделяется на фоне обычного.</string>
     <string name="stress_patterns_row_strained">%1$s: на %2$d п. напряжённее обычного (%3$d дн.)</string>
     <string name="stress_patterns_row_calm">%1$s: на %2$d п. спокойнее обычного (%3$d дн.)</string>
+    <string name="activity_ski_lifts_title">Подъёмники и спуски</string>
+    <string name="activity_ski_lifts_lifts">Подъёмники</string>
+    <string name="activity_ski_lifts_runs">Спуски</string>
+    <string name="activity_ski_lifts_lift_time">На подъёмнике</string>
+    <string name="activity_ski_lifts_lift_climb">Набор высоты</string>
+    <string name="activity_ski_lifts_descent">Спуск</string>
+    <string name="activity_ski_lifts_note">Оценка по набору высоты и шагам в минуту, не измерение. Двухсекционный подъёмник может считаться одним, пауза короче 25 минут — спуском.</string>
+    <string name="activity_ski_lifts_empty">Нет минутных рядов: тренировка до обновления или нет разрешения.</string>
+    <string name="activity_ski_lifts_empty_hint">Если запись сделана после обновления, проверь в OpenWatch в подключённых приложениях, что OpenVitals может читать наблюдения.</string>
 </resources>
