@@ -60,7 +60,12 @@ class SleepViewModelTest {
         dailyGoalPreferences = preferences,
         sleepWindowPreferences = preferences,
         bodyProfilePreferences = preferences,
-        personalSleepNeed = PersonalSleepNeedResolver(noSleepHistory(), preferences, SleepObservations(FakeObservationRepository())),
+        personalSleepNeed = PersonalSleepNeedResolver(
+            noSleepHistory(),
+            preferences,
+            SleepObservations(FakeObservationRepository()),
+            mainDispatcherRule.dispatcherProvider,
+        ),
         sleepNotes = notes,
         mirrorSync = copyChanged?.let { changes ->
             mockk<tech.mmarca.openvitals.data.mirror.sync.MirrorSync> { io.mockk.every { dataChanged } returns changes }
