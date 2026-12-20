@@ -2474,6 +2474,7 @@
     <string name="sleep_stage_awake">Acordado</string>
     <string name="sleep_stage_sleeping">A dormir</string>
     <string name="sleep_stage_out_of_bed">Fora da cama</string>
+    <string name="sleep_stage_out_of_bed_short">Fora</string>
     <string name="sleep_stage_light">Leve</string>
     <string name="sleep_stage_deep">Profundo</string>
     <string name="sleep_stage_rem">REM</string>

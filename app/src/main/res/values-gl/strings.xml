@@ -2925,6 +2925,7 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="sleep_stage_awake">Esperto</string>
     <string name="sleep_stage_sleeping">Durmindo</string>
     <string name="sleep_stage_out_of_bed">Fóra da cama</string>
+    <string name="sleep_stage_out_of_bed_short">Fóra</string>
     <string name="sleep_stage_light">Lixeiro</string>
     <string name="sleep_stage_deep">Profundo</string>
     <string name="sleep_stage_rem">REM</string>

@@ -2593,6 +2593,7 @@
     <string name="sleep_stage_awake">Éveil</string>
     <string name="sleep_stage_sleeping">Sommeil</string>
     <string name="sleep_stage_out_of_bed">Hors du lit</string>
+    <string name="sleep_stage_out_of_bed_short">Hors lit</string>
     <string name="sleep_stage_light">Léger</string>
     <string name="sleep_stage_deep">Profond</string>
     <string name="sleep_stage_rem">Paradoxal</string>

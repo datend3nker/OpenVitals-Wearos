@@ -2985,6 +2985,7 @@
     <string name="sleep_stage_awake">Awake</string>
     <string name="sleep_stage_sleeping">Sleeping</string>
     <string name="sleep_stage_out_of_bed">Out of bed</string>
+    <string name="sleep_stage_out_of_bed_short">Out of bed</string>
     <string name="sleep_stage_light">Light</string>
     <string name="sleep_stage_deep">Deep</string>
     <string name="sleep_stage_rem">REM</string>

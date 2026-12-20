@@ -1994,6 +1994,7 @@
     <string name="sleep_stage_awake">Wach</string>
     <string name="sleep_stage_sleeping">Schlafend</string>
     <string name="sleep_stage_out_of_bed">Außerhalb des Betts</string>
+    <string name="sleep_stage_out_of_bed_short">Außer Bett</string>
     <string name="sleep_stage_light">Leicht</string>
     <string name="sleep_stage_deep">Tief</string>
     <string name="sleep_stage_rem">REM</string>

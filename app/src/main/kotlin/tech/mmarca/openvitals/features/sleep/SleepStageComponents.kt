@@ -592,6 +592,14 @@ internal fun sleepStageLabel(stageType: Int): String = stringResource(
     }
 )
 
+/**
+ * The stage's label for a narrow legend, such as a Home tile's: out of bed has a short form, every
+ * other stage is as long as it is everywhere.
+ */
+@Composable
+internal fun sleepStageShortLabel(stageType: Int): String =
+    if (stageType == SleepStage.STAGE_OUT_OF_BED) stringResource(R.string.sleep_stage_out_of_bed_short) else sleepStageLabel(stageType)
+
 internal data class SleepStageLane(
     val stageTypes: Set<Int>,
     val labelStageType: Int,

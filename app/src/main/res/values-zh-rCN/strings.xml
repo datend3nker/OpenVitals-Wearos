@@ -2570,6 +2570,7 @@
     <string name="sleep_stage_awake">清醒</string>
     <string name="sleep_stage_sleeping">睡眠中</string>
     <string name="sleep_stage_out_of_bed">离床</string>
+    <string name="sleep_stage_out_of_bed_short">离床</string>
     <string name="sleep_stage_light">浅睡</string>
     <string name="sleep_stage_deep">深睡</string>
     <string name="sleep_stage_rem">快速眼动</string>

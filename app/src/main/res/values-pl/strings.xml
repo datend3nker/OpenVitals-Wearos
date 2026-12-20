@@ -2982,6 +2982,7 @@
     <string name="sleep_stage_awake">Czuwanie</string>
     <string name="sleep_stage_sleeping">Sen</string>
     <string name="sleep_stage_out_of_bed">Poza łóżkiem</string>
+    <string name="sleep_stage_out_of_bed_short">Poza łóżkiem</string>
     <string name="sleep_stage_light">Lekki</string>
     <string name="sleep_stage_deep">Głęboki</string>
     <string name="sleep_stage_rem">REM</string>

@@ -2994,6 +2994,7 @@
     <string name="sleep_stage_awake">Неспання</string>
     <string name="sleep_stage_sleeping">Спить</string>
     <string name="sleep_stage_out_of_bed">Поза ліжком</string>
+    <string name="sleep_stage_out_of_bed_short">Поза ліжком</string>
     <string name="sleep_stage_light">Легкий</string>
     <string name="sleep_stage_deep">Глибокий</string>
     <string name="sleep_stage_rem">REM</string>

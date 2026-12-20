@@ -1997,6 +1997,7 @@
     <string name="sleep_stage_awake">Ärkvel</string>
     <string name="sleep_stage_sleeping">Magab</string>
     <string name="sleep_stage_out_of_bed">Väljas voodist</string>
+    <string name="sleep_stage_out_of_bed_short">Väljas</string>
     <string name="sleep_stage_light">Kerge</string>
     <string name="sleep_stage_deep">Sügav</string>
     <string name="sleep_stage_rem">REM</string>

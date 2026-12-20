@@ -2762,6 +2762,7 @@
     <string name="sleep_stage_awake">Ξύπνιος</string>
     <string name="sleep_stage_sleeping">Σε ύπνο</string>
     <string name="sleep_stage_out_of_bed">Εκτός κρεβατιού</string>
+    <string name="sleep_stage_out_of_bed_short">Εκτός</string>
     <string name="sleep_stage_light">Ελαφρύς</string>
     <string name="sleep_stage_deep">Βαθύς</string>
     <string name="sleep_stage_rem">Ύπνος REM</string>
