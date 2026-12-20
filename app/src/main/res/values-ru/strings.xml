@@ -952,7 +952,7 @@
     <string name="sleep_insights_onset_spread">Засыпание, разброс</string>
     <string name="sleep_insights_wake_spread">Пробуждение, разброс</string>
     <string name="sleep_insights_need_stated">Потребность, заданная вами в настройках восстановления.</string>
-    <string name="sleep_insights_need_estimated">Оценка по %1$s ваших свободных ночей (пока это ночи, заканчивающиеся в субботу или воскресенье).</string>
+    <string name="sleep_insights_need_estimated">Оценка на основе %1$s ваших свободных ночей (пока это ночи, заканчивающиеся в субботу или воскресенье).</string>
     <string name="sleep_insights_need_age_band">Рекомендуемый диапазон для вашего возраста. Свободных ночей пока недостаточно, чтобы оценить вашу собственную потребность.</string>
     <string name="sleep_insights_caveat">Оценка по вашим данным, а не диагноз. Потребность во сне у всех разная, а дефицит не знает, почему ночь была короткой.</string>
     <string name="sleep_score_baseline_nights">Количество ночей для расчёта базового уровня</string>

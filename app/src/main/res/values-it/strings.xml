@@ -564,10 +564,10 @@
     <string name="dashboard_sleep_score_subtitle">%1$s • %2$s</string>
     <string name="sleep_score_calculation_title">Come viene calcolato</string>
     <string name="sleep_score_day_numbers_title">Valori di oggi</string>
-    <string name="sleep_score_calculation_summary">OpenVitals valuta la qualità oggettiva del sonno in base a durata, efficienza, continuità e regolarità. Non diagnostica disturbi del sonno.</string>
-    <string name="sleep_score_formula">Punteggio sonno = durata 35 + efficienza 30 + continuità 20 + regolarità 15</string>
+    <string name="sleep_score_calculation_summary">OpenVitals valuta la salute oggettiva del sonno in base a durata, qualità e recupero notturno, gli stessi tre pilastri descritti da Garmin, fondati su riferimenti scientifici di NSF e AASM. Non diagnostica disturbi del sonno.</string>
+    <string name="sleep_score_formula">Punteggio sonno = durata 40 + qualità 40 + recupero notturno 20</string>
     <string name="sleep_score_formula_body">La durata è misurata rispetto al tuo fabbisogno di sonno: quello che hai impostato, altrimenti una stima dalle tue notti libere, altrimenti la raccomandazione NSF per la tua età (adulti 7–9 h; adulti più anziani 7–8 h). La qualità combina l’efficienza del sonno, il risveglio dopo l’addormentamento (continuità) e l’equilibrio ristoratore tra sonno profondo e REM quando le fasi sono disponibili. Il recupero notturno confronta l’HRV (RMSSD) della notte con la tua base personale recente.</string>
-    <string name="sleep_score_components_body">I dati delle fasi del sonno migliorano l\'attendibilità, ma il sonno REM e profondo non pesano molto perché le stime consumer delle fasi possono variare. Se manca la cronologia della regolarità, OpenVitals usa un valore neutro e riduce l\'attendibilità.</string>
+    <string name="sleep_score_components_body">I dati mancanti sulle fasi o sull’HRV restano neutri e riducono l’attendibilità invece di inventare valori. La regolarità del punto medio del sonno è mostrata come contesto, ma non è un pilastro del punteggio. Le stime delle fasi dei dispositivi consumer variano, quindi l’equilibrio delle fasi pesa poco sulla qualità.</string>
     <string name="sleep_score_not_diagnostic">Questo punteggio è una guida giornaliera basata sui dati di Health Connect, non una diagnosi né un consiglio terapeutico.</string>
     <string name="sleep_score_component_duration">Durata</string>
     <string name="sleep_score_component_quality">Qualità</string>

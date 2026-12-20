@@ -638,10 +638,10 @@
     <string name="dashboard_sleep_score_subtitle">%1$s • %2$s</string>
     <string name="sleep_score_calculation_title">Como se calcula</string>
     <string name="sleep_score_day_numbers_title">Valores de hoje</string>
-    <string name="sleep_score_calculation_summary">O OpenVitals pontua a saúde objetiva do sono com base na duração, eficiência, continuidade e regularidade. Não diagnostica perturbações do sono.</string>
-    <string name="sleep_score_formula">Pontuação do sono = duração 35 + eficiência 30 + continuidade 20 + regularidade 15</string>
+    <string name="sleep_score_calculation_summary">O OpenVitals pontua a saúde objetiva do sono com base na duração, qualidade e recuperação noturna, os mesmos três pilares que a Garmin descreve, apoiados em referências científicas da NSF e da AASM. Não diagnostica perturbações do sono.</string>
+    <string name="sleep_score_formula">Pontuação do sono = duração 40 + qualidade 40 + recuperação noturna 20</string>
     <string name="sleep_score_formula_body">A duração é medida em relação à sua necessidade de sono: a que definiu; se não, uma estimativa a partir das suas noites livres; se não, a recomendação da NSF para a sua idade (adultos 7–9 h; adultos mais velhos 7–8 h). A qualidade combina a eficiência do sono, o tempo acordado após adormecer (continuidade) e o equilíbrio restaurador entre sono profundo e REM, quando há fases do sono. A recuperação noturna compara a VFC (RMSSD) da noite com a sua linha de base pessoal recente.</string>
-    <string name="sleep_score_components_body">Os dados de fases do sono aumentam a confiança, mas o sono REM e o sono profundo não pesam muito na pontuação, porque as estimativas de fases dos dispositivos de consumo podem variar. Se faltar o histórico de regularidade, o OpenVitals usa um valor de regularidade neutro e reduz a confiança.</string>
+    <string name="sleep_score_components_body">Os dados em falta sobre fases ou VFC ficam neutros e reduzem a confiança, em vez de inventar valores. A regularidade do ponto médio do sono é mostrada como contexto, mas não é um pilar da pontuação. As estimativas de fases dos dispositivos de consumo variam, por isso o equilíbrio das fases pesa pouco na qualidade.</string>
     <string name="sleep_score_not_diagnostic">Esta pontuação é um guia diário baseado nos registos do Health Connect, não um diagnóstico nem uma recomendação de tratamento.</string>
     <string name="sleep_score_component_duration">Duração</string>
     <string name="sleep_score_component_quality">Qualidade</string>

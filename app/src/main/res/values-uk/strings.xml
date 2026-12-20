@@ -985,7 +985,7 @@
     <string name="sleep_insights_onset_spread">Засинання, розкид</string>
     <string name="sleep_insights_wake_spread">Пробудження, розкид</string>
     <string name="sleep_insights_need_stated">Потреба, яку ви задали в налаштуваннях відновлення.</string>
-    <string name="sleep_insights_need_estimated">Оцінка за %1$s ваших вільних ночей (поки це ночі, що закінчуються в суботу або неділю).</string>
+    <string name="sleep_insights_need_estimated">Оцінка на основі %1$s ваших вільних ночей (поки це ночі, що закінчуються в суботу або неділю).</string>
     <string name="sleep_insights_need_age_band">Рекомендований діапазон для вашого віку. Вільних ночей поки замало, щоб оцінити вашу власну потребу.</string>
     <string name="sleep_insights_caveat">Оцінка за вашими даними, а не діагноз. Потреба у сні в усіх різна, а дефіцит не знає, чому ніч була короткою.</string>
     <string name="sleep_score_baseline_nights">Ночей у базі</string>
