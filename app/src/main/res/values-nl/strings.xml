@@ -943,7 +943,7 @@
     <string name="sleep_score_day_numbers_title">Waarden van vandaag</string>
     <string name="sleep_score_calculation_summary">OpenVitals beoordeelt objectieve slaapgezondheid op basis van duur, kwaliteit en herstel tijdens de nacht, dezelfde drie pijlers die Garmin beschrijft, gebaseerd op slaapwetenschappelijke bronnen van NSF en AASM. Het stelt geen slaapstoornissen vast.</string>
     <string name="sleep_score_formula">Slaapscore = duur 40 + kwaliteit 40 + herstel tijdens de nacht 20</string>
-    <string name="sleep_score_formula_body">Voor de duur gelden leeftijdsafhankelijke NSF-aanbevelingen (volwassenen 7–9 uur; ouderen 7–8 uur). Kwaliteit combineert slaapefficiëntie, wakker zijn na het inslapen / continuïteit, en de balans tussen herstellende diepe slaap en REM-slaap als er slaapfases beschikbaar zijn. Herstel tijdens de nacht vergelijkt je nachtelijke HRV (RMSSD) met je recente persoonlijke basislijn.</string>
+    <string name="sleep_score_formula_body">De duur wordt afgemeten aan je slaapbehoefte: die je zelf hebt ingesteld, anders een schatting uit je eigen vrije nachten, anders de NSF-aanbeveling voor je leeftijd (volwassenen 7–9 u; oudere volwassenen 7–8 u). Kwaliteit combineert slaapefficiëntie, wakker zijn na het inslapen (continuïteit) en de herstellende balans tussen diepe slaap en REM wanneer slaapfasen beschikbaar zijn. Nachtelijk herstel vergelijkt de HRV (RMSSD) van de nacht met je recente persoonlijke basislijn.</string>
     <string name="sleep_score_components_body">Ontbrekende slaapfases of HRV-gegevens blijven neutraal en verlagen de betrouwbaarheid, in plaats van dat er waarden worden verzonnen. De regelmaat van het slaapmidden wordt ter informatie getoond, maar telt niet mee in de score. Slaapfases van consumentenapparaten zijn niet altijd nauwkeurig, daarom weegt de fasebalans maar beperkt mee in de kwaliteit.</string>
     <string name="sleep_score_not_diagnostic">Deze score is een dagelijkse richtlijn op basis van Health Connect-records, geen diagnose of behandeladvies.</string>
     <string name="sleep_score_component_duration">Duur</string>
@@ -968,8 +968,8 @@
     <string name="sleep_insights_sri">Slaapregelmaatindex</string>
     <string name="sleep_insights_onset_spread">Inslapen, spreiding</string>
     <string name="sleep_insights_wake_spread">Wakker worden, spreiding</string>
-    <string name="sleep_insights_need_stated">De behoefte die je in de lichaamsinstellingen hebt ingesteld.</string>
-    <string name="sleep_insights_need_estimated">Geschat op basis van %1$s van je eigen vrije nachten (voorlopig zaterdagen en zondagen).</string>
+    <string name="sleep_insights_need_stated">De behoefte die je in de herstelinstellingen hebt ingesteld.</string>
+    <string name="sleep_insights_need_estimated">Geschat uit %1$s van je eigen vrije nachten (voorlopig nachten die eindigen op een zaterdag of zondag).</string>
     <string name="sleep_insights_need_age_band">De aanbevolen bandbreedte voor je leeftijd. Er zijn nog niet genoeg vrije nachten om die van jou te schatten.</string>
     <string name="sleep_insights_caveat">Een schatting op basis van je eigen gegevens, geen diagnose. Slaapbehoefte verschilt per persoon en de schuld weet niet waarom een nacht kort was.</string>
     <string name="sleep_score_baseline_nights">Nachten voor basislijn</string>

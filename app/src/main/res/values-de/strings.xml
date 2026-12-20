@@ -562,7 +562,7 @@
     <string name="sleep_score_day_numbers_title">Heutige Werte</string>
     <string name="sleep_score_calculation_summary">OpenVitals bewertet objektive Schlafgesundheit anhand von Dauer, Effizienz, Kontinuität und Regelmäßigkeit. Es diagnostiziert keine Schlafstörungen.</string>
     <string name="sleep_score_formula">Schlafwert = Dauer 35 + Effizienz 30 + Kontinuität 20 + Regelmäßigkeit 15</string>
-    <string name="sleep_score_formula_body">Die Dauer erhält volle Punkte bei 7-9 h. Die Effizienz nutzt Gesamtschlafzeit geteilt durch Zeit im Bett. Die Kontinuität nutzt Wachzeit nach Schlafbeginn. Die Regelmäßigkeit vergleicht den heutigen Schlafmittelpunkt mit den letzten Nächten.</string>
+    <string name="sleep_score_formula_body">Die Dauer wird an deinem Schlafbedarf gemessen: dem, den du festgelegt hast, sonst einer Schätzung aus deinen eigenen freien Nächten, sonst der altersabhängigen NSF-Empfehlung (Erwachsene 7–9 h; ältere Erwachsene 7–8 h). Die Qualität verbindet Schlafeffizienz, Wachzeit nach dem Einschlafen bzw. Kontinuität und das erholsame Verhältnis von Tief- und REM-Schlaf, sofern Schlafphasen vorliegen. Die nächtliche Erholung vergleicht die nächtliche HRV (RMSSD) mit deiner jüngeren persönlichen Basislinie.</string>
     <string name="sleep_score_components_body">Schlafphasendaten erhöhen die Sicherheit, aber REM und Tiefschlaf werden nicht stark gewichtet, weil Phasenschätzungen von Verbrauchergeräten variieren können. Wenn Regelmäßigkeitsverlauf fehlt, nutzt OpenVitals einen neutralen Wert und senkt die Sicherheit.</string>
     <string name="sleep_score_not_diagnostic">Dieser Wert ist eine tägliche Orientierung aus Health-Connect-Datensätzen, keine Diagnose und keine Behandlungsempfehlung.</string>
     <string name="sleep_score_component_duration">Dauer</string>
@@ -587,8 +587,8 @@
     <string name="sleep_insights_sri">Schlafregelmäßigkeits-Index</string>
     <string name="sleep_insights_onset_spread">Einschlafen, Streuung</string>
     <string name="sleep_insights_wake_spread">Aufwachen, Streuung</string>
-    <string name="sleep_insights_need_stated">Der Bedarf, den du in den Körpereinstellungen festgelegt hast.</string>
-    <string name="sleep_insights_need_estimated">Geschätzt aus %1$s deiner eigenen freien Nächte (derzeit Samstage und Sonntage).</string>
+    <string name="sleep_insights_need_stated">Der Bedarf, den du in den Erholungseinstellungen festgelegt hast.</string>
+    <string name="sleep_insights_need_estimated">Geschätzt aus %1$s deiner eigenen freien Nächte (derzeit Nächte, die auf einen Samstag oder Sonntag enden).</string>
     <string name="sleep_insights_need_age_band">Der empfohlene Bereich für dein Alter. Es gibt noch nicht genug freie Nächte, um deinen eigenen Bedarf zu schätzen.</string>
     <string name="sleep_insights_caveat">Eine Schätzung aus deinen eigenen Daten, keine Diagnose. Der Schlafbedarf ist von Mensch zu Mensch verschieden, und die Schuld weiß nicht, warum eine Nacht kurz war.</string>
     <string name="sleep_score_baseline_nights">Basisnächte</string>

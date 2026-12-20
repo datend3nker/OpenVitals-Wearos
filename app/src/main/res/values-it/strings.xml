@@ -566,7 +566,7 @@
     <string name="sleep_score_day_numbers_title">Valori di oggi</string>
     <string name="sleep_score_calculation_summary">OpenVitals valuta la qualità oggettiva del sonno in base a durata, efficienza, continuità e regolarità. Non diagnostica disturbi del sonno.</string>
     <string name="sleep_score_formula">Punteggio sonno = durata 35 + efficienza 30 + continuità 20 + regolarità 15</string>
-    <string name="sleep_score_formula_body">La durata dà punteggio pieno per 7-9 ore. L\'efficienza usa il tempo totale di sonno diviso per il tempo a letto. La continuità usa il risveglio dopo l\'addormentamento. La regolarità confronta il punto medio del sonno odierno con le notti precedenti.</string>
+    <string name="sleep_score_formula_body">La durata è misurata rispetto al tuo fabbisogno di sonno: quello che hai impostato, altrimenti una stima dalle tue notti libere, altrimenti la raccomandazione NSF per la tua età (adulti 7–9 h; adulti più anziani 7–8 h). La qualità combina l’efficienza del sonno, il risveglio dopo l’addormentamento (continuità) e l’equilibrio ristoratore tra sonno profondo e REM quando le fasi sono disponibili. Il recupero notturno confronta l’HRV (RMSSD) della notte con la tua base personale recente.</string>
     <string name="sleep_score_components_body">I dati delle fasi del sonno migliorano l\'attendibilità, ma il sonno REM e profondo non pesano molto perché le stime consumer delle fasi possono variare. Se manca la cronologia della regolarità, OpenVitals usa un valore neutro e riduce l\'attendibilità.</string>
     <string name="sleep_score_not_diagnostic">Questo punteggio è una guida giornaliera basata sui dati di Health Connect, non una diagnosi né un consiglio terapeutico.</string>
     <string name="sleep_score_component_duration">Durata</string>
@@ -591,8 +591,8 @@
     <string name="sleep_insights_sri">Indice di regolarità del sonno</string>
     <string name="sleep_insights_onset_spread">Addormentamento, dispersione</string>
     <string name="sleep_insights_wake_spread">Risveglio, dispersione</string>
-    <string name="sleep_insights_need_stated">Il fabbisogno che hai impostato nelle impostazioni del corpo.</string>
-    <string name="sleep_insights_need_estimated">Stimato da %1$s delle tue notti libere (per ora sabati e domeniche).</string>
+    <string name="sleep_insights_need_stated">Il fabbisogno che hai impostato nelle impostazioni di recupero.</string>
+    <string name="sleep_insights_need_estimated">Stimato da %1$s delle tue notti libere (per ora, le notti che finiscono di sabato o di domenica).</string>
     <string name="sleep_insights_need_age_band">L\'intervallo consigliato per la tua età. Non ci sono ancora abbastanza notti libere per stimare il tuo.</string>
     <string name="sleep_insights_caveat">Una stima dai tuoi dati, non una diagnosi. Il fabbisogno di sonno varia e il debito non sa perché una notte è stata breve.</string>
     <string name="sleep_score_baseline_nights">Notti di riferimento</string>

@@ -644,7 +644,7 @@
     <string name="sleep_score_day_numbers_title">Valeurs du jour</string>
     <string name="sleep_score_calculation_summary">OpenVitals évalue la santé objective du sommeil à partir de la durée, de la qualité et de la récupération nocturne — les trois mêmes piliers décrits par Garmin, fondés sur les références scientifiques de la NSF et de l\'AASM. Il ne diagnostique pas les troubles du sommeil.</string>
     <string name="sleep_score_formula">Score de sommeil = durée 40 + qualité 40 + récupération nocturne 20</string>
-    <string name="sleep_score_formula_body">La durée s\'appuie sur les recommandations de la NSF par tranche d\'âge (adultes 7–9 h ; seniors 7–8 h). La qualité combine l\'efficacité du sommeil, les éveils après l\'endormissement / la continuité, et l\'équilibre réparateur entre sommeil profond et paradoxal lorsque les phases sont disponibles. La récupération nocturne compare la VFC RMSSD de la nuit à votre référence personnelle récente.</string>
+    <string name="sleep_score_formula_body">La durée est mesurée par rapport à votre besoin de sommeil : celui que vous avez défini, sinon une estimation d’après vos propres nuits libres, sinon la recommandation NSF pour votre âge (adultes 7–9 h ; adultes plus âgés 7–8 h). La qualité combine l’efficacité du sommeil, l’éveil après l’endormissement (continuité) et l’équilibre réparateur entre sommeil profond et paradoxal lorsque les phases sont disponibles. La récupération nocturne compare la VFC (RMSSD) de la nuit à votre base personnelle récente.</string>
     <string name="sleep_score_components_body">Les données de phases ou de VFC manquantes restent neutres et abaissent la confiance plutôt que d\'inventer des valeurs. La régularité du milieu de sommeil est affichée à titre indicatif mais n\'est pas un pilier noté. Les estimations de phases grand public varient, l\'équilibre des phases ne pèse donc que modestement dans la qualité.</string>
     <string name="sleep_score_not_diagnostic">Ce score est un repère quotidien basé sur les données Santé Connect, pas un diagnostic ni une recommandation de traitement.</string>
     <string name="sleep_score_component_duration">Durée</string>
@@ -669,8 +669,8 @@
     <string name="sleep_insights_sri">Indice de régularité du sommeil</string>
     <string name="sleep_insights_onset_spread">Endormissement, dispersion</string>
     <string name="sleep_insights_wake_spread">Réveil, dispersion</string>
-    <string name="sleep_insights_need_stated">Le besoin que vous avez défini dans les réglages corporels.</string>
-    <string name="sleep_insights_need_estimated">Estimé à partir de %1$s de vos nuits libres (pour l\'instant, les samedis et dimanches).</string>
+    <string name="sleep_insights_need_stated">Le besoin que vous avez défini dans les réglages de récupération.</string>
+    <string name="sleep_insights_need_estimated">Estimé d’après %1$s de vos propres nuits libres (pour l’instant, les nuits qui se terminent un samedi ou un dimanche).</string>
     <string name="sleep_insights_need_age_band">La fourchette recommandée pour votre âge. Il n\'y a pas encore assez de nuits libres pour estimer le vôtre.</string>
     <string name="sleep_insights_caveat">Une estimation tirée de vos propres données, pas un diagnostic. Les besoins de sommeil varient, et la dette ignore pourquoi une nuit a été courte.</string>
     <string name="sleep_score_baseline_nights">Nuits de référence</string>

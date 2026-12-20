@@ -149,4 +149,27 @@ class HeartRateReadBoundsTest {
         assertThat(split.night.map { it.rmssdMs }).containsExactly(60.0, 65.0, 70.0).inOrder()
         assertThat(reader.readHrvSamples(start, end).map { it.rmssdMs }).containsExactly(60.0, 65.0, 70.0).inOrder()
     }
+
+    @Test
+    fun `daytime hrv windows of the debug and ci OpenWatch builds count, a lookalike package does not`() = runTest {
+        val inner = FakeHealthConnectClient()
+        fun hrv(minutes: Long, clientId: String, ms: Double) = HeartRateVariabilityRmssdRecord(
+            time = start.plus(Duration.ofMinutes(minutes)),
+            zoneOffset = ZoneOffset.UTC,
+            heartRateVariabilityMillis = ms,
+            metadata = Metadata.activelyRecorded(device = Device(type = Device.TYPE_WATCH), clientRecordId = clientId),
+        )
+        inner.setPackageName("tech.mmarca.openwatch.debug")
+        inner.insertRecords(listOf(hrv(1, "wearos_hrvday_1", 40.0)))
+        inner.setPackageName("tech.mmarca.openwatch.ci")
+        inner.insertRecords(listOf(hrv(2, "wearos_hrvday_2", 41.0)))
+        inner.setPackageName("tech.mmarca.openwatch.fake")
+        inner.insertRecords(listOf(hrv(3, "wearos_hrvday_3", 70.0)))
+        val reader = reader(AggregatingFakeHealthConnectClient(inner))
+
+        val split = reader.readHrvSamplesByKind(start, start.plus(Duration.ofHours(1)))
+
+        assertThat(split.daytime.map { it.rmssdMs }).containsExactly(40.0, 41.0).inOrder()
+        assertThat(split.night.map { it.rmssdMs }).containsExactly(70.0)
+    }
 }

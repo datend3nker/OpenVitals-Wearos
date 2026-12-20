@@ -637,7 +637,7 @@
     <string name="sleep_score_day_numbers_title">今日数值</string>
     <string name="sleep_score_calculation_summary">OpenVitals 从时长、质量和夜间恢复三方面评分客观睡眠健康 — 与 Garmin 描述的三大支柱相同，基于 NSF 和 AASM 睡眠科学参考。它不诊断睡眠障碍。</string>
     <string name="sleep_score_formula">睡眠评分 = 时长 40 + 质量 40 + 夜间恢复 20</string>
-    <string name="sleep_score_formula_body">时长采用 NSF 年龄段建议（成人 7-9 小时；老年 7-8 小时）。质量结合睡眠效率、入睡后觉醒/连续性，以及有分期数据时的恢复性深睡 + 快速眼动平衡。夜间恢复将夜间 HRV RMSSD 与你近期的个人基线比较。</string>
+    <string name="sleep_score_formula_body">时长以你的睡眠需求为标准:你设定的值;没有则取自你自己空闲夜晚的估算;再没有则采用NSF按年龄给出的建议(成年人7–9小时;老年人7–8小时)。质量综合睡眠效率、入睡后清醒时间(连续性),以及有睡眠阶段数据时深睡与快速眼动睡眠的恢复性平衡。夜间恢复将夜间HRV(RMSSD)与你近期的个人基线进行比较。</string>
     <string name="sleep_score_components_body">缺失的分期或 HRV 输入保持中性并降低可信度，而不是编造数值。睡眠中点规律性作为背景显示，但不计入评分。消费级分期估算差异较大，因此分期平衡在质量中占比有限。</string>
     <string name="sleep_score_not_diagnostic">此评分是基于 Health Connect 记录的每日参考，不是诊断或治疗建议。</string>
     <string name="sleep_score_component_duration">时长</string>
@@ -662,8 +662,8 @@
     <string name="sleep_insights_sri">睡眠规律指数</string>
     <string name="sleep_insights_onset_spread">入睡时间离散度</string>
     <string name="sleep_insights_wake_spread">起床时间离散度</string>
-    <string name="sleep_insights_need_stated">你在身体设置中设定的需求。</string>
-    <string name="sleep_insights_need_estimated">根据你自己的 %1$s 个自由夜晚估算（目前为周六和周日）。</string>
+    <string name="sleep_insights_need_stated">你在恢复设置中设定的需求。</string>
+    <string name="sleep_insights_need_estimated">根据你自己的 %1$s 个自由夜晚估算（目前为结束于周六或周日的夜晚）。</string>
     <string name="sleep_insights_need_age_band">适合你年龄的推荐范围。自由夜晚还不够多，无法估算你自己的需求。</string>
     <string name="sleep_insights_caveat">这是根据你自己的数据得出的估算，并非诊断。睡眠需求因人而异，睡眠债务也无法得知某晚睡得少的原因。</string>
     <string name="sleep_score_baseline_nights">基线夜数</string>
