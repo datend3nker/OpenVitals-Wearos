@@ -915,7 +915,7 @@
     <string name="sleep_score_day_numbers_title">Valores de hoxe</string>
     <string name="sleep_score_calculation_summary">OpenVitals puntúa a saúde obxectiva do sono a partir da duración, a calidade e a recuperación nocturna, os mesmos tres piares que describe Garmin, baseados en referencias científicas da NSF e a AASM. Non diagnostica trastornos do sono.</string>
     <string name="sleep_score_formula">Puntuación do sono = duración 40 + calidade 40 + recuperación nocturna 20</string>
-    <string name="sleep_score_formula_body">A duración usa as recomendacións da NSF por franxa de idade (adultos 7–9 h; maiores 7–8 h). A calidade combina a eficiencia do sono, os espertares tras durmir / continuidade e o equilibrio reparador de sono profundo + REM cando hai fases. A recuperación nocturna compara o RMSSD da VFC nocturna coa túa liña base persoal recente.</string>
+    <string name="sleep_score_formula_body">A duración mídese fronte á túa necesidade de sono: a que definiches; se non, unha estimación das túas propias noites libres; se non, a recomendación da NSF para a túa idade (adultos 7–9 h; adultos maiores 7–8 h). A calidade combina a eficiencia do sono, o tempo esperto tras durmir (continuidade) e o equilibrio reparador entre sono profundo e REM cando hai fases dispoñibles. A recuperación nocturna compara a VFC (RMSSD) da noite coa túa liña de base persoal recente.</string>
     <string name="sleep_score_components_body">As fases ou a VFC que faltan quedan neutras e reducen a confianza en lugar de inventar valores. A regularidade do punto medio do sono móstrase como contexto pero non é un piar puntuado. As estimacións de fases dos dispositivos de consumo varían, así que o equilibrio de fases é unha parte modesta da calidade.</string>
     <string name="sleep_score_not_diagnostic">Esta puntuación é unha guía diaria a partir dos rexistros de Health Connect, non un diagnóstico nin unha recomendación de tratamento.</string>
     <string name="sleep_score_component_duration">Duración</string>
@@ -940,8 +940,8 @@
     <string name="sleep_insights_sri">Índice de regularidade do sono</string>
     <string name="sleep_insights_onset_spread">Quedar durmido, dispersión</string>
     <string name="sleep_insights_wake_spread">Espertar, dispersión</string>
-    <string name="sleep_insights_need_stated">A necesidade que fixaches nos axustes corporais.</string>
-    <string name="sleep_insights_need_estimated">Estimada a partir de %1$s das túas noites libres (por agora, sábados e domingos).</string>
+    <string name="sleep_insights_need_stated">A necesidade que definiches nos axustes de recuperación.</string>
+    <string name="sleep_insights_need_estimated">Estimada a partir de %1$s das túas propias noites libres (por agora, noites que rematan nun sábado ou nun domingo).</string>
     <string name="sleep_insights_need_age_band">O intervalo recomendado para a túa idade. Aínda non hai noites libres abondo para estimar a túa.</string>
     <string name="sleep_insights_caveat">Unha estimación a partir dos teus propios datos, non un diagnóstico. As necesidades de sono varían, e a débeda non sabe por que unha noite foi curta.</string>
     <string name="sleep_score_baseline_nights">Noites de liña base</string>

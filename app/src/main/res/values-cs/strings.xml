@@ -644,7 +644,7 @@
     <string name="sleep_score_day_numbers_title">Dnešní hodnoty</string>
     <string name="sleep_score_calculation_summary">OpenVitals hodnotí objektivní kvalitu spánku z délky, kvality a nočního zotavení — tři pilíře, které popisuje i Garmin, opřené o zdroje NSF a AASM. Nediagnostikuje poruchy spánku.</string>
     <string name="sleep_score_formula">Skóre spánku = délka 40 + kvalita 40 + noční zotavení 20</string>
-    <string name="sleep_score_formula_body">Délka vychází z doporučení NSF podle věku (dospělí 7–9 h; senioři 7–8 h). Kvalita spojuje efektivitu spánku, bdění po usnutí / kontinuitu a poměr regeneračního hlubokého a REM spánku, jsou-li fáze k dispozici. Noční zotavení porovnává noční HRV RMSSD s vaší nedávnou osobní základní hodnotou.</string>
+    <string name="sleep_score_formula_body">Délka spánku se měří vůči vaší potřebě spánku: té, kterou jste nastavili, jinak odhadu z vašich vlastních volných nocí, jinak doporučení NSF pro váš věk (dospělí 7–9 h; starší dospělí 7–8 h). Kvalita spojuje efektivitu spánku, bdělost po usnutí (kontinuitu) a regenerační poměr hlubokého a REM spánku, jsou-li k dispozici fáze spánku. Noční regenerace porovnává noční HRV (RMSSD) s vaší nedávnou osobní základní hodnotou.</string>
     <string name="sleep_score_components_body">Chybějící fáze nebo hodnoty HRV zůstávají neutrální a snižují spolehlivost místo toho, aby se hodnoty vymýšlely. Pravidelnost středu spánku se zobrazuje pro kontext, ale není hodnoceným pilířem. Odhady fází ve spotřebních zařízeních se liší, proto má poměr fází na kvalitě jen menší podíl.</string>
     <string name="sleep_score_not_diagnostic">Toto skóre je denní vodítko ze záznamů Health Connect, ne diagnóza ani doporučení léčby.</string>
     <string name="sleep_score_component_duration">Délka</string>
@@ -669,8 +669,8 @@
     <string name="sleep_insights_sri">Index pravidelnosti spánku</string>
     <string name="sleep_insights_onset_spread">Usínání, rozptyl</string>
     <string name="sleep_insights_wake_spread">Probouzení, rozptyl</string>
-    <string name="sleep_insights_need_stated">Potřeba, kterou jsi nastavil(a) v nastavení těla.</string>
-    <string name="sleep_insights_need_estimated">Odhadnuto z %1$s tvých vlastních volných nocí (zatím soboty a neděle).</string>
+    <string name="sleep_insights_need_stated">Potřeba, kterou jste nastavili v nastavení regenerace.</string>
+    <string name="sleep_insights_need_estimated">Odhad z %1$s vašich vlastních volných nocí (zatím nocí, které končí v sobotu nebo v neděli).</string>
     <string name="sleep_insights_need_age_band">Doporučené rozmezí pro tvůj věk. Zatím není dost volných nocí k odhadu tvé vlastní potřeby.</string>
     <string name="sleep_insights_caveat">Odhad z tvých vlastních dat, ne diagnóza. Potřeba spánku se liší a dluh neví, proč byla noc krátká.</string>
     <string name="sleep_score_baseline_nights">Noci pro základní hodnotu</string>

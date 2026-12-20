@@ -912,7 +912,7 @@
     <string name="sleep_score_day_numbers_title">今日の値</string>
     <string name="sleep_score_calculation_summary">OpenVitals は、時間、質、夜間の回復という 3 本柱から客観的な睡眠の健康度を採点します。Garmin が説明するものと同じ 3 本柱で、NSF と AASM の睡眠科学の参考文献に基づきます。睡眠障害の診断はしません。</string>
     <string name="sleep_score_formula">睡眠スコア = 時間 40 + 質 40 + 夜間の回復 20</string>
-    <string name="sleep_score_formula_body">時間は年齢帯別の NSF 推奨値（成人 7〜9 時間、高齢者 7〜8 時間）を使います。質は睡眠効率、入眠後の覚醒 / 連続性、ステージがある場合の深い睡眠 + レム睡眠の回復バランスを組み合わせます。夜間の回復は、夜間の HRV RMSSD を最近の個人ベースラインと比較します。</string>
+    <string name="sleep_score_formula_body">睡眠時間は、あなたの睡眠必要量に照らして評価されます。設定した値があればそれを、なければご自身の休日の夜からの推定値を、それもなければ年齢に応じたNSFの推奨値(成人7〜9時間、高齢者7〜8時間)を使います。質は、睡眠効率、入眠後の覚醒(連続性)、睡眠ステージがある場合の深い睡眠とレム睡眠の回復的なバランスを組み合わせます。夜間の回復は、夜間のHRV(RMSSD)を最近の個人基準値と比較します。</string>
     <string name="sleep_score_components_body">ステージや HRV の入力が欠けている場合は値を作らず、中立のままにして信頼度を下げます。睡眠中央時刻の規則性は参考として表示されますが採点対象ではありません。民生機器のステージ推定にはばらつきがあるため、ステージバランスは質の中で控えめな割合です。</string>
     <string name="sleep_score_not_diagnostic">このスコアは Health Connect の記録に基づく日々の目安であり、診断や治療の推奨ではありません。</string>
     <string name="sleep_score_component_duration">時間</string>
@@ -937,8 +937,8 @@
     <string name="sleep_insights_sri">睡眠規則性指数</string>
     <string name="sleep_insights_onset_spread">入眠のばらつき</string>
     <string name="sleep_insights_wake_spread">起床のばらつき</string>
-    <string name="sleep_insights_need_stated">身体設定で設定した必要量です。</string>
-    <string name="sleep_insights_need_estimated">自由に過ごせた夜 %1$s 晩のデータから推定しています（現在は土曜と日曜）。</string>
+    <string name="sleep_insights_need_stated">回復の設定で指定した必要量です。</string>
+    <string name="sleep_insights_need_estimated">自由に過ごせた夜 %1$s 晩のデータから推定しています（現在は土曜または日曜に終わる夜）。</string>
     <string name="sleep_insights_need_age_band">年齢に応じた推奨範囲です。ご自身の必要量を推定するための自由な夜がまだ足りません。</string>
     <string name="sleep_insights_caveat">ご自身のデータからの推定であり、診断ではありません。睡眠の必要量には個人差があり、睡眠負債は夜が短かった理由を判断できません。</string>
     <string name="sleep_score_baseline_nights">ベースラインの夜数</string>

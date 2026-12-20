@@ -561,10 +561,10 @@
     <string name="dashboard_sleep_score_subtitle">%1$s • %2$s</string>
     <string name="sleep_score_calculation_title">Kuidas seda arvutatakse</string>
     <string name="sleep_score_day_numbers_title">Tänased väärtused</string>
-    <string name="sleep_score_calculation_summary">OpenVitals hindab objektiivset une tervist kestuse, efektiivsuse, järjepidevuse ja regulaarsuse põhjal. See ei diagnoosi unehäireid.</string>
-    <string name="sleep_score_formula">Unehinne = kestus 35 + efektiivsus 30 + järjepidevus 20 + regulaarsus 15</string>
-    <string name="sleep_score_formula_body">Kestuse eest antakse täispunktid 7-9 tunni kohta. Efektiivsus kasutab koguuneaega jagatuna voodis oldud ajaga. Järjepidevus kasutab ärkveloleku aega pärast uinumist. Regulaarsus võrdleb tänase une keskpunkti viimaste öödega.</string>
-    <string name="sleep_score_components_body">Unefaaside andmed suurendavad usaldusväärsust, kuid REM- ja sügavat und ei hinnata kõrgelt, kuna tarbijaseadmete faasihinnangud võivad varieeruda. Kui regulaarsuse ajalugu puudub, kasutab OpenVitals neutraalset regulaarsuse väärtust ja langetab usaldusväärsust.</string>
+    <string name="sleep_score_calculation_summary">OpenVitals hindab objektiivset une tervist kestuse, kvaliteedi ja öise taastumise põhjal – samade kolme sambaga, mida kirjeldab Garmin, tuginedes NSF-i ja AASM-i unetealdusele. See ei diagnoosi unehäireid.</string>
+    <string name="sleep_score_formula">Unehinne = kestus 40 + kvaliteet 40 + öine taastumine 20</string>
+    <string name="sleep_score_formula_body">Kestust mõõdetakse sinu unevajaduse suhtes: see, mille määrasid, muidu hinnang sinu enda vabadest öödest, muidu NSF-i soovitus sinu east lähtuvalt (täiskasvanud 7–9 h; vanemad täiskasvanud 7–8 h). Kvaliteet ühendab une efektiivsuse, ärkveloleku pärast uinumist (katkematuse) ning sügava ja REM-une taastava tasakaalu, kui unefaasid on olemas. Öine taastumine võrdleb öist HRV-d (RMSSD) sinu hiljutise isikliku baastasemega.</string>
+    <string name="sleep_score_components_body">Puuduvad unefaaside või HRV andmed jäävad neutraalseks ja langetavad usaldusväärsust, mitte ei leiuta väärtusi. Une keskpunkti regulaarsust näidatakse konteksti jaoks, kuid see ei lähe hindesse. Tarbijaseadmete faasihinnangud varieeruvad, mistõttu faaside tasakaal moodustab kvaliteedist vaid väikese osa.</string>
     <string name="sleep_score_not_diagnostic">See hinne on igapäevane suunis Health Connecti andmete põhjal, mitte diagnoos ega ravisoovitus.</string>
     <string name="sleep_score_component_duration">Kestus</string>
     <string name="sleep_score_component_quality">Kvaliteet</string>
@@ -588,8 +588,8 @@
     <string name="sleep_insights_sri">Une regulaarsuse indeks</string>
     <string name="sleep_insights_onset_spread">Uinumine, hajuvus</string>
     <string name="sleep_insights_wake_spread">Ärkamine, hajuvus</string>
-    <string name="sleep_insights_need_stated">Vajadus, mille määrasid keha seadetes.</string>
-    <string name="sleep_insights_need_estimated">Hinnatud %1$s sinu vaba öö põhjal (praegu laupäevad ja pühapäevad).</string>
+    <string name="sleep_insights_need_stated">Vajadus, mille määrasid taastumise seadetes.</string>
+    <string name="sleep_insights_need_estimated">Hinnatud %1$s sinu enda vaba öö põhjal (praegu ööd, mis lõpevad laupäeval või pühapäeval).</string>
     <string name="sleep_insights_need_age_band">Sinu east soovitatav vahemik. Vabu öid pole veel piisavalt, et hinnata sinu enda vajadust.</string>
     <string name="sleep_insights_caveat">Hinnang sinu enda andmetest, mitte diagnoos. Unevajadus on inimestel erinev ja unevõlg ei tea, miks öö lühike oli.</string>
     <string name="sleep_score_baseline_nights">Võrdlusööd</string>

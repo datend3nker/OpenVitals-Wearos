@@ -951,7 +951,7 @@
     <string name="sleep_score_day_numbers_title">Dzisiejsze wartości</string>
     <string name="sleep_score_calculation_summary">OpenVitals ocenia obiektywne zdrowie snu na podstawie długości, jakości i nocnej regeneracji — tych samych trzech filarów, które opisuje Garmin, opartych na źródłach naukowych NSF i AASM. Nie diagnozuje zaburzeń snu.</string>
     <string name="sleep_score_formula">Wynik snu = długość 40 + jakość 40 + nocna regeneracja 20</string>
-    <string name="sleep_score_formula_body">Długość korzysta z zaleceń NSF według grup wiekowych (dorośli 7–9 godz.; starsi dorośli 7–8 godz.). Jakość łączy efektywność snu, czuwanie po zaśnięciu / ciągłość oraz regenerujący balans snu głębokiego i REM, gdy fazy są dostępne. Nocna regeneracja porównuje nocne HRV RMSSD z Twoim niedawnym osobistym poziomem bazowym.</string>
+    <string name="sleep_score_formula_body">Czas snu jest oceniany względem Twojego zapotrzebowania na sen: tego, które ustawisz, w przeciwnym razie szacunku z Twoich wolnych nocy, a w ostateczności zalecenia NSF dla Twojego wieku (dorośli 7–9 h; starsi dorośli 7–8 h). Jakość łączy efektywność snu, czuwanie po zaśnięciu (ciągłość) oraz równowagę snu głębokiego i REM, gdy dostępne są fazy snu. Nocna regeneracja porównuje nocne HRV (RMSSD) z Twoim niedawnym osobistym poziomem odniesienia.</string>
     <string name="sleep_score_components_body">Brakujące dane o fazach lub HRV pozostają neutralne i obniżają wiarygodność zamiast wymyślać wartości. Regularność środka snu jest pokazywana dla kontekstu, ale nie jest punktowanym filarem. Konsumenckie szacunki faz są zmienne, więc balans faz stanowi skromną część jakości.</string>
     <string name="sleep_score_not_diagnostic">Ten wynik to codzienna wskazówka na podstawie rekordów Health Connect, a nie diagnoza ani zalecenie leczenia.</string>
     <string name="sleep_score_component_duration">Długość</string>
@@ -976,9 +976,9 @@
     <string name="sleep_insights_sri">Wskaźnik regularności snu</string>
     <string name="sleep_insights_onset_spread">Zasypianie, rozrzut</string>
     <string name="sleep_insights_wake_spread">Budzenie się, rozrzut</string>
-    <string name="sleep_insights_need_stated">Zapotrzebowanie ustawione w ustawieniach ciała.</string>
-    <string name="sleep_insights_need_estimated">Oszacowano na podstawie %1$s Twoich wolnych nocy (na razie sobót i niedziel).</string>
-    <string name="sleep_insights_need_age_band">Zalecany przedział dla Twojego wieku. Nie ma jeszcze dość wolnych nocy, by oszacować Twoje własne zapotrzebowanie.</string>
+    <string name="sleep_insights_need_stated">Zapotrzebowanie ustawione w ustawieniach regeneracji.</string>
+    <string name="sleep_insights_need_estimated">Oszacowano na podstawie %1$s Twoich wolnych nocy (na razie nocy kończących się w sobotę lub niedzielę).</string>
+    <string name="sleep_insights_need_age_band">Zalecany zakres dla Twojego wieku. Wolnych nocy jest jeszcze za mało, by oszacować Twoje własne zapotrzebowanie.</string>
     <string name="sleep_insights_caveat">Szacunek z Twoich własnych danych, nie diagnoza. Zapotrzebowanie na sen bywa różne, a dług nie wie, dlaczego noc była krótka.</string>
     <string name="sleep_score_baseline_nights">Noce bazowe</string>
     <string name="sleep_score_stage_records">Rekordy faz</string>

@@ -381,8 +381,12 @@ internal const val DaytimeHrvClientIdPrefix = "wearos_hrvday_"
 internal fun isDaytimeHrvClientId(clientRecordId: String?): Boolean =
     clientRecordId?.startsWith(DaytimeHrvClientIdPrefix) == true
 
-/** The packages of OpenWatch (release and debug), the only writers of the daytime windows. */
-private val OpenWatchPackages = setOf("tech.mmarca.openwatch", "tech.mmarca.openwatch.debug")
+/** The packages of OpenWatch (release, debug and ci), the only writers of the daytime windows. */
+internal val OpenWatchPackages = setOf(
+    "tech.mmarca.openwatch",
+    "tech.mmarca.openwatch.debug",
+    "tech.mmarca.openwatch.ci",
+)
 
 /** A daytime window is OpenWatch's record with the prefix: another app's same id is an ordinary reading. */
 internal fun isDaytimeHrvRecord(clientRecordId: String?, originPackageName: String): Boolean =

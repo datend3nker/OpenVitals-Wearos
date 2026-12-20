@@ -976,7 +976,7 @@
     <string name="sleep_score_day_numbers_title">Päivän arvot</string>
     <string name="sleep_score_calculation_summary">OpenVitals pisteyttää objektiivista uniterveyttä keston, laadun ja yönaikaisen palautumisen perusteella — samat kolme pilaria, jotka Garmin kuvaa, ja jotka perustuvat NSF:n ja AASM:n unitutkimuksen lähteisiin. Se ei diagnosoi unihäiriöitä.</string>
     <string name="sleep_score_formula">Unipisteet = kesto 40 + laatu 40 + yönaikainen palautuminen 20</string>
-    <string name="sleep_score_formula_body">Kesto käyttää NSF:n ikäryhmittäisiä suosituksia (aikuiset 7–9 h; ikääntyneet 7–8 h). Laatu yhdistää unen tehokkuuden, valveillaolon nukahtamisen jälkeen / unen jatkuvuuden sekä palauttavan syvän ja REM-unen tasapainon, kun vaiheet ovat saatavilla. Yönaikainen palautuminen vertaa yön HRV RMSSD -arvoa viimeaikaiseen henkilökohtaiseen perustasoosi.</string>
+    <string name="sleep_score_formula_body">Kestoa verrataan unentarpeeseesi: itse asettamaasi, muuten omista vapaista öistäsi tehtyyn arvioon, muuten ikääsi sopivaan NSF:n suositukseen (aikuiset 7–9 h; iäkkäämmät aikuiset 7–8 h). Laatu yhdistää unen tehokkuuden, nukahtamisen jälkeisen valveillaolon (jatkuvuuden) ja syvän unen ja REM-unen palauttavan tasapainon, kun univaiheet ovat saatavilla. Yöllinen palautuminen vertaa yön HRV:tä (RMSSD) viimeaikaiseen henkilökohtaiseen perustasoosi.</string>
     <string name="sleep_score_components_body">Puuttuvat vaihe- tai HRV-tiedot pysyvät neutraaleina ja laskevat luotettavuutta arvojen keksimisen sijaan. Unen keskikohdan säännöllisyys näytetään taustatietona, mutta se ei ole pisteytetty pilari. Kuluttajalaitteiden vaihearviot vaihtelevat, joten vaihetasapaino on vaatimaton osa laatua.</string>
     <string name="sleep_score_not_diagnostic">Tämä pistemäärä on päivittäinen suuntaviiva Health Connectin tiedoista, ei diagnoosi tai hoitosuositus.</string>
     <string name="sleep_score_component_duration">Kesto</string>
@@ -1001,8 +1001,8 @@
     <string name="sleep_insights_sri">Unen säännöllisyysindeksi</string>
     <string name="sleep_insights_onset_spread">Nukahtaminen, hajonta</string>
     <string name="sleep_insights_wake_spread">Herääminen, hajonta</string>
-    <string name="sleep_insights_need_stated">Tarve, jonka asetit kehoasetuksissa.</string>
-    <string name="sleep_insights_need_estimated">Arvioitu %1$s vapaan yösi perusteella (toistaiseksi lauantait ja sunnuntait).</string>
+    <string name="sleep_insights_need_stated">Tarve, jonka asetit palautumisen asetuksissa.</string>
+    <string name="sleep_insights_need_estimated">Arvioitu %1$s omasta vapaasta yöstäsi (toistaiseksi öistä, jotka päättyvät lauantaihin tai sunnuntaihin).</string>
     <string name="sleep_insights_need_age_band">Ikäsi mukainen suositeltu vaihteluväli. Vapaita öitä ei vielä ole tarpeeksi oman tarpeesi arviointiin.</string>
     <string name="sleep_insights_caveat">Arvio omista tiedoistasi, ei diagnoosi. Unentarve vaihtelee, eikä univelka tiedä, miksi yö jäi lyhyeksi.</string>
     <string name="sleep_score_baseline_nights">Perustason yöt</string>

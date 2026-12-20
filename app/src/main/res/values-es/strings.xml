@@ -565,10 +565,10 @@
     <string name="dashboard_sleep_score_subtitle">%1$s • %2$s</string>
     <string name="sleep_score_calculation_title">Cómo se calcula</string>
     <string name="sleep_score_day_numbers_title">Números de hoy</string>
-    <string name="sleep_score_calculation_summary">OpenVitals puntúa la salud objetiva del sueño a partir de duración, eficiencia, continuidad y regularidad. No diagnostica trastornos del sueño.</string>
-    <string name="sleep_score_formula">Puntuación = duración 35 + eficiencia 30 + continuidad 20 + regularidad 15</string>
-    <string name="sleep_score_formula_body">La duración obtiene todo el crédito entre 7 y 9 h. La eficiencia usa el tiempo total dormido dividido por el tiempo en cama. La continuidad usa el tiempo despierto tras iniciar el sueño. La regularidad compara el punto medio del sueño de hoy con noches recientes.</string>
-    <string name="sleep_score_components_body">Los datos de fases aumentan la confianza, pero REM y sueño profundo no pesan mucho porque las estimaciones de fases de dispositivos de consumo pueden variar. Si falta historial de regularidad, OpenVitals usa un valor neutral y baja la confianza.</string>
+    <string name="sleep_score_calculation_summary">OpenVitals puntúa la salud objetiva del sueño a partir de duración, calidad y recuperación nocturna, los mismos tres pilares que describe Garmin, basados en referencias de ciencia del sueño de la NSF y la AASM. No diagnostica trastornos del sueño.</string>
+    <string name="sleep_score_formula">Puntuación = duración 40 + calidad 40 + recuperación nocturna 20</string>
+    <string name="sleep_score_formula_body">La duración se mide frente a tu necesidad de sueño: la que fijaste, si no una estimación a partir de tus propias noches libres y, si no, la recomendación de la NSF para tu edad (adultos 7–9 h; adultos mayores 7–8 h). La calidad combina la eficiencia del sueño, el tiempo despierto tras dormirte (continuidad) y el equilibrio reparador entre sueño profundo y REM cuando hay fases disponibles. La recuperación nocturna compara la VFC (RMSSD) de la noche con tu referencia personal reciente.</string>
+    <string name="sleep_score_components_body">Si faltan datos de fases o de VFC, quedan neutros y bajan la confianza en lugar de inventar valores. La regularidad del punto medio del sueño se muestra como contexto, pero no puntúa. Las estimaciones de fases de dispositivos de consumo varían, así que el equilibrio de fases pesa poco en la calidad.</string>
     <string name="sleep_score_not_diagnostic">Esta puntuación es una guía diaria a partir de registros de Health Connect, no un diagnóstico ni una recomendación de tratamiento.</string>
     <string name="sleep_score_component_duration">Duración</string>
     <string name="sleep_score_component_quality">Calidad</string>
@@ -592,8 +592,8 @@
     <string name="sleep_insights_sri">Índice de regularidad del sueño</string>
     <string name="sleep_insights_onset_spread">Conciliar el sueño, dispersión</string>
     <string name="sleep_insights_wake_spread">Despertar, dispersión</string>
-    <string name="sleep_insights_need_stated">La necesidad que fijaste en los ajustes corporales.</string>
-    <string name="sleep_insights_need_estimated">Estimada a partir de %1$s de tus propias noches libres (por ahora, sábados y domingos).</string>
+    <string name="sleep_insights_need_stated">La necesidad que fijaste en los ajustes de recuperación.</string>
+    <string name="sleep_insights_need_estimated">Estimada a partir de %1$s de tus propias noches libres (por ahora, las noches que terminan en sábado o domingo).</string>
     <string name="sleep_insights_need_age_band">El intervalo recomendado para tu edad. Aún no hay suficientes noches libres para estimar la tuya.</string>
     <string name="sleep_insights_caveat">Una estimación a partir de tus propios datos, no un diagnóstico. Las necesidades de sueño varían, y la deuda no sabe por qué una noche fue corta.</string>
     <string name="sleep_score_baseline_nights">Noches base</string>
