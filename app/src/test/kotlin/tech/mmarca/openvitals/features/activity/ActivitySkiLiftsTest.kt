@@ -33,6 +33,12 @@ class ActivitySkiLiftsTest {
     }
 
     @Test
+    fun `a cross-country workout has no lifts card`() = runTest {
+        val result = loadActivitySkiLifts(FakeObservationRepository(), ski, "tech.mmarca.openwatch", start, end, "Cross-country skiing, classic")
+        assertNull(result)
+    }
+
+    @Test
     fun `a ski workout of OpenWatch without minutes shows the empty state`() = runTest {
         val result = loadActivitySkiLifts(FakeObservationRepository(), ski, "tech.mmarca.openwatch", start, end)
         assertNotNull(result)
