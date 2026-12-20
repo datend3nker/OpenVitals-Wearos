@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -21,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import tech.mmarca.healthcalculations.insights.SkiRunRecovery
 import tech.mmarca.healthcalculations.insights.SkiSegments
 import tech.mmarca.openvitals.R
@@ -146,27 +144,27 @@ private fun SkiRunRecoveryList(recoveries: List<SkiRunRecovery.RunRecovery>) {
         val drop = run.oneMinuteDropBpm ?: return@forEach
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+            modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.xs),
         ) {
             Text(
                 text = stringResource(R.string.activity_ski_recovery_run, run.number),
                 style = MaterialTheme.typography.bodySmall,
                 color = scheme.onSurfaceVariant,
-                modifier = Modifier.width(72.dp),
+                modifier = Modifier.width(Spacing.xxxl + Spacing.huge),
             )
-            Box(modifier = Modifier.weight(1f).height(8.dp)) {
+            Box(modifier = Modifier.weight(1f).height(Spacing.sm)) {
                 Box(
                     modifier = Modifier
                         .fillMaxHeight()
                         .fillMaxWidth(drop.toFloat() / largest)
-                        .background(scheme.primary, RoundedCornerShape(4.dp)),
+                        .background(scheme.primary, MaterialTheme.shapes.extraSmall),
                 )
             }
             Text(
                 text = stringResource(R.string.activity_ski_recovery_drop, drop),
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.width(72.dp).padding(start = Spacing.sm),
+                modifier = Modifier.width(Spacing.xxxl + Spacing.huge).padding(start = Spacing.sm),
             )
         }
     }
