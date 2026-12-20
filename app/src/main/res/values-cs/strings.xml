@@ -2608,6 +2608,7 @@
     <string name="sleep_stage_awake">Bdění</string>
     <string name="sleep_stage_sleeping">Spánek</string>
     <string name="sleep_stage_out_of_bed">Mimo postel</string>
+    <string name="sleep_stage_out_of_bed_short">Mimo</string>
     <string name="sleep_stage_light">Lehký</string>
     <string name="sleep_stage_deep">Hluboký</string>
     <string name="sleep_stage_rem">REM</string>

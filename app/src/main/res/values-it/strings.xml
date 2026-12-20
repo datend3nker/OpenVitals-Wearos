@@ -2019,6 +2019,7 @@
     <string name="sleep_stage_awake">Sveglio</string>
     <string name="sleep_stage_sleeping">Addormentato</string>
     <string name="sleep_stage_out_of_bed">Fuori dal letto</string>
+    <string name="sleep_stage_out_of_bed_short">Fuori</string>
     <string name="sleep_stage_light">Leggero</string>
     <string name="sleep_stage_deep">Profondo</string>
     <string name="sleep_stage_rem">REM</string>

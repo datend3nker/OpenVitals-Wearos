@@ -2936,6 +2936,7 @@
     <string name="sleep_stage_awake">Hereillä</string>
     <string name="sleep_stage_sleeping">Nukkuu</string>
     <string name="sleep_stage_out_of_bed">Poissa sängystä</string>
+    <string name="sleep_stage_out_of_bed_short">Poissa</string>
     <string name="sleep_stage_light">Kevyt</string>
     <string name="sleep_stage_deep">Syvä</string>
     <string name="sleep_stage_rem">REM</string>

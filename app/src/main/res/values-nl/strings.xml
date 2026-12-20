@@ -2936,6 +2936,7 @@
     <string name="sleep_stage_awake">Wakker</string>
     <string name="sleep_stage_sleeping">Slapend</string>
     <string name="sleep_stage_out_of_bed">Uit bed</string>
+    <string name="sleep_stage_out_of_bed_short">Uit bed</string>
     <string name="sleep_stage_light">Licht</string>
     <string name="sleep_stage_deep">Diep</string>
     <string name="sleep_stage_rem">REM</string>

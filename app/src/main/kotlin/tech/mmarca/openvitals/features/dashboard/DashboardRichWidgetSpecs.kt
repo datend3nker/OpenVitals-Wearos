@@ -7,7 +7,7 @@ import tech.mmarca.openvitals.R
 import tech.mmarca.openvitals.core.presentation.UnitFormatter
 import tech.mmarca.openvitals.domain.preferences.DashboardWidgetSize
 import tech.mmarca.openvitals.features.sleep.SleepTileHypnogram
-import tech.mmarca.openvitals.features.sleep.sleepStageLabel
+import tech.mmarca.openvitals.features.sleep.sleepStageShortLabel
 import tech.mmarca.openvitals.features.sleep.stageColor
 
 /**
@@ -101,7 +101,7 @@ private fun DashboardChartTileFor(
                 ),
             ) + detail.totals.map { total ->
                 DashboardChartTileLine(
-                    text = sleepStageLabel(total.stageType),
+                    text = sleepStageShortLabel(total.stageType),
                     trailing = total.duration,
                     dotColor = stageColor(total.stageType),
                 )

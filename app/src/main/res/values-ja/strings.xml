@@ -2911,6 +2911,7 @@
     <string name="sleep_stage_awake">覚醒</string>
     <string name="sleep_stage_sleeping">睡眠中</string>
     <string name="sleep_stage_out_of_bed">離床</string>
+    <string name="sleep_stage_out_of_bed_short">離床</string>
     <string name="sleep_stage_light">浅い</string>
     <string name="sleep_stage_deep">深い</string>
     <string name="sleep_stage_rem">レム</string>

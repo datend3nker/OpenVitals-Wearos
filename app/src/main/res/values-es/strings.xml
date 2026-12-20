@@ -1999,6 +1999,7 @@
     <string name="sleep_stage_awake">Despierto</string>
     <string name="sleep_stage_sleeping">Durmiendo</string>
     <string name="sleep_stage_out_of_bed">Fuera de la cama</string>
+    <string name="sleep_stage_out_of_bed_short">Fuera</string>
     <string name="sleep_stage_light">Ligero</string>
     <string name="sleep_stage_deep">Profundo</string>
     <string name="sleep_stage_rem">REM</string>

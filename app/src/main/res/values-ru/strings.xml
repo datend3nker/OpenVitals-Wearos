@@ -2911,6 +2911,7 @@
     <string name="sleep_stage_awake">Бодрствование</string>
     <string name="sleep_stage_sleeping">Сон</string>
     <string name="sleep_stage_out_of_bed">Не в постели</string>
+    <string name="sleep_stage_out_of_bed_short">Не в постели</string>
     <string name="sleep_stage_light">Лёгкий сон</string>
     <string name="sleep_stage_deep">Глубокий сон</string>
     <string name="sleep_stage_rem">Быстрый сон</string>
