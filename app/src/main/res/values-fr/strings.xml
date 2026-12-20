@@ -662,6 +662,7 @@
     <string name="sleep_score_overnight_hrv">VFC nocturne</string>
     <string name="sleep_score_hrv_baseline">VFC de référence</string>
     <string name="sleep_score_duration_target">Objectif de durée</string>
+    <string name="sleep_score_debt_band">La dette de sommeil compense un long sommeil : limite haute</string>
     <string name="sleep_score_regularity">Écart d\'horaire</string>
     <string name="sleep_insights_title">Besoin de sommeil, dette et régularité</string>
     <string name="sleep_insights_need">Besoin de sommeil</string>

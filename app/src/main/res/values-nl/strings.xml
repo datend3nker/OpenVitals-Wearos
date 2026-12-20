@@ -963,6 +963,7 @@
     <string name="sleep_score_overnight_hrv">HRV tijdens de nacht</string>
     <string name="sleep_score_hrv_baseline">HRV-basislijn</string>
     <string name="sleep_score_duration_target">Slaapdoel</string>
+    <string name="sleep_score_debt_band">Slaapschuld compenseert lange slaap: bovengrens</string>
     <string name="sleep_score_regularity">Tijdsverschil</string>
     <string name="sleep_insights_title">Slaapbehoefte, slaapschuld en regelmaat</string>
     <string name="sleep_insights_need">Slaapbehoefte</string>

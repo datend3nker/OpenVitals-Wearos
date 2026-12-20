@@ -55,4 +55,23 @@ class SleepScoreForDayTest {
 
         assertThat(withHrv).isNotEqualTo(without)
     }
+
+    @Test
+    fun `a debt over the nights before lifts the band for a long night, and the night itself adds none`() {
+        fun nightOf(date: LocalDate, minutes: Long) = SleepData(
+            id = "d-$date",
+            startTime = date.atTime(6, 0).toInstant(zone).minusSeconds(minutes * 60),
+            endTime = date.atTime(6, 0).toInstant(zone),
+            durationMs = minutes * 60_000L,
+            source = "app",
+        )
+        val short = (1L..6L).map { nightOf(day.minusDays(it), 5 * 60) }
+        val indebted = sleepScoreForDay(day, short + nightOf(day, 10 * 60 + 14), SleepWindow.Default, 30, emptyList(), null, zone)
+        assertThat(indebted.sleepDebtBandExtraHours).isGreaterThan(1.25)
+        assertThat(indebted.durationPoints).isEqualTo(40.0)
+
+        val rested = (1L..6L).map { nightOf(day.minusDays(it), 8 * 60) }
+        val none = sleepScoreForDay(day, rested + nightOf(day, 3 * 60), SleepWindow.Default, 30, emptyList(), null, zone)
+        assertThat(none.sleepDebtBandExtraHours).isEqualTo(0.0)
+    }
 }

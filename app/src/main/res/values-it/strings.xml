@@ -584,6 +584,7 @@
     <string name="sleep_score_overnight_hrv">HRV notturna</string>
     <string name="sleep_score_hrv_baseline">Riferimento HRV</string>
     <string name="sleep_score_duration_target">Obiettivo di durata</string>
+    <string name="sleep_score_debt_band">Il debito di sonno compensa il sonno lungo: limite superiore</string>
     <string name="sleep_score_regularity">Differenza di orario</string>
     <string name="sleep_insights_title">Fabbisogno di sonno, debito e regolarità</string>
     <string name="sleep_insights_need">Fabbisogno di sonno</string>

@@ -354,11 +354,18 @@ private fun SleepScoreFactsCard(
                 DisplayValue(unitFormatter.count(estimate.wakeAfterSleepOnsetMinutes.roundToLong()), "min").text,
             )
             estimate.durationTarget?.let { target ->
-                // A personal range is rarely whole hours; the age band always is.
-                val decimals = if (insights.needSource == SleepNeedSource.AGE_BAND) 0 else 1
+                // A personal range is rarely whole hours; the age band is, unless the debt lifted its upper limit.
+                val decimals = if (insights.needSource == SleepNeedSource.AGE_BAND && estimate.sleepDebtBandExtraHours <= 0.0) 0 else 1
                 DetailRow(
                     stringResource(R.string.sleep_score_duration_target),
                     "${unitFormatter.decimal(target.idealMinHours, decimals)}–${unitFormatter.decimal(target.idealMaxHours, decimals)} h",
+                )
+            }
+            // The debt of the nights before moved the band's upper limit; say so, or a long night looks unpenalised for no reason.
+            if (estimate.sleepDebtBandExtraHours > 0.0) {
+                DetailRow(
+                    stringResource(R.string.sleep_score_debt_band),
+                    "+${unitFormatter.decimal(estimate.sleepDebtBandExtraHours, 1)} h",
                 )
             }
         }

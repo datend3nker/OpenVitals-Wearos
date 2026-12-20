@@ -1003,6 +1003,7 @@
     <string name="sleep_score_overnight_hrv">Νυχτερινή μεταβλητότητα καρδιακού ρυθμού (HRV)</string>
     <string name="sleep_score_hrv_baseline">Τιμή αναφοράς HRV</string>
     <string name="sleep_score_duration_target">Στόχος διάρκειας ύπνου</string>
+    <string name="sleep_score_debt_band">Το χρέος ύπνου αντισταθμίζει τον μακρύ ύπνο: ανώτατο όριο</string>
     <string name="sleep_score_regularity">Διαφορά ώρας ύπνου</string>
     <string name="sleep_score_baseline_nights">Νύχτες αναφοράς</string>
     <string name="sleep_score_stage_records">Καταγραφές σταδίων ύπνου</string>

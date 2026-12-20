@@ -145,7 +145,12 @@ class RecoveryViewModelTest {
         assertEquals(540.0 - 30.0, insights.personalNeed?.lowMinutes ?: 0.0, 0.001)
         assertNotNull(insights.debt)
         assertTrue(insights.debt!!.debtMinutes > 0.0)
-        assertEquals(9.0, vm.uiState.value.today.sleepScore.durationTarget?.let { (it.idealMinHours + it.idealMaxHours) / 2 })
+        // The stated need centres the band; the debt of the nights before then lifts its upper bound.
+        val estimate = vm.uiState.value.today.sleepScore
+        val target = estimate.durationTarget!!
+        assertEquals(8.5, target.idealMinHours, 0.001)
+        assertTrue(estimate.sleepDebtBandExtraHours > 0.0)
+        assertEquals(9.5 + estimate.sleepDebtBandExtraHours, target.idealMaxHours, 0.001)
     }
 
     @Test

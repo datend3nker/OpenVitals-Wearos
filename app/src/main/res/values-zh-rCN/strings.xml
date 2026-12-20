@@ -655,6 +655,7 @@
     <string name="sleep_score_overnight_hrv">夜间 HRV</string>
     <string name="sleep_score_hrv_baseline">HRV 基线</string>
     <string name="sleep_score_duration_target">时长目标</string>
+    <string name="sleep_score_debt_band">睡眠债抵消长睡眠：上限</string>
     <string name="sleep_score_regularity">时间差异</string>
     <string name="sleep_insights_title">睡眠需求、睡眠债务与规律性</string>
     <string name="sleep_insights_need">睡眠需求</string>

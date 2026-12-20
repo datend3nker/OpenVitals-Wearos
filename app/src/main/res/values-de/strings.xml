@@ -580,6 +580,7 @@
     <string name="sleep_score_overnight_hrv">HRV über Nacht</string>
     <string name="sleep_score_hrv_baseline">HRV-Basislinie</string>
     <string name="sleep_score_duration_target">Dauerziel</string>
+    <string name="sleep_score_debt_band">Schlafschuld gleicht langen Schlaf aus: Obergrenze</string>
     <string name="sleep_score_regularity">Timing-Abweichung</string>
     <string name="sleep_insights_title">Schlafbedarf, Schlafschuld und Regelmäßigkeit</string>
     <string name="sleep_insights_need">Schlafbedarf</string>

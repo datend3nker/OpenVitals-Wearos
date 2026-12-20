@@ -585,6 +585,7 @@
     <string name="sleep_score_overnight_hrv">Variabilidad de la frecuencia cardíaca nocturna</string>
     <string name="sleep_score_hrv_baseline">Valor promedio personalizado de variabilidad de la frecuencia cardíaca</string>
     <string name="sleep_score_duration_target">Objetivo de duración del sueño</string>
+    <string name="sleep_score_debt_band">La deuda de sueño compensa dormir mucho: límite superior</string>
     <string name="sleep_score_regularity">Diferencia horaria</string>
     <string name="sleep_insights_title">Necesidad de sueño, deuda y regularidad</string>
     <string name="sleep_insights_need">Necesidad de sueño</string>
