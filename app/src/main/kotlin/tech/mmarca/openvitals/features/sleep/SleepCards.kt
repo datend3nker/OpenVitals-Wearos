@@ -28,7 +28,6 @@ import tech.mmarca.openvitals.core.presentation.DateTimeFormatterProvider
 import tech.mmarca.openvitals.core.presentation.UnitFormatter
 import tech.mmarca.healthcalculations.model.SleepData
 import tech.mmarca.healthcalculations.model.SleepStage
-import tech.mmarca.healthcalculations.model.sleepDurationMsFromStages
 import tech.mmarca.healthcalculations.model.sleepSessionHasReliableStages
 import tech.mmarca.openvitals.ui.components.DetailRow
 import tech.mmarca.openvitals.ui.components.DetailSectionCard
@@ -116,11 +115,6 @@ private fun SleepSessionTimelineCardContent(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = unitFormatter.duration(sleepDurationMsFromStages(session.stages, session.durationMs)),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = SleepColor,
-                )
-                Text(
                     text = if (selectedDate == LocalDate.now()) {
                         stringResource(R.string.summary_sleep_ending_today)
                     } else {
@@ -128,13 +122,6 @@ private fun SleepSessionTimelineCardContent(
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = "${
-                        unitFormatter.duration(session.endTime.toEpochMilli() - session.startTime.toEpochMilli())
-                    } ${stringResource(R.string.sleep_time_in_bed).lowercase()}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                 )
             }
             SourceChip(source = session.source)

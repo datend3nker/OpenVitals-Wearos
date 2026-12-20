@@ -3744,4 +3744,10 @@
     <string name="activity_ski_lifts_empty">Χωρίς σειρές λεπτού: προπόνηση πριν από την ενημέρωση ή λείπει η άδεια.</string>
     <string name="activity_ski_lifts_empty_hint">Αν καταγράφηκε μετά την ενημέρωση, έλεγξε στο OpenWatch, στις συνδεδεμένες εφαρμογές, ότι το OpenVitals μπορεί να διαβάζει παρατηρήσεις.</string>
     <string name="sleep_insights_need_estimated_confirmed">Εκτίμηση από %1$s δικές σας ελεύθερες νύχτες, εκ των οποίων %2$s επιβεβαιώσατε εσείς (ξυπνήσατε χωρίς ξυπνητήρι).</string>
+    <string name="sleep_score_breakdown_title">Πώς διαμορφώνεται η βαθμολογία</string>
+    <string name="sleep_score_part_cd">%1$s: %2$s από %3$s βαθμούς</string>
+    <string name="sleep_score_group_duration">Διάρκεια και απόδοση</string>
+    <string name="sleep_score_group_stages">Στάδια ύπνου</string>
+    <string name="sleep_score_group_hrv">Μεταβλητότητα καρδιακού ρυθμού</string>
+    <string name="sleep_score_group_schedule">Πρόγραμμα</string>
 </resources>

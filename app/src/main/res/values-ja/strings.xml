@@ -4541,4 +4541,10 @@
     <string name="activity_ski_lifts_empty">分単位のデータがありません：アップデート前のワークアウトか、共有が許可されていません。</string>
     <string name="activity_ski_lifts_empty_hint">アップデート後の記録なら、OpenWatchの連携アプリでOpenVitalsが観測値を読めるか確認してください。</string>
     <string name="sleep_insights_need_estimated_confirmed">自分の自由な夜 %1$s 回から推定。そのうち %2$s 回は本人が確認済み（目覚ましなしで起きた）。</string>
+    <string name="sleep_score_breakdown_title">スコアの内訳</string>
+    <string name="sleep_score_part_cd">%1$s：%3$sポイント中%2$sポイント</string>
+    <string name="sleep_score_group_duration">時間と効率</string>
+    <string name="sleep_score_group_stages">睡眠ステージ</string>
+    <string name="sleep_score_group_hrv">心拍変動</string>
+    <string name="sleep_score_group_schedule">スケジュール</string>
 </resources>

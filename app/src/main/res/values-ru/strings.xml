@@ -4585,4 +4585,10 @@
     <string name="activity_ski_lifts_empty">Нет минутных рядов: тренировка до обновления или нет разрешения.</string>
     <string name="activity_ski_lifts_empty_hint">Если запись сделана после обновления, проверь в OpenWatch в подключённых приложениях, что OpenVitals может читать наблюдения.</string>
     <string name="sleep_insights_need_estimated_confirmed">Оценка по %1$s вашим свободным ночам (подтверждено вами: %2$s; проснулись без будильника).</string>
+    <string name="sleep_score_breakdown_title">Из чего складывается оценка</string>
+    <string name="sleep_score_part_cd">%1$s: %2$s из %3$s баллов</string>
+    <string name="sleep_score_group_duration">Длительность и эффективность</string>
+    <string name="sleep_score_group_stages">Фазы сна</string>
+    <string name="sleep_score_group_hrv">Вариабельность сердечного ритма</string>
+    <string name="sleep_score_group_schedule">Расписание</string>
 </resources>

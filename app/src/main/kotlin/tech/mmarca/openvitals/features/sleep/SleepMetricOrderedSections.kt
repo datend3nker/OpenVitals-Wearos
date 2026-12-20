@@ -418,13 +418,18 @@ private fun SleepStatisticsSectionContent(
         val previousAverageHours = previousNights.takeIf { it.isNotEmpty() }?.map { it.hours }?.average() ?: 0.0
         InsightStatGrid(
             stats = listOfNotNull(
-                InsightStat(
-                    title = stringResource(R.string.stat_total),
-                    value = unitFormatter.duration((totalHours * 3_600_000).roundToLong()),
-                    unit = "",
-                    icon = Icons.Outlined.Bed,
-                    accentColor = SleepColor,
-                ),
+                // One night's total and count are the tiles' and the night card's figures.
+                if (!isDay) {
+                    InsightStat(
+                        title = stringResource(R.string.stat_total),
+                        value = unitFormatter.duration((totalHours * 3_600_000).roundToLong()),
+                        unit = "",
+                        icon = Icons.Outlined.Bed,
+                        accentColor = SleepColor,
+                    )
+                } else {
+                    null
+                },
                 if (!isDay) {
                     InsightStat(
                         title = stringResource(R.string.stat_daily_average),
@@ -447,13 +452,17 @@ private fun SleepStatisticsSectionContent(
                 } else {
                     null
                 },
-                InsightStat(
-                    title = stringResource(R.string.stat_nights_logged),
-                    value = unitFormatter.count(totals.nights),
-                    unit = pluralStringResource(R.plurals.unit_nights, totals.nights),
-                    icon = Icons.Outlined.CheckCircle,
-                    accentColor = SleepColor,
-                ),
+                if (!isDay) {
+                    InsightStat(
+                        title = stringResource(R.string.stat_nights_logged),
+                        value = unitFormatter.count(totals.nights),
+                        unit = pluralStringResource(R.plurals.unit_nights, totals.nights),
+                        icon = Icons.Outlined.CheckCircle,
+                        accentColor = SleepColor,
+                    )
+                } else {
+                    null
+                },
                 previousPeriodInsightStat(
                     comparison = periodComparison(
                         currentValue = averageHours,

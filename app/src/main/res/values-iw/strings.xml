@@ -471,4 +471,10 @@
     <string name="activity_ski_lifts_empty">אין סדרות דקה: אימון מלפני העדכון או שהשיתוף כבוי.</string>
     <string name="activity_ski_lifts_empty_hint">אם הוקלט אחרי העדכון, בדוק ב-OpenWatch באפליקציות המחוברות ש-OpenVitals רשאית לקרוא תצפיות.</string>
     <string name="sleep_insights_need_estimated_confirmed">מוערך מתוך %1$s מהלילות החופשיים שלך, ו-%2$s מהם אישרת בעצמך (התעוררת בלי שעון מעורר).</string>
+    <string name="sleep_score_breakdown_title">איך הציון מתחבר</string>
+    <string name="sleep_score_part_cd">%1$s: %2$s מתוך %3$s נקודות</string>
+    <string name="sleep_score_group_duration">משך ויעילות</string>
+    <string name="sleep_score_group_stages">שלבי שינה</string>
+    <string name="sleep_score_group_hrv">שונות קצב הלב</string>
+    <string name="sleep_score_group_schedule">לוח זמנים</string>
 </resources>

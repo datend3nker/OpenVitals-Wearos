@@ -4573,4 +4573,10 @@
     <string name="activity_ski_lifts_empty">No minute series: workout from before the update, or sharing is off.</string>
     <string name="activity_ski_lifts_empty_hint">If it was recorded after the update, check in OpenWatch under connected apps that OpenVitals may read observations.</string>
     <string name="sleep_insights_need_estimated_confirmed">Estimated from %1$s of your own free nights, %2$s of them confirmed by you (you woke up without an alarm).</string>
+    <string name="sleep_score_breakdown_title">How the score adds up</string>
+    <string name="sleep_score_part_cd">%1$s: %2$s of %3$s points</string>
+    <string name="sleep_score_group_duration">Duration &amp; efficiency</string>
+    <string name="sleep_score_group_stages">Sleep stages</string>
+    <string name="sleep_score_group_hrv">Heart rate variability</string>
+    <string name="sleep_score_group_schedule">Schedule</string>
 </resources>

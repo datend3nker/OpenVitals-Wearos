@@ -584,7 +584,7 @@
     <string name="sleep_insights_title">Schlafbedarf, Schlafschuld und Regelmäßigkeit</string>
     <string name="sleep_insights_need">Schlafbedarf</string>
     <string name="sleep_insights_debt">Schlafschuld (7 Nächte)</string>
-    <string name="sleep_insights_sri">Schlafregelmäßigkeits-Index</string>
+    <string name="sleep_insights_sri">Regelmäßigkeit (SRI)</string>
     <string name="sleep_insights_onset_spread">Einschlafen, Streuung</string>
     <string name="sleep_insights_wake_spread">Aufwachen, Streuung</string>
     <string name="sleep_insights_need_stated">Der Bedarf, den du in den Erholungseinstellungen festgelegt hast.</string>
@@ -4507,4 +4507,10 @@
     <string name="activity_ski_lifts_empty">Keine Minutenreihen: Training vor dem Update oder Freigabe fehlt.</string>
     <string name="activity_ski_lifts_empty_hint">Wurde es nach dem Update aufgezeichnet, prüfe in OpenWatch unter verbundene Apps, ob OpenVitals Beobachtungen lesen darf.</string>
     <string name="sleep_insights_need_estimated_confirmed">Geschätzt aus %1$s deiner eigenen freien Nächte, davon %2$s von dir bestätigt (ohne Wecker aufgewacht).</string>
+    <string name="sleep_score_breakdown_title">So setzt sich der Wert zusammen</string>
+    <string name="sleep_score_part_cd">%1$s: %2$s von %3$s Punkten</string>
+    <string name="sleep_score_group_duration">Dauer &amp; Effizienz</string>
+    <string name="sleep_score_group_stages">Schlafphasen</string>
+    <string name="sleep_score_group_hrv">Herzfrequenzvariabilität</string>
+    <string name="sleep_score_group_schedule">Zeitplan</string>
 </resources>
