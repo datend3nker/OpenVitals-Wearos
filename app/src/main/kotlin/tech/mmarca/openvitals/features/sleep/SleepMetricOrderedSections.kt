@@ -88,6 +88,7 @@ internal fun LazyListScope.renderSleepDayOrderedContent(
                         selectedDate = state.selectedDate,
                         dateTimeFormatterProvider = dateTimeFormatterProvider,
                     ),
+                    sources = sleepNightSources(display.dailySessions),
                     onClick = display.dailySessions.singleOrNull()?.let { session ->
                         { onOpenSleepSession(session.id) }
                     },
