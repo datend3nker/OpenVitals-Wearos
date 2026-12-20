@@ -2085,6 +2085,15 @@
     <string name="heart_rate_recovery_empty">No hay ningún test de recuperación en este periodo.</string>
     <string name="heart_rate_recovery_empty_watch">La recuperación de la frecuencia cardiaca se mide con un test deliberado: calienta, lleva tu frecuencia cardiaca cerca de su máximo y después párate y descansa de uno a cinco minutos. Inicia uno desde el registro de actividad. Una actividad normal, en la que reduces el ritmo pero sigues en movimiento, no puede medirse.</string>
     <string name="heart_rate_recovery_unmeasured">%1$d tests no se pudieron comparar</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_stop">Sin pulso en la parada</string>
+    <string name="heart_rate_recovery_reason_no_hr_after_stop">Sin pulso tras la parada</string>
+    <string name="heart_rate_recovery_reason_still_moving">Te seguiste moviendo tras la parada: el pulso no bajó</string>
+    <string name="heart_rate_recovery_reason_eased_off">Bajaste el ritmo antes de la parada</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_marks">Sin pulso cerca de las marcas</string>
+    <string name="heart_rate_recovery_reason_effort_low">Esfuerzo demasiado ligero para comparar</string>
+    <string name="heart_rate_recovery_reason_no_one_minute">Sin valor al minuto</string>
+    <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
+    <string name="heart_rate_recovery_ski_pointer">Esquí: la parada no es descanso. La recuperación en los remontes está en la tarjeta de remontes.</string>
     <string name="heart_rate_recovery_truncated">Solo se leyeron las %1$d actividades más recientes de este periodo.</string>
     <string name="meal_breakfast">Desayuno</string>
     <string name="meal_lunch">Almuerzo</string>
@@ -4518,6 +4527,11 @@
     <string name="activity_ski_lifts_lift_climb">Desnivel subido</string>
     <string name="activity_ski_lifts_descent">Descenso</string>
     <string name="activity_ski_lifts_note">Estimado a partir de la subida y los pasos por minuto, no medido. Un remonte en dos tramos puede contar como uno y una pausa de menos de 25 minutos como bajada.</string>
+    <string name="activity_ski_recovery_title">Recuperación en el remonte</string>
+    <string name="activity_ski_recovery_run">Bajada %1$d</string>
+    <string name="activity_ski_recovery_drop">%1$d lpm</string>
+    <string name="activity_ski_recovery_skipped">Bajadas sin valor utilizable: %1$d</string>
+    <string name="activity_ski_recovery_note">Caída del pulso un minuto después de cada bajada, sentado en el remonte. Una recuperación pasiva y sentada, con frío, no comparable con el valor tras parar un entrenamiento. Sin valoración.</string>
     <string name="activity_ski_lifts_empty">Sin series por minuto: entrenamiento anterior a la actualización o falta el permiso.</string>
     <string name="activity_ski_lifts_empty_hint">Si se grabó después de la actualización, comprueba en OpenWatch, en apps conectadas, que OpenVitals puede leer observaciones.</string>
     <string name="sleep_insights_need_estimated_confirmed">Estimada a partir de %1$s de tus propias noches libres (confirmadas por ti: %2$s; te despertaste sin alarma).</string>

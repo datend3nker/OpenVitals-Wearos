@@ -447,6 +447,7 @@ internal fun ActivityDetailContent(
             item {
                 HeartRateRecoveryCard(
                     reading = heartRateRecovery,
+                    skiRunRecoveryShown = skiLifts?.recoveries?.any { it.isUsable } == true,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 4.dp),

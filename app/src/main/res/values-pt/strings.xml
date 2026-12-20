@@ -2575,6 +2575,15 @@
     <string name="heart_rate_recovery_empty">Nenhum teste de recuperação neste período.</string>
     <string name="heart_rate_recovery_empty_watch">A recuperação da frequência cardíaca mede-se com um teste deliberado: aqueça, leve a frequência cardíaca perto do máximo e depois pare e descanse durante um a cinco minutos. Inicie um a partir do gravador de atividade. Um treino normal, em que abranda mas continua em movimento, não pode ser medido.</string>
     <string name="heart_rate_recovery_unmeasured">%1$d testes não puderam ser comparados</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_stop">Sem pulso na paragem</string>
+    <string name="heart_rate_recovery_reason_no_hr_after_stop">Sem pulso após a paragem</string>
+    <string name="heart_rate_recovery_reason_still_moving">Continuou a mexer-se após a paragem: o pulso não desceu</string>
+    <string name="heart_rate_recovery_reason_eased_off">Abrandou antes da paragem</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_marks">Sem pulso perto das marcas</string>
+    <string name="heart_rate_recovery_reason_effort_low">Esforço demasiado leve para comparar</string>
+    <string name="heart_rate_recovery_reason_no_one_minute">Sem valor ao minuto</string>
+    <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
+    <string name="heart_rate_recovery_ski_pointer">Esqui: a paragem não é repouso. A recuperação nos telesquis está no cartão dos telesquis.</string>
     <string name="heart_rate_recovery_truncated">Só foram lidos os %1$d treinos mais recentes deste período.</string>
     <string name="meal_breakfast">Pequeno-almoço</string>
     <string name="meal_lunch">Almoço</string>
@@ -4512,6 +4521,11 @@
     <string name="activity_ski_lifts_lift_climb">Desnível subido</string>
     <string name="activity_ski_lifts_descent">Descida</string>
     <string name="activity_ski_lifts_note">Estimado a partir da subida e dos passos por minuto, não medido. Um remonte em duas partes pode contar como um e uma pausa abaixo de 25 minutos como descida.</string>
+    <string name="activity_ski_recovery_title">Recuperação no telesqui</string>
+    <string name="activity_ski_recovery_run">Descida %1$d</string>
+    <string name="activity_ski_recovery_drop">%1$d bpm</string>
+    <string name="activity_ski_recovery_skipped">Descidas sem valor utilizável: %1$d</string>
+    <string name="activity_ski_recovery_note">Descida do pulso um minuto depois de cada descida, sentado no telesqui. Uma recuperação passiva, sentado e no frio, não comparável com o valor após parar um treino. Sem avaliação.</string>
     <string name="activity_ski_lifts_empty">Sem séries por minuto: treino anterior à atualização ou falta a autorização.</string>
     <string name="activity_ski_lifts_empty_hint">Se foi gravado após a atualização, verifica no OpenWatch, em apps ligadas, se o OpenVitals pode ler observações.</string>
     <string name="sleep_insights_need_estimated_confirmed">Estimada a partir de %1$s das tuas próprias noites livres (confirmadas por ti: %2$s; acordaste sem alarme).</string>
