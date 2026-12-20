@@ -3096,6 +3096,15 @@
     <string name="heart_rate_recovery_empty">У цей період немає тестів відновлення.</string>
     <string name="heart_rate_recovery_empty_watch">Відновлення пульсу вимірюється за навмисним тестом: розімніться, підніміть пульс близько до максимуму, тоді зупиніться й відпочивайте одну-пʼять хвилин. Почніть із запису активності. Звичайне тренування, де ви сповільнюєтеся, але продовжуєте рухатися, не підлягає вимірюванню.</string>
     <string name="heart_rate_recovery_unmeasured">%1$d тестів не вдалося порівняти</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_stop">Немає пульсу під час зупинки</string>
+    <string name="heart_rate_recovery_reason_no_hr_after_stop">Немає пульсу після зупинки</string>
+    <string name="heart_rate_recovery_reason_still_moving">Рух після зупинки: пульс не впав</string>
+    <string name="heart_rate_recovery_reason_eased_off">Зниження навантаження до зупинки</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_marks">Немає пульсу біля контрольних точок</string>
+    <string name="heart_rate_recovery_reason_effort_low">Навантаження надто легке для порівняння</string>
+    <string name="heart_rate_recovery_reason_no_one_minute">Немає значення через хвилину</string>
+    <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
+    <string name="heart_rate_recovery_ski_pointer">Лижі: зупинка не відпочинок. Відновлення на підйомниках — у картці підйомників.</string>
     <string name="heart_rate_recovery_truncated">Прочитано лише останні %1$d тренувань у цей період.</string>
     <string name="meal_breakfast">Сніданок</string>
     <string name="meal_lunch">Обід</string>
@@ -4566,6 +4575,11 @@
     <string name="activity_ski_lifts_lift_climb">Набір висоти</string>
     <string name="activity_ski_lifts_descent">Спуск</string>
     <string name="activity_ski_lifts_note">Оцінка за набором висоти й кроками за хвилину, не вимірювання. Дворівневий підйомник може вважатися одним, пауза до 25 хвилин — спуском.</string>
+    <string name="activity_ski_recovery_title">Відновлення на підйомнику</string>
+    <string name="activity_ski_recovery_run">Спуск %1$d</string>
+    <string name="activity_ski_recovery_drop">%1$d уд/хв</string>
+    <string name="activity_ski_recovery_skipped">Спуски без придатного значення: %1$d</string>
+    <string name="activity_ski_recovery_note">Спад пульсу через хвилину після кожного спуску, сидячи на підйомнику. Пасивне відновлення сидячи та на холоді, непорівнянне зі значенням після зупинки тренування. Без оцінки.</string>
     <string name="activity_ski_lifts_empty">Немає хвилинних рядів: тренування до оновлення або немає дозволу.</string>
     <string name="activity_ski_lifts_empty_hint">Якщо запис зроблено після оновлення, перевір в OpenWatch у підключених застосунках, що OpenVitals може читати спостереження.</string>
     <string name="sleep_insights_need_estimated_confirmed">Оцінка за %1$s вашими вільними ночами (підтверджено вами: %2$s; прокинулися без будильника).</string>

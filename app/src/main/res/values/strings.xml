@@ -3087,6 +3087,15 @@
     <string name="heart_rate_recovery_empty">No recovery test in this period.</string>
     <string name="heart_rate_recovery_empty_watch">Heart-rate recovery is measured from a deliberate test: warm up, push your heart rate near its maximum, then stop and rest for one to five minutes. Start one from the activity recorder. An ordinary workout, where you slow down but keep moving, cannot be measured.</string>
     <string name="heart_rate_recovery_unmeasured">%1$d tests could not be compared</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_stop">No heart rate at the stop</string>
+    <string name="heart_rate_recovery_reason_no_hr_after_stop">No heart rate after the stop</string>
+    <string name="heart_rate_recovery_reason_still_moving">Kept moving after the stop: the heart rate did not fall</string>
+    <string name="heart_rate_recovery_reason_eased_off">Eased off before the stop</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_marks">No heart rate near the marks</string>
+    <string name="heart_rate_recovery_reason_effort_low">Effort too light to compare</string>
+    <string name="heart_rate_recovery_reason_no_one_minute">No value at one minute</string>
+    <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
+    <string name="heart_rate_recovery_ski_pointer">Skiing: the stop is no rest. The recovery on the lifts is on the lifts card.</string>
     <string name="heart_rate_recovery_truncated">Only the most recent %1$d workouts in this period were read.</string>
 
     <string name="meal_breakfast">Breakfast</string>
@@ -4556,6 +4565,11 @@
     <string name="activity_ski_lifts_lift_climb">Lift climb</string>
     <string name="activity_ski_lifts_descent">Descent</string>
     <string name="activity_ski_lifts_note">Estimated from the climb and the steps per minute, not measured. A lift in two parts can read as one, and a break under 25 minutes can read as a run.</string>
+    <string name="activity_ski_recovery_title">Recovery on the lift</string>
+    <string name="activity_ski_recovery_run">Run %1$d</string>
+    <string name="activity_ski_recovery_drop">%1$d bpm</string>
+    <string name="activity_ski_recovery_skipped">Runs without a usable value: %1$d</string>
+    <string name="activity_ski_recovery_note">Fall of the heart rate one minute after each run, while sitting on the lift. A seated, passive recovery in the cold, not comparable to the value after a workout stop. Not rated.</string>
     <string name="activity_ski_lifts_empty">No minute series: workout from before the update, or sharing is off.</string>
     <string name="activity_ski_lifts_empty_hint">If it was recorded after the update, check in OpenWatch under connected apps that OpenVitals may read observations.</string>
     <string name="sleep_insights_need_estimated_confirmed">Estimated from %1$s of your own free nights, %2$s of them confirmed by you (you woke up without an alarm).</string>

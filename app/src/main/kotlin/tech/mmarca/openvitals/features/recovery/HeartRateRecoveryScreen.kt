@@ -19,7 +19,9 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.time.ZoneId
 import kotlin.math.roundToLong
+import tech.mmarca.healthcalculations.insights.unusableReason
 import tech.mmarca.openvitals.R
+import tech.mmarca.openvitals.features.activity.label
 import tech.mmarca.openvitals.core.presentation.DateTimeFormatterProvider
 import tech.mmarca.openvitals.core.presentation.UnitFormatter
 import tech.mmarca.openvitals.healthconnect.HealthConnectFeature
@@ -107,7 +109,7 @@ fun HeartRateRecoveryScreen(
             if (unmeasured > 0) {
                 item {
                     HeartRateRecoveryNoteCard(
-                        text = stringResource(R.string.heart_rate_recovery_unmeasured, unmeasured),
+                        text = unmeasuredText(state.readings, unmeasured),
                         modifier = noteCardModifier(),
                     )
                 }
@@ -173,3 +175,23 @@ private fun noteCardModifier(): Modifier =
     Modifier
         .fillMaxWidth()
         .padding(horizontal = 16.dp, vertical = 4.dp)
+
+/**
+ * The workouts without a usable reading and why: the count, then one line per reason with how many
+ * workouts it kept out, the most common first.
+ */
+@Composable
+private fun unmeasuredText(readings: List<HeartRateRecoverySessionReading>, unmeasured: Int): String {
+    val head = stringResource(R.string.heart_rate_recovery_unmeasured, unmeasured)
+    val counted = readings
+        .mapNotNull { it.reading.unusableReason }
+        .groupingBy { it }
+        .eachCount()
+        .entries
+        .sortedByDescending { it.value }
+    if (counted.isEmpty()) return head
+    val lines = counted.map { (reason, count) ->
+        stringResource(R.string.heart_rate_recovery_reason_count, reason.label(), count)
+    }
+    return (listOf(head) + lines).joinToString("\n")
+}

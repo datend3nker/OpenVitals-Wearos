@@ -25,6 +25,7 @@ import java.time.Duration
 import tech.mmarca.healthcalculations.insights.HeartRateRecoveryIssue
 import tech.mmarca.healthcalculations.insights.HeartRateRecoveryQuality
 import tech.mmarca.healthcalculations.insights.HeartRateRecoveryReading
+import tech.mmarca.healthcalculations.insights.unusableReason
 import tech.mmarca.openvitals.R
 import tech.mmarca.openvitals.ui.components.OpenVitalsCard
 
@@ -36,11 +37,15 @@ import tech.mmarca.openvitals.ui.components.OpenVitalsCard
 internal fun HeartRateRecoveryCard(
     reading: HeartRateRecoveryReading,
     modifier: Modifier = Modifier,
+    skiRunRecoveryShown: Boolean = false,
 ) {
     val scheme = MaterialTheme.colorScheme
     val accent = accentColor(reading.quality, scheme)
     val headlineDrop = reading.headlineDropBpm
     val peakBpm = reading.peakBpm
+    val reason = reading.unusableReason
+    // On a ski day the stop is no rest; the recovery on the lifts is on the ski card.
+    val skiPointer = skiRunRecoveryShown && headlineDrop == null
 
     OpenVitalsCard(modifier = modifier) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -67,18 +72,25 @@ internal fun HeartRateRecoveryCard(
             }
             Spacer(Modifier.height(12.dp))
             Text(
-                text = if (headlineDrop != null) {
-                    stringResource(R.string.heart_rate_recovery_headline, headlineDrop)
-                } else {
-                    stringResource(R.string.heart_rate_recovery_headline_unavailable)
+                text = when {
+                    headlineDrop != null -> stringResource(R.string.heart_rate_recovery_headline, headlineDrop)
+                    skiPointer -> stringResource(R.string.heart_rate_recovery_ski_pointer)
+                    reason != null -> reason.label()
+                    else -> stringResource(R.string.heart_rate_recovery_headline_unavailable)
                 },
-                style = MaterialTheme.typography.headlineSmall,
+                style = if (headlineDrop != null) {
+                    MaterialTheme.typography.headlineSmall
+                } else {
+                    MaterialTheme.typography.titleMedium
+                },
                 fontWeight = FontWeight.SemiBold,
                 color = if (headlineDrop != null) accent else scheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(12.dp))
-            HeartRateRecoveryMarksRow(reading = reading)
-            issueExplanations(reading).forEach { text ->
+            if (!skiPointer) HeartRateRecoveryMarksRow(reading = reading)
+            // The headline already says the reason; its longer explanation would say it twice.
+            val explanations = if (skiPointer) emptyList() else issueExplanations(reading, reason?.issue())
+            explanations.forEach { text ->
                 Spacer(Modifier.height(10.dp))
                 Text(
                     text = text,
@@ -130,8 +142,8 @@ private fun HeartRateRecoveryMarksRow(reading: HeartRateRecoveryReading) {
 
 /** Why the reading looks the way it does, most consequential first. */
 @Composable
-private fun issueExplanations(reading: HeartRateRecoveryReading): List<String> {
-    val issues = reading.issues
+private fun issueExplanations(reading: HeartRateRecoveryReading, said: HeartRateRecoveryIssue?): List<String> {
+    val issues = if (said != null && reading.headlineDropBpm == null) reading.issues - said else reading.issues
     return buildList {
         if (HeartRateRecoveryIssue.NO_RECOVERY_SAMPLES in issues) {
             add(stringResource(R.string.heart_rate_recovery_no_recovery_samples))

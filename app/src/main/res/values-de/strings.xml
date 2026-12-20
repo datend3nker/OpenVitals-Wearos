@@ -2079,6 +2079,15 @@
     <string name="heart_rate_recovery_empty">Kein Erholungstest in diesem Zeitraum.</string>
     <string name="heart_rate_recovery_empty_watch">Die Herzfrequenz-Erholung wird mit einem gezielten Test gemessen: Aufwärmen, die Herzfrequenz nahe an ihr Maximum bringen, dann anhalten und ein bis fünf Minuten ruhen. Starte einen Test über die Aktivitätsaufzeichnung. Ein gewöhnliches Training, bei dem du langsamer wirst, aber in Bewegung bleibst, lässt sich nicht messen.</string>
     <string name="heart_rate_recovery_unmeasured">%1$d Tests konnten nicht verglichen werden</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_stop">Kein Puls beim Stopp</string>
+    <string name="heart_rate_recovery_reason_no_hr_after_stop">Kein Puls nach dem Stopp</string>
+    <string name="heart_rate_recovery_reason_still_moving">Nach dem Stopp weiterbewegt: der Puls fiel nicht</string>
+    <string name="heart_rate_recovery_reason_eased_off">Vor dem Stopp bereits ausgelaufen</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_marks">Kein Puls an den Messpunkten</string>
+    <string name="heart_rate_recovery_reason_effort_low">Belastung zu leicht zum Vergleichen</string>
+    <string name="heart_rate_recovery_reason_no_one_minute">Kein Wert nach einer Minute</string>
+    <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
+    <string name="heart_rate_recovery_ski_pointer">Beim Skifahren ist der Stopp keine Ruhe. Die Erholung auf den Liften steht in der Liftkarte.</string>
     <string name="heart_rate_recovery_truncated">Es wurden nur die letzten %1$d Trainings dieses Zeitraums gelesen.</string>
     <string name="meal_breakfast">Frühstück</string>
     <string name="meal_lunch">Mittagessen</string>
@@ -4490,6 +4499,11 @@
     <string name="activity_ski_lifts_lift_climb">Lift-Höhenmeter</string>
     <string name="activity_ski_lifts_descent">Abfahrt</string>
     <string name="activity_ski_lifts_note">Aus Höhenanstieg und Schritten pro Minute geschätzt, nicht gemessen. Ein zweiteiliger Lift kann als einer erscheinen, eine Pause unter 25 Minuten als Abfahrt.</string>
+    <string name="activity_ski_recovery_title">Erholung auf dem Lift</string>
+    <string name="activity_ski_recovery_run">Abfahrt %1$d</string>
+    <string name="activity_ski_recovery_drop">%1$d bpm</string>
+    <string name="activity_ski_recovery_skipped">Abfahrten ohne verwertbaren Wert: %1$d</string>
+    <string name="activity_ski_recovery_note">Abfall des Pulses eine Minute nach jeder Abfahrt, im Sitzen auf dem Lift. Eine passive Erholung im Sitzen und in der Kälte, nicht vergleichbar mit dem Wert nach einem Trainingsstopp. Ohne Bewertung.</string>
     <string name="activity_ski_lifts_empty">Keine Minutenreihen: Training vor dem Update oder Freigabe fehlt.</string>
     <string name="activity_ski_lifts_empty_hint">Wurde es nach dem Update aufgezeichnet, prüfe in OpenWatch unter verbundene Apps, ob OpenVitals Beobachtungen lesen darf.</string>
     <string name="sleep_insights_need_estimated_confirmed">Geschätzt aus %1$s deiner eigenen freien Nächte, davon %2$s von dir bestätigt (ohne Wecker aufgewacht).</string>
