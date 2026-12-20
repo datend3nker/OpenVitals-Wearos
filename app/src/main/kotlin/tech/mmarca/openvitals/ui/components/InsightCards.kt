@@ -90,11 +90,14 @@ private fun InsightStatCard(
                 verticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.Center,
             ) {
-                Text(
+                // A word value ("Unusually high") shrinks and wraps between words, never mid-word.
+                AutoResizeText(
                     text = stat.value,
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
                     modifier = Modifier.alignByBaseline(),
                 )
                 if (stat.unit.isNotBlank()) {

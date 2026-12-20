@@ -4570,4 +4570,10 @@
     <string name="activity_ski_lifts_empty">Žádné minutové řady: trénink před aktualizací nebo chybí povolení.</string>
     <string name="activity_ski_lifts_empty_hint">Pokud byl zaznamenán po aktualizaci, zkontroluj v OpenWatch u propojených aplikací, že OpenVitals smí číst pozorování.</string>
     <string name="sleep_insights_need_estimated_confirmed">Odhadnuto z %1$s vašich vlastních volných nocí, z toho %2$s jste potvrdili sami (probudili jste se bez budíku).</string>
+    <string name="sleep_score_breakdown_title">Z čeho se skóre skládá</string>
+    <string name="sleep_score_part_cd">%1$s: %2$s z %3$s bodů</string>
+    <string name="sleep_score_group_duration">Délka a účinnost</string>
+    <string name="sleep_score_group_stages">Fáze spánku</string>
+    <string name="sleep_score_group_hrv">Variabilita srdeční frekvence</string>
+    <string name="sleep_score_group_schedule">Rozvrh</string>
 </resources>
