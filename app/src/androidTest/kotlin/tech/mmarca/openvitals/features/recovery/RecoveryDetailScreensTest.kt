@@ -1,6 +1,8 @@
 package tech.mmarca.openvitals.features.recovery
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -138,37 +140,61 @@ class RecoveryDetailScreensTest {
             }
         }
 
-        // 1. Summary: the score, its confidence and the not-a-diagnosis note.
+        // 1. Summary: the score, its rating and how sure it is, in one line.
         composeRule.onNodeWithText(string(R.string.recovery_sleep_score)).assertIsDisplayed()
         composeRule.onNodeWithText(FORMATTER.count(ESTIMATE.score)).assertIsDisplayed()
-        composeRule.onNodeWithText(string(R.string.sleep_score_confidence_high)).assertIsDisplayed()
-        scrollTo(string(R.string.sleep_score_not_diagnostic))
+        composeRule
+            .onNodeWithText(
+                string(R.string.sleep_score_rating_good) + " · " + string(R.string.sleep_score_confidence_high),
+            )
+            .assertIsDisplayed()
 
-        // 2. The method, collapsed behind its toggle.
-        scrollTo(string(R.string.sleep_score_calculation_title))
-        scrollTo(string(R.string.action_show_calculation))
-
-        // 3. The day's figures: pillars, quality breakdown, measurements.
-        scrollTo(string(R.string.sleep_score_day_numbers_title))
+        // 2. How the score adds up: each pillar once, as points out of its maximum.
+        scrollTo(string(R.string.sleep_score_breakdown_title))
         scrollTo(string(R.string.sleep_score_component_duration))
-        scrollTo(FORMATTER.decimal(ESTIMATE.durationPoints, 1))
         scrollTo(string(R.string.sleep_score_component_quality))
-        scrollTo(FORMATTER.decimal(ESTIMATE.qualityPoints, 1))
-        scrollTo(string(R.string.sleep_score_component_recovery))
-        scrollTo(FORMATTER.decimal(ESTIMATE.recoveryPoints, 1))
-        scrollTo(FORMATTER.decimal(ESTIMATE.efficiencyPoints, 1))
+        scrollTo(string(R.string.sleep_score_component_efficiency))
         scrollTo(string(R.string.sleep_score_component_continuity))
         scrollTo(string(R.string.sleep_score_component_stages))
+        scrollTo(string(R.string.sleep_score_component_recovery))
+        composeRule
+            .onNode(
+                hasContentDescription(
+                    string(
+                        R.string.sleep_score_part_cd,
+                        string(R.string.sleep_score_component_duration),
+                        FORMATTER.decimal(ESTIMATE.durationPoints, 1),
+                        FORMATTER.decimal(40.0, 0),
+                    ),
+                ),
+            )
+            .assertExists()
+
+        // 3. The night's figures in groups, each once.
+        scrollTo(string(R.string.sleep_score_day_numbers_title))
+        scrollTo(string(R.string.sleep_score_group_duration))
         scrollTo(FORMATTER.duration(SLEEP_MINUTES.minutesAsMillis()))
         scrollTo(FORMATTER.duration(TIME_IN_BED_MINUTES.minutesAsMillis()))
-        scrollTo(FORMATTER.percent(ESTIMATE.sleepEfficiencyPercent, 0).value)
+        scrollTo(string(R.string.sleep_score_group_schedule))
+        scrollTo(string(R.string.recovery_sleep_schedule))
+        // The efficiency figure sits on its breakdown bar, not in a second row.
+        composeRule.onAllNodesWithText(FORMATTER.percent(ESTIMATE.sleepEfficiencyPercent, 0).text, substring = true)
+            .assertCountEquals(1)
+
+        // 4. The method, collapsed behind its toggle; the audit rows open with it.
+        scrollTo(string(R.string.sleep_score_calculation_title))
+        composeRule.onNodeWithText(string(R.string.sleep_score_baseline_nights)).assertDoesNotExist()
+        composeRule.onNodeWithText(string(R.string.sleep_score_stage_records)).assertDoesNotExist()
+        scrollTo(string(R.string.action_show_calculation))
+        composeRule.onNodeWithText(string(R.string.action_show_calculation)).performClick()
+        composeRule.waitForIdle()
+        scrollTo(string(R.string.sleep_score_not_diagnostic))
         scrollTo(string(R.string.sleep_score_baseline_nights))
         scrollTo(string(R.string.sleep_score_stage_records))
-        scrollTo(string(R.string.recovery_sleep_schedule))
         // Stages, awake stages, and overnight HRV: the richest quality note.
         scrollTo(string(R.string.sleep_score_quality_stage_awake_hrv))
 
-        // 4. Science references behind the score.
+        // 5. Science references behind the score.
         scrollTo(string(R.string.references_backed_links))
         scrollTo(string(R.string.reference_garmin_sleep_score))
         scrollTo(string(R.string.reference_nsf_sleep_duration))

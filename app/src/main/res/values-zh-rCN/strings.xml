@@ -4460,4 +4460,10 @@
     <string name="activity_ski_lifts_empty">没有分钟序列：更新前的训练，或未开启共享。</string>
     <string name="activity_ski_lifts_empty_hint">若是更新后记录的，请在 OpenWatch 的已连接应用中检查 OpenVitals 是否可读取观测数据。</string>
     <string name="sleep_insights_need_estimated_confirmed">根据你自己的 %1$s 个自由夜晚估算，其中 %2$s 个由你确认（未被闹钟叫醒）。</string>
+    <string name="sleep_score_breakdown_title">评分的构成</string>
+    <string name="sleep_score_part_cd">%1$s：%2$s／%3$s 分</string>
+    <string name="sleep_score_group_duration">时长与效率</string>
+    <string name="sleep_score_group_stages">睡眠阶段</string>
+    <string name="sleep_score_group_hrv">心率变异性</string>
+    <string name="sleep_score_group_schedule">作息安排</string>
 </resources>

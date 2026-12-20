@@ -4471,4 +4471,10 @@
     <string name="activity_ski_lifts_empty">Geen minuutreeksen: training van vóór de update, of delen staat uit.</string>
     <string name="activity_ski_lifts_empty_hint">Is het na de update opgenomen, controleer dan in OpenWatch onder gekoppelde apps of OpenVitals waarnemingen mag lezen.</string>
     <string name="sleep_insights_need_estimated_confirmed">Geschat uit %1$s van je eigen vrije nachten, waarvan %2$s door jou bevestigd (zonder wekker wakker geworden).</string>
+    <string name="sleep_score_breakdown_title">Hoe de score is opgebouwd</string>
+    <string name="sleep_score_part_cd">%1$s: %2$s van %3$s punten</string>
+    <string name="sleep_score_group_duration">Duur en efficiëntie</string>
+    <string name="sleep_score_group_stages">Slaapfasen</string>
+    <string name="sleep_score_group_hrv">Hartslagvariabiliteit</string>
+    <string name="sleep_score_group_schedule">Schema</string>
 </resources>

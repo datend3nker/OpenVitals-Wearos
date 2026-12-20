@@ -506,4 +506,10 @@
     <string name="activity_ski_lifts_empty">لا توجد سلاسل دقيقة: تمرين قبل التحديث أو المشاركة متوقفة.</string>
     <string name="activity_ski_lifts_empty_hint">إن سُجّل بعد التحديث، تحقّق في OpenWatch ضمن التطبيقات المتصلة من أن OpenVitals يستطيع قراءة الملاحظات.</string>
     <string name="sleep_insights_need_estimated_confirmed">مقدَّرة من %1$s من لياليك الحرة، أكدتَ %2$s منها بنفسك (استيقظتَ دون منبّه).</string>
+    <string name="sleep_score_breakdown_title">كيف تتكوّن الدرجة</string>
+    <string name="sleep_score_part_cd">%1$s: %2$s من %3$s نقطة</string>
+    <string name="sleep_score_group_duration">المدة والكفاءة</string>
+    <string name="sleep_score_group_stages">مراحل النوم</string>
+    <string name="sleep_score_group_hrv">تقلّب معدل ضربات القلب</string>
+    <string name="sleep_score_group_schedule">الجدول</string>
 </resources>

@@ -4570,4 +4570,10 @@
     <string name="activity_ski_lifts_empty">Brak serii minutowych: trening sprzed aktualizacji lub brak zgody.</string>
     <string name="activity_ski_lifts_empty_hint">Jeśli nagrano go po aktualizacji, sprawdź w OpenWatch w połączonych aplikacjach, czy OpenVitals może czytać obserwacje.</string>
     <string name="sleep_insights_need_estimated_confirmed">Oszacowano z %1$s Twoich wolnych nocy, z czego %2$s potwierdzono przez Ciebie (obudzenie bez budzika).</string>
+    <string name="sleep_score_breakdown_title">Z czego składa się wynik</string>
+    <string name="sleep_score_part_cd">%1$s: %2$s z %3$s punktów</string>
+    <string name="sleep_score_group_duration">Czas i wydajność</string>
+    <string name="sleep_score_group_stages">Fazy snu</string>
+    <string name="sleep_score_group_hrv">Zmienność rytmu serca</string>
+    <string name="sleep_score_group_schedule">Harmonogram</string>
 </resources>

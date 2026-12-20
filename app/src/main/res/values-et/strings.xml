@@ -4474,4 +4474,10 @@
     <string name="activity_ski_lifts_empty">Minutiridu pole: treening enne uuendust või luba puudub.</string>
     <string name="activity_ski_lifts_empty_hint">Kui salvestus on pärast uuendust, kontrolli OpenWatchis ühendatud rakendustes, et OpenVitals võib vaatlusi lugeda.</string>
     <string name="sleep_insights_need_estimated_confirmed">Hinnatud %1$s sinu enda vaba öö põhjal, neist %2$s oled ise kinnitanud (ärkasid ilma äratuseta).</string>
+    <string name="sleep_score_breakdown_title">Kuidas skoor kujuneb</string>
+    <string name="sleep_score_part_cd">%1$s: %2$s / %3$s punkti</string>
+    <string name="sleep_score_group_duration">Kestus ja efektiivsus</string>
+    <string name="sleep_score_group_stages">Unefaasid</string>
+    <string name="sleep_score_group_hrv">Südame löögisageduse varieeruvus</string>
+    <string name="sleep_score_group_schedule">Ajakava</string>
 </resources>

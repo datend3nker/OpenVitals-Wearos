@@ -4545,4 +4545,10 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="activity_ski_lifts_empty">Sen series por minuto: adestramento anterior á actualización ou falta o permiso.</string>
     <string name="activity_ski_lifts_empty_hint">Se se gravou despois da actualización, comproba en OpenWatch, en apps conectadas, que OpenVitals pode ler observacións.</string>
     <string name="sleep_insights_need_estimated_confirmed">Estimada a partir de %1$s das túas propias noites libres (confirmadas por ti: %2$s; espertaches sen alarma).</string>
+    <string name="sleep_score_breakdown_title">Como se compón a puntuación</string>
+    <string name="sleep_score_part_cd">%1$s: %2$s de %3$s puntos</string>
+    <string name="sleep_score_group_duration">Duración e eficiencia</string>
+    <string name="sleep_score_group_stages">Fases do sono</string>
+    <string name="sleep_score_group_hrv">Variabilidade da frecuencia cardíaca</string>
+    <string name="sleep_score_group_schedule">Horario</string>
 </resources>

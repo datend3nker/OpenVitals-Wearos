@@ -3,6 +3,15 @@ package tech.mmarca.openvitals.features.recovery
 import tech.mmarca.openvitals.ui.components.OpenVitalsCard
 import tech.mmarca.openvitals.ui.components.OpenVitalsOutlinedButton
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import tech.mmarca.openvitals.ui.components.DetailRow
+import tech.mmarca.openvitals.ui.components.OpenVitalsTextButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,7 +58,6 @@ import tech.mmarca.openvitals.ui.components.ScreenErrorContent
 import tech.mmarca.openvitals.ui.components.SectionHeader
 import tech.mmarca.openvitals.ui.components.OpenVitalsCardHorizontalPadding
 import tech.mmarca.openvitals.ui.components.OpenVitalsSectionSpacing
-import tech.mmarca.openvitals.ui.components.SharedMetricTile
 import tech.mmarca.openvitals.ui.components.localizedDayTitle
 import tech.mmarca.openvitals.ui.theme.SleepColor
 import tech.mmarca.openvitals.ui.theme.Spacing
@@ -104,6 +112,7 @@ internal fun SleepScoreDetailContent(
     averageRating: Double? = null,
 ) {
     var showCalculation by rememberSaveable { mutableStateOf(false) }
+    var showInsightsMore by rememberSaveable { mutableStateOf(false) }
 
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -113,7 +122,7 @@ internal fun SleepScoreDetailContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .widthIn(max = 1080.dp),
-            contentPadding = PaddingValues(vertical = 8.dp),
+            contentPadding = PaddingValues(vertical = Spacing.sm),
         ) {
             item {
                 SleepScoreSummaryCard(
@@ -123,17 +132,17 @@ internal fun SleepScoreDetailContent(
                     modifier = detailCardModifier(),
                 )
             }
-            item { SectionHeader(stringResource(R.string.sleep_score_calculation_title)) }
+            item { SectionHeader(stringResource(R.string.sleep_score_breakdown_title)) }
             item {
-                SleepScoreExplanationCard(
-                    expanded = showCalculation,
-                    onToggleExpanded = { showCalculation = !showCalculation },
+                SleepScoreBreakdownCard(
+                    estimate = day.sleepScore,
+                    unitFormatter = unitFormatter,
                     modifier = detailCardModifier(),
                 )
             }
             item { SectionHeader(stringResource(R.string.sleep_score_day_numbers_title)) }
             item {
-                SleepScoreNumbersCard(
+                SleepScoreFactsCard(
                     day = day,
                     insights = insights,
                     unitFormatter = unitFormatter,
@@ -146,16 +155,29 @@ internal fun SleepScoreDetailContent(
                 SleepInsightsCard(
                     insights = insights,
                     unitFormatter = unitFormatter,
+                    expanded = showInsightsMore,
+                    onToggleExpanded = { showInsightsMore = !showInsightsMore },
+                    modifier = detailCardModifier(),
+                )
+            }
+            item { SectionHeader(stringResource(R.string.sleep_score_calculation_title)) }
+            item {
+                SleepScoreExplanationCard(
+                    estimate = day.sleepScore,
+                    unitFormatter = unitFormatter,
+                    expanded = showCalculation,
+                    onToggleExpanded = { showCalculation = !showCalculation },
                     modifier = detailCardModifier(),
                 )
             }
             item { SectionHeader(stringResource(R.string.references_backed_links)) }
             item { SleepScoreReferencesCard(modifier = detailCardModifier()) }
-            item { Spacer(Modifier.height(16.dp)) }
+            item { Spacer(Modifier.height(Spacing.lg)) }
         }
     }
 }
 
+/** The hero: the score, in words and by how sure it is, and the morning rating when there is one. */
 @Composable
 private fun SleepScoreSummaryCard(
     day: RecoveryDay,
@@ -164,6 +186,8 @@ private fun SleepScoreSummaryCard(
     modifier: Modifier = Modifier,
 ) {
     val estimate = day.sleepScore
+    val verdict = sleepScoreRatingOrNull(estimate)?.let { stringResource(sleepScoreRatingLabelRes(it)) }
+    val confidence = sleepScoreConfidenceLabel(estimate.confidence)
     DetailCard(modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
@@ -171,7 +195,7 @@ private fun SleepScoreSummaryCard(
                 contentDescription = null,
                 tint = SleepColor,
             )
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(Spacing.md))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = localizedDayTitle(day.date),
@@ -184,19 +208,19 @@ private fun SleepScoreSummaryCard(
                     fontWeight = FontWeight.SemiBold,
                 )
             }
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    text = sleepScoreDisplayValue(estimate, unitFormatter).value,
-                    style = MaterialTheme.typography.headlineLarge,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    text = sleepScoreConfidenceLabel(estimate.confidence),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            Spacer(Modifier.width(Spacing.md))
+            Text(
+                text = sleepScoreDisplayValue(estimate, unitFormatter).value,
+                style = MaterialTheme.typography.headlineLarge,
+                fontWeight = FontWeight.Bold,
+            )
         }
+        Spacer(Modifier.height(Spacing.sm))
+        Text(
+            text = listOfNotNull(verdict, confidence).joinToString(" · "),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         if (day.morningRating != null || averageRating != null) {
             Spacer(Modifier.height(Spacing.md))
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -225,17 +249,180 @@ private fun SleepScoreSummaryCard(
                 }
             }
         }
-        Spacer(Modifier.height(16.dp))
-        Text(
-            text = stringResource(R.string.sleep_score_not_diagnostic),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    }
+}
+
+/** The three pillars as bars of points out of what each can earn, the quality pillar's parts under it. */
+@Composable
+private fun SleepScoreBreakdownCard(
+    estimate: SleepScoreEstimate,
+    unitFormatter: UnitFormatter,
+    modifier: Modifier = Modifier,
+) {
+    DetailCard(modifier = modifier) {
+        sleepScoreParts(estimate).forEachIndexed { index, part ->
+            if (index > 0) Spacer(Modifier.height(if (part.isSubPart) Spacing.sm else Spacing.lg))
+            SleepScorePartBar(
+                part = part,
+                unitFormatter = unitFormatter,
+                // The efficiency's own figure rides on its bar, so it is not a second row below.
+                detail = if (part.kind == SleepScorePart.Kind.EFFICIENCY) {
+                    unitFormatter.percent(estimate.sleepEfficiencyPercent, 0).text
+                } else {
+                    null
+                },
+            )
+        }
     }
 }
 
 @Composable
+private fun SleepScorePartBar(
+    part: SleepScorePart,
+    unitFormatter: UnitFormatter,
+    detail: String? = null,
+) {
+    val label = stringResource(part.labelRes)
+    val points = unitFormatter.decimal(part.points, 1)
+    val maxPoints = unitFormatter.decimal(part.maxPoints, 0)
+    val description = stringResource(R.string.sleep_score_part_cd, label, points, maxPoints) +
+        detail?.let { ", $it" }.orEmpty()
+    val indent = if (part.isSubPart) Spacing.lg else 0.dp
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = indent)
+            .semantics(mergeDescendants = true) { contentDescription = description },
+    ) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(
+                text = if (detail != null) "$label · $detail" else label,
+                style = if (part.isSubPart) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleSmall,
+                fontWeight = if (part.isSubPart) null else FontWeight.SemiBold,
+                color = if (part.isSubPart) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(Modifier.width(Spacing.sm))
+            Text(
+                text = "$points / $maxPoints",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+        Spacer(Modifier.height(Spacing.xs))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(Spacing.sm)
+                .clip(RoundedCornerShape(Spacing.xs))
+                .background(MaterialTheme.colorScheme.surfaceVariant),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(part.fraction)
+                    .height(Spacing.sm)
+                    .clip(RoundedCornerShape(Spacing.xs))
+                    .background(SleepColor),
+            )
+        }
+    }
+}
+
+/** The night's own figures in labelled groups; each figure appears once on this page. */
+@Composable
+private fun SleepScoreFactsCard(
+    day: RecoveryDay,
+    insights: SleepInsights,
+    unitFormatter: UnitFormatter,
+    dateTimeFormatterProvider: DateTimeFormatterProvider,
+    modifier: Modifier = Modifier,
+) {
+    val estimate = day.sleepScore
+    val noData = stringResource(R.string.no_data)
+    DetailCard(modifier = modifier) {
+        FactGroup(title = stringResource(R.string.sleep_score_group_duration), isFirst = true) {
+            DetailRow(
+                stringResource(R.string.sleep_score_total_sleep),
+                unitFormatter.duration((estimate.sleepDurationMinutes * 60_000).roundToLong()),
+            )
+            DetailRow(
+                stringResource(R.string.sleep_score_time_in_bed),
+                unitFormatter.duration((estimate.timeInBedMinutes * 60_000).roundToLong()),
+            )
+            DetailRow(
+                stringResource(R.string.sleep_score_waso),
+                DisplayValue(unitFormatter.count(estimate.wakeAfterSleepOnsetMinutes.roundToLong()), "min").text,
+            )
+            estimate.durationTarget?.let { target ->
+                // A personal range is rarely whole hours; the age band always is.
+                val decimals = if (insights.needSource == SleepNeedSource.AGE_BAND) 0 else 1
+                DetailRow(
+                    stringResource(R.string.sleep_score_duration_target),
+                    "${unitFormatter.decimal(target.idealMinHours, decimals)}–${unitFormatter.decimal(target.idealMaxHours, decimals)} h",
+                )
+            }
+        }
+        if (estimate.deepSleepPercentOfSleep != null || estimate.remSleepPercentOfSleep != null) {
+            FactGroup(title = stringResource(R.string.sleep_score_group_stages)) {
+                estimate.deepSleepPercentOfSleep?.let {
+                    DetailRow(stringResource(R.string.sleep_score_deep_percent), unitFormatter.percent(it, 0).text)
+                }
+                estimate.remSleepPercentOfSleep?.let {
+                    DetailRow(stringResource(R.string.sleep_score_rem_percent), unitFormatter.percent(it, 0).text)
+                }
+            }
+        }
+        if (estimate.overnightHrvRmssdMs != null || estimate.overnightHrvBaselineRmssdMs != null) {
+            FactGroup(title = stringResource(R.string.sleep_score_group_hrv)) {
+                estimate.overnightHrvRmssdMs?.let {
+                    DetailRow(stringResource(R.string.sleep_score_overnight_hrv), DisplayValue(unitFormatter.decimal(it, 1), "ms").text)
+                }
+                estimate.overnightHrvBaselineRmssdMs?.let {
+                    DetailRow(stringResource(R.string.sleep_score_hrv_baseline), DisplayValue(unitFormatter.decimal(it, 1), "ms").text)
+                }
+            }
+        }
+        FactGroup(title = stringResource(R.string.sleep_score_group_schedule)) {
+            DetailRow(
+                stringResource(R.string.recovery_sleep_schedule),
+                sleepScheduleText(day, dateTimeFormatterProvider),
+            )
+            DetailRow(
+                stringResource(R.string.sleep_score_regularity),
+                estimate.regularityDifferenceMinutes
+                    ?.let { DisplayValue(unitFormatter.count(it.roundToLong()), "min").text }
+                    ?: noData,
+            )
+        }
+    }
+}
+
+@Composable
+private fun FactGroup(
+    title: String,
+    isFirst: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    if (!isFirst) {
+        Spacer(Modifier.height(Spacing.md))
+        HorizontalDivider()
+        Spacer(Modifier.height(Spacing.md))
+    }
+    Text(
+        text = title,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.semantics { heading() },
+    )
+    Spacer(Modifier.height(Spacing.xs))
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs), content = content)
+}
+
+/** The method behind the score, collapsed; the figures only the method needs sit in its open view. */
+@Composable
 private fun SleepScoreExplanationCard(
+    estimate: SleepScoreEstimate,
+    unitFormatter: UnitFormatter,
     expanded: Boolean,
     onToggleExpanded: () -> Unit,
     modifier: Modifier = Modifier,
@@ -247,26 +434,49 @@ private fun SleepScoreExplanationCard(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (expanded) {
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(Spacing.lg))
             Text(
                 text = stringResource(R.string.sleep_score_formula),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(Spacing.sm))
             Text(
                 text = stringResource(R.string.sleep_score_formula_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(Spacing.md))
             Text(
                 text = stringResource(R.string.sleep_score_components_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            Spacer(Modifier.height(Spacing.md))
+            Text(
+                text = stringResource(R.string.sleep_score_not_diagnostic),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(Spacing.lg))
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                DetailRow(
+                    stringResource(R.string.sleep_score_baseline_nights),
+                    unitFormatter.count(estimate.regularityBaselineNights),
+                )
+                DetailRow(
+                    stringResource(R.string.sleep_score_stage_records),
+                    unitFormatter.count(estimate.sleepStageCount),
+                )
+            }
+            Spacer(Modifier.height(Spacing.sm))
+            Text(
+                text = sleepScoreDataQualityLabel(estimate),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Spacing.md))
         OpenVitalsOutlinedButton(onClick = onToggleExpanded) {
             Text(
                 text = stringResource(
@@ -281,231 +491,72 @@ private fun SleepScoreExplanationCard(
     }
 }
 
-@Composable
-private fun SleepScoreNumbersCard(
-    day: RecoveryDay,
-    insights: SleepInsights,
-    unitFormatter: UnitFormatter,
-    dateTimeFormatterProvider: DateTimeFormatterProvider,
-    modifier: Modifier = Modifier,
-) {
-    val estimate = day.sleepScore
-    DetailCard(modifier = modifier) {
-        DetailMetricGrid(
-            items = buildList {
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_component_duration),
-                        value = DisplayValue(unitFormatter.decimal(estimate.durationPoints, 1), "pts"),
-                    ),
-                )
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_component_quality),
-                        value = DisplayValue(unitFormatter.decimal(estimate.qualityPoints, 1), "pts"),
-                    ),
-                )
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_component_recovery),
-                        value = DisplayValue(unitFormatter.decimal(estimate.recoveryPoints, 1), "pts"),
-                    ),
-                )
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_component_efficiency),
-                        value = DisplayValue(unitFormatter.decimal(estimate.efficiencyPoints, 1), "pts"),
-                    ),
-                )
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_component_continuity),
-                        value = DisplayValue(unitFormatter.decimal(estimate.continuityPoints, 1), "pts"),
-                    ),
-                )
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_component_stages),
-                        value = DisplayValue(unitFormatter.decimal(estimate.stageBalancePoints, 1), "pts"),
-                    ),
-                )
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_total_sleep),
-                        value = DisplayValue(unitFormatter.duration((estimate.sleepDurationMinutes * 60_000).roundToLong()), ""),
-                    ),
-                )
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_time_in_bed),
-                        value = DisplayValue(unitFormatter.duration((estimate.timeInBedMinutes * 60_000).roundToLong()), ""),
-                    ),
-                )
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_efficiency),
-                        value = unitFormatter.percent(estimate.sleepEfficiencyPercent, 0),
-                    ),
-                )
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_waso),
-                        value = DisplayValue(unitFormatter.count(estimate.wakeAfterSleepOnsetMinutes.roundToLong()), "min"),
-                    ),
-                )
-                estimate.deepSleepPercentOfSleep?.let { deep ->
-                    add(
-                        DetailMetric(
-                            title = stringResource(R.string.sleep_score_deep_percent),
-                            value = unitFormatter.percent(deep, 0),
-                        ),
-                    )
-                }
-                estimate.remSleepPercentOfSleep?.let { rem ->
-                    add(
-                        DetailMetric(
-                            title = stringResource(R.string.sleep_score_rem_percent),
-                            value = unitFormatter.percent(rem, 0),
-                        ),
-                    )
-                }
-                estimate.overnightHrvRmssdMs?.let { hrv ->
-                    add(
-                        DetailMetric(
-                            title = stringResource(R.string.sleep_score_overnight_hrv),
-                            value = DisplayValue(unitFormatter.decimal(hrv, 1), "ms"),
-                        ),
-                    )
-                }
-                estimate.overnightHrvBaselineRmssdMs?.let { baseline ->
-                    add(
-                        DetailMetric(
-                            title = stringResource(R.string.sleep_score_hrv_baseline),
-                            value = DisplayValue(unitFormatter.decimal(baseline, 1), "ms"),
-                        ),
-                    )
-                }
-                estimate.durationTarget?.let { target ->
-                    // A personal range is rarely whole hours; the age band always is.
-                    val decimals = if (insights.needSource == SleepNeedSource.AGE_BAND) 0 else 1
-                    add(
-                        DetailMetric(
-                            title = stringResource(R.string.sleep_score_duration_target),
-                            value = DisplayValue(
-                                "${unitFormatter.decimal(target.idealMinHours, decimals)}–${unitFormatter.decimal(target.idealMaxHours, decimals)}",
-                                "h",
-                            ),
-                        ),
-                    )
-                }
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_regularity),
-                        value = estimate.regularityDifferenceMinutes
-                            ?.let { DisplayValue(unitFormatter.count(it.roundToLong()), "min") }
-                            ?: DisplayValue(stringResource(R.string.no_data), ""),
-                    ),
-                )
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_baseline_nights),
-                        value = DisplayValue(unitFormatter.count(estimate.regularityBaselineNights), ""),
-                    ),
-                )
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.sleep_score_stage_records),
-                        value = DisplayValue(unitFormatter.count(estimate.sleepStageCount), ""),
-                    ),
-                )
-                add(
-                    DetailMetric(
-                        title = stringResource(R.string.recovery_sleep_schedule),
-                        value = DisplayValue(sleepScheduleText(day, dateTimeFormatterProvider), ""),
-                    ),
-                )
-            }
-        )
-        Spacer(Modifier.height(12.dp))
-        Text(
-            text = sleepScoreDataQualityLabel(estimate),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
+/** Need, debt and regularity as rows; where the need comes from and the caveat sit behind "More". */
 @Composable
 private fun SleepInsightsCard(
     insights: SleepInsights,
     unitFormatter: UnitFormatter,
+    expanded: Boolean,
+    onToggleExpanded: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val noData = DisplayValue(stringResource(R.string.no_data), "")
+    val noData = stringResource(R.string.no_data)
     DetailCard(modifier = modifier) {
-        DetailMetricGrid(
-            items = listOf(
-                DetailMetric(
-                    title = stringResource(R.string.sleep_insights_need),
-                    value = DisplayValue(
-                        "${unitFormatter.decimal(insights.needLowMinutes / 60.0, 1)}–" +
-                            unitFormatter.decimal(insights.needHighMinutes / 60.0, 1),
-                        "h",
-                    ),
-                ),
-                DetailMetric(
-                    title = stringResource(R.string.sleep_insights_debt),
-                    value = insights.debt
-                        ?.let { DisplayValue(unitFormatter.duration((it.debtMinutes * 60_000).roundToLong()), "") }
-                        ?: noData,
-                ),
-                DetailMetric(
-                    title = stringResource(R.string.sleep_insights_sri),
-                    value = insights.regularity
-                        ?.let { DisplayValue(unitFormatter.decimal(it.index, 0), "") }
-                        ?: noData,
-                ),
-                DetailMetric(
-                    title = stringResource(R.string.sleep_insights_onset_spread),
-                    value = insights.timing
-                        ?.let { DisplayValue("±" + unitFormatter.count(it.onsetSdMinutes.roundToLong()), "min") }
-                        ?: noData,
-                ),
-                DetailMetric(
-                    title = stringResource(R.string.sleep_insights_wake_spread),
-                    value = insights.timing
-                        ?.let { DisplayValue("±" + unitFormatter.count(it.wakeSdMinutes.roundToLong()), "min") }
-                        ?: noData,
-                ),
-            ),
-        )
-        Spacer(Modifier.height(Spacing.md))
-        Text(
-            text = when (insights.needSource) {
-                SleepNeedSource.STATED -> stringResource(R.string.sleep_insights_need_stated)
-                SleepNeedSource.ESTIMATED -> if (insights.confirmedFreeNights > 0) {
-                    stringResource(
-                        R.string.sleep_insights_need_estimated_confirmed,
-                        unitFormatter.count(insights.qualifyingNights),
-                        unitFormatter.count(insights.confirmedFreeNights),
-                    )
-                } else {
-                    stringResource(
-                        R.string.sleep_insights_need_estimated,
-                        unitFormatter.count(insights.qualifyingNights),
-                    )
-                }
-                SleepNeedSource.AGE_BAND -> stringResource(R.string.sleep_insights_need_age_band)
-            },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(Spacing.xs))
-        Text(
-            text = stringResource(R.string.sleep_insights_caveat),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            DetailRow(
+                stringResource(R.string.sleep_insights_need),
+                "${unitFormatter.decimal(insights.needLowMinutes / 60.0, 1)}–" +
+                    "${unitFormatter.decimal(insights.needHighMinutes / 60.0, 1)} h",
+            )
+            DetailRow(
+                stringResource(R.string.sleep_insights_debt),
+                insights.debt?.let { unitFormatter.duration((it.debtMinutes * 60_000).roundToLong()) } ?: noData,
+            )
+            DetailRow(
+                stringResource(R.string.sleep_insights_sri),
+                insights.regularity?.let { unitFormatter.decimal(it.index, 0) } ?: noData,
+            )
+            DetailRow(
+                stringResource(R.string.sleep_insights_onset_spread),
+                insights.timing?.let { DisplayValue("±" + unitFormatter.count(it.onsetSdMinutes.roundToLong()), "min").text } ?: noData,
+            )
+            DetailRow(
+                stringResource(R.string.sleep_insights_wake_spread),
+                insights.timing?.let { DisplayValue("±" + unitFormatter.count(it.wakeSdMinutes.roundToLong()), "min").text } ?: noData,
+            )
+        }
+        if (expanded) {
+            Spacer(Modifier.height(Spacing.md))
+            Text(
+                text = when (insights.needSource) {
+                    SleepNeedSource.STATED -> stringResource(R.string.sleep_insights_need_stated)
+                    SleepNeedSource.ESTIMATED -> if (insights.confirmedFreeNights > 0) {
+                        stringResource(
+                            R.string.sleep_insights_need_estimated_confirmed,
+                            unitFormatter.count(insights.qualifyingNights),
+                            unitFormatter.count(insights.confirmedFreeNights),
+                        )
+                    } else {
+                        stringResource(
+                            R.string.sleep_insights_need_estimated,
+                            unitFormatter.count(insights.qualifyingNights),
+                        )
+                    }
+                    SleepNeedSource.AGE_BAND -> stringResource(R.string.sleep_insights_need_age_band)
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(Spacing.xs))
+            Text(
+                text = stringResource(R.string.sleep_insights_caveat),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        OpenVitalsTextButton(onClick = onToggleExpanded) {
+            Text(stringResource(if (expanded) R.string.legend_less else R.string.legend_more))
+        }
     }
 }
 
@@ -548,39 +599,6 @@ private fun SleepScoreReferencesCard(
 }
 
 @Composable
-private fun DetailMetricGrid(
-    items: List<DetailMetric>,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items.chunked(2).forEach { rowItems ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                rowItems.forEach { item ->
-                    DetailMetricTile(
-                        metric = item,
-            modifier = Modifier.weight(1f),
-                    )
-                }
-                if (rowItems.size == 1) {
-                    Spacer(Modifier.weight(1f))
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun DetailMetricTile(
-    metric: DetailMetric,
-    modifier: Modifier = Modifier,
-) {
-    SharedMetricTile(
-        title = metric.title,
-        value = metric.value,
-        modifier = modifier,
-    )
-}
-
-@Composable
 private fun DetailCard(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
@@ -594,11 +612,6 @@ private fun DetailCard(
         )
     }
 }
-
-private data class DetailMetric(
-    val title: String,
-    val value: DisplayValue,
-)
 
 private fun detailCardModifier(): Modifier =
     Modifier.padding(horizontal = OpenVitalsCardHorizontalPadding, vertical = OpenVitalsSectionSpacing)

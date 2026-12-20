@@ -78,6 +78,8 @@ internal fun SleepOverviewSectionContent(
             unitFormatter = unitFormatter,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             onOpenSleepScore = onOpenSleepScore,
+            onOpenSleepEfficiency = onOpenSleepEfficiency,
+            showEfficiencyTile = !showKeyMetrics,
         )
         if (!showKeyMetrics) return@Column
         SectionHeader(
@@ -141,6 +143,12 @@ private fun SleepOverviewTopCards(
     unitFormatter: UnitFormatter,
     modifier: Modifier = Modifier,
     onOpenSleepScore: (() -> Unit)? = null,
+    onOpenSleepEfficiency: (() -> Unit)? = null,
+    /**
+     * The day view has no key-metrics list and its stage card already holds the awake time,
+     * so the fourth tile is the efficiency there; the period views keep awake time.
+     */
+    showEfficiencyTile: Boolean = false,
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -177,17 +185,28 @@ private fun SleepOverviewTopCards(
                 icon = Icons.Outlined.Hotel,
                 modifier = Modifier.weight(1f),
             )
-            SleepOverviewTopCard(
-                title = stringResource(R.string.sleep_stage_awake),
-                value = if (summary.timeInBedMs > 0L) {
-                    DisplayValue(unitFormatter.duration(summary.awakeDurationMs), "")
-                } else {
-                    DisplayValue("--", "")
-                },
-                subtitle = sleepOverviewAverageSubtitle(selectedRange, period),
-                icon = Icons.Outlined.WbSunny,
-                modifier = Modifier.weight(1f),
-            )
+            if (showEfficiencyTile) {
+                SleepOverviewTopCard(
+                    title = stringResource(R.string.recovery_sleep_efficiency),
+                    value = sleepEfficiencyOrNoData(summary, unitFormatter),
+                    subtitle = sleepOverviewAverageSubtitle(selectedRange, period),
+                    icon = Icons.Outlined.Speed,
+                    onClick = onOpenSleepEfficiency,
+                    modifier = Modifier.weight(1f),
+                )
+            } else {
+                SleepOverviewTopCard(
+                    title = stringResource(R.string.sleep_stage_awake),
+                    value = if (summary.timeInBedMs > 0L) {
+                        DisplayValue(unitFormatter.duration(summary.awakeDurationMs), "")
+                    } else {
+                        DisplayValue("--", "")
+                    },
+                    subtitle = sleepOverviewAverageSubtitle(selectedRange, period),
+                    icon = Icons.Outlined.WbSunny,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
     }
 }

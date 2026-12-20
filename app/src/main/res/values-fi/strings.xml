@@ -4474,4 +4474,10 @@
     <string name="activity_ski_lifts_empty">Ei minuuttisarjoja: harjoitus ennen päivitystä tai lupa puuttuu.</string>
     <string name="activity_ski_lifts_empty_hint">Jos tallennus on päivityksen jälkeen, tarkista OpenWatchissa yhdistetyistä sovelluksista, että OpenVitals saa lukea havaintoja.</string>
     <string name="sleep_insights_need_estimated_confirmed">Arvioitu %1$s omasta vapaasta yöstäsi, joista %2$s olet itse vahvistanut (heräsit ilman herätystä).</string>
+    <string name="sleep_score_breakdown_title">Näin pisteet muodostuvat</string>
+    <string name="sleep_score_part_cd">%1$s: %2$s / %3$s pistettä</string>
+    <string name="sleep_score_group_duration">Kesto ja tehokkuus</string>
+    <string name="sleep_score_group_stages">Univaiheet</string>
+    <string name="sleep_score_group_hrv">Sykevaihtelu</string>
+    <string name="sleep_score_group_schedule">Aikataulu</string>
 </resources>
