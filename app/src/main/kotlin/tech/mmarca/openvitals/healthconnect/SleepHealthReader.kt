@@ -11,6 +11,8 @@ import tech.mmarca.healthcalculations.model.sleepRangeEndFor
 import tech.mmarca.healthcalculations.model.sleepRangeStartFor
 import tech.mmarca.healthcalculations.model.sleepSessionsForRange
 import tech.mmarca.healthcalculations.preferences.SleepWindow
+import tech.mmarca.openvitals.domain.preferences.SleepSourcePreferences
+import tech.mmarca.openvitals.domain.preferences.preferredSleepSources
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -20,7 +22,26 @@ import java.time.ZoneId
 
 internal class SleepHealthReader(
     private val support: HealthConnectReaderSupport,
+    /** The user's choice of source ([SleepSourcePreferences]); automatic keeps the richest session. */
+    private val preferredSleepSource: () -> String = { SleepSourcePreferences.AUTOMATIC },
 ) {
+    private fun mergeSessions(sessions: List<SleepData>): List<SleepData> =
+        mergeSleepSessions(
+            sessions,
+            preferredSources = preferredSleepSources(preferredSleepSource(), sessions.map { it.source }),
+        )
+
+    /** The apps that wrote sleep in the last [days] days, most recent first. */
+    suspend fun readSleepSourcePackages(days: Long = SLEEP_SOURCE_DAYS): List<String> =
+        support.withLogging("readSleepSourcePackages", emptyList()) {
+            support.client().readRecordsPaged(
+                recordType = SleepSessionRecord::class,
+                timeRangeFilter = TimeRangeFilter.between(Instant.now().minus(Duration.ofDays(days)), Instant.now()),
+                ascendingOrder = false,
+                pageSize = 50,
+            ).map { it.metadata.dataOrigin.packageName }.distinct()
+        }
+
     suspend fun readSleepSession(date: LocalDate): SleepData? {
         val (start, end) = support.dayRange(date)
         val queryStart = start.minus(Duration.ofDays(1))
@@ -32,7 +53,7 @@ internal class SleepHealthReader(
                 pageSize = 50,
             ).map { it.toSleepData() }
 
-            mergeSleepSessions(sessions).firstOrNull { session ->
+            mergeSessions(sessions).firstOrNull { session ->
                 !session.endTime.isBefore(start) && session.endTime.isBefore(end)
             }
         }
@@ -48,7 +69,7 @@ internal class SleepHealthReader(
                 maxRecords = 50,
             ).map { it.toSleepData() }
 
-            mergeSleepSessions(sessions).firstOrNull()
+            mergeSessions(sessions).firstOrNull()
         }
 
     suspend fun readSleepSessions(start: Instant, end: Instant): List<SleepData> =
@@ -60,7 +81,7 @@ internal class SleepHealthReader(
                 pageSize = 50,
             ).map { it.toSleepData() }
 
-            mergeSleepSessions(sessions)
+            mergeSessions(sessions)
         }
 
     suspend fun readSleepData(
@@ -153,10 +174,12 @@ internal class SleepHealthReader(
                 val sessions = componentIds.map { componentId ->
                     client.readRecord(SleepSessionRecord::class, componentId).record.toSleepData()
                 }
-                mergeSleepSessions(sessions).firstOrNull()
+                mergeSessions(sessions).firstOrNull()
             }
         }
 }
+
+private const val SLEEP_SOURCE_DAYS = 30L
 
 private fun datesBetween(startDate: LocalDate, endDate: LocalDate): List<LocalDate> =
     generateSequence(startDate) { current ->

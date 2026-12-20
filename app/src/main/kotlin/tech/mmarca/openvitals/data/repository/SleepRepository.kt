@@ -104,6 +104,9 @@ class SleepRepositoryImpl @Inject constructor(
             }
     }
 
+    override suspend fun loadSleepSourcePackages(): List<String> =
+        if (readSleepPermission in grantedPermissionsIfAvailable()) hc.sleepReader.readSleepSourcePackages() else emptyList()
+
     override suspend fun loadSleepSession(id: String): SleepData? {
         val granted = grantedPermissionsIfAvailable()
         if (readSleepPermission !in granted) {

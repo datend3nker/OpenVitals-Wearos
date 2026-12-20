@@ -2388,6 +2388,9 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="settings_sleep_need_value">%1$d h %2$02d min</string>
     <string name="settings_sleep_need_automatic">Automático</string>
     <string name="settings_sleep_need_use_automatic">Usar automático</string>
+    <string name="settings_sleep_source_title">Fonte de sono preferida</string>
+    <string name="settings_sleep_source_body">Cando varias apps rexistran a mesma noite, conta o sono desta fonte, sexa cal for a duración ou o detalle das demais. Unha noite que non rexistrou segue vindo das outras apps.</string>
+    <string name="settings_sleep_source_automatic">Automática (sesión máis completa)</string>
     <string name="settings_sleep_night_start_title">A noite comeza ás</string>
     <string name="settings_sleep_night_start_body">Hora da tarde na que comeza unha noite. O sono desde aquí ata a hora da mañá é unha noite; as sesións anteriores son sestas.</string>
     <string name="settings_sleep_night_end_title">A noite remata ás</string>

@@ -2372,6 +2372,9 @@
     <string name="settings_sleep_need_value">%1$d ч %2$02d мин</string>
     <string name="settings_sleep_need_automatic">Автоматически</string>
     <string name="settings_sleep_need_use_automatic">Использовать автоматически</string>
+    <string name="settings_sleep_source_title">Предпочтительный источник сна</string>
+    <string name="settings_sleep_source_body">Если несколько приложений записали одну и ту же ночь, учитывается сон этого источника, какими бы длинными или подробными ни были остальные. Ночь, которую он не записал, берётся из других приложений.</string>
+    <string name="settings_sleep_source_automatic">Автоматически (самая полная сессия)</string>
     <string name="settings_sleep_night_start_title">Начало ночи</string>
     <string name="settings_sleep_night_start_body">Вечерний час, с которого начинается ночь. Сон с этого времени до утреннего часа считается одной ночью; более ранние сеансы считаются дневным сном.</string>
     <string name="settings_sleep_night_end_title">Конец ночи</string>

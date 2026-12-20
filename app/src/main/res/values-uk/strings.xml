@@ -2443,6 +2443,9 @@
     <string name="settings_sleep_need_value">%1$d год %2$02d хв</string>
     <string name="settings_sleep_need_automatic">Автоматично</string>
     <string name="settings_sleep_need_use_automatic">Використовувати автоматично</string>
+    <string name="settings_sleep_source_title">Бажане джерело сну</string>
+    <string name="settings_sleep_source_body">Якщо кілька застосунків записали одну й ту саму ніч, враховується сон цього джерела, якими б довгими чи докладними не були інші. Ніч, яку воно не записало, береться з інших застосунків.</string>
+    <string name="settings_sleep_source_automatic">Автоматично (найповніша сесія)</string>
     <string name="settings_sleep_night_start_title">Ніч починається о</string>
     <string name="settings_sleep_night_start_body">Вечірня година початку ночі. Сон звідси до ранкової години є однією ніччю; більш ранні сесії є денним сном.</string>
     <string name="settings_sleep_night_end_title">Ніч закінчується о</string>

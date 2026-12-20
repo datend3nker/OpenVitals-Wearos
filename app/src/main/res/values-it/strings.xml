@@ -1788,6 +1788,9 @@
     <string name="settings_sleep_need_value">%1$d h %2$02d min</string>
     <string name="settings_sleep_need_automatic">Automatico</string>
     <string name="settings_sleep_need_use_automatic">Usa automatico</string>
+    <string name="settings_sleep_source_title">Fonte del sonno preferita</string>
+    <string name="settings_sleep_source_body">Quando più app registrano la stessa notte, conta il sonno di questa fonte, indipendentemente da durata o dettaglio delle altre. Una notte che non ha registrato viene comunque dalle altre app.</string>
+    <string name="settings_sleep_source_automatic">Automatica (sessione più ricca)</string>
     <string name="settings_body_profile_title">Profilo corporeo</string>
     <string name="settings_body_profile_body">Età, peso e frequenza cardiaca personalizzano le stime di energia corporea e caffeina. Tutti i campi sono facoltativi.</string>
     <string name="settings_body_profile_weight">Peso</string>

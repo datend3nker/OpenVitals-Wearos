@@ -23,6 +23,9 @@ interface SleepRepository {
 
     suspend fun loadSleepSessions(start: LocalDate, end: LocalDate): List<SleepData>
 
+    /** The apps that wrote sleep in the last 30 days, most recent first: the choices for the preferred source. */
+    suspend fun loadSleepSourcePackages(): List<String> = emptyList()
+
     suspend fun loadSleepSession(id: String): SleepData?
 
     val sleepWritePermissions: Set<String>

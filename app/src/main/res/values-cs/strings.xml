@@ -2071,6 +2071,9 @@
     <string name="settings_sleep_need_value">%1$d h %2$02d min</string>
     <string name="settings_sleep_need_automatic">Automaticky</string>
     <string name="settings_sleep_need_use_automatic">Použít automatiku</string>
+    <string name="settings_sleep_source_title">Preferovaný zdroj spánku</string>
+    <string name="settings_sleep_source_body">Když více aplikací zaznamená stejnou noc, počítá se spánek tohoto zdroje, bez ohledu na délku či podrobnost ostatních. Noc, kterou nezaznamenal, se vezme z ostatních aplikací.</string>
+    <string name="settings_sleep_source_automatic">Automaticky (nejpodrobnější záznam)</string>
     <string name="settings_sleep_night_start_title">Noc začíná v</string>
     <string name="settings_sleep_night_start_body">Večerní hodina, kdy začíná noc. Spánek odtud až do ranní hodiny je jedna noc; dřívější relace jsou denní šlofíky.</string>
     <string name="settings_sleep_night_end_title">Noc končí v</string>

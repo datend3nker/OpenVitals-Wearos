@@ -1766,6 +1766,9 @@
     <string name="settings_sleep_need_value">%1$d h %2$02d min</string>
     <string name="settings_sleep_need_automatic">Automaatne</string>
     <string name="settings_sleep_need_use_automatic">Kasuta automaatset</string>
+    <string name="settings_sleep_source_title">Eelistatud uneallikas</string>
+    <string name="settings_sleep_source_body">Kui mitu rakendust salvestavad sama öö, loeb selle allika uni, olenemata teiste pikkusest või üksikasjalikkusest. Öö, mida ta ei salvestanud, tuleb ikka teistest rakendustest.</string>
+    <string name="settings_sleep_source_automatic">Automaatne (rikkaim seanss)</string>
     <string name="settings_body_profile_title">Kehaprofiil</string>
     <string name="settings_body_profile_body">Vanus, kaal ja pulss isikupärastavad kehaenergia ja kofeiini hinnanguid. Kõik väljad on valikulised.</string>
     <string name="settings_body_profile_weight">Kaal</string>

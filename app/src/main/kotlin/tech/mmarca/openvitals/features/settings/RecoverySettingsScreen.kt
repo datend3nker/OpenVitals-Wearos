@@ -109,6 +109,8 @@ private fun LazyListScope.recoverySettingsCards(
         }
     }
     item { SettingsCardSpacer() }
+    item { SleepSourceCard(modifier = Modifier.padding(horizontal = LayoutMetrics.screenGutter)) }
+    item { SettingsCardSpacer() }
     item {
         HeartRateThresholdCard(
             titleRes = R.string.settings_high_heart_rate_alert_title,
