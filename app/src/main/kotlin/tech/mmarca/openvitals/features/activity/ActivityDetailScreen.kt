@@ -403,7 +403,9 @@ internal fun ActivityDetailContent(
                 )
             }
         }
-        if (splits.isNotEmpty) {
+        // A ski day's laps are its runs, in the lifts card; a kilometre split of it means nothing.
+        val skiDay = isSkiExercise(workout.exerciseType)
+        if (splits.isNotEmpty && !skiDay) {
             item {
                 ActivitySplitsCard(
                     splits = splits,
@@ -478,7 +480,7 @@ internal fun ActivityDetailContent(
                         .padding(horizontal = 16.dp, vertical = 4.dp),
                 )
             }
-        } else if (splitSpeedTrace != null) {
+        } else if (splitSpeedTrace != null && !skiDay) {
             item {
                 ActivitySplitSpeedChartCard(
                     trace = splitSpeedTrace,

@@ -3737,6 +3737,7 @@
     <string name="activity_ski_lifts_descent">Κατάβαση</string>
     <string name="activity_ski_lifts_note">Εκτίμηση από την άνοδο και τα βήματα ανά λεπτό, όχι μέτρηση. Ένας αναβατήρας δύο τμημάτων μπορεί να μετράει ως ένας και ένα διάλειμμα κάτω των 25 λεπτών ως κατηφόρα.</string>
     <string name="activity_ski_recovery_title">Ανάρρωση στο λιφτ</string>
+    <string name="activity_ski_runs_title">Κατηβάσεις</string>
     <string name="activity_ski_recovery_run">Κατάβαση %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d σφ/λεπτό</string>
     <string name="activity_ski_recovery_skipped">Καταβάσεις χωρίς αξιοποιήσιμη τιμή: %1$d</string>

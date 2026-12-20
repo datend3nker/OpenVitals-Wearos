@@ -4481,6 +4481,7 @@
     <string name="activity_ski_lifts_descent">Lasku</string>
     <string name="activity_ski_lifts_note">Arvio nousun ja askelten perusteella minuutissa, ei mitattu. Kaksiosainen hissi voi näkyä yhtenä ja alle 25 minuutin tauko laskuna.</string>
     <string name="activity_ski_recovery_title">Palautuminen hississä</string>
+    <string name="activity_ski_runs_title">Laskut</string>
     <string name="activity_ski_recovery_run">Lasku %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d lyöntiä/min</string>
     <string name="activity_ski_recovery_skipped">Laskut ilman käyttökelpoista arvoa: %1$d</string>

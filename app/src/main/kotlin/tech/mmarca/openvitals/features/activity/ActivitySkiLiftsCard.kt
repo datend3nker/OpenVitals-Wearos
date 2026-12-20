@@ -75,11 +75,50 @@ internal fun ActivitySkiLiftsCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = scheme.onSurfaceVariant,
                 )
+                SkiRunsList(summary, lifts.recoveries, unitFormatter)
                 if (lifts.recoveries.isNotEmpty()) {
                     Spacer(Modifier.height(Spacing.lg))
                     SkiRunRecoveryList(lifts.recoveries)
                 }
             }
+        }
+    }
+}
+
+/** The runs as the day's laps: each one's time, the height it dropped and the heart rate at its end. */
+@Composable
+private fun SkiRunsList(
+    summary: SkiSegments.Summary,
+    recoveries: List<SkiRunRecovery.RunRecovery>,
+    unitFormatter: UnitFormatter,
+) {
+    val runs = summary.segments.filter { it.type == SkiSegments.Type.RUN }
+    if (runs.isEmpty()) return
+    val scheme = MaterialTheme.colorScheme
+    Spacer(Modifier.height(Spacing.lg))
+    Text(
+        text = stringResource(R.string.activity_ski_runs_title),
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.SemiBold,
+    )
+    runs.forEachIndexed { index, run ->
+        val parts = mutableListOf(unitFormatter.duration(run.endMillis - run.startMillis))
+        run.dropMetres?.let { parts += "↓ " + unitFormatter.elevation(it).text }
+        recoveries.firstOrNull { it.number == index + 1 }?.peakBpm?.let {
+            parts += unitFormatter.heartRate(it).text
+        }
+        Spacer(Modifier.height(Spacing.sm))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(R.string.activity_ski_recovery_run, index + 1),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = parts.joinToString(" · "),
+                style = MaterialTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant,
+            )
         }
     }
 }

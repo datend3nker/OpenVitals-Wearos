@@ -4478,6 +4478,7 @@
     <string name="activity_ski_lifts_descent">Afdaling</string>
     <string name="activity_ski_lifts_note">Geschat uit stijging en stappen per minuut, niet gemeten. Een lift in twee delen kan als één tellen, een pauze onder 25 minuten als afdaling.</string>
     <string name="activity_ski_recovery_title">Herstel op de lift</string>
+    <string name="activity_ski_runs_title">Afdalingen</string>
     <string name="activity_ski_recovery_run">Afdaling %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d slagen/min</string>
     <string name="activity_ski_recovery_skipped">Afdalingen zonder bruikbare waarde: %1$d</string>

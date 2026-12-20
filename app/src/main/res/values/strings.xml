@@ -4566,6 +4566,7 @@
     <string name="activity_ski_lifts_descent">Descent</string>
     <string name="activity_ski_lifts_note">Estimated from the climb and the steps per minute, not measured. A lift in two parts can read as one, and a break under 25 minutes can read as a run.</string>
     <string name="activity_ski_recovery_title">Recovery on the lift</string>
+    <string name="activity_ski_runs_title">Runs</string>
     <string name="activity_ski_recovery_run">Run %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d bpm</string>
     <string name="activity_ski_recovery_skipped">Runs without a usable value: %1$d</string>

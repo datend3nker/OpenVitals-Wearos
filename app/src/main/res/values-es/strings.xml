@@ -4528,6 +4528,7 @@
     <string name="activity_ski_lifts_descent">Descenso</string>
     <string name="activity_ski_lifts_note">Estimado a partir de la subida y los pasos por minuto, no medido. Un remonte en dos tramos puede contar como uno y una pausa de menos de 25 minutos como bajada.</string>
     <string name="activity_ski_recovery_title">Recuperación en el remonte</string>
+    <string name="activity_ski_runs_title">Bajadas</string>
     <string name="activity_ski_recovery_run">Bajada %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d lpm</string>
     <string name="activity_ski_recovery_skipped">Bajadas sin valor utilizable: %1$d</string>

@@ -4576,6 +4576,7 @@
     <string name="activity_ski_lifts_descent">Спуск</string>
     <string name="activity_ski_lifts_note">Оцінка за набором висоти й кроками за хвилину, не вимірювання. Дворівневий підйомник може вважатися одним, пауза до 25 хвилин — спуском.</string>
     <string name="activity_ski_recovery_title">Відновлення на підйомнику</string>
+    <string name="activity_ski_runs_title">Спуски</string>
     <string name="activity_ski_recovery_run">Спуск %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d уд/хв</string>
     <string name="activity_ski_recovery_skipped">Спуски без придатного значення: %1$d</string>

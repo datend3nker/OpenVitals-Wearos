@@ -4577,6 +4577,7 @@
     <string name="activity_ski_lifts_descent">Sjezd</string>
     <string name="activity_ski_lifts_note">Odhad z stoupání a kroků za minutu, ne měření. Dvoudílný vlek se může počítat jako jeden, pauza do 25 minut jako sjezd.</string>
     <string name="activity_ski_recovery_title">Zotavení na vleku</string>
+    <string name="activity_ski_runs_title">Sjezdy</string>
     <string name="activity_ski_recovery_run">Sjezd %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d tepů/min</string>
     <string name="activity_ski_recovery_skipped">Sjezdy bez použitelné hodnoty: %1$d</string>
