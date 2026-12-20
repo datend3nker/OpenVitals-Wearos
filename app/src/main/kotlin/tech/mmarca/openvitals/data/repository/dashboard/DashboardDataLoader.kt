@@ -50,7 +50,6 @@ import tech.mmarca.healthcalculations.insights.SleepScoreLookbackDays
 import tech.mmarca.healthcalculations.insights.calculateCardioLoad
 import tech.mmarca.healthcalculations.insights.observedMaxHeartRateLookbackDays
 import tech.mmarca.healthcalculations.insights.calculateIntensityMinutes
-import tech.mmarca.healthcalculations.insights.calculateSleepScoreForDate
 import tech.mmarca.openvitals.core.period.TimeRange
 import tech.mmarca.openvitals.core.period.periodFor
 import tech.mmarca.healthcalculations.stats.timeBucketedAverageOrNull
@@ -94,7 +93,6 @@ import java.time.LocalDate
 import java.time.ZoneId
 import tech.mmarca.openvitals.data.repository.toCaffeineEntry
 import tech.mmarca.healthcalculations.insights.CaffeineInsightCalculator
-import tech.mmarca.healthcalculations.insights.overnightHrvInput
 import tech.mmarca.healthcalculations.insights.bodyMassIndex
 import tech.mmarca.healthcalculations.insights.adjustedFatFreeMassIndex
 import tech.mmarca.healthcalculations.preferences.CaffeinePreferences
@@ -103,6 +101,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.roundToInt
 import tech.mmarca.openvitals.features.recovery.PersonalSleepNeedResolver
+import tech.mmarca.openvitals.features.sleep.sleepScoreForDay
 import tech.mmarca.openvitals.healthconnect.HealthConnectManager
 import tech.mmarca.healthcalculations.stats.lowerMedianOrNull
 
@@ -584,20 +583,7 @@ class DashboardDataLoader @Inject constructor(
         val dayHrvBaselineRmssd = hrvBaseline?.await()
         val dayDaytimeHrv = daytimeHrv?.await()
         val latestBodyFatPercent = bodyFat?.await()
-        val overnightHrv = overnightHrvInput(dayHrvRmssd, dayHrvBaselineRmssd)
-        val sleepScore = when {
-            !calculateDerivedMetrics -> SleepScoreEstimate.NoData
-            dashboardSleep == null -> SleepScoreEstimate.NoData
-            overnightHrv == null -> dashboardSleep.sleepScore
-            else -> calculateSleepScoreForDate(
-                selectedDate = date,
-                sessions = dashboardSleep.scoreSessions,
-                sleepWindow = sleepWindow,
-                ageYears = preferencesRepository?.bodyProfile()?.ageYears(date),
-                overnightHrv = overnightHrv,
-                personalNeed = dashboardSleep.personalNeed,
-            )
-        }
+        val sleepScore = if (calculateDerivedMetrics) dashboardSleep?.sleepScore ?: SleepScoreEstimate.NoData else SleepScoreEstimate.NoData
 
         val metricSourcePackages = buildMap {
             fun putSource(metric: DashboardMetric, source: String?) {
@@ -761,13 +747,14 @@ class DashboardDataLoader @Inject constructor(
         return DashboardSleepData(
             sleep = sleep,
             sleepScore = if (calculateSleepScore) {
-                calculateSleepScoreForDate(
-                    selectedDate = date,
+                sleepScoreForDay(
+                    date = date,
                     sessions = sessions,
                     sleepWindow = sleepWindow,
-                    zone = zone,
                     ageYears = ageYears,
+                    dailyHrv = runCatching { hc.readDailyHRV(date.minusDays(SleepScoreLookbackDays - 1), date) }.getOrDefault(emptyList()),
                     personalNeed = personalNeed,
+                    zone = zone,
                 )
             } else {
                 SleepScoreEstimate.NoData

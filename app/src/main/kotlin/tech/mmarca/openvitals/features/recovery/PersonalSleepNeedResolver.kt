@@ -27,7 +27,14 @@ class PersonalSleepNeedResolver @Inject constructor(
     private val dispatchers: DispatcherProvider = DefaultDispatcherProvider,
 ) {
     /** The need the score takes for the nights up to [end], or null for the age band. */
-    suspend fun resolve(end: LocalDate, ageYears: Int?, sleepWindow: SleepWindow): SleepNeedRange? {
+    suspend fun resolve(end: LocalDate, ageYears: Int?, sleepWindow: SleepWindow): SleepNeedRange? =
+        resolveWithFailure(end, ageYears, sleepWindow).need
+
+    /**
+     * [resolve], and the history read's failure when one left the age band: the score keeps its rows, but a caller
+     * that reports a status (Data Sharing) can still tell a failed estimate from a normal age-band result.
+     */
+    suspend fun resolveWithFailure(end: LocalDate, ageYears: Int?, sleepWindow: SleepWindow): SleepNeedResolution {
         val stated = sleepNeedPreferences.sleepNeedMinutes
         // A stated need is a point: no history is read for it.
         // The estimate is an extra: a refused history read leaves the age band, it never takes the
@@ -41,13 +48,13 @@ class PersonalSleepNeedResolver @Inject constructor(
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                return null
+                return SleepNeedResolution(null, error)
             }
         }
         val sessions = history?.first.orEmpty()
         val alarmSamples = history?.second.orEmpty()
         // The callers run on the main dispatcher; the figures over weeks of nights are CPU work.
-        return withContext(dispatchers.default) {
+        val need = withContext(dispatchers.default) {
             sleepInsightsFor(
                 sessions = sessions,
                 alarmSamples = alarmSamples,
@@ -57,5 +64,9 @@ class PersonalSleepNeedResolver @Inject constructor(
                 sleepWindow = sleepWindow,
             ).personalNeed
         }
+        return SleepNeedResolution(need, null)
     }
 }
+
+/** The resolved need (null: the age band) and the read failure that left the age band, when one did. */
+data class SleepNeedResolution(val need: SleepNeedRange?, val failure: Throwable?)

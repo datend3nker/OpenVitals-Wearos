@@ -16,15 +16,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import tech.mmarca.healthcalculations.insights.SleepNeedRange
 import tech.mmarca.healthcalculations.insights.SleepScoreEstimate
-import tech.mmarca.healthcalculations.insights.calculateSleepScoresByDate
-import tech.mmarca.healthcalculations.insights.overnightHrvInputsByDate
 import tech.mmarca.openvitals.core.presentation.ScreenError
 import tech.mmarca.openvitals.core.presentation.toScreenError
 import tech.mmarca.openvitals.core.performance.DefaultDispatcherProvider
 import tech.mmarca.openvitals.core.performance.DispatcherProvider
 import tech.mmarca.openvitals.core.performance.LoadCoordinator
 import tech.mmarca.healthcalculations.model.HrvSample
+import tech.mmarca.healthcalculations.model.DailyHrv
 import tech.mmarca.healthcalculations.model.SleepData
+import tech.mmarca.healthcalculations.insights.SleepScoreLookbackDays
+import tech.mmarca.openvitals.features.sleep.sleepScoreForDay
 import tech.mmarca.healthcalculations.model.SleepStage
 import tech.mmarca.healthcalculations.model.sleepDurationMsFromStages
 import tech.mmarca.healthcalculations.preferences.SleepWindow
@@ -121,6 +122,11 @@ class RecoveryViewModel @Inject constructor(
                             heartRepository.loadHrvSamples(windowStart, windowEnd)
                         }.getOrDefault(emptyList())
                     }
+                    val dailyHrvDeferred = async {
+                        runCatching {
+                            heartRepository.loadDailyHRV(start.minusDays(SleepScoreLookbackDays - 1), today)
+                        }.getOrDefault(emptyList())
+                    }
                     val observationsDeferred = async {
                         runCatching {
                             sleepObservations.alarmSamples(today.minusDays(SleepNeedHistoryDays - 1), today) to
@@ -133,6 +139,7 @@ class RecoveryViewModel @Inject constructor(
                         ratings = ratings,
                         sessions = sessionsDeferred.await(),
                         hrvSamples = hrvDeferred.await(),
+                        dailyHrv = dailyHrvDeferred.await(),
                         ageYears = bodyProfilePreferences.bodyProfile().ageYears(today),
                         statedNeedMinutes = sleepNeedPreferences.sleepNeedMinutes,
                         sleepWindow = sleepWindowPreferences.sleepWindow,
@@ -153,7 +160,8 @@ class RecoveryViewModel @Inject constructor(
                         start = start,
                         end = today,
                         ageYears = inputs.ageYears,
-                        hrvSamples = inputs.hrvSamples,
+                        dailyHrv = inputs.dailyHrv,
+                        sleepWindow = inputs.sleepWindow,
                         personalNeed = insights.personalNeed,
                         ratings = inputs.ratings,
                     ) to insights
@@ -182,6 +190,7 @@ private data class LoadedRecoveryInputs(
     val ratings: Map<LocalDate, Int>,
     val sessions: List<SleepData>,
     val hrvSamples: List<HrvSample>,
+    val dailyHrv: List<DailyHrv>,
     val ageYears: Int?,
     val statedNeedMinutes: Int?,
     val sleepWindow: SleepWindow,
@@ -191,35 +200,28 @@ private fun List<SleepData>.toRecoveryDays(
     start: LocalDate,
     end: LocalDate,
     ageYears: Int?,
-    hrvSamples: List<HrvSample>,
+    dailyHrv: List<DailyHrv>,
+    sleepWindow: SleepWindow,
     personalNeed: SleepNeedRange?,
     ratings: Map<LocalDate, Int> = emptyMap(),
 ): List<RecoveryDay> {
     val zone = ZoneId.systemDefault()
     val sessionsByDate = groupBy { it.endTime.atZone(zone).toLocalDate() }
-    val overnightHrvByDate = overnightHrvInputsByDate(
-        sessions = this,
-        hrvSamples = hrvSamples,
-        start = start,
-        end = end,
-        zone = zone,
-    )
-    val sleepScores = calculateSleepScoresByDate(
-        sessions = this,
-        start = start,
-        end = end,
-        zone = zone,
-        ageYears = ageYears,
-        overnightHrvByDate = overnightHrvByDate,
-        personalNeed = personalNeed,
-    )
     return generateSequence(start) { date ->
         date.plusDays(1).takeUnless { it.isAfter(end) }
     }.map { date ->
         RecoveryDay(
             date = date,
             sessions = sessionsByDate[date].orEmpty(),
-            sleepScore = sleepScores[date] ?: SleepScoreEstimate.NoData,
+            sleepScore = sleepScoreForDay(
+                date = date,
+                sessions = this,
+                sleepWindow = sleepWindow,
+                ageYears = ageYears,
+                dailyHrv = dailyHrv,
+                personalNeed = personalNeed,
+                zone = zone,
+            ),
             morningRating = ratings[date],
         )
     }.toList()
