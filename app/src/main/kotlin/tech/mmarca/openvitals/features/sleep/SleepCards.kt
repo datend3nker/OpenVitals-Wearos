@@ -50,6 +50,8 @@ internal fun SleepSessionTimelineCard(
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     timeRangeText: String? = null,
+    /** The sources shown as the badge; empty: the session's own. A merged night lists every source that contributes. */
+    sources: List<String> = emptyList(),
 ) {
     val zone = ZoneId.systemDefault()
     val start = session.startTime.atZone(zone)
@@ -73,6 +75,7 @@ internal fun SleepSessionTimelineCard(
                 endText = timeFormatter.format(end),
                 timeRangeText = timeRangeText,
                 showDetails = true,
+                sources = sources,
             )
         }
     } else {
@@ -90,6 +93,7 @@ internal fun SleepSessionTimelineCard(
                 endText = timeFormatter.format(end),
                 timeRangeText = timeRangeText,
                 showDetails = false,
+                sources = sources,
             )
         }
     }
@@ -106,6 +110,7 @@ private fun SleepSessionTimelineCardContent(
     endText: String,
     timeRangeText: String?,
     showDetails: Boolean,
+    sources: List<String>,
 ) {
     Column(modifier = Modifier.padding(16.dp)) {
         Row(
@@ -124,7 +129,9 @@ private fun SleepSessionTimelineCardContent(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            SourceChip(source = session.source)
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                sources.ifEmpty { listOf(session.source) }.forEach { SourceChip(source = it) }
+            }
         }
 
         Spacer(Modifier.height(12.dp))
