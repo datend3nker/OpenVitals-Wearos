@@ -121,15 +121,31 @@ class SleepInsightsTest {
             ZoneOffset.UTC,
         )
         val early = alarmUnconstrainedNights(
-            listOf(night(monday, 8)), listOf(AlarmSample(wake(monday).minusSeconds(60), alarmSet = false, confirmed = true)), ZoneOffset.UTC,
+            listOf(night(monday, 8)), listOf(AlarmSample(wake(monday).minusSeconds(3600), alarmSet = false, confirmed = true)), ZoneOffset.UTC,
         )
         val late = alarmUnconstrainedNights(
-            listOf(night(monday, 8)), listOf(answer(monday, natural = true, hourAfterWake = 21)), ZoneOffset.UTC,
+            listOf(night(monday, 8)), listOf(answer(monday, natural = true, hourAfterWake = 37)), ZoneOffset.UTC,
+        )
+        val slightlyEarly = alarmUnconstrainedNights(
+            listOf(night(monday, 8)), listOf(AlarmSample(wake(monday).minusSeconds(600), alarmSet = false, confirmed = true)), ZoneOffset.UTC,
         )
 
         assertTrue(rule(monday))
         assertFalse(early(monday))
         assertFalse(late(monday))
+        assertTrue(slightlyEarly(monday))
+    }
+
+    @Test
+    fun `an answer given after the next wake-up is the next night's, a late one for the first night is not taken for it`() {
+        val tuesday = monday.plusDays(1)
+        val sessions = listOf(night(monday, 8), night(tuesday, 8))
+        // Monday's question answered at 06:00 on Tuesday, before Tuesday's wake-up at 07:00: still Monday's.
+        val onMonday = AlarmSample(wake(tuesday).minusSeconds(3600), alarmSet = false, confirmed = true)
+        val rule = alarmUnconstrainedNights(sessions, listOf(onMonday, AlarmSample(wake(tuesday).plusSeconds(3600), alarmSet = true, confirmed = true)), ZoneOffset.UTC)
+
+        assertTrue(rule(monday))
+        assertFalse(rule(tuesday))
     }
 
     @Test

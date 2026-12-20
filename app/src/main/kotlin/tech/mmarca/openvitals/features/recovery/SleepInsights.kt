@@ -101,7 +101,7 @@ internal fun sleepInsightsFor(
         null
     }
     val answered = wokeNaturallyAnswers(sessions, alarmSamples, zone)
-    val confirmed = if (estimated != null) minutesByDate.keys.count { answered(it) == true && isUnconstrained(it) } else 0
+    val confirmed = if (estimated != null) minutesByDate.keys.count { answered(it) == true && isUnconstrained(it) }.coerceAtMost(estimated.qualifyingNights) else 0
     val need = when {
         stated != null -> NeedChoice(SleepNeedSource.STATED, stated - StatedNeedBandMinutes, stated, stated + StatedNeedBandMinutes, 0)
         estimated != null -> NeedChoice(

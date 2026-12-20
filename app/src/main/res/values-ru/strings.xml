@@ -4570,5 +4570,5 @@
     <string name="activity_ski_lifts_note">Оценка по набору высоты и шагам в минуту, не измерение. Двухсекционный подъёмник может считаться одним, пауза короче 25 минут — спуском.</string>
     <string name="activity_ski_lifts_empty">Нет минутных рядов: тренировка до обновления или нет разрешения.</string>
     <string name="activity_ski_lifts_empty_hint">Если запись сделана после обновления, проверь в OpenWatch в подключённых приложениях, что OpenVitals может читать наблюдения.</string>
-    <string name="sleep_insights_need_estimated_confirmed">Оценка по %1$s вашим свободным ночам, из них %2$s подтверждены вами (проснулись без будильника).</string>
+    <string name="sleep_insights_need_estimated_confirmed">Оценка по %1$s вашим свободным ночам (подтверждено вами: %2$s; проснулись без будильника).</string>
 </resources>
