@@ -994,6 +994,7 @@
     <string name="sleep_score_overnight_hrv">Yön HRV</string>
     <string name="sleep_score_hrv_baseline">HRV-perustaso</string>
     <string name="sleep_score_duration_target">Kestotavoite</string>
+    <string name="sleep_score_debt_band">Univelka tasapainottaa pitkän unen: yläraja</string>
     <string name="sleep_score_regularity">Ajoituksen ero</string>
     <string name="sleep_insights_title">Unentarve, univelka ja säännöllisyys</string>
     <string name="sleep_insights_need">Unentarve</string>

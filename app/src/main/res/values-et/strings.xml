@@ -581,6 +581,7 @@
     <string name="sleep_score_overnight_hrv">Öine HRV</string>
     <string name="sleep_score_hrv_baseline">HRV lähtetase</string>
     <string name="sleep_score_duration_target">Kestuse eesmärk</string>
+    <string name="sleep_score_debt_band">Unevõlg tasakaalustab pika une: ülempiir</string>
     <string name="sleep_score_regularity">Ajaline erinevus</string>
     <string name="sleep_insights_title">Unevajadus, unevõlg ja regulaarsus</string>
     <string name="sleep_insights_need">Unevajadus</string>

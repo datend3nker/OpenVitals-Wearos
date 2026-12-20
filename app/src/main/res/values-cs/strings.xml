@@ -662,6 +662,7 @@
     <string name="sleep_score_overnight_hrv">Noční HRV</string>
     <string name="sleep_score_hrv_baseline">Základní hodnota HRV</string>
     <string name="sleep_score_duration_target">Cílová délka</string>
+    <string name="sleep_score_debt_band">Spánkový dluh vyrovnává dlouhý spánek: horní hranice</string>
     <string name="sleep_score_regularity">Rozdíl v načasování</string>
     <string name="sleep_insights_title">Potřeba spánku, spánkový dluh a pravidelnost</string>
     <string name="sleep_insights_need">Potřeba spánku</string>

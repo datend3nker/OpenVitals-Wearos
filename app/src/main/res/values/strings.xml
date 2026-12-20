@@ -989,6 +989,7 @@
     <string name="sleep_score_overnight_hrv">Overnight HRV</string>
     <string name="sleep_score_hrv_baseline">HRV baseline</string>
     <string name="sleep_score_duration_target">Duration target</string>
+    <string name="sleep_score_debt_band">Sleep debt offsets long sleep: upper limit</string>
     <string name="sleep_score_regularity">Timing difference</string>
     <string name="sleep_insights_title">Sleep need, debt and regularity</string>
     <string name="sleep_insights_need">Sleep need</string>

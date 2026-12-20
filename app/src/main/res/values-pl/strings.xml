@@ -969,6 +969,7 @@
     <string name="sleep_score_overnight_hrv">Nocne HRV</string>
     <string name="sleep_score_hrv_baseline">Poziom bazowy HRV</string>
     <string name="sleep_score_duration_target">Cel długości</string>
+    <string name="sleep_score_debt_band">Dług snu równoważy długi sen: górna granica</string>
     <string name="sleep_score_regularity">Różnica czasu</string>
     <string name="sleep_insights_title">Zapotrzebowanie na sen, dług snu i regularność</string>
     <string name="sleep_insights_need">Zapotrzebowanie na sen</string>

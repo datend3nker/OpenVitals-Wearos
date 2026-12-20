@@ -930,6 +930,7 @@
     <string name="sleep_score_overnight_hrv">夜間 HRV</string>
     <string name="sleep_score_hrv_baseline">HRV ベースライン</string>
     <string name="sleep_score_duration_target">時間の目標</string>
+    <string name="sleep_score_debt_band">睡眠負債が長い睡眠を相殺：上限</string>
     <string name="sleep_score_regularity">時刻のずれ</string>
     <string name="sleep_insights_title">睡眠必要量、睡眠負債、規則性</string>
     <string name="sleep_insights_need">睡眠必要量</string>

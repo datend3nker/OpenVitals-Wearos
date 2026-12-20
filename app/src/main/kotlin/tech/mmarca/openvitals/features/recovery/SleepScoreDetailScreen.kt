@@ -361,6 +361,13 @@ private fun SleepScoreFactsCard(
                     "${unitFormatter.decimal(target.idealMinHours, decimals)}–${unitFormatter.decimal(target.idealMaxHours, decimals)} h",
                 )
             }
+            // The debt of the nights before moved the band's upper limit; say so, or a long night looks unpenalised for no reason.
+            if (estimate.sleepDebtBandExtraHours > 0.0) {
+                DetailRow(
+                    stringResource(R.string.sleep_score_debt_band),
+                    "+${unitFormatter.decimal(estimate.sleepDebtBandExtraHours, 1)} h",
+                )
+            }
         }
         if (estimate.deepSleepPercentOfSleep != null || estimate.remSleepPercentOfSleep != null) {
             FactGroup(title = stringResource(R.string.sleep_score_group_stages)) {

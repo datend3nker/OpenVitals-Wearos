@@ -944,6 +944,7 @@
     <string name="sleep_score_overnight_hrv">Ночная вариабельность сердечного ритма</string>
     <string name="sleep_score_hrv_baseline">Базовый уровень HRV</string>
     <string name="sleep_score_duration_target">Целевая продолжительность</string>
+    <string name="sleep_score_debt_band">Недосып компенсирует долгий сон: верхняя граница</string>
     <string name="sleep_score_regularity">Разница во времени</string>
     <string name="sleep_insights_title">Потребность во сне, дефицит и регулярность</string>
     <string name="sleep_insights_need">Потребность во сне</string>

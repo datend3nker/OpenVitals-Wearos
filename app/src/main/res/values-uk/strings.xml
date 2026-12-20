@@ -977,6 +977,7 @@
     <string name="sleep_score_overnight_hrv">Нічна ВСР</string>
     <string name="sleep_score_hrv_baseline">Базова ВСР</string>
     <string name="sleep_score_duration_target">Ціль тривалості</string>
+    <string name="sleep_score_debt_band">Недосипання компенсує довгий сон: верхня межа</string>
     <string name="sleep_score_regularity">Різниця в часі</string>
     <string name="sleep_insights_title">Потреба у сні, дефіцит і регулярність</string>
     <string name="sleep_insights_need">Потреба у сні</string>

@@ -933,6 +933,7 @@
     <string name="sleep_score_overnight_hrv">VFC nocturna</string>
     <string name="sleep_score_hrv_baseline">Liña base da VFC</string>
     <string name="sleep_score_duration_target">Obxectivo de duración</string>
+    <string name="sleep_score_debt_band">A débeda de sono compensa o sono longo: límite superior</string>
     <string name="sleep_score_regularity">Diferenza horaria</string>
     <string name="sleep_insights_title">Necesidade de sono, débeda e regularidade</string>
     <string name="sleep_insights_need">Necesidade de sono</string>
