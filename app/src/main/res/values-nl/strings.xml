@@ -2387,6 +2387,9 @@
     <string name="settings_sleep_need_value">%1$d u %2$02d min</string>
     <string name="settings_sleep_need_automatic">Automatisch</string>
     <string name="settings_sleep_need_use_automatic">Automatisch gebruiken</string>
+    <string name="settings_sleep_source_title">Voorkeursbron voor slaap</string>
+    <string name="settings_sleep_source_body">Als meerdere apps dezelfde nacht opnemen, telt de slaap van deze bron, hoe lang of gedetailleerd de andere ook zijn. Een nacht die ze niet opnam, komt nog steeds van de andere apps.</string>
+    <string name="settings_sleep_source_automatic">Automatisch (rijkste sessie)</string>
     <string name="settings_sleep_night_start_title">Nacht begint om</string>
     <string name="settings_sleep_night_start_body">Het avonduur waarop een nacht begint. Slaap vanaf dan tot het ochtenduur is één nacht; eerdere sessies zijn dutjes overdag.</string>
     <string name="settings_sleep_night_end_title">Nacht eindigt om</string>
@@ -4496,4 +4499,6 @@
     <string name="sleep_score_group_stages">Slaapfasen</string>
     <string name="sleep_score_group_hrv">Hartslagvariabiliteit</string>
     <string name="sleep_score_group_schedule">Schema</string>
+    <string name="sleep_night_source_label">Deze nacht uit</string>
+    <string name="sleep_night_source_default">Standaard</string>
 </resources>

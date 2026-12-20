@@ -1938,6 +1938,9 @@
     <string name="settings_sleep_need_value">%1$d h %2$02d min</string>
     <string name="settings_sleep_need_automatic">Automático</string>
     <string name="settings_sleep_need_use_automatic">Usar automático</string>
+    <string name="settings_sleep_source_title">Fonte de sono preferida</string>
+    <string name="settings_sleep_source_body">Quando várias apps registam a mesma noite, conta o sono desta fonte, seja qual for a duração ou o detalhe das outras. Uma noite que não registou continua a vir das outras apps.</string>
+    <string name="settings_sleep_source_automatic">Automática (sessão mais completa)</string>
     <string name="settings_sleep_night_start_title">A noite começa às</string>
     <string name="settings_sleep_night_start_body">Hora do fim do dia em que uma noite começa. O sono a partir daqui até à hora da manhã é uma noite; sessões anteriores são sestas diurnas.</string>
     <string name="settings_sleep_night_end_title">A noite termina às</string>
@@ -4540,4 +4543,6 @@
     <string name="sleep_score_group_stages">Fases do sono</string>
     <string name="sleep_score_group_hrv">Variabilidade da frequência cardíaca</string>
     <string name="sleep_score_group_schedule">Horário</string>
+    <string name="sleep_night_source_label">Esta noite de</string>
+    <string name="sleep_night_source_default">Predefinido</string>
 </resources>

@@ -69,6 +69,7 @@ fun SleepScreen(
                         onDecreaseGoal = viewModel::decreaseDailyGoal,
                         onIncreaseGoal = viewModel::increaseDailyGoal,
                         onSaveNote = viewModel::saveNote,
+                        onChooseNightSource = viewModel::chooseNightSource,
                     )
                 }
 

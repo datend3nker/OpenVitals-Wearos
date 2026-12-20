@@ -2374,6 +2374,9 @@
     <string name="settings_sleep_need_value">%1$d 時間 %2$02d 分</string>
     <string name="settings_sleep_need_automatic">自動</string>
     <string name="settings_sleep_need_use_automatic">自動を使用</string>
+    <string name="settings_sleep_source_title">優先する睡眠ソース</string>
+    <string name="settings_sleep_source_body">複数のアプリが同じ夜を記録している場合、他の長さや詳細にかかわらず、このソースの睡眠が使われます。記録がない夜は他のアプリから取得されます。</string>
+    <string name="settings_sleep_source_automatic">自動（最も詳細なセッション）</string>
     <string name="settings_sleep_night_start_title">夜の開始</string>
     <string name="settings_sleep_night_start_body">夜が始まる夕方の時刻。ここから朝の時刻までの睡眠は 1 つの夜として扱い、それより前のセッションは昼寝です。</string>
     <string name="settings_sleep_night_end_title">夜の終了</string>
@@ -4552,4 +4555,6 @@
     <string name="sleep_score_group_stages">睡眠ステージ</string>
     <string name="sleep_score_group_hrv">心拍変動</string>
     <string name="sleep_score_group_schedule">スケジュール</string>
+    <string name="sleep_night_source_label">この夜のソース</string>
+    <string name="sleep_night_source_default">デフォルト</string>
 </resources>

@@ -2426,6 +2426,10 @@
     <string name="settings_sleep_need_value">%1$d h %2$02d min</string>
     <string name="settings_sleep_need_automatic">Automatic</string>
     <string name="settings_sleep_need_use_automatic">Use automatic</string>
+    <string name="settings_sleep_source_title">Preferred sleep source</string>
+    <string name="settings_sleep_source_body">When several apps record the same night, this source\'s sleep counts, however long or detailed the others are. A night it did not record still comes from the other apps.</string>
+    <string name="settings_sleep_source_automatic">Automatic (richest session)</string>
+    <string name="settings_sleep_source_openwatch" translatable="false">OpenWatch</string>
     <string name="settings_sleep_night_start_title">Night starts at</string>
     <string name="settings_sleep_night_start_body">Evening hour a night begins. Sleep from here until the morning hour is one night; earlier sessions are daytime naps.</string>
     <string name="settings_sleep_night_end_title">Night ends at</string>
@@ -4584,4 +4588,6 @@
     <string name="sleep_score_group_stages">Sleep stages</string>
     <string name="sleep_score_group_hrv">Heart rate variability</string>
     <string name="sleep_score_group_schedule">Schedule</string>
+    <string name="sleep_night_source_label">This night from</string>
+    <string name="sleep_night_source_default">Default</string>
 </resources>

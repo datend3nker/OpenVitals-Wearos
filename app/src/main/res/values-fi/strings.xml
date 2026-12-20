@@ -2399,6 +2399,9 @@
     <string name="settings_sleep_need_value">%1$d t %2$02d min</string>
     <string name="settings_sleep_need_automatic">Automaattinen</string>
     <string name="settings_sleep_need_use_automatic">Käytä automaattista</string>
+    <string name="settings_sleep_source_title">Ensisijainen unen lähde</string>
+    <string name="settings_sleep_source_body">Kun useampi sovellus tallentaa saman yön, tämän lähteen uni lasketaan, vaikka muut olisivat pidempiä tai tarkempia. Yö, jota se ei tallentanut, tulee edelleen muista sovelluksista.</string>
+    <string name="settings_sleep_source_automatic">Automaattinen (kattavin jakso)</string>
     <string name="settings_sleep_night_start_title">Yö alkaa klo</string>
     <string name="settings_sleep_night_start_body">Illan tunti, jolloin yö alkaa. Uni tästä aamun tuntiin asti on yksi yö; aiemmat jaksot ovat päiväunia.</string>
     <string name="settings_sleep_night_end_title">Yö päättyy klo</string>
@@ -4499,4 +4502,6 @@
     <string name="sleep_score_group_stages">Univaiheet</string>
     <string name="sleep_score_group_hrv">Sykevaihtelu</string>
     <string name="sleep_score_group_schedule">Aikataulu</string>
+    <string name="sleep_night_source_label">Tämä yö lähteestä</string>
+    <string name="sleep_night_source_default">Oletus</string>
 </resources>

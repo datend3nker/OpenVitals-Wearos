@@ -324,6 +324,7 @@ class CsvImportFlowTest {
                 changeTime = tech.mmarca.openvitals.core.performance.HealthDataChangeTime(),
                 mirrorDatabase = mirrorDatabase,
             ),
+            sleepSource = tech.mmarca.openvitals.data.repository.SleepSourceStore(context),
         )
         return CsvImportViewModel(
             context = context,

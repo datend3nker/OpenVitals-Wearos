@@ -2057,6 +2057,9 @@
     <string name="settings_sleep_need_value">%1$d h %2$02d min</string>
     <string name="settings_sleep_need_automatic">Automatique</string>
     <string name="settings_sleep_need_use_automatic">Utiliser l\'automatique</string>
+    <string name="settings_sleep_source_title">Source de sommeil préférée</string>
+    <string name="settings_sleep_source_body">Quand plusieurs applis enregistrent la même nuit, le sommeil de cette source compte, quelle que soit la durée ou la richesse des autres. Une nuit qu\'elle n\'a pas enregistrée vient des autres applis.</string>
+    <string name="settings_sleep_source_automatic">Automatique (séance la plus riche)</string>
     <string name="settings_sleep_night_start_title">La nuit commence à</string>
     <string name="settings_sleep_night_start_body">Heure du soir à laquelle commence une nuit. Le sommeil entre cette heure et l\'heure du matin compte comme une nuit ; les sessions plus tôt sont des siestes.</string>
     <string name="settings_sleep_night_end_title">La nuit se termine à</string>
@@ -4546,4 +4549,6 @@
     <string name="sleep_score_group_stages">Phases du sommeil</string>
     <string name="sleep_score_group_hrv">Variabilité de la fréquence cardiaque</string>
     <string name="sleep_score_group_schedule">Horaires</string>
+    <string name="sleep_night_source_label">Cette nuit depuis</string>
+    <string name="sleep_night_source_default">Par défaut</string>
 </resources>

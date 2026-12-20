@@ -85,13 +85,14 @@ class HealthConnectManager @Inject constructor(
     private val syncGate: HealthConnectSyncGate,
     private val foregroundGate: AppForegroundGate,
     private val access: HealthConnectAccess,
+    private val sleepSource: tech.mmarca.openvitals.domain.preferences.SleepSourcePreferences,
 ) {
     private val availabilityService = access.availabilityService
     private val permissionService = access.permissionService
     private val readerSupport = access.readerSupport
     private val activityReader = ActivityHealthReader(readerSupport, context.packageName)
     private val hydrationReader = HydrationHealthReader(readerSupport, context.packageName)
-    private val sleepReader = SleepHealthReader(readerSupport)
+    internal val sleepReader = SleepHealthReader(readerSupport, sleepSource::choice)
     private val sleepEntries = SleepEntryStore(readerSupport, context.packageName)
     private val heartReader = HeartHealthReader(readerSupport, context.packageName)
     private val bodyReader = BodyHealthReader(readerSupport, context.packageName)

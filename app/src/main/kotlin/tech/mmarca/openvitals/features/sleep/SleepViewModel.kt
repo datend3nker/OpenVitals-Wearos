@@ -59,6 +59,10 @@ data class SleepUiState(
     /** The user's notes, by the id of the session or night they belong to. Kept in the app, not in Health Connect. */
     val noteTexts: Map<String, String> = emptyMap(),
     val noteSaveFailed: Boolean = false,
+    /** The apps that recorded the selected night, before any merge: the choices for 'this night from'. */
+    val nightSources: List<String> = emptyList(),
+    /** The app chosen for the selected night alone; null: the default. */
+    val nightSourceChoice: String? = null,
 )
 
 @HiltViewModel
@@ -70,6 +74,8 @@ class SleepViewModel @Inject constructor(
     private val bodyProfilePreferences: BodyProfilePreferences,
     private val personalSleepNeed: PersonalSleepNeedResolver,
     private val sleepNotes: SleepNoteRepository,
+    private val sleepSources: tech.mmarca.openvitals.domain.preferences.SleepSourcePreferences,
+    private val sleepRepository: tech.mmarca.openvitals.data.repository.contract.SleepRepository,
     private val mirrorSync: MirrorSync? = null,
     private val dispatchers: DispatcherProvider = DefaultDispatcherProvider,
     savedStateHandle: androidx.lifecycle.SavedStateHandle,
@@ -194,6 +200,7 @@ class SleepViewModel @Inject constructor(
                 loadSleepPeriodUseCase(query, sleepWindow) to personalNeedFor(date, sleepWindow)
             }
                 .onSuccess { (result, personalNeed) ->
+                    val nightSources = runCatching { sleepRepository.loadNightSources(date) }.getOrDefault(emptyList())
                     if (!isCurrent) return@load
                     val display = withContext(dispatchers.default) {
                         SleepPresentationMapper.build(
@@ -223,6 +230,8 @@ class SleepViewModel @Inject constructor(
                         baselineSessions = result.baselineSessions,
                         crossDailyHrv = result.crossDailyHrv,
                         display = display,
+                        nightSources = nightSources,
+                        nightSourceChoice = sleepSources.nightSource(date),
                     )
                 }
                 .onFailure {
@@ -235,6 +244,12 @@ class SleepViewModel @Inject constructor(
                     )
                 }
         }
+    }
+
+    /** Chooses the app the selected night comes from, or with null the default again, and reloads. */
+    fun chooseNightSource(key: String?) {
+        sleepSources.setNightSource(_uiState.value.selectedDate, key)
+        load()
     }
 
     /** Saves [text] as the note of [session], a night or one of its segments. A blank text removes it. */

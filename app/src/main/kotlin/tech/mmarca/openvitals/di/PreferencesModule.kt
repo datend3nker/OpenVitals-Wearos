@@ -73,6 +73,12 @@ abstract class PreferencesModule {
     @Binds
     abstract fun bindSleepNeedPreferences(impl: tech.mmarca.openvitals.data.repository.SleepNeedStore): SleepNeedPreferences
 
+    /** Also in the main preferences file; the sleep merge reads it. */
+    @Binds
+    abstract fun bindSleepSourcePreferences(
+        impl: tech.mmarca.openvitals.data.repository.SleepSourceStore,
+    ): tech.mmarca.openvitals.domain.preferences.SleepSourcePreferences
+
     @Binds
     abstract fun bindNutritionDisplayPreferences(impl: PreferencesRepository): NutritionDisplayPreferences
 

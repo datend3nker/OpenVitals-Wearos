@@ -71,6 +71,7 @@ internal fun LazyListScope.renderSleepDayOrderedContent(
     onDecreaseGoal: () -> Unit,
     onIncreaseGoal: () -> Unit,
     onSaveNote: (SleepData, String) -> Unit,
+    onChooseNightSource: (String?) -> Unit,
 ) {
     val summary = display.dailySummary ?: return
     val goalProgress = sleepGoalProgress(state, period, display.durationPoints)
@@ -95,6 +96,12 @@ internal fun LazyListScope.renderSleepDayOrderedContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+                SleepNightSourcePicker(
+                    sources = state.nightSources,
+                    choice = state.nightSourceChoice,
+                    onChoose = onChooseNightSource,
+                    modifier = metricModifier(),
                 )
                 SleepStageShareCard(
                     durations = sleepStageDurationsOf(display.overviewSummary),

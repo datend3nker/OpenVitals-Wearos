@@ -126,6 +126,9 @@ class ImportedClientRecordIdLookupTest {
                 changeTime = tech.mmarca.openvitals.core.performance.HealthDataChangeTime(),
                 mirrorDatabase = mirrorDatabase,
             ),
+            sleepSource = tech.mmarca.openvitals.data.repository.SleepSourceStore(
+                tech.mmarca.openvitals.util.FakeSharedPreferences(),
+            ),
         )
     }
 
