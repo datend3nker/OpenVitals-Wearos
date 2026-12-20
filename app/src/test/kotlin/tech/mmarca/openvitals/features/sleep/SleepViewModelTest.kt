@@ -54,6 +54,8 @@ class SleepViewModelTest {
         preferences: FakePreferences = FakePreferences(),
         notes: SleepNoteRepository = FakeSleepNoteRepository(),
         copyChanged: kotlinx.coroutines.flow.MutableSharedFlow<Unit>? = null,
+        sleepSources: tech.mmarca.openvitals.data.repository.SleepSourceStore =
+            tech.mmarca.openvitals.data.repository.SleepSourceStore(tech.mmarca.openvitals.util.FakeSharedPreferences()),
     ) = SleepViewModel(
         loadSleepPeriodUseCase = LoadSleepPeriodUseCase(repository, heartRepository),
         periodPreferences = preferences,
@@ -67,6 +69,8 @@ class SleepViewModelTest {
             mainDispatcherRule.dispatcherProvider,
         ),
         sleepNotes = notes,
+        sleepSources = sleepSources,
+        sleepRepository = repository,
         mirrorSync = copyChanged?.let { changes ->
             mockk<tech.mmarca.openvitals.data.mirror.sync.MirrorSync> { io.mockk.every { dataChanged } returns changes }
         },
@@ -94,8 +98,31 @@ class SleepViewModelTest {
         assertEquals(listOf(night), vm.uiState.value.sessions)
     }
 
+    @Test fun `a night can follow its own source and go back to the default`() = runTest {
+        val repo = emptyRepo()
+        coEvery { repo.loadNightSources(pastAnchor) } returns listOf("watch", "phone")
+        val store = tech.mmarca.openvitals.data.repository.SleepSourceStore(tech.mmarca.openvitals.util.FakeSharedPreferences())
+        val vm = sleepViewModel(repo, sleepSources = store)
+        vm.selectDate(pastAnchor)
+        advanceUntilIdle()
+        assertEquals(listOf("watch", "phone"), vm.uiState.value.nightSources)
+        assertEquals(null, vm.uiState.value.nightSourceChoice)
+
+        vm.chooseNightSource("phone")
+        advanceUntilIdle()
+        assertEquals("phone", vm.uiState.value.nightSourceChoice)
+        assertEquals("phone", store.nightSource(pastAnchor))
+        assertEquals(null, store.nightSource(pastAnchor.plusDays(1)))
+
+        vm.chooseNightSource(null)
+        advanceUntilIdle()
+        assertEquals(null, vm.uiState.value.nightSourceChoice)
+        assertEquals(null, store.nightSource(pastAnchor))
+    }
+
     private fun emptyRepo() = mockk<SleepRepository>().also { repo ->
         coEvery { repo.loadSleepSessions(any(), any()) } returns emptyList()
+        coEvery { repo.loadNightSources(any()) } returns emptyList()
         suspend fun periodData(query: PeriodLoadQuery): SleepPeriodData {
             val windows = query.windows
             fun queryStart(date: LocalDate) = date.minusDays(1)

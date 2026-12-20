@@ -4599,4 +4599,6 @@
     <string name="sleep_score_group_stages">Фазы сна</string>
     <string name="sleep_score_group_hrv">Вариабельность сердечного ритма</string>
     <string name="sleep_score_group_schedule">Расписание</string>
+    <string name="sleep_night_source_label">Эта ночь из</string>
+    <string name="sleep_night_source_default">По умолчанию</string>
 </resources>

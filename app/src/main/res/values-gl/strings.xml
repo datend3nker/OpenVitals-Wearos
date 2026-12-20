@@ -4573,4 +4573,6 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="sleep_score_group_stages">Fases do sono</string>
     <string name="sleep_score_group_hrv">Variabilidade da frecuencia cardíaca</string>
     <string name="sleep_score_group_schedule">Horario</string>
+    <string name="sleep_night_source_label">Esta noite de</string>
+    <string name="sleep_night_source_default">Predeterminado</string>
 </resources>

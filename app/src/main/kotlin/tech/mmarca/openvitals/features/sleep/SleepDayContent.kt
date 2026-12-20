@@ -29,6 +29,7 @@ internal fun LazyListScope.sleepDayContent(
     onDecreaseGoal: () -> Unit,
     onIncreaseGoal: () -> Unit,
     onSaveNote: (SleepData, String) -> Unit,
+    onChooseNightSource: (String?) -> Unit = {},
 ) {
     renderSleepDayOrderedContent(
         sectionContext = sectionContext,
@@ -43,6 +44,7 @@ internal fun LazyListScope.sleepDayContent(
         onDecreaseGoal = onDecreaseGoal,
         onIncreaseGoal = onIncreaseGoal,
         onSaveNote = onSaveNote,
+        onChooseNightSource = onChooseNightSource,
     )
     dataSourceEducationItem()
 }

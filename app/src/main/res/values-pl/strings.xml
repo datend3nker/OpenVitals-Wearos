@@ -4598,4 +4598,6 @@
     <string name="sleep_score_group_stages">Fazy snu</string>
     <string name="sleep_score_group_hrv">Zmienność rytmu serca</string>
     <string name="sleep_score_group_schedule">Harmonogram</string>
+    <string name="sleep_night_source_label">Ta noc z</string>
+    <string name="sleep_night_source_default">Domyślnie</string>
 </resources>

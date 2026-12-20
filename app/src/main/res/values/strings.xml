@@ -4588,4 +4588,6 @@
     <string name="sleep_score_group_stages">Sleep stages</string>
     <string name="sleep_score_group_hrv">Heart rate variability</string>
     <string name="sleep_score_group_schedule">Schedule</string>
+    <string name="sleep_night_source_label">This night from</string>
+    <string name="sleep_night_source_default">Default</string>
 </resources>

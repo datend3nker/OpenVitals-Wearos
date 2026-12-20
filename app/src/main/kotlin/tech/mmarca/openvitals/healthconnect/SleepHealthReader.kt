@@ -12,7 +12,7 @@ import tech.mmarca.healthcalculations.model.sleepRangeStartFor
 import tech.mmarca.healthcalculations.model.sleepSessionsForRange
 import tech.mmarca.healthcalculations.preferences.SleepWindow
 import tech.mmarca.openvitals.domain.preferences.SleepSourcePreferences
-import tech.mmarca.openvitals.domain.preferences.preferredSleepSources
+import tech.mmarca.openvitals.domain.preferences.SleepSourceChoice
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -23,13 +23,27 @@ import java.time.ZoneId
 internal class SleepHealthReader(
     private val support: HealthConnectReaderSupport,
     /** The user's choice of source ([SleepSourcePreferences]); automatic keeps the richest session. */
-    private val preferredSleepSource: () -> String = { SleepSourcePreferences.AUTOMATIC },
+    private val sleepSourceChoice: () -> SleepSourceChoice = { SleepSourceChoice(SleepSourcePreferences.AUTOMATIC) },
 ) {
     private fun mergeSessions(sessions: List<SleepData>): List<SleepData> =
-        mergeSleepSessions(
-            sessions,
-            preferredSources = preferredSleepSources(preferredSleepSource(), sessions.map { it.source }),
-        )
+        sleepSourceChoice().let { choice ->
+            val seen = sessions.map { it.source }
+            mergeSleepSessions(sessions, preferredSourcesAt = { end -> choice.sourcesAt(end, seen) })
+        }
+
+    /** The apps that recorded the night ending on [date], most recent first (no merge). */
+    suspend fun readNightSources(date: LocalDate): List<String> {
+        val (start, end) = support.dayRange(date)
+        return support.withLogging("readNightSources", emptyList()) {
+            support.client().readRecordsPaged(
+                recordType = SleepSessionRecord::class,
+                timeRangeFilter = TimeRangeFilter.between(start.minus(Duration.ofDays(1)), end),
+                ascendingOrder = false,
+                pageSize = 50,
+            ).filter { !it.endTime.isBefore(start) && it.endTime.isBefore(end) }
+                .map { it.metadata.dataOrigin.packageName }.distinct()
+        }
+    }
 
     /** The apps that wrote sleep in the last [days] days, most recent first. */
     suspend fun readSleepSourcePackages(days: Long = SLEEP_SOURCE_DAYS): List<String> =

@@ -4549,4 +4549,6 @@
     <string name="sleep_score_group_stages">Fases del sueño</string>
     <string name="sleep_score_group_hrv">Variabilidad de la frecuencia cardíaca</string>
     <string name="sleep_score_group_schedule">Horario</string>
+    <string name="sleep_night_source_label">Esta noche de</string>
+    <string name="sleep_night_source_default">Predeterminado</string>
 </resources>

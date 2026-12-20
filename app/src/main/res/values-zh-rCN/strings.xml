@@ -4488,4 +4488,6 @@
     <string name="sleep_score_group_stages">睡眠阶段</string>
     <string name="sleep_score_group_hrv">心率变异性</string>
     <string name="sleep_score_group_schedule">作息安排</string>
+    <string name="sleep_night_source_label">这一晚来自</string>
+    <string name="sleep_night_source_default">默认</string>
 </resources>

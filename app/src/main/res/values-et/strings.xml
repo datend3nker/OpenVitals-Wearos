@@ -4502,4 +4502,6 @@
     <string name="sleep_score_group_stages">Unefaasid</string>
     <string name="sleep_score_group_hrv">Südame löögisageduse varieeruvus</string>
     <string name="sleep_score_group_schedule">Ajakava</string>
+    <string name="sleep_night_source_label">See öö allikast</string>
+    <string name="sleep_night_source_default">Vaikimisi</string>
 </resources>

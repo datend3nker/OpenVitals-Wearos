@@ -4555,4 +4555,6 @@
     <string name="sleep_score_group_stages">睡眠ステージ</string>
     <string name="sleep_score_group_hrv">心拍変動</string>
     <string name="sleep_score_group_schedule">スケジュール</string>
+    <string name="sleep_night_source_label">この夜のソース</string>
+    <string name="sleep_night_source_default">デフォルト</string>
 </resources>

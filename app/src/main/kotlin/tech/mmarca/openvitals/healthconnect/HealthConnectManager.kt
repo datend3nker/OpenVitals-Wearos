@@ -92,7 +92,7 @@ class HealthConnectManager @Inject constructor(
     private val readerSupport = access.readerSupport
     private val activityReader = ActivityHealthReader(readerSupport, context.packageName)
     private val hydrationReader = HydrationHealthReader(readerSupport, context.packageName)
-    internal val sleepReader = SleepHealthReader(readerSupport, sleepSource::preferredSleepSource)
+    internal val sleepReader = SleepHealthReader(readerSupport, sleepSource::choice)
     private val sleepEntries = SleepEntryStore(readerSupport, context.packageName)
     private val heartReader = HeartHealthReader(readerSupport, context.packageName)
     private val bodyReader = BodyHealthReader(readerSupport, context.packageName)

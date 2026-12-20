@@ -1,5 +1,8 @@
 package tech.mmarca.openvitals.domain.preferences
 
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -12,6 +15,15 @@ interface SleepSourcePreferences {
     var preferredSleepSource: String
 
     val preferredSleepSourceFlow: StateFlow<String>
+
+    /** The source chosen for one night alone, by the date of waking up; null: the night follows [preferredSleepSource]. */
+    fun nightSource(date: LocalDate): String?
+
+    /** Chooses [key] for the night, or with null goes back to the default. Choices older than a year are dropped. */
+    fun setNightSource(date: LocalDate, key: String?)
+
+    /** The default and every night's own choice, as the sleep merge reads them. */
+    fun choice(): SleepSourceChoice
 
     companion object {
         /** Every build of OpenWatch (`tech.mmarca.openwatch`, its `.ci` and debug ids). */
@@ -29,4 +41,15 @@ fun preferredSleepSources(choice: String, sources: Collection<String>): Set<Stri
     SleepSourcePreferences.AUTOMATIC -> emptySet()
     SleepSourcePreferences.OPENWATCH -> sources.filterTo(mutableSetOf()) { it.contains("openwatch", ignoreCase = true) }
     else -> setOf(choice)
+}
+
+/** What the sleep merge needs of the user's choices: the default, and the nights that follow another source. */
+class SleepSourceChoice(
+    val default: String,
+    val nights: Map<LocalDate, String> = emptyMap(),
+    private val zone: ZoneId = ZoneId.systemDefault(),
+) {
+    /** The preferred sources of the night that ends at [nightEnd], among the [seen] ones. */
+    fun sourcesAt(nightEnd: Instant, seen: Collection<String>): Set<String> =
+        preferredSleepSources(nights[nightEnd.atZone(zone).toLocalDate()] ?: default, seen)
 }

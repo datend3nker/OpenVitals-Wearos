@@ -9,6 +9,8 @@ import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.time.LocalDate
+import tech.mmarca.openvitals.domain.preferences.SleepSourceChoice
 import tech.mmarca.openvitals.domain.preferences.SleepSourcePreferences
 
 /**
@@ -18,6 +20,7 @@ import tech.mmarca.openvitals.domain.preferences.SleepSourcePreferences
 @Singleton
 class SleepSourceStore internal constructor(
     private val prefs: SharedPreferences,
+    private val today: () -> LocalDate = { LocalDate.now() },
 ) : SleepSourcePreferences {
 
     @Inject
@@ -35,10 +38,31 @@ class SleepSourceStore internal constructor(
             source.value = read()
         }
 
+    override fun nightSource(date: LocalDate): String? = readNights()[date]
+
+    @Synchronized
+    override fun setNightSource(date: LocalDate, key: String?) {
+        val cutoff = today().minusDays(KEEP_DAYS)
+        val next = readNights().filterKeys { it >= cutoff && it != date }.toMutableMap()
+        if (key != null && date >= cutoff) next[date] = key
+        prefs.edit { putString(NIGHTS_KEY, next.entries.joinToString(";") { (d, k) -> "$d=$k" }) }
+        source.value = read()
+    }
+
+    override fun choice(): SleepSourceChoice = SleepSourceChoice(source.value, readNights())
+
+    private fun readNights(): Map<LocalDate, String> =
+        prefs.getString(NIGHTS_KEY, null).orEmpty().split(';').mapNotNull { entry ->
+            val (date, key) = entry.split('=', limit = 2).takeIf { it.size == 2 } ?: return@mapNotNull null
+            runCatching { LocalDate.parse(date) }.getOrNull()?.let { it to key }
+        }.toMap()
+
     private fun read(): String =
         prefs.getString(KEY, null)?.trim()?.takeIf { it.isNotEmpty() } ?: SleepSourcePreferences.DEFAULT
 
     private companion object {
         const val KEY = "preferred_sleep_source"
+        const val NIGHTS_KEY = "preferred_sleep_source_nights"
+        const val KEEP_DAYS = 366L
     }
 }

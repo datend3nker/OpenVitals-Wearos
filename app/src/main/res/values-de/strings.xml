@@ -4521,4 +4521,6 @@
     <string name="sleep_score_group_stages">Schlafphasen</string>
     <string name="sleep_score_group_hrv">Herzfrequenzvariabilität</string>
     <string name="sleep_score_group_schedule">Zeitplan</string>
+    <string name="sleep_night_source_label">Diese Nacht aus</string>
+    <string name="sleep_night_source_default">Standard</string>
 </resources>
