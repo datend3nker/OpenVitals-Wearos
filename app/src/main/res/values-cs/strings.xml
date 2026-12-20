@@ -4569,4 +4569,5 @@
     <string name="activity_ski_lifts_note">Odhad z stoupání a kroků za minutu, ne měření. Dvoudílný vlek se může počítat jako jeden, pauza do 25 minut jako sjezd.</string>
     <string name="activity_ski_lifts_empty">Žádné minutové řady: trénink před aktualizací nebo chybí povolení.</string>
     <string name="activity_ski_lifts_empty_hint">Pokud byl zaznamenán po aktualizaci, zkontroluj v OpenWatch u propojených aplikací, že OpenVitals smí číst pozorování.</string>
+    <string name="sleep_insights_need_estimated_confirmed">Odhadnuto z %1$s vašich vlastních volných nocí, z toho %2$s jste potvrdili sami (probudili jste se bez budíku).</string>
 </resources>

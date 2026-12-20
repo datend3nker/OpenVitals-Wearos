@@ -4558,4 +4558,5 @@
     <string name="activity_ski_lifts_note">Estimated from the climb and the steps per minute, not measured. A lift in two parts can read as one, and a break under 25 minutes can read as a run.</string>
     <string name="activity_ski_lifts_empty">No minute series: workout from before the update, or sharing is off.</string>
     <string name="activity_ski_lifts_empty_hint">If it was recorded after the update, check in OpenWatch under connected apps that OpenVitals may read observations.</string>
+    <string name="sleep_insights_need_estimated_confirmed">Estimated from %1$s of your own free nights, %2$s of them confirmed by you (you woke up without an alarm).</string>
 </resources>

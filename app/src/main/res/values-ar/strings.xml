@@ -505,4 +505,5 @@
     <string name="activity_ski_lifts_note">تقدير من الصعود وخطوات الدقيقة وليس قياسًا. قد يُحتسب مصعد من جزأين كمصعد واحد، واستراحة أقل من 25 دقيقة كنزلة.</string>
     <string name="activity_ski_lifts_empty">لا توجد سلاسل دقيقة: تمرين قبل التحديث أو المشاركة متوقفة.</string>
     <string name="activity_ski_lifts_empty_hint">إن سُجّل بعد التحديث، تحقّق في OpenWatch ضمن التطبيقات المتصلة من أن OpenVitals يستطيع قراءة الملاحظات.</string>
+    <string name="sleep_insights_need_estimated_confirmed">مقدَّرة من %1$s من لياليك الحرة، أكدتَ %2$s منها بنفسك (استيقظتَ دون منبّه).</string>
 </resources>

@@ -4459,4 +4459,5 @@
     <string name="activity_ski_lifts_note">根据爬升和每分钟步数估算，并非实测。分两段的缆车可能算作一次，短于25分钟的休息可能算作一次滑行。</string>
     <string name="activity_ski_lifts_empty">没有分钟序列：更新前的训练，或未开启共享。</string>
     <string name="activity_ski_lifts_empty_hint">若是更新后记录的，请在 OpenWatch 的已连接应用中检查 OpenVitals 是否可读取观测数据。</string>
+    <string name="sleep_insights_need_estimated_confirmed">根据你自己的 %1$s 个自由夜晚估算，其中 %2$s 个由你确认（未被闹钟叫醒）。</string>
 </resources>

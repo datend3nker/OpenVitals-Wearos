@@ -4569,4 +4569,5 @@
     <string name="activity_ski_lifts_note">Oszacowano ze wzniosu i kroków na minutę, bez pomiaru. Dwuczęściowy wyciąg może liczyć się jako jeden, a przerwa poniżej 25 minut jako zjazd.</string>
     <string name="activity_ski_lifts_empty">Brak serii minutowych: trening sprzed aktualizacji lub brak zgody.</string>
     <string name="activity_ski_lifts_empty_hint">Jeśli nagrano go po aktualizacji, sprawdź w OpenWatch w połączonych aplikacjach, czy OpenVitals może czytać obserwacje.</string>
+    <string name="sleep_insights_need_estimated_confirmed">Oszacowano z %1$s Twoich wolnych nocy, z czego %2$s potwierdzono przez Ciebie (obudzenie bez budzika).</string>
 </resources>

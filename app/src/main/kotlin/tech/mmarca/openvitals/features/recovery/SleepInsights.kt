@@ -48,6 +48,8 @@ data class SleepInsights(
     val needMedianMinutes: Double = 0.0,
     val needHighMinutes: Double = 0.0,
     val qualifyingNights: Int = 0,
+    /** How many of the free nights the wearer confirmed themselves (woke without an alarm). */
+    val confirmedFreeNights: Int = 0,
     val debt: SleepDebtResult? = null,
     val regularity: SleepRegularityIndex? = null,
     val timing: SleepTimingVariability? = null,
@@ -62,7 +64,7 @@ data class SleepInsights(
 }
 
 /**
- * The fallback for "nothing cut this night short" when OpenWatch has no `sleep.alarm_set` sample
+ * The fallback for "nothing cut this night short" when OpenWatch has neither the wearer's answer nor a `sleep.alarm_set` sample
  * for a night ([alarmUnconstrainedNights]): a night whose wake-up date is a Saturday or Sunday.
  */
 internal fun isUnconstrainedNight(wakeDate: LocalDate): Boolean =
@@ -98,6 +100,8 @@ internal fun sleepInsightsFor(
     } else {
         null
     }
+    val answered = wokeNaturallyAnswers(sessions, alarmSamples, zone)
+    val confirmed = if (estimated != null) minutesByDate.keys.count { answered(it) == true && isUnconstrained(it) } else 0
     val need = when {
         stated != null -> NeedChoice(SleepNeedSource.STATED, stated - StatedNeedBandMinutes, stated, stated + StatedNeedBandMinutes, 0)
         estimated != null -> NeedChoice(
@@ -115,6 +119,7 @@ internal fun sleepInsightsFor(
         needMedianMinutes = need.median,
         needHighMinutes = need.high,
         qualifyingNights = need.nights,
+        confirmedFreeNights = confirmed,
         debt = sleepDebt(
             needMinutes = need.median,
             minutesByDate = minutesByDate,

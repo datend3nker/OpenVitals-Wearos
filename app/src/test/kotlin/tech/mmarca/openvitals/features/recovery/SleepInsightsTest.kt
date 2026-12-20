@@ -92,6 +92,82 @@ class SleepInsightsTest {
         assertTrue(none(LocalDate.of(2026, 12, 20)))
     }
 
+    private fun answer(date: LocalDate, natural: Boolean, hourAfterWake: Long = 1) =
+        AlarmSample(wake(date).plusSeconds(hourAfterWake * 3600), alarmSet = !natural, confirmed = true)
+
+    @Test
+    fun `the wearer's answer beats an alarm sample and the weekend rule`() {
+        val saturday = LocalDate.of(2026, 12, 19)
+        val rule = alarmUnconstrainedNights(
+            sessions = listOf(night(saturday, 8), night(monday, 8)),
+            samples = listOf(
+                AlarmSample(wake(saturday).minusSeconds(3600), alarmSet = false),
+                answer(saturday, natural = false),
+                AlarmSample(wake(monday).minusSeconds(3600), alarmSet = true),
+                answer(monday, natural = true),
+            ),
+            zone = ZoneOffset.UTC,
+        )
+
+        assertFalse(rule(saturday))
+        assertTrue(rule(monday))
+    }
+
+    @Test
+    fun `a later correction wins and an answer before the wake-up or too late is not one`() {
+        val rule = alarmUnconstrainedNights(
+            listOf(night(monday, 8)),
+            listOf(answer(monday, natural = false, hourAfterWake = 1), answer(monday, natural = true, hourAfterWake = 3)),
+            ZoneOffset.UTC,
+        )
+        val early = alarmUnconstrainedNights(
+            listOf(night(monday, 8)), listOf(AlarmSample(wake(monday).minusSeconds(60), alarmSet = false, confirmed = true)), ZoneOffset.UTC,
+        )
+        val late = alarmUnconstrainedNights(
+            listOf(night(monday, 8)), listOf(answer(monday, natural = true, hourAfterWake = 21)), ZoneOffset.UTC,
+        )
+
+        assertTrue(rule(monday))
+        assertFalse(early(monday))
+        assertFalse(late(monday))
+    }
+
+    @Test
+    fun `a night without an answer keeps the alarm sample or the weekend rule beside answered nights`() {
+        val tuesday = monday.plusDays(1)
+        val rule = alarmUnconstrainedNights(
+            listOf(night(monday, 8), night(tuesday, 8)),
+            listOf(answer(monday, natural = true), AlarmSample(wake(tuesday).minusSeconds(60), alarmSet = false)),
+            ZoneOffset.UTC,
+        )
+
+        assertTrue(rule(tuesday))
+    }
+
+    @Test
+    fun `the free nights the wearer confirmed are counted`() {
+        val sessions = nights(56) { if (isUnconstrainedNight(it)) 10 else 8 }
+        val answers = (0L until 10).map { end.minusDays(it) }.filter { isUnconstrainedNight(it) }.map { answer(it, natural = true) }
+
+        val result = sleepInsightsFor(sessions, end, 30, null, zone = ZoneOffset.UTC, alarmSamples = answers)
+
+        assertEquals(SleepNeedSource.ESTIMATED, result.needSource)
+        assertEquals(answers.size, result.confirmedFreeNights)
+        assertTrue(answers.isNotEmpty())
+    }
+
+    @Test
+    fun `answers alone make a weekday free and a stated need counts none`() {
+        val sessions = nights(56) { 8 }
+        val answers = (0L until 56).map { end.minusDays(it) }.map { answer(it, natural = true) }
+
+        val result = sleepInsightsFor(sessions, end, 30, null, zone = ZoneOffset.UTC, alarmSamples = answers)
+        val stated = sleepInsightsFor(sessions, end, 30, 480, zone = ZoneOffset.UTC, alarmSamples = answers)
+
+        assertEquals(SleepNeedSource.ESTIMATED, result.needSource)
+        assertEquals(0, stated.confirmedFreeNights)
+    }
+
     @Test
     fun `no sleep gives the age band, no debt and no regularity`() {
         val result = insights(emptyList())

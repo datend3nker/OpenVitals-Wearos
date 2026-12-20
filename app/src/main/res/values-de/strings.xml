@@ -4492,4 +4492,5 @@
     <string name="activity_ski_lifts_note">Aus Höhenanstieg und Schritten pro Minute geschätzt, nicht gemessen. Ein zweiteiliger Lift kann als einer erscheinen, eine Pause unter 25 Minuten als Abfahrt.</string>
     <string name="activity_ski_lifts_empty">Keine Minutenreihen: Training vor dem Update oder Freigabe fehlt.</string>
     <string name="activity_ski_lifts_empty_hint">Wurde es nach dem Update aufgezeichnet, prüfe in OpenWatch unter verbundene Apps, ob OpenVitals Beobachtungen lesen darf.</string>
+    <string name="sleep_insights_need_estimated_confirmed">Geschätzt aus %1$s deiner eigenen freien Nächte, davon %2$s von dir bestätigt (ohne Wecker aufgewacht).</string>
 </resources>
