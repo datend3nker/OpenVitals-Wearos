@@ -4544,4 +4544,5 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="activity_ski_lifts_note">Estimado a partir da subida e dos pasos por minuto, non medido. Un remonte en dúas partes pode contar como un e unha pausa de menos de 25 minutos como baixada.</string>
     <string name="activity_ski_lifts_empty">Sen series por minuto: adestramento anterior á actualización ou falta o permiso.</string>
     <string name="activity_ski_lifts_empty_hint">Se se gravou despois da actualización, comproba en OpenWatch, en apps conectadas, que OpenVitals pode ler observacións.</string>
+    <string name="sleep_insights_need_estimated_confirmed">Estimada a partir de %1$s das túas propias noites libres (confirmadas por ti: %2$s; espertaches sen alarma).</string>
 </resources>

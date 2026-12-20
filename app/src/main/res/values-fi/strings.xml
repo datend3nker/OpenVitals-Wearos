@@ -4473,4 +4473,5 @@
     <string name="activity_ski_lifts_note">Arvio nousun ja askelten perusteella minuutissa, ei mitattu. Kaksiosainen hissi voi näkyä yhtenä ja alle 25 minuutin tauko laskuna.</string>
     <string name="activity_ski_lifts_empty">Ei minuuttisarjoja: harjoitus ennen päivitystä tai lupa puuttuu.</string>
     <string name="activity_ski_lifts_empty_hint">Jos tallennus on päivityksen jälkeen, tarkista OpenWatchissa yhdistetyistä sovelluksista, että OpenVitals saa lukea havaintoja.</string>
+    <string name="sleep_insights_need_estimated_confirmed">Arvioitu %1$s omasta vapaasta yöstäsi, joista %2$s olet itse vahvistanut (heräsit ilman herätystä).</string>
 </resources>

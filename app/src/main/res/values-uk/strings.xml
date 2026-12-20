@@ -4568,4 +4568,5 @@
     <string name="activity_ski_lifts_note">Оцінка за набором висоти й кроками за хвилину, не вимірювання. Дворівневий підйомник може вважатися одним, пауза до 25 хвилин — спуском.</string>
     <string name="activity_ski_lifts_empty">Немає хвилинних рядів: тренування до оновлення або немає дозволу.</string>
     <string name="activity_ski_lifts_empty_hint">Якщо запис зроблено після оновлення, перевір в OpenWatch у підключених застосунках, що OpenVitals може читати спостереження.</string>
+    <string name="sleep_insights_need_estimated_confirmed">Оцінка за %1$s вашими вільними ночами (підтверджено вами: %2$s; прокинулися без будильника).</string>
 </resources>

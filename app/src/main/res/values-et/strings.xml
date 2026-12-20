@@ -4473,4 +4473,5 @@
     <string name="activity_ski_lifts_note">Hinnang tõusu ja sammude põhjal minutis, mitte mõõdetud. Kaheosaline tõstuk võib lugeda ühena ja alla 25-minutine paus laskumisena.</string>
     <string name="activity_ski_lifts_empty">Minutiridu pole: treening enne uuendust või luba puudub.</string>
     <string name="activity_ski_lifts_empty_hint">Kui salvestus on pärast uuendust, kontrolli OpenWatchis ühendatud rakendustes, et OpenVitals võib vaatlusi lugeda.</string>
+    <string name="sleep_insights_need_estimated_confirmed">Hinnatud %1$s sinu enda vaba öö põhjal, neist %2$s oled ise kinnitanud (ärkasid ilma äratuseta).</string>
 </resources>

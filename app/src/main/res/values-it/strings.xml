@@ -4517,4 +4517,5 @@
     <string name="activity_ski_lifts_note">Stimato da salita e passi al minuto, non misurato. Una risalita in due tratti può contare come una, una pausa sotto i 25 minuti come discesa.</string>
     <string name="activity_ski_lifts_empty">Nessuna serie al minuto: allenamento precedente all\'aggiornamento o consenso mancante.</string>
     <string name="activity_ski_lifts_empty_hint">Se è stato registrato dopo l\'aggiornamento, controlla in OpenWatch, tra le app collegate, che OpenVitals possa leggere le osservazioni.</string>
+    <string name="sleep_insights_need_estimated_confirmed">Stimato da %1$s delle tue notti libere (confermate da te: %2$s; ti sei svegliato senza sveglia).</string>
 </resources>

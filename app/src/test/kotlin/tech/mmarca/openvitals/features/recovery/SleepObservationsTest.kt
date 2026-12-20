@@ -34,4 +34,26 @@ class SleepObservationsTest {
 
         assertEquals(mapOf(day to 3), result)
     }
+
+    @Test
+    fun `answers are read beside the alarm samples as confirmed ones, 0 meaning an alarm woke them`() = runTest {
+        val repo = FakeObservationRepository(
+            listOf(
+                OpenLinkObservation("sleep.alarm_set", noon, 1.0),
+                OpenLinkObservation("sleep.woke_naturally", noon + 1_000, 1.0),
+                OpenLinkObservation("sleep.woke_naturally", noon + 2_000, 0.0),
+            ),
+        )
+
+        val samples = SleepObservations(repo).alarmSamples(day, day, ZoneOffset.UTC)
+
+        assertEquals(
+            listOf(
+                AlarmSample(Instant.ofEpochMilli(noon), alarmSet = true),
+                AlarmSample(Instant.ofEpochMilli(noon + 1_000), alarmSet = false, confirmed = true),
+                AlarmSample(Instant.ofEpochMilli(noon + 2_000), alarmSet = true, confirmed = true),
+            ),
+            samples,
+        )
+    }
 }

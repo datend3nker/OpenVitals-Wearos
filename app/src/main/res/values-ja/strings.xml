@@ -4526,4 +4526,5 @@
     <string name="activity_ski_lifts_note">上昇量と毎分の歩数からの推定で、実測ではありません。2区間のリフトが1本に、25分未満の休憩が滑走に見えることがあります。</string>
     <string name="activity_ski_lifts_empty">分単位のデータがありません：アップデート前のワークアウトか、共有が許可されていません。</string>
     <string name="activity_ski_lifts_empty_hint">アップデート後の記録なら、OpenWatchの連携アプリでOpenVitalsが観測値を読めるか確認してください。</string>
+    <string name="sleep_insights_need_estimated_confirmed">自分の自由な夜 %1$s 回から推定。そのうち %2$s 回は本人が確認済み（目覚ましなしで起きた）。</string>
 </resources>

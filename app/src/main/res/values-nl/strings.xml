@@ -4470,4 +4470,5 @@
     <string name="activity_ski_lifts_note">Geschat uit stijging en stappen per minuut, niet gemeten. Een lift in twee delen kan als één tellen, een pauze onder 25 minuten als afdaling.</string>
     <string name="activity_ski_lifts_empty">Geen minuutreeksen: training van vóór de update, of delen staat uit.</string>
     <string name="activity_ski_lifts_empty_hint">Is het na de update opgenomen, controleer dan in OpenWatch onder gekoppelde apps of OpenVitals waarnemingen mag lezen.</string>
+    <string name="sleep_insights_need_estimated_confirmed">Geschat uit %1$s van je eigen vrije nachten, waarvan %2$s door jou bevestigd (zonder wekker wakker geworden).</string>
 </resources>

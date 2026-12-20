@@ -4514,4 +4514,5 @@
     <string name="activity_ski_lifts_note">Estimado a partir da subida e dos passos por minuto, não medido. Um remonte em duas partes pode contar como um e uma pausa abaixo de 25 minutos como descida.</string>
     <string name="activity_ski_lifts_empty">Sem séries por minuto: treino anterior à atualização ou falta a autorização.</string>
     <string name="activity_ski_lifts_empty_hint">Se foi gravado após a atualização, verifica no OpenWatch, em apps ligadas, se o OpenVitals pode ler observações.</string>
+    <string name="sleep_insights_need_estimated_confirmed">Estimada a partir de %1$s das tuas próprias noites livres (confirmadas por ti: %2$s; acordaste sem alarme).</string>
 </resources>

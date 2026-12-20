@@ -483,10 +483,18 @@ private fun SleepInsightsCard(
         Text(
             text = when (insights.needSource) {
                 SleepNeedSource.STATED -> stringResource(R.string.sleep_insights_need_stated)
-                SleepNeedSource.ESTIMATED -> stringResource(
-                    R.string.sleep_insights_need_estimated,
-                    unitFormatter.count(insights.qualifyingNights),
-                )
+                SleepNeedSource.ESTIMATED -> if (insights.confirmedFreeNights > 0) {
+                    stringResource(
+                        R.string.sleep_insights_need_estimated_confirmed,
+                        unitFormatter.count(insights.qualifyingNights),
+                        unitFormatter.count(insights.confirmedFreeNights),
+                    )
+                } else {
+                    stringResource(
+                        R.string.sleep_insights_need_estimated,
+                        unitFormatter.count(insights.qualifyingNights),
+                    )
+                }
                 SleepNeedSource.AGE_BAND -> stringResource(R.string.sleep_insights_need_age_band)
             },
             style = MaterialTheme.typography.bodySmall,
