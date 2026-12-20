@@ -19,7 +19,13 @@ internal class SourceRead<T>(
     val metrics: Set<String>,
     val requires: Set<String>,
     val read: suspend () -> List<T>,
-)
+) {
+    /** A failure the read survived with its rows (an optional input it fell back from); it still degrades the status. */
+    var degradation: () -> Throwable? = { null }
+        private set
+
+    fun degradedBy(report: () -> Throwable?): SourceRead<T> = apply { degradation = report }
+}
 
 internal fun readPermission(type: KClass<out Record>): String = HealthPermission.getReadPermission(type)
 
@@ -51,6 +57,10 @@ internal suspend fun <T> runSourceReads(
         try {
             val result = withStrictHealthConnectReads { read.read() }
             rows += if (read.metrics.isEmpty()) result else result.filter { row -> metricOf(row)?.let { it in readable } ?: true }
+            read.degradation()?.let { error ->
+                onFailure(error)
+                status = worseStatus(status, if (error.isRateLimit()) DataSharingStatus.RATE_LIMITED else DataSharingStatus.PARTIAL)
+            }
         } catch (error: CancellationException) {
             throw error
         } catch (error: Throwable) {

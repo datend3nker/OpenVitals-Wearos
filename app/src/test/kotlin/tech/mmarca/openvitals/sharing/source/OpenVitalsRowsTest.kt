@@ -134,14 +134,12 @@ class OpenVitalsRowsTest {
 
         val rows = sleepScoreRows(
             sessions = listOf(night),
-            hrvSamples = emptyList(),
             dailyHrv = emptyList(),
             start = day,
             end = day,
             sleepWindow = SleepWindow.Default,
             zone = zone,
             ageFor = { null },
-            now = Instant.parse("2026-10-02T00:00:00Z"),
         ).associateBy { it.metric }
 
         assertThat(rows.keys).containsAtLeast("sleep_score", "sleep_efficiency", "waso", "sleep_midpoint")

@@ -35,6 +35,7 @@ import tech.mmarca.healthcalculations.model.sleepSessionsForRange
 import tech.mmarca.healthcalculations.preferences.BodyProfile
 import tech.mmarca.healthcalculations.preferences.CaffeinePreferences
 import tech.mmarca.healthcalculations.preferences.SleepWindow
+import tech.mmarca.openvitals.features.sleep.sleepScoreForDay
 import tech.mmarca.openvitals.sharing.contract.DataSharingGroup
 import tech.mmarca.openvitals.sharing.contract.DataSharingOrigin
 
@@ -57,32 +58,24 @@ private fun days(start: LocalDate, end: LocalDate): Sequence<LocalDate> =
  */
 internal fun sleepScoreRows(
     sessions: List<SleepData>,
-    hrvSamples: List<HrvSample>,
     dailyHrv: List<DailyHrv>,
     start: LocalDate,
     end: LocalDate,
     sleepWindow: SleepWindow,
     zone: ZoneId,
     ageFor: (LocalDate) -> Int?,
-    now: Instant,
     personalNeed: SleepNeedRange? = null,
 ): List<DailyRow> {
-    val hrvByDay = dailyHrv.filter { it.rmssdMs > 0.0 }.associate { it.date to it.rmssdMs }
-    val sortedHrv = hrvSamples.sortedBy { it.time }
     return days(start, end).flatMap { day ->
-        val nightStart = sleepRangeStartFor(day, sleepWindow).atZone(zone).toInstant()
-        val nightEnd = minOf(day.plusDays(1).atStartOfDay(zone).toInstant(), now)
-        val nightHrv = sortedHrv.between(nightStart, nightEnd) { it.time }
-            .timeBucketedAverageOrNull(time = { it.time }, value = { it.rmssdMs })
-        val baseline = (1L..BaselineDays).mapNotNull { hrvByDay[day.minusDays(it)] }.medianOrNull()
-        val score = calculateSleepScoreForDate(
-            selectedDate = day,
+        // The same figure as the sleep screen, the home card and the score's detail: one way to work it out.
+        val score = sleepScoreForDay(
+            date = day,
             sessions = sessions,
             sleepWindow = sleepWindow,
-            zone = zone,
             ageYears = ageFor(day),
-            overnightHrv = overnightHrvInput(nightHrv, baseline),
+            dailyHrv = dailyHrv,
             personalNeed = personalNeed,
+            zone = zone,
         )
         if (score.confidence == SleepScoreConfidence.NO_DATA) return@flatMap emptySequence()
         val night = sleepSessionsForRange(sessions, day, sleepWindow, zone)
@@ -100,7 +93,6 @@ internal fun sleepScoreRows(
     }.toList()
 }
 
-private const val BaselineDays = 28L
 
 /** The items of a list sorted by [time] that fall in `[from, to)`. */
 private inline fun <T> List<T>.between(from: Instant, to: Instant, crossinline time: (T) -> Instant): List<T> {

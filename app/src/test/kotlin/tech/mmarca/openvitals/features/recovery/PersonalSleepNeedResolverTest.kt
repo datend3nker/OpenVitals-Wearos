@@ -27,4 +27,21 @@ class PersonalSleepNeedResolverTest {
 
         assertNull(resolver.resolve(LocalDate.of(2026, 6, 10), 30, tech.mmarca.healthcalculations.preferences.SleepWindow.Default))
     }
+
+    @Test fun `the failure that left the age band is handed on`() = runTest {
+        val hc = mockk<HealthConnectManager>()
+        val refused = IllegalStateException("refused")
+        coEvery { hc.readSleepData(any(), any(), any()) } throws refused
+        val resolver = PersonalSleepNeedResolver(
+            hc,
+            FakePreferences(),
+            SleepObservations(FakeObservationRepository()),
+            mainDispatcherRule.dispatcherProvider,
+        )
+
+        val resolution = resolver.resolveWithFailure(LocalDate.of(2026, 6, 10), 30, tech.mmarca.healthcalculations.preferences.SleepWindow.Default)
+
+        assertNull(resolution.need)
+        org.junit.Assert.assertSame(refused, resolution.failure)
+    }
 }

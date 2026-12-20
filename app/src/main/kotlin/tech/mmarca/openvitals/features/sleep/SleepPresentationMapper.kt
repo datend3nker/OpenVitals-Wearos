@@ -8,9 +8,6 @@ import tech.mmarca.openvitals.core.period.previousPeriodFor
 import tech.mmarca.healthcalculations.insights.CrossMetricValue
 import tech.mmarca.healthcalculations.insights.SleepNeedRange
 import tech.mmarca.healthcalculations.insights.SleepScoreConfidence
-import tech.mmarca.healthcalculations.insights.SleepScoreLookbackDays
-import tech.mmarca.healthcalculations.insights.calculateSleepScoreForDate
-import tech.mmarca.healthcalculations.insights.overnightHrvInputsFromDaily
 import tech.mmarca.healthcalculations.model.DailyHrv
 import tech.mmarca.healthcalculations.model.DailySleepDuration
 import tech.mmarca.healthcalculations.model.AwakeStageTypes
@@ -163,25 +160,19 @@ private fun sleepOverviewDays(
             zone = zone,
         )
     }
-    val overnightHrvByDate = overnightHrvInputsFromDaily(
-        dailyHrv = crossDailyHrv,
-        start = period.start.minusDays(SleepScoreLookbackDays - 1),
-        end = period.end,
-    )
-
     return dates.map { date ->
         SleepOverviewDay(
             date = date,
             sessions = sessionsByDate[date].orEmpty(),
             aggregateDurationMs = durationsByDate[date]?.durationMs,
-            sleepScore = calculateSleepScoreForDate(
-                selectedDate = date,
+            sleepScore = sleepScoreForDay(
+                date = date,
                 sessions = scoreSessions,
                 sleepWindow = sleepWindow,
-                zone = zone,
                 ageYears = ageYears,
-                overnightHrv = overnightHrvByDate[date],
+                dailyHrv = crossDailyHrv,
                 personalNeed = personalNeed,
+                zone = zone,
             ),
         )
     }

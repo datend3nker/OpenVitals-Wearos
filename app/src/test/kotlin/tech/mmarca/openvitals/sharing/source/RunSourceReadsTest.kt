@@ -84,6 +84,22 @@ class RunSourceReadsTest {
     }
 
     @Test
+    fun `a read that kept its rows through a failed optional input still degrades the status`() = runTest {
+        val degraded = SourceRead(setOf("sleep_score"), emptySet()) { listOf(DailyRow(day, "sleep_score", 70.0)) }
+            .degradedBy { IllegalStateException("estimate") }
+        val limited = SourceRead(setOf("waso"), emptySet()) { listOf(DailyRow(day, "waso", 5.0)) }
+            .degradedBy { HealthConnectRateLimitException(retryAfterMillis = 1_000, message = "slow down") }
+
+        val partial = run(reads = listOf(degraded), wanted = emptySet())
+        val rateLimited = run(reads = listOf(degraded, limited), wanted = emptySet())
+
+        assertThat(partial.rows.map { it.metric }).containsExactly("sleep_score")
+        assertThat(partial.status).isEqualTo(DataSharingStatus.PARTIAL)
+        assertThat(rateLimited.rows).hasSize(2)
+        assertThat(rateLimited.status).isEqualTo(DataSharingStatus.RATE_LIMITED)
+    }
+
+    @Test
     fun `reads without metrics always run`() = runTest {
         val sessions = SourceRead<String>(emptySet(), emptySet()) { listOf("session") }
 
