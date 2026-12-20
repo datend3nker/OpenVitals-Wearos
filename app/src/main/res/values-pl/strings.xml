@@ -4577,6 +4577,7 @@
     <string name="activity_ski_lifts_descent">Zjazd</string>
     <string name="activity_ski_lifts_note">Oszacowano ze wzniosu i kroków na minutę, bez pomiaru. Dwuczęściowy wyciąg może liczyć się jako jeden, a przerwa poniżej 25 minut jako zjazd.</string>
     <string name="activity_ski_recovery_title">Regeneracja na wyciągu</string>
+    <string name="activity_ski_runs_title">Zjazdy</string>
     <string name="activity_ski_recovery_run">Zjazd %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d u/min</string>
     <string name="activity_ski_recovery_skipped">Zjazdy bez użytecznej wartości: %1$d</string>

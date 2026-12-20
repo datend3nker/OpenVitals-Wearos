@@ -4528,6 +4528,7 @@
     <string name="activity_ski_lifts_descent">Descente</string>
     <string name="activity_ski_lifts_note">Estimé d\'après la montée et les pas par minute, non mesuré. Une remontée en deux parties peut compter pour une, une pause de moins de 25 minutes pour une descente.</string>
     <string name="activity_ski_recovery_title">Récupération sur la remontée</string>
+    <string name="activity_ski_runs_title">Descentes</string>
     <string name="activity_ski_recovery_run">Descente %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d bpm</string>
     <string name="activity_ski_recovery_skipped">Descentes sans valeur exploitable : %1$d</string>

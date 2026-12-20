@@ -4467,6 +4467,7 @@
     <string name="activity_ski_lifts_descent">下降</string>
     <string name="activity_ski_lifts_note">根据爬升和每分钟步数估算，并非实测。分两段的缆车可能算作一次，短于25分钟的休息可能算作一次滑行。</string>
     <string name="activity_ski_recovery_title">缆车上的恢复</string>
+    <string name="activity_ski_runs_title">滑行</string>
     <string name="activity_ski_recovery_run">滑行 %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d 次/分</string>
     <string name="activity_ski_recovery_skipped">没有可用数值的滑行：%1$d</string>

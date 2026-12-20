@@ -4500,6 +4500,7 @@
     <string name="activity_ski_lifts_descent">Abfahrt</string>
     <string name="activity_ski_lifts_note">Aus Höhenanstieg und Schritten pro Minute geschätzt, nicht gemessen. Ein zweiteiliger Lift kann als einer erscheinen, eine Pause unter 25 Minuten als Abfahrt.</string>
     <string name="activity_ski_recovery_title">Erholung auf dem Lift</string>
+    <string name="activity_ski_runs_title">Abfahrten</string>
     <string name="activity_ski_recovery_run">Abfahrt %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d bpm</string>
     <string name="activity_ski_recovery_skipped">Abfahrten ohne verwertbaren Wert: %1$d</string>

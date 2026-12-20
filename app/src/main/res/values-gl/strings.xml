@@ -4552,6 +4552,7 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="activity_ski_lifts_descent">Descenso</string>
     <string name="activity_ski_lifts_note">Estimado a partir da subida e dos pasos por minuto, non medido. Un remonte en dúas partes pode contar como un e unha pausa de menos de 25 minutos como baixada.</string>
     <string name="activity_ski_recovery_title">Recuperación no remonte</string>
+    <string name="activity_ski_runs_title">Baixadas</string>
     <string name="activity_ski_recovery_run">Baixada %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d ppm</string>
     <string name="activity_ski_recovery_skipped">Baixadas sen valor utilizable: %1$d</string>

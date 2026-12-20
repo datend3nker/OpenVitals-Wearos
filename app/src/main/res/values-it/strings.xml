@@ -4525,6 +4525,7 @@
     <string name="activity_ski_lifts_descent">Discesa</string>
     <string name="activity_ski_lifts_note">Stimato da salita e passi al minuto, non misurato. Una risalita in due tratti può contare come una, una pausa sotto i 25 minuti come discesa.</string>
     <string name="activity_ski_recovery_title">Recupero sull\'impianto</string>
+    <string name="activity_ski_runs_title">Discese</string>
     <string name="activity_ski_recovery_run">Discesa %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d bpm</string>
     <string name="activity_ski_recovery_skipped">Discese senza valore utilizzabile: %1$d</string>
