@@ -2082,6 +2082,15 @@
     <string name="heart_rate_recovery_empty">Sellel perioodil pole ühtegi taastumistesti.</string>
     <string name="heart_rate_recovery_empty_watch">Pulsi taastumist mõõdetakse sihiliku testiga: soojenda, vii pulss maksimumi lähedale, seejärel peatu ja puhka üks kuni viis minutit. Alusta testi treeningu salvestajast. Tavalist treeningut, kus aeglustad, kuid jääd liikuma, mõõta ei saa.</string>
     <string name="heart_rate_recovery_unmeasured">%1$d testi ei saanud võrrelda</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_stop">Pulssi pole peatumisel</string>
+    <string name="heart_rate_recovery_reason_no_hr_after_stop">Pulssi pole pärast peatumist</string>
+    <string name="heart_rate_recovery_reason_still_moving">Liikusid pärast peatumist: pulss ei langenud</string>
+    <string name="heart_rate_recovery_reason_eased_off">Aeglustasid enne peatumist</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_marks">Pulssi pole mõõtepunktide juures</string>
+    <string name="heart_rate_recovery_reason_effort_low">Koormus liiga kerge võrdlemiseks</string>
+    <string name="heart_rate_recovery_reason_no_one_minute">Väärtust pole ühe minuti juures</string>
+    <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
+    <string name="heart_rate_recovery_ski_pointer">Suusatamine: peatus ei ole puhkus. Taastumine tõstukitel on tõstukikaardil.</string>
     <string name="heart_rate_recovery_truncated">Sellest perioodist loeti ainult %1$d viimast treeningut.</string>
     <string name="meal_breakfast">Hommikusöök</string>
     <string name="meal_lunch">Lõunasöök</string>
@@ -4471,6 +4480,11 @@
     <string name="activity_ski_lifts_lift_climb">Tõstukitega tõusnud</string>
     <string name="activity_ski_lifts_descent">Laskumine</string>
     <string name="activity_ski_lifts_note">Hinnang tõusu ja sammude põhjal minutis, mitte mõõdetud. Kaheosaline tõstuk võib lugeda ühena ja alla 25-minutine paus laskumisena.</string>
+    <string name="activity_ski_recovery_title">Taastumine tõstukil</string>
+    <string name="activity_ski_recovery_run">Laskumine %1$d</string>
+    <string name="activity_ski_recovery_drop">%1$d lööki/min</string>
+    <string name="activity_ski_recovery_skipped">Laskumised ilma kasutatava väärtuseta: %1$d</string>
+    <string name="activity_ski_recovery_note">Pulsi langus minut pärast iga laskumist, tõstukil istudes. Passiivne taastumine istudes ja külmas, mitte võrreldav treeningu peatumisjärgse väärtusega. Hinnanguta.</string>
     <string name="activity_ski_lifts_empty">Minutiridu pole: treening enne uuendust või luba puudub.</string>
     <string name="activity_ski_lifts_empty_hint">Kui salvestus on pärast uuendust, kontrolli OpenWatchis ühendatud rakendustes, et OpenVitals võib vaatlusi lugeda.</string>
     <string name="sleep_insights_need_estimated_confirmed">Hinnatud %1$s sinu enda vaba öö põhjal, neist %2$s oled ise kinnitanud (ärkasid ilma äratuseta).</string>

@@ -28,6 +28,7 @@ import tech.mmarca.openvitals.data.repository.contract.loadObservedMaxHeartRate
 import tech.mmarca.healthcalculations.insights.ActivitySplits
 import tech.mmarca.healthcalculations.insights.HeartRateRecoveryReading
 import tech.mmarca.healthcalculations.insights.buildActivitySplits
+import tech.mmarca.healthcalculations.insights.SkiRunRecovery
 import tech.mmarca.healthcalculations.insights.calculateHeartRateRecovery
 import tech.mmarca.healthcalculations.insights.HeartRateZoneBasis
 import tech.mmarca.healthcalculations.insights.HeartRateZones
@@ -244,6 +245,7 @@ internal class ActivityDetailViewModel @Inject constructor(
                 observationRepository?.let { repo ->
                     runCatchingCancellable {
                         loadActivitySkiLifts(repo, workout.exerciseType, workout.source, workout.startTime, workout.endTime)
+                            ?.let { withSkiRunRecovery(it, workout) }
                     }.getOrNull()
                 }
             }
@@ -459,6 +461,21 @@ internal class ActivityDetailViewModel @Inject constructor(
         )
     }
 
+    /**
+     * The lifts with the recovery after each run, from the heart rate over the workout and the minutes
+     * after it. A failed or empty read leaves the lifts as they were: no recovery is shown, none is guessed.
+     */
+    private suspend fun withSkiRunRecovery(lifts: ActivitySkiLifts, workout: ExerciseData): ActivitySkiLifts {
+        val summary = lifts.summary ?: return lifts
+        val heartRepository = heartRepository ?: return lifts
+        if (summary.runCount == 0) return lifts
+        val samples = runCatchingCancellable {
+            heartRepository.loadHeartRateSamples(workout.startTime, workout.endTime.plusSeconds(SKI_RECOVERY_TAIL_SECONDS))
+        }.getOrNull().orEmpty()
+        val estimated = bodyProfilePreferences.bodyProfile().maxHeartRateBpm == null
+        return lifts.copy(recoveries = SkiRunRecovery.fromSegments(summary, samples, estimated))
+    }
+
     private fun currentSplitDistanceMeters(): Double =
         ActivitySplitDistance.normalize(
             splitPreferences.activitySplitDistanceMeters,
@@ -554,6 +571,9 @@ private fun heartRateZoneTime(
     val bounds = HeartRateZones.boundsOf(manual, basis) ?: return null
     return ActivityHeartRateZoneTime(bounds, HeartRateZones.timeInZones(samples, bounds.lowerBpm))
 }
+
+/** How long after a ski workout the heart rate is read, for the last run's marks. */
+private const val SKI_RECOVERY_TAIL_SECONDS = 180L
 
 private const val PERCENT = 100.0
 

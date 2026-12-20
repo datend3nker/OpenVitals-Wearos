@@ -2670,6 +2670,15 @@
     <string name="heart_rate_recovery_empty">此周期内无恢复测试。</string>
     <string name="heart_rate_recovery_empty_watch">心率恢复从一次专项测试测量：热身、将心率推至接近极限、然后停下休息一到五分钟。从活动记录器启动一次测试。普通锻炼中你只是减速但仍在运动，无法测量。</string>
     <string name="heart_rate_recovery_unmeasured">%1$d 次测试无法比较</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_stop">停止时没有心率</string>
+    <string name="heart_rate_recovery_reason_no_hr_after_stop">停止后没有心率</string>
+    <string name="heart_rate_recovery_reason_still_moving">停止后仍在活动：心率没有下降</string>
+    <string name="heart_rate_recovery_reason_eased_off">停止前已放缓</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_marks">测量点附近没有心率</string>
+    <string name="heart_rate_recovery_reason_effort_low">强度太低，无法比较</string>
+    <string name="heart_rate_recovery_reason_no_one_minute">一分钟时没有数值</string>
+    <string name="heart_rate_recovery_reason_count">%1$s：%2$d</string>
+    <string name="heart_rate_recovery_ski_pointer">滑雪：停止不是休息。缆车上的恢复见缆车卡片。</string>
     <string name="heart_rate_recovery_truncated">此周期内仅读取了最近的 %1$d 次锻炼。</string>
     <string name="meal_breakfast">早餐</string>
     <string name="meal_lunch">午餐</string>
@@ -4457,6 +4466,11 @@
     <string name="activity_ski_lifts_lift_climb">缆车爬升</string>
     <string name="activity_ski_lifts_descent">下降</string>
     <string name="activity_ski_lifts_note">根据爬升和每分钟步数估算，并非实测。分两段的缆车可能算作一次，短于25分钟的休息可能算作一次滑行。</string>
+    <string name="activity_ski_recovery_title">缆车上的恢复</string>
+    <string name="activity_ski_recovery_run">滑行 %1$d</string>
+    <string name="activity_ski_recovery_drop">%1$d 次/分</string>
+    <string name="activity_ski_recovery_skipped">没有可用数值的滑行：%1$d</string>
+    <string name="activity_ski_recovery_note">每次滑行结束一分钟后心率的下降，坐在缆车上测得。这是坐着、在寒冷中的被动恢复，与训练停止后的数值不可比较。不作评价。</string>
     <string name="activity_ski_lifts_empty">没有分钟序列：更新前的训练，或未开启共享。</string>
     <string name="activity_ski_lifts_empty_hint">若是更新后记录的，请在 OpenWatch 的已连接应用中检查 OpenVitals 是否可读取观测数据。</string>
     <string name="sleep_insights_need_estimated_confirmed">根据你自己的 %1$s 个自由夜晚估算，其中 %2$s 个由你确认（未被闹钟叫醒）。</string>

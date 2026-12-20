@@ -3,6 +3,7 @@ package tech.mmarca.openvitals.features.activity
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import java.time.Instant
 import kotlin.math.roundToInt
+import tech.mmarca.healthcalculations.insights.SkiRunRecovery
 import tech.mmarca.healthcalculations.insights.SkiSegments
 import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
 
@@ -11,7 +12,11 @@ import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
  * [summary] is null when the minutes are not here: a workout from before OpenWatch kept them, or
  * the observations not allowed.
  */
-internal data class ActivitySkiLifts(val summary: SkiSegments.Summary?)
+internal data class ActivitySkiLifts(
+    val summary: SkiSegments.Summary?,
+    /** The fall of the heart rate after each run, on the lift that follows; empty without heart rate. */
+    val recoveries: List<SkiRunRecovery.RunRecovery> = emptyList(),
+)
 
 /** Whether the exercise type is skiing or snowboarding, the workouts OpenWatch keeps minutes for. */
 internal fun isSkiExercise(exerciseType: Int): Boolean =

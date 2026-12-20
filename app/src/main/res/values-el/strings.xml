@@ -2862,6 +2862,15 @@
     <string name="heart_rate_recovery_empty">Δεν υπάρχει δοκιμή αποκατάστασης σε αυτό το διάστημα.</string>
     <string name="heart_rate_recovery_empty_watch">Η αποκατάσταση καρδιακού ρυθμού μετριέται με ειδική δοκιμή: κάντε προθέρμανση, ανεβάστε τον καρδιακό σας ρυθμό κοντά στη μέγιστη τιμή και μετά σταματήστε και ξεκουραστείτε για ένα έως πέντε λεπτά. Ξεκινήστε τη δοκιμή από την καταγραφή δραστηριότητας. Δεν μπορεί να μετρηθεί κατά τη διάρκεια μιας συνηθισμένης προπόνησης, όπου επιβραδύνετε αλλά συνεχίζετε να κινείστε.</string>
     <string name="heart_rate_recovery_unmeasured">Δεν ήταν δυνατή η σύγκριση %1$d δοκιμών</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_stop">Καθόλου παλμοί στη στάση</string>
+    <string name="heart_rate_recovery_reason_no_hr_after_stop">Καθόλου παλμοί μετά τη στάση</string>
+    <string name="heart_rate_recovery_reason_still_moving">Συνεχίσατε να κινείστε μετά τη στάση: οι παλμοί δεν έπεσαν</string>
+    <string name="heart_rate_recovery_reason_eased_off">Μειώσατε ένταση πριν τη στάση</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_marks">Καθόλου παλμοί κοντά στα σημεία μέτρησης</string>
+    <string name="heart_rate_recovery_reason_effort_low">Η προσπάθεια ήταν πολύ ελαφριά για σύγκριση</string>
+    <string name="heart_rate_recovery_reason_no_one_minute">Καμία τιμή στο ένα λεπτό</string>
+    <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
+    <string name="heart_rate_recovery_ski_pointer">Σκι: η στάση δεν είναι ξεκούραση. Η ανάρρωση στα λιφτ βρίσκεται στην κάρτα των λιφτ.</string>
     <string name="heart_rate_recovery_truncated">Διαβάστηκαν μόνο οι %1$d πιο πρόσφατες προπονήσεις αυτής της περιόδου.</string>
     <string name="meal_breakfast">Πρωινό</string>
     <string name="meal_lunch">Μεσημεριανό</string>
@@ -3727,6 +3736,11 @@
     <string name="activity_ski_lifts_lift_climb">Υψομετρική άνοδος</string>
     <string name="activity_ski_lifts_descent">Κατάβαση</string>
     <string name="activity_ski_lifts_note">Εκτίμηση από την άνοδο και τα βήματα ανά λεπτό, όχι μέτρηση. Ένας αναβατήρας δύο τμημάτων μπορεί να μετράει ως ένας και ένα διάλειμμα κάτω των 25 λεπτών ως κατηφόρα.</string>
+    <string name="activity_ski_recovery_title">Ανάρρωση στο λιφτ</string>
+    <string name="activity_ski_recovery_run">Κατάβαση %1$d</string>
+    <string name="activity_ski_recovery_drop">%1$d σφ/λεπτό</string>
+    <string name="activity_ski_recovery_skipped">Καταβάσεις χωρίς αξιοποιήσιμη τιμή: %1$d</string>
+    <string name="activity_ski_recovery_note">Πτώση των παλμών ένα λεπτό μετά από κάθε κατάβαση, καθισμένοι στο λιφτ. Παθητική ανάρρωση καθιστά και με κρύο, μη συγκρίσιμη με την τιμή μετά τη στάση μιας προπόνησης. Χωρίς αξιολόγηση.</string>
     <string name="activity_ski_lifts_empty">Χωρίς σειρές λεπτού: προπόνηση πριν από την ενημέρωση ή λείπει η άδεια.</string>
     <string name="activity_ski_lifts_empty_hint">Αν καταγράφηκε μετά την ενημέρωση, έλεγξε στο OpenWatch, στις συνδεδεμένες εφαρμογές, ότι το OpenVitals μπορεί να διαβάζει παρατηρήσεις.</string>
     <string name="sleep_insights_need_estimated_confirmed">Εκτίμηση από %1$s δικές σας ελεύθερες νύχτες, εκ των οποίων %2$s επιβεβαιώσατε εσείς (ξυπνήσατε χωρίς ξυπνητήρι).</string>

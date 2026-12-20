@@ -3011,6 +3011,15 @@
     <string name="heart_rate_recovery_empty">この期間に回復テストはありません。</string>
     <string name="heart_rate_recovery_empty_watch">心拍回復は意図的なテストで測定します。ウォームアップし、心拍数を最大近くまで上げ、止まって 1〜5 分休みます。アクティビティレコーダーから開始してください。減速しても動き続ける通常のワークアウトでは測定できません。</string>
     <string name="heart_rate_recovery_unmeasured">%1$d 件のテストを比較できませんでした</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_stop">停止時の心拍がありません</string>
+    <string name="heart_rate_recovery_reason_no_hr_after_stop">停止後の心拍がありません</string>
+    <string name="heart_rate_recovery_reason_still_moving">停止後も動き続けた：心拍は下がりませんでした</string>
+    <string name="heart_rate_recovery_reason_eased_off">停止前に強度を落としていました</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_marks">計測点付近の心拍がありません</string>
+    <string name="heart_rate_recovery_reason_effort_low">負荷が軽すぎて比較できません</string>
+    <string name="heart_rate_recovery_reason_no_one_minute">1分の値がありません</string>
+    <string name="heart_rate_recovery_reason_count">%1$s：%2$d</string>
+    <string name="heart_rate_recovery_ski_pointer">スキー：停止は休息ではありません。リフトでの回復はリフトのカードにあります。</string>
     <string name="heart_rate_recovery_truncated">この期間の最新 %1$d 件のワークアウトのみ読み取りました。</string>
     <string name="meal_breakfast">朝食</string>
     <string name="meal_lunch">昼食</string>
@@ -4524,6 +4533,11 @@
     <string name="activity_ski_lifts_lift_climb">リフトでの上昇</string>
     <string name="activity_ski_lifts_descent">下降</string>
     <string name="activity_ski_lifts_note">上昇量と毎分の歩数からの推定で、実測ではありません。2区間のリフトが1本に、25分未満の休憩が滑走に見えることがあります。</string>
+    <string name="activity_ski_recovery_title">リフトでの回復</string>
+    <string name="activity_ski_recovery_run">滑走 %1$d</string>
+    <string name="activity_ski_recovery_drop">%1$d bpm</string>
+    <string name="activity_ski_recovery_skipped">使える値のない滑走：%1$d</string>
+    <string name="activity_ski_recovery_note">各滑走の1分後の心拍の低下を、リフトに座った状態で示します。座った受動的な回復で寒さの中の値のため、トレーニング停止後の値とは比較できません。評価はしません。</string>
     <string name="activity_ski_lifts_empty">分単位のデータがありません：アップデート前のワークアウトか、共有が許可されていません。</string>
     <string name="activity_ski_lifts_empty_hint">アップデート後の記録なら、OpenWatchの連携アプリでOpenVitalsが観測値を読めるか確認してください。</string>
     <string name="sleep_insights_need_estimated_confirmed">自分の自由な夜 %1$s 回から推定。そのうち %2$s 回は本人が確認済み（目覚ましなしで起きた）。</string>

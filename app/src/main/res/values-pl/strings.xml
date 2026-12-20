@@ -3084,6 +3084,15 @@
     <string name="heart_rate_recovery_empty">Brak testu regeneracji w tym okresie.</string>
     <string name="heart_rate_recovery_empty_watch">Regenerację tętna mierzy się celowym testem: rozgrzej się, podnieś tętno blisko maksimum, potem zatrzymaj się i odpoczywaj od jednej do pięciu minut. Uruchom go z rejestratora aktywności. Zwykłego treningu, w którym zwalniasz, ale wciąż się ruszasz, nie da się zmierzyć.</string>
     <string name="heart_rate_recovery_unmeasured">%1$d testów nie dało się porównać</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_stop">Brak tętna przy zatrzymaniu</string>
+    <string name="heart_rate_recovery_reason_no_hr_after_stop">Brak tętna po zatrzymaniu</string>
+    <string name="heart_rate_recovery_reason_still_moving">Ruch po zatrzymaniu: tętno nie spadło</string>
+    <string name="heart_rate_recovery_reason_eased_off">Wyhamowanie przed zatrzymaniem</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_marks">Brak tętna w punktach pomiaru</string>
+    <string name="heart_rate_recovery_reason_effort_low">Wysiłek zbyt lekki do porównania</string>
+    <string name="heart_rate_recovery_reason_no_one_minute">Brak wartości po minucie</string>
+    <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
+    <string name="heart_rate_recovery_ski_pointer">Narty: zatrzymanie nie jest odpoczynkiem. Regeneracja na wyciągach jest na karcie wyciągów.</string>
     <string name="heart_rate_recovery_truncated">Odczytano tylko %1$d ostatnich treningów z tego okresu.</string>
     <string name="meal_breakfast">Śniadanie</string>
     <string name="meal_lunch">Obiad</string>
@@ -4567,6 +4576,11 @@
     <string name="activity_ski_lifts_lift_climb">Przewyższenie wyciągów</string>
     <string name="activity_ski_lifts_descent">Zjazd</string>
     <string name="activity_ski_lifts_note">Oszacowano ze wzniosu i kroków na minutę, bez pomiaru. Dwuczęściowy wyciąg może liczyć się jako jeden, a przerwa poniżej 25 minut jako zjazd.</string>
+    <string name="activity_ski_recovery_title">Regeneracja na wyciągu</string>
+    <string name="activity_ski_recovery_run">Zjazd %1$d</string>
+    <string name="activity_ski_recovery_drop">%1$d u/min</string>
+    <string name="activity_ski_recovery_skipped">Zjazdy bez użytecznej wartości: %1$d</string>
+    <string name="activity_ski_recovery_note">Spadek tętna minutę po każdym zjeździe, w siedzeniu na wyciągu. Bierna regeneracja na siedząco i w zimnie, nieporównywalna z wartością po zakończeniu treningu. Bez oceny.</string>
     <string name="activity_ski_lifts_empty">Brak serii minutowych: trening sprzed aktualizacji lub brak zgody.</string>
     <string name="activity_ski_lifts_empty_hint">Jeśli nagrano go po aktualizacji, sprawdź w OpenWatch w połączonych aplikacjach, czy OpenVitals może czytać obserwacje.</string>
     <string name="sleep_insights_need_estimated_confirmed">Oszacowano z %1$s Twoich wolnych nocy, z czego %2$s potwierdzono przez Ciebie (obudzenie bez budzika).</string>

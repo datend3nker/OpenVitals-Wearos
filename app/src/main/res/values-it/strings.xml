@@ -2105,6 +2105,15 @@
     <string name="heart_rate_recovery_empty">Nessun test di recupero in questo periodo.</string>
     <string name="heart_rate_recovery_empty_watch">Il recupero della frequenza cardiaca si misura con un test deliberato: riscaldati, porta la frequenza cardiaca vicino al massimo, poi fermati e riposa da uno a cinque minuti. Avviane uno dal registratore di attività. Un allenamento normale, in cui rallenti ma continui a muoverti, non può essere misurato.</string>
     <string name="heart_rate_recovery_unmeasured">%1$d test non confrontabili</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_stop">Nessun battito all\'arresto</string>
+    <string name="heart_rate_recovery_reason_no_hr_after_stop">Nessun battito dopo l\'arresto</string>
+    <string name="heart_rate_recovery_reason_still_moving">Ti sei mosso dopo l\'arresto: il battito non è sceso</string>
+    <string name="heart_rate_recovery_reason_eased_off">Rallentato prima dell\'arresto</string>
+    <string name="heart_rate_recovery_reason_no_hr_at_marks">Nessun battito vicino ai punti di misura</string>
+    <string name="heart_rate_recovery_reason_effort_low">Sforzo troppo leggero per confrontare</string>
+    <string name="heart_rate_recovery_reason_no_one_minute">Nessun valore a un minuto</string>
+    <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
+    <string name="heart_rate_recovery_ski_pointer">Sci: l\'arresto non è riposo. Il recupero sugli impianti è nella scheda degli impianti.</string>
     <string name="heart_rate_recovery_truncated">Sono stati letti solo i %1$d allenamenti più recenti di questo periodo.</string>
     <string name="meal_breakfast">Colazione</string>
     <string name="meal_lunch">Pranzo</string>
@@ -4515,6 +4524,11 @@
     <string name="activity_ski_lifts_lift_climb">Dislivello in salita</string>
     <string name="activity_ski_lifts_descent">Discesa</string>
     <string name="activity_ski_lifts_note">Stimato da salita e passi al minuto, non misurato. Una risalita in due tratti può contare come una, una pausa sotto i 25 minuti come discesa.</string>
+    <string name="activity_ski_recovery_title">Recupero sull\'impianto</string>
+    <string name="activity_ski_recovery_run">Discesa %1$d</string>
+    <string name="activity_ski_recovery_drop">%1$d bpm</string>
+    <string name="activity_ski_recovery_skipped">Discese senza valore utilizzabile: %1$d</string>
+    <string name="activity_ski_recovery_note">Calo del battito un minuto dopo ogni discesa, seduti sull\'impianto. Un recupero passivo da seduti e al freddo, non confrontabile con il valore dopo la fine di un allenamento. Senza valutazione.</string>
     <string name="activity_ski_lifts_empty">Nessuna serie al minuto: allenamento precedente all\'aggiornamento o consenso mancante.</string>
     <string name="activity_ski_lifts_empty_hint">Se è stato registrato dopo l\'aggiornamento, controlla in OpenWatch, tra le app collegate, che OpenVitals possa leggere le osservazioni.</string>
     <string name="sleep_insights_need_estimated_confirmed">Stimato da %1$s delle tue notti libere (confermate da te: %2$s; ti sei svegliato senza sveglia).</string>
