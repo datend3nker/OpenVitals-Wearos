@@ -27,7 +27,7 @@ internal fun isSkiExercise(exerciseType: Int): Boolean =
 internal fun isFromOpenWatch(source: String): Boolean = source.contains("openwatch", ignoreCase = true)
 
 /**
- * The lifts of the ski workout from [sessionStart] to [sessionEnd]. Null when the workout is no
+ * The lifts of the downhill ski or snowboard workout from [sessionStart] to [sessionEnd]. Null when the workout is no
  * ski workout's to show: it has no minutes and was not recorded by OpenWatch, so its absence says nothing.
  */
 internal suspend fun loadActivitySkiLifts(
@@ -36,8 +36,11 @@ internal suspend fun loadActivitySkiLifts(
     source: String,
     sessionStart: Instant,
     sessionEnd: Instant,
+    notes: String? = null,
 ): ActivitySkiLifts? {
     if (!isSkiExercise(exerciseType)) return null
+    // Cross-country has no lifts or runs: its kilometre laps are the splits.
+    if (CrossCountrySki.of(exerciseType, notes) != null) return null
     // A minute is kept under its start: the one the session begins in starts before it.
     val from = Instant.ofEpochMilli(sessionStart.toEpochMilli().floorDiv(MINUTE_MILLIS) * MINUTE_MILLIS)
     val until = sessionEnd.plusMillis(MINUTE_MILLIS)

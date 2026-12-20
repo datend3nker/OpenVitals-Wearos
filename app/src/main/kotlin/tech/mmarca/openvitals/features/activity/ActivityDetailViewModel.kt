@@ -244,7 +244,7 @@ internal class ActivityDetailViewModel @Inject constructor(
             val skiLifts = async(dispatchers.io) {
                 observationRepository?.let { repo ->
                     runCatchingCancellable {
-                        loadActivitySkiLifts(repo, workout.exerciseType, workout.source, workout.startTime, workout.endTime)
+                        loadActivitySkiLifts(repo, workout.exerciseType, workout.source, workout.startTime, workout.endTime, workout.notes)
                             ?.let { withSkiRunRecovery(it, workout) }
                     }.getOrNull()
                 }
