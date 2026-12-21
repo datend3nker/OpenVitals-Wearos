@@ -4608,4 +4608,24 @@
     <string name="sleep_score_group_schedule">Harmonogram</string>
     <string name="sleep_night_source_label">Ta noc z</string>
     <string name="sleep_night_source_default">Domyślnie</string>
+    <string name="stress_day_graph_title">Tętno w ciągu dnia</string>
+    <string name="stress_day_graph_caption">Tętno powyżej tętna spoczynkowego, trening i sen wygaszone. Kropki na dole to okna HRV.</string>
+    <string name="stress_day_graph_empty">Dla tego dnia nie zapisano jeszcze tętna, więc nie ma krzywej.</string>
+    <string name="stress_day_graph_unavailable">Nie udało się odczytać tętna.</string>
+    <string name="stress_day_graph_description">Tętno w ciągu dnia ponad spoczynkowe: %1$d pół godziny na jawie, %2$d okien HRV</string>
+    <string name="stress_day_graph_note_estimated">Brak tętna spoczynkowego dla tego dnia: punktem odniesienia jest najspokojniejsza ćwiartka tętna na jawie.</string>
+    <string name="stress_day_graph_reason_no_waking">Brak tętna na jawie poza treningiem tego dnia; wygaszone punkty to sen lub trening.</string>
+    <string name="stress_day_graph_reason_no_hrv">Brak spokojnych okien HRV w ciągu dnia; krzywa pokazuje samo tętno.</string>
+    <string name="stress_day_graph_legend_pulse">Tętno ponad spoczynkowe</string>
+    <string name="stress_day_graph_legend_hrv_low">Okno HRV poniżej Twojej dziennej linii bazowej</string>
+    <string name="stress_day_graph_legend_hrv_ok">Okno HRV na linii bazowej lub powyżej</string>
+    <string name="stress_day_graph_legend_sleep">Sen</string>
+    <string name="stress_day_graph_legend_workout">Trening</string>
+    <string name="stress_trend_title">Trend stresu</string>
+    <string name="stress_trend_caption">Wynik stresu na dzień (0 spokój, 100 napięcie), z tych samych sygnałów co wynik dnia. Szacunek, nie diagnoza.</string>
+    <string name="stress_trend_loading">Odczytywanie dni…</string>
+    <string name="stress_trend_empty">Za mało danych w tych dniach, by ocenić którykolwiek.</string>
+    <string name="stress_trend_unavailable">Nie udało się odczytać dni.</string>
+    <string name="stress_trend_description">Wynik stresu na dzień z %1$d dni, ocenionych %2$d, średnia %3$d</string>
+    <string name="stress_trend_span_days">%1$d dni</string>
 </resources>

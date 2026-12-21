@@ -3763,4 +3763,24 @@
     <string name="sleep_score_group_stages">Στάδια ύπνου</string>
     <string name="sleep_score_group_hrv">Μεταβλητότητα καρδιακού ρυθμού</string>
     <string name="sleep_score_group_schedule">Πρόγραμμα</string>
+    <string name="stress_day_graph_title">Καρδιακός ρυθμός κατά τη διάρκεια της ημέρας</string>
+    <string name="stress_day_graph_caption">Σφυγμοί πάνω από τον ρυθμό ηρεμίας, με την άσκηση και τον ύπνο ξεθωριασμένα. Οι τελείες κάτω είναι παράθυρα HRV.</string>
+    <string name="stress_day_graph_empty">Δεν έχει καταγραφεί ακόμη καρδιακός ρυθμός για αυτή την ημέρα, άρα δεν υπάρχει καμπύλη.</string>
+    <string name="stress_day_graph_unavailable">Δεν ήταν δυνατή η ανάγνωση του καρδιακού ρυθμού.</string>
+    <string name="stress_day_graph_description">Καρδιακός ρυθμός ημέρας πάνω από την ηρεμία: %1$d μισάωρα εγρήγορσης, %2$d παράθυρα HRV</string>
+    <string name="stress_day_graph_note_estimated">Δεν υπάρχει ρυθμός ηρεμίας για αυτή την ημέρα: αναφορά είναι το πιο ήρεμο τέταρτο των σφυγμών εγρήγορσης.</string>
+    <string name="stress_day_graph_reason_no_waking">Κανένας σφυγμός εγρήγορσης εκτός άσκησης αυτή την ημέρα· τα ξεθωριασμένα σημεία είναι ύπνος ή άσκηση.</string>
+    <string name="stress_day_graph_reason_no_hrv">Δεν υπάρχουν ήρεμα παράθυρα HRV την ημέρα· η καμπύλη δείχνει μόνο τον σφυγμό.</string>
+    <string name="stress_day_graph_legend_pulse">Σφυγμοί πάνω από την ηρεμία</string>
+    <string name="stress_day_graph_legend_hrv_low">Παράθυρο HRV κάτω από τη βάση ημέρας</string>
+    <string name="stress_day_graph_legend_hrv_ok">Παράθυρο HRV στη βάση ή πάνω</string>
+    <string name="stress_day_graph_legend_sleep">Ύπνος</string>
+    <string name="stress_day_graph_legend_workout">Άσκηση</string>
+    <string name="stress_trend_title">Τάση στρες</string>
+    <string name="stress_trend_caption">Βαθμολογία στρες ανά ημέρα (0 ηρεμία, 100 ένταση), από τα ίδια σήματα με τη βαθμολογία ημέρας. Εκτίμηση, όχι διάγνωση.</string>
+    <string name="stress_trend_loading">Ανάγνωση ημερών…</string>
+    <string name="stress_trend_empty">Δεν υπάρχουν αρκετά δεδομένα σε αυτές τις ημέρες για βαθμολόγηση.</string>
+    <string name="stress_trend_unavailable">Δεν ήταν δυνατή η ανάγνωση των ημερών.</string>
+    <string name="stress_trend_description">Βαθμολογία στρες ανά ημέρα σε %1$d ημέρες, %2$d βαθμολογημένες, μέσος όρος %3$d</string>
+    <string name="stress_trend_span_days">%1$d ημέρες</string>
 </resources>

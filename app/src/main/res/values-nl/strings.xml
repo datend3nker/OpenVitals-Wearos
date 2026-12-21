@@ -4509,4 +4509,24 @@
     <string name="sleep_score_group_schedule">Schema</string>
     <string name="sleep_night_source_label">Deze nacht uit</string>
     <string name="sleep_night_source_default">Standaard</string>
+    <string name="stress_day_graph_title">Hartslag over de dag</string>
+    <string name="stress_day_graph_caption">Hartslag boven de rusthartslag, training en slaap gedempt. De stippen onderaan zijn HRV-vensters.</string>
+    <string name="stress_day_graph_empty">Voor deze dag is nog geen hartslag opgeslagen, dus er is geen curve.</string>
+    <string name="stress_day_graph_unavailable">De hartslag kon niet worden gelezen.</string>
+    <string name="stress_day_graph_description">Hartslag over de dag boven rust: %1$d wakkere halve uren, %2$d HRV-vensters</string>
+    <string name="stress_day_graph_note_estimated">Geen rusthartslag voor deze dag: de referentie is het rustigste kwart van je hartslag overdag.</string>
+    <string name="stress_day_graph_reason_no_waking">Geen hartslag in wakkere toestand zonder training op deze dag; de gedempte punten zijn slaap of training.</string>
+    <string name="stress_day_graph_reason_no_hrv">Geen rustige HRV-vensters overdag; de curve toont alleen de hartslag.</string>
+    <string name="stress_day_graph_legend_pulse">Hartslag boven rust</string>
+    <string name="stress_day_graph_legend_hrv_low">HRV-venster onder je dagbasislijn</string>
+    <string name="stress_day_graph_legend_hrv_ok">HRV-venster op of boven de basislijn</string>
+    <string name="stress_day_graph_legend_sleep">Slaap</string>
+    <string name="stress_day_graph_legend_workout">Training</string>
+    <string name="stress_trend_title">Stresstrend</string>
+    <string name="stress_trend_caption">Stressscore per dag (0 rustig, 100 gespannen), uit dezelfde signalen als de dagscore. Een schatting, geen diagnose.</string>
+    <string name="stress_trend_loading">Dagen worden gelezen…</string>
+    <string name="stress_trend_empty">Te weinig gegevens in deze dagen om er een te scoren.</string>
+    <string name="stress_trend_unavailable">De dagen konden niet worden gelezen.</string>
+    <string name="stress_trend_description">Stressscore per dag over %1$d dagen, %2$d gescoord, gemiddelde %3$d</string>
+    <string name="stress_trend_span_days">%1$d dagen</string>
 </resources>

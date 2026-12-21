@@ -4607,4 +4607,24 @@
     <string name="sleep_score_group_schedule">Розклад</string>
     <string name="sleep_night_source_label">Ця ніч з</string>
     <string name="sleep_night_source_default">Типово</string>
+    <string name="stress_day_graph_title">Пульс протягом дня</string>
+    <string name="stress_day_graph_caption">Пульс вище пульсу спокою, тренування та сон приглушені. Крапки внизу — вікна ВСР.</string>
+    <string name="stress_day_graph_empty">За цей день пульс ще не записано, тож кривої немає.</string>
+    <string name="stress_day_graph_unavailable">Не вдалося прочитати пульс.</string>
+    <string name="stress_day_graph_description">Пульс за день вище спокою: %1$d півгодин неспання, %2$d вікон ВСР</string>
+    <string name="stress_day_graph_note_estimated">Немає пульсу спокою за цей день: опорою слугує найспокійніша чверть пульсу під час неспання.</string>
+    <string name="stress_day_graph_reason_no_waking">Цього дня немає пульсу в неспанні поза тренуваннями; приглушені точки — сон або тренування.</string>
+    <string name="stress_day_graph_reason_no_hrv">Вдень немає спокійних вікон ВСР; крива показує лише пульс.</string>
+    <string name="stress_day_graph_legend_pulse">Пульс вище спокою</string>
+    <string name="stress_day_graph_legend_hrv_low">Вікно ВСР нижче вашої денної базової лінії</string>
+    <string name="stress_day_graph_legend_hrv_ok">Вікно ВСР на базовій лінії або вище</string>
+    <string name="stress_day_graph_legend_sleep">Сон</string>
+    <string name="stress_day_graph_legend_workout">Тренування</string>
+    <string name="stress_trend_title">Тренд стресу</string>
+    <string name="stress_trend_caption">Оцінка стресу за день (0 спокій, 100 напруга) за тими самими сигналами, що й оцінка дня. Оцінка, не діагноз.</string>
+    <string name="stress_trend_loading">Читання днів…</string>
+    <string name="stress_trend_empty">У ці дні замало даних, щоб оцінити хоч один.</string>
+    <string name="stress_trend_unavailable">Не вдалося прочитати дні.</string>
+    <string name="stress_trend_description">Оцінка стресу за день за %1$d дн., оцінено %2$d, середнє %3$d</string>
+    <string name="stress_trend_span_days">%1$d дн.</string>
 </resources>

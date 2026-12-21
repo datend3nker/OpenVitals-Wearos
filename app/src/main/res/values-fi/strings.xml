@@ -4512,4 +4512,24 @@
     <string name="sleep_score_group_schedule">Aikataulu</string>
     <string name="sleep_night_source_label">Tämä yö lähteestä</string>
     <string name="sleep_night_source_default">Oletus</string>
+    <string name="stress_day_graph_title">Syke päivän aikana</string>
+    <string name="stress_day_graph_caption">Syke leposykkeen yläpuolella, treeni ja uni himmennettyinä. Alareunan pisteet ovat HRV-ikkunoita.</string>
+    <string name="stress_day_graph_empty">Tälle päivälle ei ole vielä tallennettu sykettä, joten käyrää ei ole.</string>
+    <string name="stress_day_graph_unavailable">Sykettä ei voitu lukea.</string>
+    <string name="stress_day_graph_description">Päivän syke leposykkeen yläpuolella: %1$d valveillaolon puolituntia, %2$d HRV-ikkunaa</string>
+    <string name="stress_day_graph_note_estimated">Tälle päivälle ei ole leposykettä: viitteenä on valveilla olevan sykkeen rauhallisin neljännes.</string>
+    <string name="stress_day_graph_reason_no_waking">Tänä päivänä ei ole valveillaolon sykettä treenin ulkopuolella; himmeät pisteet ovat unta tai treeniä.</string>
+    <string name="stress_day_graph_reason_no_hrv">Päivällä ei ole rauhallisia HRV-ikkunoita; käyrä näyttää vain sykkeen.</string>
+    <string name="stress_day_graph_legend_pulse">Syke leposykkeen yläpuolella</string>
+    <string name="stress_day_graph_legend_hrv_low">HRV-ikkuna päivän perustason alapuolella</string>
+    <string name="stress_day_graph_legend_hrv_ok">HRV-ikkuna perustasolla tai sen yläpuolella</string>
+    <string name="stress_day_graph_legend_sleep">Uni</string>
+    <string name="stress_day_graph_legend_workout">Treeni</string>
+    <string name="stress_trend_title">Stressin kehitys</string>
+    <string name="stress_trend_caption">Stressipisteet päivää kohti (0 rauhallinen, 100 kuormittunut), samoista signaaleista kuin päivän pisteet. Arvio, ei diagnoosi.</string>
+    <string name="stress_trend_loading">Luetaan päiviä…</string>
+    <string name="stress_trend_empty">Näinä päivinä on liian vähän dataa yhdenkään pisteyttämiseen.</string>
+    <string name="stress_trend_unavailable">Päiviä ei voitu lukea.</string>
+    <string name="stress_trend_description">Stressipisteet päivää kohti %1$d päivältä, pisteytetty %2$d, keskiarvo %3$d</string>
+    <string name="stress_trend_span_days">%1$d päivää</string>
 </resources>

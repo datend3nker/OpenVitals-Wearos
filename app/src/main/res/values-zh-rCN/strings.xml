@@ -4498,4 +4498,24 @@
     <string name="sleep_score_group_schedule">作息安排</string>
     <string name="sleep_night_source_label">这一晚来自</string>
     <string name="sleep_night_source_default">默认</string>
+    <string name="stress_day_graph_title">全天心率</string>
+    <string name="stress_day_graph_caption">高于静息心率的心率，运动和睡眠已淡化。底部的点为 HRV 窗口。</string>
+    <string name="stress_day_graph_empty">这一天还没有记录心率，因此没有曲线。</string>
+    <string name="stress_day_graph_unavailable">无法读取心率。</string>
+    <string name="stress_day_graph_description">全天高于静息的心率：%1$d 个清醒半小时，%2$d 个 HRV 窗口</string>
+    <string name="stress_day_graph_note_estimated">这一天没有静息心率：参考值为清醒心率中最平静的四分之一。</string>
+    <string name="stress_day_graph_reason_no_waking">这一天没有运动之外的清醒心率；淡色点为睡眠或运动。</string>
+    <string name="stress_day_graph_reason_no_hrv">白天没有安静的 HRV 窗口；曲线仅显示心率。</string>
+    <string name="stress_day_graph_legend_pulse">高于静息的心率</string>
+    <string name="stress_day_graph_legend_hrv_low">低于日间基线的 HRV 窗口</string>
+    <string name="stress_day_graph_legend_hrv_ok">达到或高于基线的 HRV 窗口</string>
+    <string name="stress_day_graph_legend_sleep">睡眠</string>
+    <string name="stress_day_graph_legend_workout">运动</string>
+    <string name="stress_trend_title">压力趋势</string>
+    <string name="stress_trend_caption">每日压力评分（0 平静，100 紧张），与当日评分使用相同信号。仅为估计，并非诊断。</string>
+    <string name="stress_trend_loading">正在读取这些天…</string>
+    <string name="stress_trend_empty">这些天的数据不足，无法评分。</string>
+    <string name="stress_trend_unavailable">无法读取这些天。</string>
+    <string name="stress_trend_description">%1$d 天内的每日压力评分，已评分 %2$d 天，平均 %3$d</string>
+    <string name="stress_trend_span_days">%1$d 天</string>
 </resources>

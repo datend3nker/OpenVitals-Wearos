@@ -4512,4 +4512,24 @@
     <string name="sleep_score_group_schedule">Ajakava</string>
     <string name="sleep_night_source_label">See öö allikast</string>
     <string name="sleep_night_source_default">Vaikimisi</string>
+    <string name="stress_day_graph_title">Pulss päeva jooksul</string>
+    <string name="stress_day_graph_caption">Pulss üle puhkepulsi, treening ja uni tuhmilt. Allosas olevad punktid on HRV-aknad.</string>
+    <string name="stress_day_graph_empty">Selle päeva kohta pole veel pulssi salvestatud, seega kõverat pole.</string>
+    <string name="stress_day_graph_unavailable">Pulssi ei õnnestunud lugeda.</string>
+    <string name="stress_day_graph_description">Päeva pulss üle puhkepulsi: %1$d ärkveloleku poolt tundi, %2$d HRV-akent</string>
+    <string name="stress_day_graph_note_estimated">Sellel päeval puudub puhkepulss: võrdlusalus on ärkveloleku pulsi rahulikum veerand.</string>
+    <string name="stress_day_graph_reason_no_waking">Sel päeval pole ärkveloleku pulssi väljaspool treeningut; tuhmid punktid on uni või treening.</string>
+    <string name="stress_day_graph_reason_no_hrv">Päeval pole rahulikke HRV-aknaid; kõver näitab ainult pulssi.</string>
+    <string name="stress_day_graph_legend_pulse">Pulss üle puhkepulsi</string>
+    <string name="stress_day_graph_legend_hrv_low">HRV-aken allpool päevast baastaset</string>
+    <string name="stress_day_graph_legend_hrv_ok">HRV-aken baastasemel või üle selle</string>
+    <string name="stress_day_graph_legend_sleep">Uni</string>
+    <string name="stress_day_graph_legend_workout">Treening</string>
+    <string name="stress_trend_title">Stressi trend</string>
+    <string name="stress_trend_caption">Stressiskoor päeva kohta (0 rahulik, 100 pinges), samadest signaalidest nagu päeva skoor. Hinnang, mitte diagnoos.</string>
+    <string name="stress_trend_loading">Päevade lugemine…</string>
+    <string name="stress_trend_empty">Nendel päevadel on andmeid liiga vähe, et ühtegi hinnata.</string>
+    <string name="stress_trend_unavailable">Päevi ei õnnestunud lugeda.</string>
+    <string name="stress_trend_description">Stressiskoor päeva kohta %1$d päeva jooksul, hinnatud %2$d, keskmine %3$d</string>
+    <string name="stress_trend_span_days">%1$d päeva</string>
 </resources>

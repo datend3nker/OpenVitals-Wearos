@@ -4556,4 +4556,24 @@
     <string name="sleep_score_group_schedule">Orari</string>
     <string name="sleep_night_source_label">Questa notte da</string>
     <string name="sleep_night_source_default">Predefinito</string>
+    <string name="stress_day_graph_title">Frequenza cardiaca nell’arco del giorno</string>
+    <string name="stress_day_graph_caption">Battito sopra la frequenza a riposo, allenamenti e sonno attenuati. I punti in basso sono finestre HRV.</string>
+    <string name="stress_day_graph_empty">Nessuna frequenza cardiaca registrata per questo giorno, quindi nessuna curva.</string>
+    <string name="stress_day_graph_unavailable">Impossibile leggere la frequenza cardiaca.</string>
+    <string name="stress_day_graph_description">Frequenza cardiaca del giorno sopra il riposo: %1$d mezz’ore da sveglio, %2$d finestre HRV</string>
+    <string name="stress_day_graph_note_estimated">Nessuna frequenza a riposo per questo giorno: il riferimento è il quarto più calmo del battito da sveglio.</string>
+    <string name="stress_day_graph_reason_no_waking">Nessun battito da sveglio senza allenamento in questo giorno; i punti sfumati sono sonno o allenamento.</string>
+    <string name="stress_day_graph_reason_no_hrv">Nessuna finestra HRV a riposo di giorno; la curva mostra solo il battito.</string>
+    <string name="stress_day_graph_legend_pulse">Battito sopra il riposo</string>
+    <string name="stress_day_graph_legend_hrv_low">Finestra HRV sotto la tua base diurna</string>
+    <string name="stress_day_graph_legend_hrv_ok">Finestra HRV alla base o sopra</string>
+    <string name="stress_day_graph_legend_sleep">Sonno</string>
+    <string name="stress_day_graph_legend_workout">Allenamento</string>
+    <string name="stress_trend_title">Andamento dello stress</string>
+    <string name="stress_trend_caption">Punteggio di stress al giorno (0 calmo, 100 teso), dagli stessi segnali del punteggio del giorno. Una stima, non una diagnosi.</string>
+    <string name="stress_trend_loading">Lettura dei giorni…</string>
+    <string name="stress_trend_empty">Dati insufficienti in questi giorni per valutarne uno.</string>
+    <string name="stress_trend_unavailable">Impossibile leggere i giorni.</string>
+    <string name="stress_trend_description">Punteggio di stress al giorno su %1$d giorni, %2$d valutati, media %3$d</string>
+    <string name="stress_trend_span_days">%1$d giorni</string>
 </resources>

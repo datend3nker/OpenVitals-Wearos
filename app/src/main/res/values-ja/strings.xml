@@ -4565,4 +4565,24 @@
     <string name="sleep_score_group_schedule">スケジュール</string>
     <string name="sleep_night_source_label">この夜のソース</string>
     <string name="sleep_night_source_default">デフォルト</string>
+    <string name="stress_day_graph_title">1日の心拍数</string>
+    <string name="stress_day_graph_caption">安静時心拍数を上回る心拍数。運動と睡眠は薄く表示します。下の点はHRVウィンドウです。</string>
+    <string name="stress_day_graph_empty">この日の心拍数はまだ記録されていないため、曲線はありません。</string>
+    <string name="stress_day_graph_unavailable">心拍数を読み取れませんでした。</string>
+    <string name="stress_day_graph_description">安静時を上回る1日の心拍数：起きている30分区間%1$d個、HRVウィンドウ%2$d個</string>
+    <string name="stress_day_graph_note_estimated">この日は安静時心拍数がありません。基準は起きている間の心拍数で最も落ち着いた4分の1です。</string>
+    <string name="stress_day_graph_reason_no_waking">この日は運動以外で起きている間の心拍数がありません。薄い点は睡眠または運動です。</string>
+    <string name="stress_day_graph_reason_no_hrv">日中の安静時HRVウィンドウがないため、曲線は心拍数のみを示します。</string>
+    <string name="stress_day_graph_legend_pulse">安静時を上回る心拍数</string>
+    <string name="stress_day_graph_legend_hrv_low">日中のベースラインを下回るHRVウィンドウ</string>
+    <string name="stress_day_graph_legend_hrv_ok">ベースライン以上のHRVウィンドウ</string>
+    <string name="stress_day_graph_legend_sleep">睡眠</string>
+    <string name="stress_day_graph_legend_workout">運動</string>
+    <string name="stress_trend_title">ストレスの推移</string>
+    <string name="stress_trend_caption">1日ごとのストレススコア（0は穏やか、100は負荷大）。その日のスコアと同じ信号に基づく推定で、診断ではありません。</string>
+    <string name="stress_trend_loading">日を読み込み中…</string>
+    <string name="stress_trend_empty">これらの日はデータが足りず、スコアを出せません。</string>
+    <string name="stress_trend_unavailable">日を読み取れませんでした。</string>
+    <string name="stress_trend_description">%1$d日間の1日ごとのストレススコア、%2$d日分を採点、平均%3$d</string>
+    <string name="stress_trend_span_days">%1$d日間</string>
 </resources>

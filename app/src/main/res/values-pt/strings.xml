@@ -4553,4 +4553,24 @@
     <string name="sleep_score_group_schedule">Horário</string>
     <string name="sleep_night_source_label">Esta noite de</string>
     <string name="sleep_night_source_default">Predefinido</string>
+    <string name="stress_day_graph_title">Frequência cardíaca ao longo do dia</string>
+    <string name="stress_day_graph_caption">Pulso acima da frequência em repouso, treinos e sono atenuados. Os pontos em baixo são janelas de VFC.</string>
+    <string name="stress_day_graph_empty">Ainda não há frequência cardíaca registada para este dia, por isso não há curva.</string>
+    <string name="stress_day_graph_unavailable">Não foi possível ler a frequência cardíaca.</string>
+    <string name="stress_day_graph_description">Frequência cardíaca do dia acima do repouso: %1$d meias horas acordado, %2$d janelas de VFC</string>
+    <string name="stress_day_graph_note_estimated">Sem frequência em repouso para este dia: a referência é o quarto mais calmo do pulso acordado.</string>
+    <string name="stress_day_graph_reason_no_waking">Sem pulso acordado fora de treino neste dia; os pontos atenuados são sono ou treino.</string>
+    <string name="stress_day_graph_reason_no_hrv">Sem janelas de VFC em repouso durante o dia; a curva mostra só o pulso.</string>
+    <string name="stress_day_graph_legend_pulse">Pulso acima do repouso</string>
+    <string name="stress_day_graph_legend_hrv_low">Janela de VFC abaixo da sua base diurna</string>
+    <string name="stress_day_graph_legend_hrv_ok">Janela de VFC na base ou acima</string>
+    <string name="stress_day_graph_legend_sleep">Sono</string>
+    <string name="stress_day_graph_legend_workout">Treino</string>
+    <string name="stress_trend_title">Tendência do stresse</string>
+    <string name="stress_trend_caption">Pontuação de stresse por dia (0 calmo, 100 tenso), dos mesmos sinais da pontuação do dia. Uma estimativa, não um diagnóstico.</string>
+    <string name="stress_trend_loading">A ler os dias…</string>
+    <string name="stress_trend_empty">Dados insuficientes nestes dias para pontuar algum.</string>
+    <string name="stress_trend_unavailable">Não foi possível ler os dias.</string>
+    <string name="stress_trend_description">Pontuação de stresse por dia em %1$d dias, %2$d pontuados, média %3$d</string>
+    <string name="stress_trend_span_days">%1$d dias</string>
 </resources>

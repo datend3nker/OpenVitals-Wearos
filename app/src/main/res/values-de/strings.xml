@@ -4531,4 +4531,24 @@
     <string name="sleep_score_group_schedule">Zeitplan</string>
     <string name="sleep_night_source_label">Diese Nacht aus</string>
     <string name="sleep_night_source_default">Standard</string>
+    <string name="stress_day_graph_title">Puls über den Tag</string>
+    <string name="stress_day_graph_caption">Puls über Ruhepuls, Training und Schlaf ausgeblendet. Punkte unten sind HRV-Fenster.</string>
+    <string name="stress_day_graph_empty">Für diesen Tag ist noch kein Puls aufgezeichnet, daher gibt es keine Kurve.</string>
+    <string name="stress_day_graph_unavailable">Der Puls konnte nicht gelesen werden.</string>
+    <string name="stress_day_graph_description">Puls über den Tag über dem Ruhepuls: %1$d wache halbe Stunden, %2$d HRV-Fenster</string>
+    <string name="stress_day_graph_note_estimated">Kein Ruhepuls für diesen Tag: Als Bezug dient das ruhigste Viertel deines Wachpulses.</string>
+    <string name="stress_day_graph_reason_no_waking">Kein Puls im Wachzustand ohne Training an diesem Tag; die blassen Punkte sind Schlaf oder Training.</string>
+    <string name="stress_day_graph_reason_no_hrv">Keine ruhigen HRV-Fenster tagsüber an diesem Tag; die Kurve zeigt nur den Puls.</string>
+    <string name="stress_day_graph_legend_pulse">Puls über Ruhepuls</string>
+    <string name="stress_day_graph_legend_hrv_low">HRV-Fenster unter deiner Tages-Basislinie</string>
+    <string name="stress_day_graph_legend_hrv_ok">HRV-Fenster auf oder über der Basislinie</string>
+    <string name="stress_day_graph_legend_sleep">Schlaf</string>
+    <string name="stress_day_graph_legend_workout">Training</string>
+    <string name="stress_trend_title">Stress-Verlauf</string>
+    <string name="stress_trend_caption">Stresswert pro Tag (0 ruhig, 100 belastet), aus denselben Signalen wie der Tageswert. Eine Schätzung, keine Diagnose.</string>
+    <string name="stress_trend_loading">Tage werden gelesen…</string>
+    <string name="stress_trend_empty">In diesen Tagen reichen die Daten für keinen Wert.</string>
+    <string name="stress_trend_unavailable">Die Tage konnten nicht gelesen werden.</string>
+    <string name="stress_trend_description">Stresswert pro Tag über %1$d Tage, %2$d Tage bewertet, Durchschnitt %3$d</string>
+    <string name="stress_trend_span_days">%1$d Tage</string>
 </resources>
