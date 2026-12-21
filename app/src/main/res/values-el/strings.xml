@@ -2873,6 +2873,8 @@
     <string name="heart_rate_recovery_reason_no_hr_at_marks">Καθόλου παλμοί κοντά στα σημεία μέτρησης</string>
     <string name="heart_rate_recovery_reason_effort_low">Η προσπάθεια ήταν πολύ ελαφριά για σύγκριση</string>
     <string name="heart_rate_recovery_reason_no_one_minute">Καμία τιμή στο ένα λεπτό</string>
+    <string name="heart_rate_recovery_reason_no_stop">Δεν εντοπίστηκε διακοπή στο τέλος της προπόνησης</string>
+    <string name="heart_rate_recovery_reason_effort_low_band">Η αποκατάσταση μετράει μόνο μετά από έντονη προσπάθεια: η κορύφωση πρέπει να είναι έως %1$d bpm κάτω από τον μέγιστο καρδιακό σας ρυθμό</string>
     <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
     <string name="heart_rate_recovery_ski_pointer">Σκι: η στάση δεν είναι ξεκούραση. Η ανάρρωση στα λιφτ βρίσκεται στην κάρτα των λιφτ.</string>
     <string name="heart_rate_recovery_truncated">Διαβάστηκαν μόνο οι %1$d πιο πρόσφατες προπονήσεις αυτής της περιόδου.</string>
@@ -3745,6 +3747,12 @@
     <string name="activity_ski_recovery_run">Κατάβαση %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d σφ/λεπτό</string>
     <string name="activity_ski_recovery_skipped">Καταβάσεις χωρίς αξιοποιήσιμη τιμή: %1$d</string>
+    <string name="activity_ski_recovery_run_reason">Κατάβαση %1$d: %2$s</string>
+    <string name="activity_ski_recovery_why_no_hr">κανένας καρδιακός ρυθμός στο τέλος της κατάβασης</string>
+    <string name="activity_ski_recovery_why_no_lift">δεν ακολούθησε αναβατήρας</string>
+    <string name="activity_ski_recovery_why_lift_short">ο αναβατήρας ήταν πολύ σύντομος</string>
+    <string name="activity_ski_recovery_why_rose">ο καρδιακός ρυθμός αυξήθηκε στον αναβατήρα</string>
+    <string name="activity_ski_recovery_why_no_sample">κανένας καρδιακός ρυθμός κοντά στο ένα λεπτό</string>
     <string name="activity_ski_recovery_note">Πτώση των παλμών ένα λεπτό μετά από κάθε κατάβαση, καθισμένοι στο λιφτ. Παθητική ανάρρωση καθιστά και με κρύο, μη συγκρίσιμη με την τιμή μετά τη στάση μιας προπόνησης. Χωρίς αξιολόγηση.</string>
     <string name="activity_ski_lifts_empty">Χωρίς σειρές λεπτού: προπόνηση πριν από την ενημέρωση ή λείπει η άδεια.</string>
     <string name="activity_ski_lifts_empty_hint">Αν καταγράφηκε μετά την ενημέρωση, έλεγξε στο OpenWatch, στις συνδεδεμένες εφαρμογές, ότι το OpenVitals μπορεί να διαβάζει παρατηρήσεις.</string>

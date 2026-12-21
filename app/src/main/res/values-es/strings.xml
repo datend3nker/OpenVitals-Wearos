@@ -2097,6 +2097,8 @@
     <string name="heart_rate_recovery_reason_no_hr_at_marks">Sin pulso cerca de las marcas</string>
     <string name="heart_rate_recovery_reason_effort_low">Esfuerzo demasiado ligero para comparar</string>
     <string name="heart_rate_recovery_reason_no_one_minute">Sin valor al minuto</string>
+    <string name="heart_rate_recovery_reason_no_stop">No se detectó una parada al final del entrenamiento</string>
+    <string name="heart_rate_recovery_reason_effort_low_band">La recuperación solo cuenta tras un esfuerzo intenso: el pico debe estar a menos de %1$d lpm de tu frecuencia cardíaca máxima</string>
     <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
     <string name="heart_rate_recovery_ski_pointer">Esquí: la parada no es descanso. La recuperación en los remontes está en la tarjeta de remontes.</string>
     <string name="heart_rate_recovery_truncated">Solo se leyeron las %1$d actividades más recientes de este periodo.</string>
@@ -4539,6 +4541,12 @@
     <string name="activity_ski_recovery_run">Bajada %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d lpm</string>
     <string name="activity_ski_recovery_skipped">Bajadas sin valor utilizable: %1$d</string>
+    <string name="activity_ski_recovery_run_reason">Bajada %1$d: %2$s</string>
+    <string name="activity_ski_recovery_why_no_hr">sin frecuencia cardíaca al final de la bajada</string>
+    <string name="activity_ski_recovery_why_no_lift">no hubo remonte después</string>
+    <string name="activity_ski_recovery_why_lift_short">el remonte fue demasiado corto</string>
+    <string name="activity_ski_recovery_why_rose">la frecuencia cardíaca subió en el remonte</string>
+    <string name="activity_ski_recovery_why_no_sample">sin frecuencia cardíaca cerca del minuto</string>
     <string name="activity_ski_recovery_note">Caída del pulso un minuto después de cada bajada, sentado en el remonte. Una recuperación pasiva y sentada, con frío, no comparable con el valor tras parar un entrenamiento. Sin valoración.</string>
     <string name="activity_ski_lifts_empty">Sin series por minuto: entrenamiento anterior a la actualización o falta el permiso.</string>
     <string name="activity_ski_lifts_empty_hint">Si se grabó después de la actualización, comprueba en OpenWatch, en apps conectadas, que OpenVitals puede leer observaciones.</string>

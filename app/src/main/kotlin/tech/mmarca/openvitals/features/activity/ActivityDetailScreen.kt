@@ -456,6 +456,23 @@ internal fun ActivityDetailContent(
                 )
             }
         }
+        val recoveryUnavailable = heartRateRecoveryCardUnavailable(
+            workout = workout,
+            reading = heartRateRecovery,
+            heartRateSamples = heartRateSamples,
+            skiRecoveries = skiLifts?.recoveries.orEmpty(),
+        )
+        if (recoveryUnavailable != null) {
+            item(key = "recovery-unavailable") {
+                HeartRateRecoveryUnavailableCard(
+                    reason = recoveryUnavailable,
+                    maxHeartRateEstimated = heartRateRecovery?.maxHeartRateEstimated ?: true,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
+        }
         if (recoveryTime != null) {
             item(key = "recovery-time") {
                 RecoveryTimeCard(

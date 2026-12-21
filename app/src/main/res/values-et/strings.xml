@@ -2094,6 +2094,8 @@
     <string name="heart_rate_recovery_reason_no_hr_at_marks">Pulssi pole mõõtepunktide juures</string>
     <string name="heart_rate_recovery_reason_effort_low">Koormus liiga kerge võrdlemiseks</string>
     <string name="heart_rate_recovery_reason_no_one_minute">Väärtust pole ühe minuti juures</string>
+    <string name="heart_rate_recovery_reason_no_stop">Treeningu lõpus ei tuvastatud peatumist</string>
+    <string name="heart_rate_recovery_reason_effort_low_band">Taastumine loeb alles pärast rasket pingutust: tipp peab olema kuni %1$d lööki/min alla sinu maksimaalse pulsi</string>
     <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
     <string name="heart_rate_recovery_ski_pointer">Suusatamine: peatus ei ole puhkus. Taastumine tõstukitel on tõstukikaardil.</string>
     <string name="heart_rate_recovery_truncated">Sellest perioodist loeti ainult %1$d viimast treeningut.</string>
@@ -4492,6 +4494,12 @@
     <string name="activity_ski_recovery_run">Laskumine %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d lööki/min</string>
     <string name="activity_ski_recovery_skipped">Laskumised ilma kasutatava väärtuseta: %1$d</string>
+    <string name="activity_ski_recovery_run_reason">Laskumine %1$d: %2$s</string>
+    <string name="activity_ski_recovery_why_no_hr">laskumise lõpus puudub pulss</string>
+    <string name="activity_ski_recovery_why_no_lift">pärast laskumist ei järgnenud tõstukit</string>
+    <string name="activity_ski_recovery_why_lift_short">tõstuk oli liiga lühike</string>
+    <string name="activity_ski_recovery_why_rose">pulss tõusis tõstukil</string>
+    <string name="activity_ski_recovery_why_no_sample">ühe minuti lähedal puudub pulss</string>
     <string name="activity_ski_recovery_note">Pulsi langus minut pärast iga laskumist, tõstukil istudes. Passiivne taastumine istudes ja külmas, mitte võrreldav treeningu peatumisjärgse väärtusega. Hinnanguta.</string>
     <string name="activity_ski_lifts_empty">Minutiridu pole: treening enne uuendust või luba puudub.</string>
     <string name="activity_ski_lifts_empty_hint">Kui salvestus on pärast uuendust, kontrolli OpenWatchis ühendatud rakendustes, et OpenVitals võib vaatlusi lugeda.</string>

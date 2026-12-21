@@ -3102,6 +3102,8 @@
     <string name="heart_rate_recovery_reason_no_hr_at_marks">No heart rate near the marks</string>
     <string name="heart_rate_recovery_reason_effort_low">Effort too light to compare</string>
     <string name="heart_rate_recovery_reason_no_one_minute">No value at one minute</string>
+    <string name="heart_rate_recovery_reason_no_stop">No stop detected at the end of the workout</string>
+    <string name="heart_rate_recovery_reason_effort_low_band">Recovery only counts after hard effort: the peak must be within %1$d bpm of your maximum heart rate</string>
     <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
     <string name="heart_rate_recovery_ski_pointer">Skiing: the stop is no rest. The recovery on the lifts is on the lifts card.</string>
     <string name="heart_rate_recovery_truncated">Only the most recent %1$d workouts in this period were read.</string>
@@ -4578,6 +4580,12 @@
     <string name="activity_ski_recovery_run">Run %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d bpm</string>
     <string name="activity_ski_recovery_skipped">Runs without a usable value: %1$d</string>
+    <string name="activity_ski_recovery_run_reason">Run %1$d: %2$s</string>
+    <string name="activity_ski_recovery_why_no_hr">no heart rate at the end of the run</string>
+    <string name="activity_ski_recovery_why_no_lift">no lift followed the run</string>
+    <string name="activity_ski_recovery_why_lift_short">the lift was too short</string>
+    <string name="activity_ski_recovery_why_rose">heart rate rose on the lift</string>
+    <string name="activity_ski_recovery_why_no_sample">no heart rate near one minute</string>
     <string name="activity_ski_recovery_note">Fall of the heart rate one minute after each run, while sitting on the lift. A seated, passive recovery in the cold, not comparable to the value after a workout stop. Not rated.</string>
     <string name="activity_ski_lifts_empty">No minute series: workout from before the update, or sharing is off.</string>
     <string name="activity_ski_lifts_empty_hint">If it was recorded after the update, check in OpenWatch under connected apps that OpenVitals may read observations.</string>

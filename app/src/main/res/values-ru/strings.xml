@@ -3027,6 +3027,8 @@
     <string name="heart_rate_recovery_reason_no_hr_at_marks">Нет пульса у контрольных точек</string>
     <string name="heart_rate_recovery_reason_effort_low">Нагрузка слишком лёгкая для сравнения</string>
     <string name="heart_rate_recovery_reason_no_one_minute">Нет значения через минуту</string>
+    <string name="heart_rate_recovery_reason_no_stop">В конце тренировки остановка не обнаружена</string>
+    <string name="heart_rate_recovery_reason_effort_low_band">Восстановление учитывается только после высокой нагрузки: пик должен быть не более чем на %1$d уд/мин ниже вашего максимального пульса</string>
     <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
     <string name="heart_rate_recovery_ski_pointer">Лыжи: остановка не отдых. Восстановление на подъёмниках — в карточке подъёмников.</string>
     <string name="heart_rate_recovery_truncated">Были прочитаны только последние %1$d тренировок за этот период.</string>
@@ -4589,6 +4591,12 @@
     <string name="activity_ski_recovery_run">Спуск %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d уд/мин</string>
     <string name="activity_ski_recovery_skipped">Спуски без пригодного значения: %1$d</string>
+    <string name="activity_ski_recovery_run_reason">Спуск %1$d: %2$s</string>
+    <string name="activity_ski_recovery_why_no_hr">нет пульса в конце спуска</string>
+    <string name="activity_ski_recovery_why_no_lift">после спуска не было подъёмника</string>
+    <string name="activity_ski_recovery_why_lift_short">подъёмник был слишком коротким</string>
+    <string name="activity_ski_recovery_why_rose">пульс вырос на подъёмнике</string>
+    <string name="activity_ski_recovery_why_no_sample">нет пульса около одной минуты</string>
     <string name="activity_ski_recovery_note">Падение пульса через минуту после каждого спуска, сидя на подъёмнике. Пассивное восстановление сидя и на холоде, несопоставимое со значением после остановки тренировки. Без оценки.</string>
     <string name="activity_ski_lifts_empty">Нет минутных рядов: тренировка до обновления или нет разрешения.</string>
     <string name="activity_ski_lifts_empty_hint">Если запись сделана после обновления, проверь в OpenWatch в подключённых приложениях, что OpenVitals может читать наблюдения.</string>

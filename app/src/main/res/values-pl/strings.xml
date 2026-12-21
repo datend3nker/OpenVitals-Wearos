@@ -3098,6 +3098,8 @@
     <string name="heart_rate_recovery_reason_no_hr_at_marks">Brak tętna w punktach pomiaru</string>
     <string name="heart_rate_recovery_reason_effort_low">Wysiłek zbyt lekki do porównania</string>
     <string name="heart_rate_recovery_reason_no_one_minute">Brak wartości po minucie</string>
+    <string name="heart_rate_recovery_reason_no_stop">Nie wykryto zatrzymania na końcu treningu</string>
+    <string name="heart_rate_recovery_reason_effort_low_band">Regeneracja liczy się dopiero po dużym wysiłku: szczyt musi być nie więcej niż %1$d uderzeń/min poniżej tętna maksymalnego</string>
     <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
     <string name="heart_rate_recovery_ski_pointer">Narty: zatrzymanie nie jest odpoczynkiem. Regeneracja na wyciągach jest na karcie wyciągów.</string>
     <string name="heart_rate_recovery_truncated">Odczytano tylko %1$d ostatnich treningów z tego okresu.</string>
@@ -4588,6 +4590,12 @@
     <string name="activity_ski_recovery_run">Zjazd %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d u/min</string>
     <string name="activity_ski_recovery_skipped">Zjazdy bez użytecznej wartości: %1$d</string>
+    <string name="activity_ski_recovery_run_reason">Zjazd %1$d: %2$s</string>
+    <string name="activity_ski_recovery_why_no_hr">brak tętna na końcu zjazdu</string>
+    <string name="activity_ski_recovery_why_no_lift">po zjeździe nie było wyciągu</string>
+    <string name="activity_ski_recovery_why_lift_short">wyciąg był zbyt krótki</string>
+    <string name="activity_ski_recovery_why_rose">tętno wzrosło na wyciągu</string>
+    <string name="activity_ski_recovery_why_no_sample">brak tętna w okolicy jednej minuty</string>
     <string name="activity_ski_recovery_note">Spadek tętna minutę po każdym zjeździe, w siedzeniu na wyciągu. Bierna regeneracja na siedząco i w zimnie, nieporównywalna z wartością po zakończeniu treningu. Bez oceny.</string>
     <string name="activity_ski_lifts_empty">Brak serii minutowych: trening sprzed aktualizacji lub brak zgody.</string>
     <string name="activity_ski_lifts_empty_hint">Jeśli nagrano go po aktualizacji, sprawdź w OpenWatch w połączonych aplikacjach, czy OpenVitals może czytać obserwacje.</string>

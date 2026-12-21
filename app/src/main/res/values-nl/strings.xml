@@ -3050,6 +3050,8 @@
     <string name="heart_rate_recovery_reason_no_hr_at_marks">Geen hartslag bij de meetpunten</string>
     <string name="heart_rate_recovery_reason_effort_low">Inspanning te licht om te vergelijken</string>
     <string name="heart_rate_recovery_reason_no_one_minute">Geen waarde na één minuut</string>
+    <string name="heart_rate_recovery_reason_no_stop">Geen stop gedetecteerd aan het einde van de training</string>
+    <string name="heart_rate_recovery_reason_effort_low_band">Herstel telt pas na hoge inspanning: de piek moet binnen %1$d bpm van je maximale hartslag liggen</string>
     <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
     <string name="heart_rate_recovery_ski_pointer">Skiën: de stop is geen rust. Het herstel op de liften staat in de liftkaart.</string>
     <string name="heart_rate_recovery_truncated">Alleen de meest recente %1$d trainingen in deze periode zijn gelezen.</string>
@@ -4489,6 +4491,12 @@
     <string name="activity_ski_recovery_run">Afdaling %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d slagen/min</string>
     <string name="activity_ski_recovery_skipped">Afdalingen zonder bruikbare waarde: %1$d</string>
+    <string name="activity_ski_recovery_run_reason">Afdaling %1$d: %2$s</string>
+    <string name="activity_ski_recovery_why_no_hr">geen hartslag aan het einde van de afdaling</string>
+    <string name="activity_ski_recovery_why_no_lift">geen lift erna</string>
+    <string name="activity_ski_recovery_why_lift_short">de lift was te kort</string>
+    <string name="activity_ski_recovery_why_rose">de hartslag steeg in de lift</string>
+    <string name="activity_ski_recovery_why_no_sample">geen hartslag rond één minuut</string>
     <string name="activity_ski_recovery_note">Daling van de hartslag een minuut na elke afdaling, zittend op de lift. Een passief herstel zittend en in de kou, niet vergelijkbaar met de waarde na de stop van een training. Zonder beoordeling.</string>
     <string name="activity_ski_lifts_empty">Geen minuutreeksen: training van vóór de update, of delen staat uit.</string>
     <string name="activity_ski_lifts_empty_hint">Is het na de update opgenomen, controleer dan in OpenWatch onder gekoppelde apps of OpenVitals waarnemingen mag lezen.</string>
