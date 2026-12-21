@@ -4590,4 +4590,24 @@
     <string name="sleep_score_group_schedule">Schedule</string>
     <string name="sleep_night_source_label">This night from</string>
     <string name="sleep_night_source_default">Default</string>
+    <string name="stress_day_graph_title">Heart rate over the day</string>
+    <string name="stress_day_graph_caption">Pulse above resting rate, workouts and sleep faded out. Dots at the bottom are HRV windows.</string>
+    <string name="stress_day_graph_empty">No heart rate recorded for this day yet, so there is no curve.</string>
+    <string name="stress_day_graph_unavailable">The heart rate could not be read.</string>
+    <string name="stress_day_graph_description">Heart rate over the day above resting rate: %1$d waking half hours, %2$d HRV windows</string>
+    <string name="stress_day_graph_note_estimated">No resting heart rate for this day: the reference is the calmest quarter of your waking pulse.</string>
+    <string name="stress_day_graph_reason_no_waking">No waking, workout-free heart rate on this day; the faded points are sleep or workouts.</string>
+    <string name="stress_day_graph_reason_no_hrv">No still daytime HRV windows on this day; the curve shows the pulse alone.</string>
+    <string name="stress_day_graph_legend_pulse">Pulse above resting rate</string>
+    <string name="stress_day_graph_legend_hrv_low">HRV window below your daytime baseline</string>
+    <string name="stress_day_graph_legend_hrv_ok">HRV window at or above baseline</string>
+    <string name="stress_day_graph_legend_sleep">Sleep</string>
+    <string name="stress_day_graph_legend_workout">Workout</string>
+    <string name="stress_trend_title">Stress trend</string>
+    <string name="stress_trend_caption">Stress score per day (0 calm, 100 strained), from the same signals as the day score. An estimate, not a diagnosis.</string>
+    <string name="stress_trend_loading">Reading the days…</string>
+    <string name="stress_trend_empty">Not enough data in these days to score any of them.</string>
+    <string name="stress_trend_unavailable">The days could not be read.</string>
+    <string name="stress_trend_description">Stress score per day over %1$d days, %2$d days scored, average %3$d</string>
+    <string name="stress_trend_span_days">%1$d days</string>
 </resources>

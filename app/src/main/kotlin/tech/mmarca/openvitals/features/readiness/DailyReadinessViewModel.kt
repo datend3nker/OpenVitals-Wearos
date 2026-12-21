@@ -17,6 +17,7 @@ import tech.mmarca.healthcalculations.insights.BodyEnergyTimeline
 import tech.mmarca.healthcalculations.insights.DailyReadinessGoalInputs
 import tech.mmarca.healthcalculations.insights.DailyReadinessInsight
 import tech.mmarca.healthcalculations.insights.DaytimeStressPoint
+import tech.mmarca.healthcalculations.insights.StressTrendMaxDays
 import tech.mmarca.healthcalculations.insights.MetricDailyGoalKey
 import tech.mmarca.healthcalculations.insights.calculateDailyReadiness
 import tech.mmarca.healthcalculations.model.DatePeriod
@@ -62,6 +63,13 @@ data class DailyReadinessUiState(
     val stressPatterns: StressPatternsState = StressPatternsState.Loading,
     /** The day [stressPatterns] was read for; the card shows it only while this is the selected day. */
     val stressPatternsDate: LocalDate? = null,
+    val stressDayGraph: StressDayGraphState = StressDayGraphState.Loading,
+    /** The day [stressDayGraph] was read for; the card shows it only while this is the selected day. */
+    val stressDayGraphDate: LocalDate? = null,
+    val stressTrend: StressTrendState = StressTrendState.Loading,
+    val stressTrendDays: Int = StressTrendDefaultDays,
+    /** The last day of the trend read in [stressTrend]. */
+    val stressTrendEnd: LocalDate? = null,
 ) {
     /**
      * The selected day's still daytime windows as percent from the daytime baseline; empty without any,
@@ -211,6 +219,58 @@ class DailyReadinessViewModel @Inject constructor(
                 }
             }
             _uiState.value = _uiState.value.copy(stressPatterns = state, stressPatternsDate = date)
+        }
+    }
+
+    private var dayGraphJob: Job? = null
+    private var trendJob: Job? = null
+
+    /**
+     * Reads the day's heart rate, sleep and workouts behind the stress day graph, off the main thread.
+     * Only the stress screen asks; the previous day's graph goes first.
+     */
+    fun loadStressDayGraph(date: LocalDate) {
+        val manager = healthConnectManager
+        dayGraphJob?.cancel()
+        _uiState.value = _uiState.value.copy(stressDayGraph = StressDayGraphState.Loading, stressDayGraphDate = date)
+        dayGraphJob = viewModelScope.launch {
+            val state = if (manager == null) {
+                StressDayGraphState.Unavailable
+            } else {
+                runCatching { StressDayGraphState.Ready(manager.loadStressDayGraph(date, ZoneId.systemDefault())) }
+                    .getOrElse { error ->
+                        if (error is CancellationException) throw error
+                        StressDayGraphState.Unavailable
+                    }
+            }
+            _uiState.value = _uiState.value.copy(stressDayGraph = state, stressDayGraphDate = date)
+        }
+    }
+
+    /**
+     * Reads the range behind the stress trend: one read per kind for the whole span, scored per day by
+     * the library, off the main thread. A new span or day cancels the read before.
+     */
+    fun loadStressTrend(endDate: LocalDate, days: Int = _uiState.value.stressTrendDays) {
+        val manager = healthConnectManager
+        val span = days.coerceIn(1, StressTrendMaxDays)
+        trendJob?.cancel()
+        _uiState.value = _uiState.value.copy(
+            stressTrend = StressTrendState.Loading,
+            stressTrendDays = span,
+            stressTrendEnd = endDate,
+        )
+        trendJob = viewModelScope.launch {
+            val state = if (manager == null) {
+                StressTrendState.Unavailable
+            } else {
+                runCatching { StressTrendState.Ready(span, manager.loadStressTrend(endDate, span, ZoneId.systemDefault())) }
+                    .getOrElse { error ->
+                        if (error is CancellationException) throw error
+                        StressTrendState.Unavailable
+                    }
+            }
+            _uiState.value = _uiState.value.copy(stressTrend = state, stressTrendDays = span, stressTrendEnd = endDate)
         }
     }
 

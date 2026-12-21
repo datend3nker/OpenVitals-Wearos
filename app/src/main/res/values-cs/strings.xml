@@ -4600,4 +4600,24 @@
     <string name="sleep_score_group_schedule">Rozvrh</string>
     <string name="sleep_night_source_label">Tato noc z</string>
     <string name="sleep_night_source_default">Výchozí</string>
+    <string name="stress_day_graph_title">Tepová frekvence během dne</string>
+    <string name="stress_day_graph_caption">Tep nad klidovou frekvencí, trénink a spánek potlačeny. Tečky dole jsou okna HRV.</string>
+    <string name="stress_day_graph_empty">Pro tento den zatím není zaznamenán tep, proto není křivka.</string>
+    <string name="stress_day_graph_unavailable">Tep se nepodařilo načíst.</string>
+    <string name="stress_day_graph_description">Tep během dne nad klidem: %1$d bdělých půlhodin, %2$d oken HRV</string>
+    <string name="stress_day_graph_note_estimated">Pro tento den není klidový tep: reference je nejklidnější čtvrtina tepu v bdělosti.</string>
+    <string name="stress_day_graph_reason_no_waking">Žádný tep v bdělosti mimo trénink v tento den; potlačené body jsou spánek nebo trénink.</string>
+    <string name="stress_day_graph_reason_no_hrv">Žádná klidová okna HRV přes den; křivka ukazuje jen tep.</string>
+    <string name="stress_day_graph_legend_pulse">Tep nad klidem</string>
+    <string name="stress_day_graph_legend_hrv_low">Okno HRV pod vaší denní základní hodnotou</string>
+    <string name="stress_day_graph_legend_hrv_ok">Okno HRV na základní hodnotě nebo nad ní</string>
+    <string name="stress_day_graph_legend_sleep">Spánek</string>
+    <string name="stress_day_graph_legend_workout">Trénink</string>
+    <string name="stress_trend_title">Trend stresu</string>
+    <string name="stress_trend_caption">Skóre stresu za den (0 klid, 100 zátěž), ze stejných signálů jako skóre dne. Odhad, ne diagnóza.</string>
+    <string name="stress_trend_loading">Načítání dnů…</string>
+    <string name="stress_trend_empty">V těchto dnech je málo dat pro ohodnocení kteréhokoli.</string>
+    <string name="stress_trend_unavailable">Dny se nepodařilo načíst.</string>
+    <string name="stress_trend_description">Skóre stresu za den během %1$d dnů, ohodnoceno %2$d, průměr %3$d</string>
+    <string name="stress_trend_span_days">%1$d dnů</string>
 </resources>
