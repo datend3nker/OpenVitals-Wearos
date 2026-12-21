@@ -7,13 +7,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.format.TextStyle
-import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import tech.mmarca.openvitals.R
@@ -73,7 +73,7 @@ internal fun StressPatternsCard(
 
 @Composable
 private fun stressPatternRowText(row: StressPatternRow): String {
-    val locale = Locale.getDefault()
+    val locale = LocalLocale.current.platformLocale
     val label = row.weekday?.getDisplayName(TextStyle.FULL, locale)
         ?: DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)
             .format(LocalTime.of(row.hour ?: 0, 0))

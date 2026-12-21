@@ -4551,4 +4551,24 @@
     <string name="sleep_score_group_schedule">Horario</string>
     <string name="sleep_night_source_label">Esta noche de</string>
     <string name="sleep_night_source_default">Predeterminado</string>
+    <string name="stress_day_graph_title">Frecuencia cardíaca durante el día</string>
+    <string name="stress_day_graph_caption">Pulso sobre la frecuencia en reposo, con el ejercicio y el sueño atenuados. Los puntos de abajo son ventanas de VFC.</string>
+    <string name="stress_day_graph_empty">Aún no hay frecuencia cardíaca registrada para este día, así que no hay curva.</string>
+    <string name="stress_day_graph_unavailable">No se pudo leer la frecuencia cardíaca.</string>
+    <string name="stress_day_graph_description">Frecuencia cardíaca del día sobre el reposo: %1$d medias horas despierto, %2$d ventanas de VFC</string>
+    <string name="stress_day_graph_note_estimated">Sin frecuencia en reposo para este día: la referencia es el cuarto más tranquilo de tu pulso despierto.</string>
+    <string name="stress_day_graph_reason_no_waking">Sin pulso despierto y sin ejercicio este día; los puntos tenues son sueño o ejercicio.</string>
+    <string name="stress_day_graph_reason_no_hrv">Sin ventanas de VFC en calma durante el día; la curva muestra solo el pulso.</string>
+    <string name="stress_day_graph_legend_pulse">Pulso sobre la frecuencia en reposo</string>
+    <string name="stress_day_graph_legend_hrv_low">Ventana de VFC bajo tu base diurna</string>
+    <string name="stress_day_graph_legend_hrv_ok">Ventana de VFC en o sobre la base</string>
+    <string name="stress_day_graph_legend_sleep">Sueño</string>
+    <string name="stress_day_graph_legend_workout">Ejercicio</string>
+    <string name="stress_trend_title">Tendencia del estrés</string>
+    <string name="stress_trend_caption">Puntuación de estrés por día (0 calma, 100 tensión), de las mismas señales que la del día. Una estimación, no un diagnóstico.</string>
+    <string name="stress_trend_loading">Leyendo los días…</string>
+    <string name="stress_trend_empty">Datos insuficientes en estos días para puntuar alguno.</string>
+    <string name="stress_trend_unavailable">No se pudieron leer los días.</string>
+    <string name="stress_trend_description">Puntuación de estrés por día en %1$d días, %2$d puntuados, media %3$d</string>
+    <string name="stress_trend_span_days">%1$d días</string>
 </resources>
