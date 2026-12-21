@@ -4551,4 +4551,24 @@
     <string name="sleep_score_group_schedule">Horaires</string>
     <string name="sleep_night_source_label">Cette nuit depuis</string>
     <string name="sleep_night_source_default">Par défaut</string>
+    <string name="stress_day_graph_title">Fréquence cardiaque sur la journée</string>
+    <string name="stress_day_graph_caption">Pouls au-dessus de la fréquence au repos, séances et sommeil estompés. Les points en bas sont des fenêtres de VFC.</string>
+    <string name="stress_day_graph_empty">Aucune fréquence cardiaque enregistrée pour ce jour, donc pas de courbe.</string>
+    <string name="stress_day_graph_unavailable">La fréquence cardiaque n’a pas pu être lue.</string>
+    <string name="stress_day_graph_description">Fréquence cardiaque du jour au-dessus du repos : %1$d demi-heures d’éveil, %2$d fenêtres de VFC</string>
+    <string name="stress_day_graph_note_estimated">Pas de fréquence au repos pour ce jour : la référence est le quart le plus calme de votre pouls éveillé.</string>
+    <string name="stress_day_graph_reason_no_waking">Aucun pouls éveillé hors séance ce jour ; les points estompés sont du sommeil ou du sport.</string>
+    <string name="stress_day_graph_reason_no_hrv">Aucune fenêtre de VFC au calme dans la journée ; la courbe montre le pouls seul.</string>
+    <string name="stress_day_graph_legend_pulse">Pouls au-dessus du repos</string>
+    <string name="stress_day_graph_legend_hrv_low">Fenêtre de VFC sous votre base diurne</string>
+    <string name="stress_day_graph_legend_hrv_ok">Fenêtre de VFC à la base ou au-dessus</string>
+    <string name="stress_day_graph_legend_sleep">Sommeil</string>
+    <string name="stress_day_graph_legend_workout">Séance</string>
+    <string name="stress_trend_title">Tendance du stress</string>
+    <string name="stress_trend_caption">Score de stress par jour (0 calme, 100 tendu), issu des mêmes signaux que le score du jour. Une estimation, pas un diagnostic.</string>
+    <string name="stress_trend_loading">Lecture des jours…</string>
+    <string name="stress_trend_empty">Pas assez de données ces jours-ci pour en noter un.</string>
+    <string name="stress_trend_unavailable">Les jours n’ont pas pu être lus.</string>
+    <string name="stress_trend_description">Score de stress par jour sur %1$d jours, %2$d notés, moyenne %3$d</string>
+    <string name="stress_trend_span_days">%1$d jours</string>
 </resources>

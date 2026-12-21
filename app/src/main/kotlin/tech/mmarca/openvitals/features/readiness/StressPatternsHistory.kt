@@ -73,3 +73,11 @@ internal fun stressPatternsState(
 /** The patterns only for the day they were read for, so a switch of day never shows the old day's rows. */
 internal fun DailyReadinessUiState.stressPatternsForSelectedDay(): StressPatternsState =
     if (stressPatternsDate == selectedDate) stressPatterns else StressPatternsState.Loading
+
+/** The day graph only for the day it was read for, so a switch of day never shows the old day's curve. */
+internal fun DailyReadinessUiState.stressDayGraphForSelectedDay(): StressDayGraphState =
+    if (stressDayGraphDate == selectedDate) stressDayGraph else StressDayGraphState.Loading
+
+/** The trend only for the day it ends on, so a switch of day never shows the old span's bars. */
+internal fun DailyReadinessUiState.stressTrendForSelectedDay(): StressTrendState =
+    if (stressTrendEnd == selectedDate) stressTrend else StressTrendState.Loading

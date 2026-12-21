@@ -74,6 +74,8 @@ fun StressDetailsScreen(
 
     LaunchedEffect(selectedDate) {
         viewModel.loadStressPatterns(selectedDate)
+        viewModel.loadStressDayGraph(selectedDate)
+        viewModel.loadStressTrend(selectedDate)
     }
 
     WithHealthConnectFeatureScreen(
@@ -96,6 +98,7 @@ fun StressDetailsScreen(
                     onPreviousDay = viewModel::previousDay,
                     onNextDay = viewModel::nextDay,
                     onOpenCalendar = { showDatePicker = true },
+                    onSelectTrendDays = { viewModel.loadStressTrend(state.selectedDate, it) },
                 )
                 else -> ErrorMessage(stringResource(R.string.message_no_dashboard_data))
             }
@@ -121,6 +124,7 @@ internal fun StressDetailsContent(
     onPreviousDay: () -> Unit,
     onNextDay: () -> Unit,
     onOpenCalendar: () -> Unit,
+    onSelectTrendDays: (Int) -> Unit = {},
 ) {
     val stress = state.insight?.physiologicalStress ?: return
     Box(
@@ -151,6 +155,12 @@ internal fun StressDetailsContent(
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
             }
+            item {
+                StressDayGraphCard(
+                    state = state.stressDayGraphForSelectedDay(),
+                    modifier = Modifier.padding(horizontal = Spacing.lg),
+                )
+            }
             if (state.daytimeStressCurve.isNotEmpty()) {
                 item {
                     DaytimeStressCurveCard(
@@ -159,6 +169,14 @@ internal fun StressDetailsContent(
                         modifier = Modifier.padding(horizontal = Spacing.lg),
                     )
                 }
+            }
+            item {
+                StressTrendCard(
+                    state = state.stressTrendForSelectedDay(),
+                    selectedDays = state.stressTrendDays,
+                    onSelectDays = onSelectTrendDays,
+                    modifier = Modifier.padding(horizontal = Spacing.lg),
+                )
             }
             if (state.stressPatternsForSelectedDay() != StressPatternsState.Loading) {
                 item {
@@ -381,7 +399,7 @@ private fun StressListCard(
 }
 
 @Composable
-private fun stressColor(level: PhysiologicalStressLevel): Color =
+internal fun stressColor(level: PhysiologicalStressLevel): Color =
     when (level) {
         PhysiologicalStressLevel.RESTING -> SleepColor
         PhysiologicalStressLevel.LOW -> WorkoutColor
