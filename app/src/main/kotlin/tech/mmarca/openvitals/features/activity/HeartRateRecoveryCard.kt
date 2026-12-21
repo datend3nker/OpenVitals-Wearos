@@ -25,6 +25,7 @@ import java.time.Duration
 import tech.mmarca.healthcalculations.insights.HeartRateRecoveryIssue
 import tech.mmarca.healthcalculations.insights.HeartRateRecoveryQuality
 import tech.mmarca.healthcalculations.insights.HeartRateRecoveryReading
+import tech.mmarca.healthcalculations.insights.toUnavailable
 import tech.mmarca.healthcalculations.insights.unusableReason
 import tech.mmarca.openvitals.R
 import tech.mmarca.openvitals.ui.components.OpenVitalsCard
@@ -75,7 +76,7 @@ internal fun HeartRateRecoveryCard(
                 text = when {
                     headlineDrop != null -> stringResource(R.string.heart_rate_recovery_headline, headlineDrop)
                     skiPointer -> stringResource(R.string.heart_rate_recovery_ski_pointer)
-                    reason != null -> reason.label()
+                    reason != null -> reason.toUnavailable().label(reading.maxHeartRateEstimated)
                     else -> stringResource(R.string.heart_rate_recovery_headline_unavailable)
                 },
                 style = if (headlineDrop != null) {

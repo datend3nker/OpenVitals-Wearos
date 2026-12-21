@@ -2722,6 +2722,8 @@
     <string name="heart_rate_recovery_reason_no_hr_at_marks">Žádný tep u měřených bodů</string>
     <string name="heart_rate_recovery_reason_effort_low">Zátěž příliš lehká k porovnání</string>
     <string name="heart_rate_recovery_reason_no_one_minute">Žádná hodnota po minutě</string>
+    <string name="heart_rate_recovery_reason_no_stop">Na konci tréninku nebylo zjištěno zastavení</string>
+    <string name="heart_rate_recovery_reason_effort_low_band">Zotavení se počítá až po velké zátěži: vrchol musí být nejvýše %1$d tepů/min pod vaším maximálním tepem</string>
     <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
     <string name="heart_rate_recovery_ski_pointer">Lyžování: zastavení není odpočinek. Zotavení na vlecích je na kartě vleků.</string>
     <string name="heart_rate_recovery_truncated">Načteno bylo jen posledních %1$d tréninků v tomto období.</string>
@@ -4588,6 +4590,12 @@
     <string name="activity_ski_recovery_run">Sjezd %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d tepů/min</string>
     <string name="activity_ski_recovery_skipped">Sjezdy bez použitelné hodnoty: %1$d</string>
+    <string name="activity_ski_recovery_run_reason">Sjezd %1$d: %2$s</string>
+    <string name="activity_ski_recovery_why_no_hr">žádný tep na konci sjezdu</string>
+    <string name="activity_ski_recovery_why_no_lift">po sjezdu nenásledoval vlek</string>
+    <string name="activity_ski_recovery_why_lift_short">vlek byl příliš krátký</string>
+    <string name="activity_ski_recovery_why_rose">tep na vleku stoupl</string>
+    <string name="activity_ski_recovery_why_no_sample">žádný tep kolem jedné minuty</string>
     <string name="activity_ski_recovery_note">Pokles tepu minutu po každém sjezdu, vsedě na vleku. Pasivní zotavení vsedě a v zimě, nesrovnatelné s hodnotou po zastavení tréninku. Bez hodnocení.</string>
     <string name="activity_ski_lifts_empty">Žádné minutové řady: trénink před aktualizací nebo chybí povolení.</string>
     <string name="activity_ski_lifts_empty_hint">Pokud byl zaznamenán po aktualizaci, zkontroluj v OpenWatch u propojených aplikací, že OpenVitals smí číst pozorování.</string>

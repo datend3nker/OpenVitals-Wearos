@@ -2091,6 +2091,8 @@
     <string name="heart_rate_recovery_reason_no_hr_at_marks">Kein Puls an den Messpunkten</string>
     <string name="heart_rate_recovery_reason_effort_low">Belastung zu leicht zum Vergleichen</string>
     <string name="heart_rate_recovery_reason_no_one_minute">Kein Wert nach einer Minute</string>
+    <string name="heart_rate_recovery_reason_no_stop">Kein Stopp am Trainingsende erkannt</string>
+    <string name="heart_rate_recovery_reason_effort_low_band">Erholung zählt erst nach hoher Belastung: der Spitzenpuls muss höchstens %1$d bpm unter deinem Maximalpuls liegen</string>
     <string name="heart_rate_recovery_reason_count">%1$s: %2$d</string>
     <string name="heart_rate_recovery_ski_pointer">Beim Skifahren ist der Stopp keine Ruhe. Die Erholung auf den Liften steht in der Liftkarte.</string>
     <string name="heart_rate_recovery_truncated">Es wurden nur die letzten %1$d Trainings dieses Zeitraums gelesen.</string>
@@ -4511,6 +4513,12 @@
     <string name="activity_ski_recovery_run">Abfahrt %1$d</string>
     <string name="activity_ski_recovery_drop">%1$d bpm</string>
     <string name="activity_ski_recovery_skipped">Abfahrten ohne verwertbaren Wert: %1$d</string>
+    <string name="activity_ski_recovery_run_reason">Abfahrt %1$d: %2$s</string>
+    <string name="activity_ski_recovery_why_no_hr">kein Puls am Ende der Abfahrt</string>
+    <string name="activity_ski_recovery_why_no_lift">kein Lift danach</string>
+    <string name="activity_ski_recovery_why_lift_short">der Lift war zu kurz</string>
+    <string name="activity_ski_recovery_why_rose">der Puls stieg auf dem Lift</string>
+    <string name="activity_ski_recovery_why_no_sample">kein Puls nahe einer Minute</string>
     <string name="activity_ski_recovery_note">Abfall des Pulses eine Minute nach jeder Abfahrt, im Sitzen auf dem Lift. Eine passive Erholung im Sitzen und in der Kälte, nicht vergleichbar mit dem Wert nach einem Trainingsstopp. Ohne Bewertung.</string>
     <string name="activity_ski_lifts_empty">Keine Minutenreihen: Training vor dem Update oder Freigabe fehlt.</string>
     <string name="activity_ski_lifts_empty_hint">Wurde es nach dem Update aufgezeichnet, prüfe in OpenWatch unter verbundene Apps, ob OpenVitals Beobachtungen lesen darf.</string>

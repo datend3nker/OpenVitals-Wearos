@@ -215,6 +215,14 @@ private fun SkiRunRecoveryList(recoveries: List<SkiRunRecovery.RunRecovery>) {
             style = MaterialTheme.typography.bodySmall,
             color = scheme.onSurfaceVariant,
         )
+        recoveries.filter { !it.isUsable }.forEach { run ->
+            val why = run.unavailable ?: return@forEach
+            Text(
+                text = stringResource(R.string.activity_ski_recovery_run_reason, run.number, why.label()),
+                style = MaterialTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant,
+            )
+        }
     }
     Spacer(Modifier.height(Spacing.sm))
     Text(
