@@ -52,6 +52,9 @@ enum class DashboardWidgetId {
 
     /** The medications the user tracks: today's doses and the next one. The app's own data, not Health Connect's. */
     MEDICATIONS,
+
+    /** Today's physiological stress estimate, worked out from the heart signals the day already loads. Opens the stress details. */
+    STRESS,
 }
 
 const val DashboardWidgetGridColumns = DashboardGridColumns
@@ -72,6 +75,7 @@ val DefaultDashboardWidgetIds: List<DashboardWidgetId> = listOf(
     DashboardWidgetId.WORKOUT,
     DashboardWidgetId.SLEEP,
     DashboardWidgetId.BODY_ENERGY,
+    DashboardWidgetId.STRESS,
     DashboardWidgetId.HYDRATION,
     DashboardWidgetId.CALORIES_IN,
     DashboardWidgetId.PROTEIN,
@@ -109,7 +113,7 @@ fun customizableDashboardWidgetIds(widgetIds: List<DashboardWidgetId>): List<Das
  * alongside read as new. Nothing is added here later.
  */
 private val WidgetIdsKnownBeforeTracking: Set<String> =
-    (DashboardWidgetId.entries - DashboardWidgetId.MEDICAL_RECORDS - DashboardWidgetId.OPENWATCH - DashboardWidgetId.MEDICATIONS)
+    (DashboardWidgetId.entries - DashboardWidgetId.MEDICAL_RECORDS - DashboardWidgetId.OPENWATCH - DashboardWidgetId.MEDICATIONS - DashboardWidgetId.STRESS)
         .mapTo(mutableSetOf()) { it.name } + "WATCH"
 
 /**
@@ -183,6 +187,7 @@ fun dashboardWidgetIdsFromStored(storedIds: List<String>?): List<DashboardWidget
 internal fun DashboardWidgetId.isSupportedBy(supportedMetrics: Set<DashboardMetric>): Boolean =
     when (this) {
         DashboardWidgetId.BODY_ENERGY -> DashboardMetric.AVG_HEART_RATE in supportedMetrics
+        DashboardWidgetId.STRESS -> StressTileMetrics.any { it in supportedMetrics }
         else -> toDashboardMetricOrNull()?.let { it in supportedMetrics } ?: true
     }
 
@@ -197,6 +202,8 @@ fun DashboardWidgetId.toDashboardMetricOrNull(): DashboardMetric? = when (this) 
     DashboardWidgetId.WORKOUT -> DashboardMetric.WORKOUT
     DashboardWidgetId.SLEEP -> DashboardMetric.SLEEP
     DashboardWidgetId.BODY_ENERGY -> null
+    // Several metrics feed it, so it has none of its own: see [dashboardMetricsNeeded].
+    DashboardWidgetId.STRESS -> null
     DashboardWidgetId.HYDRATION -> DashboardMetric.HYDRATION
     DashboardWidgetId.CALORIES_IN -> DashboardMetric.CALORIES_IN
     DashboardWidgetId.PROTEIN -> DashboardMetric.PROTEIN
@@ -229,3 +236,23 @@ fun DashboardWidgetId.toDashboardMetricOrNull(): DashboardMetric? = when (this) 
     // The medical records entry, the OpenWatch tile and the app's own medications, never gated by the provider.
     DashboardWidgetId.MEDICAL_RECORDS, DashboardWidgetId.OPENWATCH, DashboardWidgetId.MEDICATIONS -> null
 }
+
+/**
+ * What the stress estimate reads, the same signals the stress details read it from, so the tile
+ * and the screen it opens agree. Hydration is in because the estimate weighs it for someone who logs it.
+ */
+internal val StressTileMetrics: Set<DashboardMetric> = setOf(
+    DashboardMetric.HRV,
+    DashboardMetric.RESTING_HEART_RATE,
+    DashboardMetric.AVG_HEART_RATE,
+    DashboardMetric.SLEEP,
+    DashboardMetric.WORKOUT,
+    DashboardMetric.WEEKLY_CARDIO_LOAD,
+    DashboardMetric.INTENSITY_MINUTES,
+    DashboardMetric.HYDRATION,
+    DashboardMetric.MINDFULNESS,
+)
+
+/** Every metric the widget needs loaded: its own, or for a derived tile the ones it derives from. */
+internal fun DashboardWidgetId.dashboardMetricsNeeded(): Collection<DashboardMetric> =
+    if (this == DashboardWidgetId.STRESS) StressTileMetrics else listOfNotNull(toDashboardMetricOrNull())

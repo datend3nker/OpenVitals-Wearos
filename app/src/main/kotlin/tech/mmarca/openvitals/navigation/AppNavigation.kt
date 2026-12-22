@@ -542,6 +542,9 @@ fun AppNavigation(
                                     Screen.BodyEnergyDetails.createRoute((pinnedDay ?: java.time.LocalDate.now()).toString()),
                                 )
                             }
+                            DashboardWidgetId.STRESS -> navController.navigate(
+                                Screen.StressDetails.createRoute((pinnedDay ?: java.time.LocalDate.now()).toString()),
+                            )
                             DashboardWidgetId.WEEKLY_CARDIO_LOAD,
                             DashboardWidgetId.CARDIO_LOAD -> navController.navigate(CardioLoadDetailRoute)
                             else -> navController.navigate(Screen.Metric.createRoute(targetMetricId.name))
@@ -833,6 +836,7 @@ private fun metricTitleRes(metricId: DashboardWidgetId): Int =
         DashboardWidgetId.WORKOUT -> R.string.screen_activities
         DashboardWidgetId.SLEEP -> R.string.metric_sleep
         DashboardWidgetId.BODY_ENERGY -> R.string.metric_body_energy
+        DashboardWidgetId.STRESS -> R.string.metric_stress
         DashboardWidgetId.HYDRATION -> R.string.screen_hydration_title
         DashboardWidgetId.CALORIES_IN -> R.string.metric_calories_in
         DashboardWidgetId.PROTEIN -> R.string.metric_protein

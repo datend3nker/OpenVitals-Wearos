@@ -3318,6 +3318,9 @@
     <string name="body_energy_calculation_inputs_body">Пульс, пульс спокою, персональні зони, сон, тренування, ВСР та частота дихання можуть покращити оцінку. Відсутні входи роблять оцінку більш обережною та знижують впевненість.</string>
     <string name="body_energy_calculation_limits_body">Це оздоровча оцінка на пристрої, а не пряме вимірювання чи медична порада. Показані входи й причини відкриті, щоб метод можна було переглянути та покращити.</string>
     <string name="metric_body_energy">Енергія тіла</string>
+    <string name="metric_stress">Стрес</string>
+    <string name="message_no_stress">Оцінки стресу поки немає.</string>
+    <string name="dashboard_stress_score_subtitle">Бал %1$d/100</string>
     <string name="privacy_policy_title">Політика приватності</string>
     <string name="privacy_policy_body_1">OpenVitals читає дані з Health Connect, щоб показувати на вашому пристрої кроки, тренування, сон, пульс, вагу, калорії, водний баланс, харчування, усвідомленість та показники. Записи, які ви додаєте вручну, включно з імпортованими маршрутами GPX/KML/KMZ та імпортованими файлами FIT, записуються до Health Connect.</string>
     <string name="privacy_policy_body_2">Цей застосунок не завантажує ваші медичні дані в хмарний сервіс, не містить реклами та не передає дані третім сторонам.</string>

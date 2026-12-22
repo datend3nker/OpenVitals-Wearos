@@ -3233,6 +3233,9 @@
     <string name="body_energy_calculation_inputs_body">心拍数、安静時心拍数、個人のゾーン、睡眠、ワークアウト、HRV、呼吸数はすべて推定を改善します。入力が欠けると推定は保守的になり、信頼度が下がります。</string>
     <string name="body_energy_calculation_limits_body">これはデバイス内のウェルネス推定であり、直接の測定や医学的助言ではありません。方法を検証し改善できるよう、入力と理由を公開しています。</string>
     <string name="metric_body_energy">ボディエネルギー</string>
+    <string name="metric_stress">ストレス</string>
+    <string name="message_no_stress">ストレスの推定値はまだありません。</string>
+    <string name="dashboard_stress_score_subtitle">スコア %1$d/100</string>
     <string name="privacy_policy_title">プライバシーポリシー</string>
     <string name="privacy_policy_body_1">OpenVitals は Health Connect からデータを読み取り、歩数、ワークアウト、睡眠、心拍数、体重、カロリー、水分補給、栄養、マインドフルネス、バイタルをデバイス上に表示します。インポートした GPX/KML/KMZ ルートや FIT ファイルを含め、明示的に記録した内容は Health Connect に書き込まれます。</string>
     <string name="privacy_policy_body_2">このアプリは健康データをクラウドサービスにアップロードせず、広告を含まず、第三者とデータを共有しません。</string>

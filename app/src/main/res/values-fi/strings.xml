@@ -3254,6 +3254,9 @@
     <string name="body_energy_calculation_inputs_body">Syke, leposyke, henkilökohtaiset alueet, uni, treenit, HRV ja hengitystiheys voivat kaikki parantaa arviota. Puuttuvat syötteet tekevät arviosta varovaisemman ja laskevat luotettavuutta.</string>
     <string name="body_energy_calculation_limits_body">Tämä on laitteella tehtävä hyvinvointiarvio, ei suora mittaus eikä lääketieteellinen neuvo. Näytetyt syötteet ja syyt tuodaan esiin, jotta menetelmää voidaan tarkastella ja parantaa.</string>
     <string name="metric_body_energy">Kehon energia</string>
+    <string name="metric_stress">Stressi</string>
+    <string name="message_no_stress">Ei vielä stressiarviota.</string>
+    <string name="dashboard_stress_score_subtitle">Pisteet %1$d/100</string>
     <string name="privacy_policy_title">Tietosuojakäytäntö</string>
     <string name="privacy_policy_body_1">OpenVitals lukee Health Connectin tietoja näyttääkseen askeleet, treenit, unen, sykkeen, painon, kalorit, nesteytyksen, ravinnon, mindfulnessin ja elintoiminnot laitteellasi. Merkinnät, jotka kirjaat itse, mukaan lukien tuodut GPX/KML/KMZ-reitit ja tuodut FIT-tiedostot, kirjoitetaan Health Connectiin.</string>
     <string name="privacy_policy_body_2">Tämä sovellus ei lataa terveystietojasi pilvipalveluun, ei sisällä mainoksia eikä jaa tietoja kolmansille osapuolille.</string>

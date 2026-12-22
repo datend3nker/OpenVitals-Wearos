@@ -40,12 +40,13 @@ class DashboardWidgetOrderMigrationTest {
             persist = recorder::persist,
         )
 
-        // The default order puts the OpenWatch tile right after STEPS, and medications and then medical records after CYCLE.
+        // The default order puts the OpenWatch tile right after STEPS, the stress tile right after sleep, and medications and then medical records after CYCLE.
         assertEquals(
             listOf(
                 DashboardWidgetId.STEPS,
                 DashboardWidgetId.OPENWATCH,
                 DashboardWidgetId.SLEEP,
+                DashboardWidgetId.STRESS,
                 DashboardWidgetId.CYCLE,
                 DashboardWidgetId.MEDICATIONS,
                 DashboardWidgetId.MEDICAL_RECORDS,
@@ -53,7 +54,7 @@ class DashboardWidgetOrderMigrationTest {
             result,
         )
         // Only the new ids moved: the kept widgets stay in the user's order.
-        val added = setOf(DashboardWidgetId.MEDICAL_RECORDS.name, DashboardWidgetId.OPENWATCH.name, DashboardWidgetId.MEDICATIONS.name)
+        val added = setOf(DashboardWidgetId.MEDICAL_RECORDS.name, DashboardWidgetId.OPENWATCH.name, DashboardWidgetId.MEDICATIONS.name, DashboardWidgetId.STRESS.name)
         assertEquals(
             listOf(DashboardWidgetId.STEPS.name, DashboardWidgetId.SLEEP.name, DashboardWidgetId.CYCLE.name),
             recorder.order?.filterNot { it in added },

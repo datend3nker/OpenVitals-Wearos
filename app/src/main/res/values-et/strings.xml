@@ -2296,6 +2296,9 @@
     <string name="body_energy_calculation_inputs_body">Pulss, puhkeoleku pulss, isiklikud tsoonid, uni, treeningud, HRV ja hingamissagedus võivad kõik hinnangut parandada. Puuduvad sisendid muudavad hinnangu ettevaatlikumaks ja vähendavad usaldusväärsust.</string>
     <string name="body_energy_calculation_limits_body">See on seadmesisene heaoluhinnang, mitte otsene mõõtmine ega meditsiiniline nõuanne. Kuvatud sisendid ja põhjused on nähtavad, et meetodit saaks üle vaadata ja parandada.</string>
     <string name="metric_body_energy">Kehaenergia</string>
+    <string name="metric_stress">Stress</string>
+    <string name="message_no_stress">Stressihinnangut veel pole.</string>
+    <string name="dashboard_stress_score_subtitle">Skoor %1$d/100</string>
     <string name="privacy_policy_title">Privaatsuspoliitika</string>
     <string name="privacy_policy_body_1">OpenVitals loeb andmeid Health Connectist, et näidata sinu seadmes samme, treeninguid, und, pulssi, kaalu, kaloreid, vedelikutarbimist, toitumist, teadvelolekut ja elunäitajaid. Kirjed, mida sa ise logid, sealhulgas imporditud GPX/KML/KMZ marsruudid ja imporditud FIT-failid, kirjutatakse Health Connectisse.</string>
     <string name="privacy_policy_body_2">See rakendus ei laadi sinu terviseandmeid pilveteenusesse, ei sisalda reklaame ega jaga andmeid kolmandate osapooltega.</string>

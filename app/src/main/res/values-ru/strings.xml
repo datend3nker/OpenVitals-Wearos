@@ -3235,6 +3235,9 @@
     <string name="body_energy_calculation_inputs_body">Пульс, пульс в покое, персональные зоны, сон, тренировки, HRV и частота дыхания могут повысить точность расчёта. Отсутствующие данные делают расчёт более консервативным и снижают его надёжность.</string>
     <string name="body_energy_calculation_limits_body">Это локальная оценка самочувствия на устройстве, а не прямое измерение и не медицинская рекомендация. Использованные данные и причины отображаются, чтобы метод можно было проверить и улучшить.</string>
     <string name="metric_body_energy">Энергия тела</string>
+    <string name="metric_stress">Стресс</string>
+    <string name="message_no_stress">Оценки стресса пока нет.</string>
+    <string name="dashboard_stress_score_subtitle">Балл %1$d/100</string>
     <string name="privacy_policy_title">Политика конфиденциальности</string>
     <string name="privacy_policy_body_1">OpenVitals считывает данные из Health Connect, чтобы показывать на устройстве шаги, тренировки, сон, пульс, вес, калории, гидратацию, питание, осознанность и показатели здоровья. Записи, которые вы добавляете явно, включая импортированные маршруты GPX/KML/KMZ и файлы FIT, записываются в Health Connect.</string>
     <string name="privacy_policy_body_2">Это приложение не загружает данные о здоровье в облачный сервис, не содержит рекламы и не передаёт данные третьим сторонам.</string>

@@ -537,6 +537,7 @@ internal fun dashboardTileDestination(
     DashboardWidgetId.WORKOUT -> Screen.Activity.route.withSelectedDay(selectedDate)
     DashboardWidgetId.SLEEP -> Screen.Sleep.route.withSelectedDay(selectedDate)
     DashboardWidgetId.BODY_ENERGY -> Screen.BodyEnergyDetails.createRoute(selectedDate.toString())
+    DashboardWidgetId.STRESS -> Screen.StressDetails.createRoute(selectedDate.toString())
     DashboardWidgetId.WEEKLY_CARDIO_LOAD,
     DashboardWidgetId.CARDIO_LOAD -> CardioLoadDetailRoute.withSelectedDay(selectedDate)
     DashboardWidgetId.MEDICAL_RECORDS -> Screen.MedicalRecords.route

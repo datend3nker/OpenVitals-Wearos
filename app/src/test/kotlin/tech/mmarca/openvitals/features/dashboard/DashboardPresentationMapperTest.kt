@@ -15,6 +15,7 @@ import tech.mmarca.openvitals.domain.model.DashboardData
 import tech.mmarca.openvitals.features.cycle.CycleEstimateSummary
 import tech.mmarca.openvitals.features.cycle.CycleSecondaryLine
 import tech.mmarca.openvitals.domain.model.DashboardMetric
+import tech.mmarca.openvitals.domain.model.toDaySignals
 import tech.mmarca.openvitals.domain.preferences.UnitSystem
 import java.time.Instant
 import java.time.LocalDate
@@ -478,6 +479,61 @@ class DashboardPresentationMapperTest {
         assertFalse(tile.isDemotableEmptyTile())
         // Without the feature it is not offered at all, not even in the add tray.
         assertNull(offInEditMode.widgets[DashboardWidgetId.MEDICAL_RECORDS])
+    }
+
+    @Test
+    fun build_stressWidget_carriesTheLibrariesBandAndScoreForTheDay() {
+        // HRV 40% under baseline, resting heart rate up 12: the library calls that high.
+        val data = DashboardData(
+            date = LocalDate.now(),
+            loadedMetrics = setOf(DashboardMetric.HRV, DashboardMetric.RESTING_HEART_RATE),
+            hrvRmssdMs = 30.0,
+            hrvBaselineRmssdMs = 50.0,
+            hrvSampleCount = 4,
+            restingHeartRateBpm = 72,
+            restingHeartRateBaselineBpm = 60,
+        )
+        val expected = tech.mmarca.healthcalculations.insights.calculatePhysiologicalStress(
+            data.toDaySignals(),
+        )
+
+        val widget = build(data).widgets[DashboardWidgetId.STRESS]
+
+        assertNotNull(widget)
+        assertEquals(expected.level, widget?.stress?.level)
+        assertEquals(expected.score, widget?.stress?.score)
+        assertTrue(widget?.hasValue == true)
+        assertFalse(widget?.showsNoDataMessage() == true)
+    }
+
+    @Test
+    fun build_stressWidget_withoutSignals_saysThereIsNoDataAndSinks() {
+        val widget = build(DashboardData(date = LocalDate.now())).widgets[DashboardWidgetId.STRESS]
+
+        assertNotNull(widget)
+        assertNull(widget?.stress)
+        assertFalse(widget?.hasValue == true)
+        assertTrue(widget?.showsNoDataMessage() == true)
+        assertTrue(widget?.isDemotableEmptyTile() == true)
+    }
+
+    @Test
+    fun build_stressWidget_whileLoading_holdsItsPlaceInsteadOfSayingNoData() {
+        val widget = build(
+            DashboardData(date = LocalDate.now()),
+            loadingWidgets = setOf(DashboardWidgetId.STRESS),
+        ).widgets[DashboardWidgetId.STRESS]
+
+        assertTrue(widget?.isLoading == true)
+        assertFalse(widget?.showsNoDataMessage() == true)
+    }
+
+    @Test
+    fun stressWidget_isNotAMetricOfItsOwn_butNeedsTheSignalsTheEstimateReads() {
+        assertNull(DashboardWidgetId.STRESS.toDashboardMetricOrNull())
+        assertEquals(StressTileMetrics, DashboardWidgetId.STRESS.dashboardMetricsNeeded().toSet())
+        assertEquals(listOf(DashboardMetric.STEPS), DashboardWidgetId.STEPS.dashboardMetricsNeeded().toList())
+        assertTrue(DashboardWidgetId.STRESS in DefaultDashboardWidgetIds)
     }
 
     private fun build(

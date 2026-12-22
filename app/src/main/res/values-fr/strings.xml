@@ -2914,6 +2914,9 @@
     <string name="body_energy_calculation_inputs_body">La fréquence cardiaque, la fréquence cardiaque au repos, les zones personnelles, le sommeil, les entraînements, la VFC et la fréquence respiratoire peuvent tous améliorer l\'estimation. Les données manquantes rendent l\'estimation plus prudente et réduisent la fiabilité.</string>
     <string name="body_energy_calculation_limits_body">Il s\'agit d\'une estimation de bien-être calculée sur l\'appareil, pas d\'une mesure directe ni d\'un avis médical. Les données et raisons affichées sont exposées pour que la méthode puisse être examinée et améliorée.</string>
     <string name="metric_body_energy">Énergie corporelle</string>
+    <string name="metric_stress">Stress</string>
+    <string name="message_no_stress">Pas encore d’estimation du stress.</string>
+    <string name="dashboard_stress_score_subtitle">Score %1$d/100</string>
     <string name="privacy_policy_title">Politique de confidentialité</string>
     <string name="privacy_policy_body_1">OpenVitals lit les données de Santé Connect pour afficher sur votre appareil les pas, entraînements, sommeil, fréquence cardiaque, poids, calories, hydratation, nutrition, pleine conscience et constantes vitales. Les entrées que vous enregistrez explicitement, y compris les itinéraires GPX/KML/KMZ et les fichiers FIT importés, sont écrites dans Santé Connect.</string>
     <string name="privacy_policy_body_2">Cette application n\'envoie pas vos données de santé vers un service cloud, ne contient pas de publicité et ne partage aucune donnée avec des tiers.</string>
