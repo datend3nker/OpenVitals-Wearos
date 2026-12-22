@@ -1102,6 +1102,18 @@ class DashboardDataLoaderTest {
         assertNull(data.hrvBaselineRmssdMs)
     }
 
+    @Test fun `loadDashboard asks for heart rate access when the daytime HRV needs it`() = runTest {
+        val date = LocalDate.of(2026, 6, 10)
+        val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0, 34.0), historyDays = 8, granted = setOf(hrvPermission))
+
+        val data = dashboardDataLoader(hc).loadDashboard(
+            DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
+        )
+
+        assertNull(data.daytimeMeanNnMs)
+        assertTrue(heartRatePermission in data.missingPermissions)
+    }
+
     @Test fun `loadDashboard leaves the daytime value out below the minimum windows per day`() = runTest {
         val date = LocalDate.of(2026, 6, 10)
         val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0), historyDays = 8)
@@ -1160,7 +1172,7 @@ class DashboardDataLoaderTest {
         date: LocalDate,
         today: List<Double>,
         historyDays: Int,
-        granted: Set<String> = setOf(hrvPermission),
+        granted: Set<String> = setOf(hrvPermission, heartRatePermission),
     ): HealthConnectManager {
         val hc = grantingHc(granted = granted)
         coEvery { hc.readHrvSamples(any(), any()) } returns emptyList()
