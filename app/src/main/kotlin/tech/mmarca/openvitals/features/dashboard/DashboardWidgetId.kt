@@ -249,7 +249,13 @@ internal val StressTileMetrics: Set<DashboardMetric> = setOf(
     DashboardMetric.WORKOUT,
     DashboardMetric.WEEKLY_CARDIO_LOAD,
     DashboardMetric.INTENSITY_MINUTES,
+    DashboardMetric.BODY_TEMPERATURE,
+    DashboardMetric.SKIN_TEMPERATURE,
     DashboardMetric.HYDRATION,
+    DashboardMetric.CALORIES_IN,
+    DashboardMetric.PROTEIN,
+    DashboardMetric.CARBS,
+    DashboardMetric.FAT,
     DashboardMetric.MINDFULNESS,
 )
 
