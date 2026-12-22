@@ -4650,4 +4650,14 @@
     <string name="watch_live_lap_cd">Zaznacz okrążenie na zegarku</string>
     <string name="watch_live_next_step_cd">Przejdź na zegarku do następnego kroku planu</string>
     <string name="watch_live_notification_title">Trening na zegarku</string>
+    <string name="workout_chart_title">Wykres treningu</string>
+    <string name="workout_chart_pace">Tempo</string>
+    <string name="workout_chart_speed">Prędkość</string>
+    <string name="workout_chart_shown">Widoczna</string>
+    <string name="workout_chart_hidden">Ukryta</string>
+    <string name="workout_chart_none_selected">Wybierz powyżej serię do narysowania.</string>
+    <string name="workout_chart_axis_time">Czas</string>
+    <string name="workout_chart_axis_distance">Dystans</string>
+    <string name="workout_chart_range">%1$s: od %2$s do %3$s</string>
+    <string name="workout_chart_summary_item">%1$s od %2$s do %3$s</string>
 </resources>

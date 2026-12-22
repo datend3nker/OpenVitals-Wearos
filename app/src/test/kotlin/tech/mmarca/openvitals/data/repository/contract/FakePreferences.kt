@@ -85,6 +85,7 @@ class FakePreferences(
     CaffeineModelPreferences,
     MindfulnessTimerPreferences,
     ActivitySplitPreferences,
+    ActivityChartPreferences,
     WidgetOrderPreferences,
     RecordingPreferences,
     UnitPreferences,
@@ -239,6 +240,14 @@ class FakePreferences(
         set(value) { splitDistance.value = value }
 
     override val activitySplitDistanceMetersFlow: Flow<Double> = splitDistance
+
+    private val chartSeries = mutableMapOf<Int, Set<String>>()
+
+    override fun activityChartSeries(exerciseType: Int): Set<String>? = chartSeries[exerciseType]
+
+    override fun setActivityChartSeries(exerciseType: Int, series: Set<String>) {
+        chartSeries[exerciseType] = series
+    }
 
     private var manualEntryOrder: List<String>? = null
     private var metricDetailOrder: List<String>? = null

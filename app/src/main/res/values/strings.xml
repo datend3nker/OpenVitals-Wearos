@@ -4640,4 +4640,14 @@
     <string name="watch_live_lap_cd">Mark a lap on the watch</string>
     <string name="watch_live_next_step_cd">Go to the next step of the plan on the watch</string>
     <string name="watch_live_notification_title">Workout on your watch</string>
+    <string name="workout_chart_title">Workout chart</string>
+    <string name="workout_chart_pace">Pace</string>
+    <string name="workout_chart_speed">Speed</string>
+    <string name="workout_chart_shown">Shown</string>
+    <string name="workout_chart_hidden">Hidden</string>
+    <string name="workout_chart_none_selected">Pick a series above to draw it.</string>
+    <string name="workout_chart_axis_time">Time</string>
+    <string name="workout_chart_axis_distance">Distance</string>
+    <string name="workout_chart_range">%1$s: %2$s to %3$s</string>
+    <string name="workout_chart_summary_item">%1$s from %2$s to %3$s</string>
 </resources>

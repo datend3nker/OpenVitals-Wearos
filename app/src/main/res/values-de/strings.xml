@@ -4573,4 +4573,14 @@
     <string name="watch_live_lap_cd">Auf der Uhr eine Runde markieren</string>
     <string name="watch_live_next_step_cd">Auf der Uhr zum nächsten Schritt des Plans wechseln</string>
     <string name="watch_live_notification_title">Training auf deiner Uhr</string>
+    <string name="workout_chart_title">Trainingsdiagramm</string>
+    <string name="workout_chart_pace">Pace</string>
+    <string name="workout_chart_speed">Geschwindigkeit</string>
+    <string name="workout_chart_shown">Angezeigt</string>
+    <string name="workout_chart_hidden">Ausgeblendet</string>
+    <string name="workout_chart_none_selected">Wähle oben eine Reihe zum Anzeigen.</string>
+    <string name="workout_chart_axis_time">Zeit</string>
+    <string name="workout_chart_axis_distance">Distanz</string>
+    <string name="workout_chart_range">%1$s: %2$s bis %3$s</string>
+    <string name="workout_chart_summary_item">%1$s von %2$s bis %3$s</string>
 </resources>

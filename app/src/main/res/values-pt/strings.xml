@@ -4595,4 +4595,14 @@
     <string name="watch_live_lap_cd">Marcar uma volta no relógio</string>
     <string name="watch_live_next_step_cd">Ir para o passo seguinte do plano no relógio</string>
     <string name="watch_live_notification_title">Treino no seu relógio</string>
+    <string name="workout_chart_title">Gráfico do treino</string>
+    <string name="workout_chart_pace">Ritmo</string>
+    <string name="workout_chart_speed">Velocidade</string>
+    <string name="workout_chart_shown">Visível</string>
+    <string name="workout_chart_hidden">Oculta</string>
+    <string name="workout_chart_none_selected">Escolhe acima uma série para desenhar.</string>
+    <string name="workout_chart_axis_time">Tempo</string>
+    <string name="workout_chart_axis_distance">Distância</string>
+    <string name="workout_chart_range">%1$s: de %2$s a %3$s</string>
+    <string name="workout_chart_summary_item">%1$s de %2$s a %3$s</string>
 </resources>

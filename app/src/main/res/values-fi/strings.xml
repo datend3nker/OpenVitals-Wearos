@@ -4554,4 +4554,14 @@
     <string name="watch_live_lap_cd">Merkitse kierros kellossa</string>
     <string name="watch_live_next_step_cd">Siirry kellossa suunnitelman seuraavaan vaiheeseen</string>
     <string name="watch_live_notification_title">Harjoitus kellossasi</string>
+    <string name="workout_chart_title">Treenin kaavio</string>
+    <string name="workout_chart_pace">Vauhti</string>
+    <string name="workout_chart_speed">Nopeus</string>
+    <string name="workout_chart_shown">Näkyvissä</string>
+    <string name="workout_chart_hidden">Piilotettu</string>
+    <string name="workout_chart_none_selected">Valitse yltä sarja piirrettäväksi.</string>
+    <string name="workout_chart_axis_time">Aika</string>
+    <string name="workout_chart_axis_distance">Matka</string>
+    <string name="workout_chart_range">%1$s: %2$s – %3$s</string>
+    <string name="workout_chart_summary_item">%1$s: %2$s – %3$s</string>
 </resources>
