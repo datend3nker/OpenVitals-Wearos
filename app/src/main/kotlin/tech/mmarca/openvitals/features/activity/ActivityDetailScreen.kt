@@ -382,16 +382,6 @@ internal fun ActivityDetailContent(
                 )
             }
         }
-        // Keyed, as cards above load later: an item without a key loses its open state when it moves.
-        item(key = "metrics") {
-            MetricsCard(
-                workout = workout,
-                unitFormatter = unitFormatter,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-            )
-        }
         workout.plannedExerciseSessionId?.let { planId ->
             item {
                 ActivityLinkedPlanDetailCard(
@@ -580,7 +570,17 @@ internal fun ActivityDetailContent(
                 )
             }
         }
-        item {
+        // Keyed, as cards above load later: an item without a key loses its open state when it moves.
+        item(key = "metrics") {
+            MetricsCard(
+                workout = workout,
+                unitFormatter = unitFormatter,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+        }
+        if (workout.segments.worthACard()) item {
             SegmentsCard(
                 segments = workout.segments,
                 unitFormatter = unitFormatter,
@@ -592,7 +592,7 @@ internal fun ActivityDetailContent(
         }
         // The device's laps are the splits card's rows, each with its time; a route's splits stand in for none.
         val lapsShownAsSplits = splits.isNotEmpty && (splits.source == SplitSource.DEVICE_LAPS || workout.laps.isEmpty())
-        if (!lapsShownAsSplits) item {
+        if (!lapsShownAsSplits && workout.laps.isNotEmpty()) item {
             LapsCard(
                 laps = workout.laps,
                 unitFormatter = unitFormatter,
@@ -602,7 +602,7 @@ internal fun ActivityDetailContent(
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             )
         }
-        item {
+        if (workout.route.status != ExerciseRouteStatus.NO_DATA) item {
             RouteCard(
                 route = workout.route,
                 unitFormatter = unitFormatter,
