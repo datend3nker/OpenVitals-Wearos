@@ -23,6 +23,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -229,6 +231,8 @@ internal fun ActivityDetailScreen(
             fastestSplitPaceSeconds = state.fastestSplitPaceSeconds,
             splitSpeedTrace = state.splitSpeedTrace,
             elevationSamples = state.elevationSamples,
+            savedChartSeries = remember(workout.exerciseType) { viewModel.savedChartSeries(workout.exerciseType) },
+            onChartSeriesChange = { viewModel.saveChartSeries(workout.exerciseType, it) },
             isDeleting = state.isDeleting,
             unitFormatter = unitFormatter,
             dateTimeFormatterProvider = dateTimeFormatterProvider,
@@ -287,6 +291,8 @@ internal fun ActivityDetailContent(
     fastestSplitPaceSeconds: Double?,
     splitSpeedTrace: ActivitySplitSpeedTrace?,
     elevationSamples: List<ActivityElevationSample>,
+    savedChartSeries: Set<String>? = null,
+    onChartSeriesChange: (Set<String>) -> Unit = {},
     isDeleting: Boolean,
     unitFormatter: UnitFormatter,
     dateTimeFormatterProvider: DateTimeFormatterProvider,
@@ -310,12 +316,27 @@ internal fun ActivityDetailContent(
 ) {
     val context = LocalContext.current
     val goal = remember(workout.notes) { WorkoutGoalResult.parse(workout.notes) }
-    val watchFigures = remember(workout.notes) { WatchWorkoutFigures.parse(workout.notes) }
-    // The dynamics card charts a run's step cadence; the cadence's own chart stays where that one would be missing or sparse.
-    val cadenceKinds = remember(cadenceSamples, runDynamics, workout.startTime, workout.endTime) {
-        val inDynamics = runDynamics?.chartsCadence(workout.startTime, workout.endTime) == true
-        activityCadenceKinds(cadenceSamples).filterNot { it == ActivityCadenceKind.STEPS && inDynamics }
+    val chartPauses = remember(workout.segments) { workout.segments.toSessionPauses() }
+    val skiDayChart = isSkiExercise(workout.exerciseType) && CrossCountrySki.of(workout.exerciseType, workout.notes) == null
+    val overlaySeries = remember(heartRateSamples, speedSamples, splitSpeedTrace, elevationSamples, cadenceSamples, runDynamics, powerSamples, chartPauses) {
+        overlaySeriesOf(
+            heartRate = heartRateSamples,
+            speed = speedSamples,
+            splitSpeed = if (skiDayChart) emptyList() else splitSpeedTrace?.samples.orEmpty(),
+            elevation = elevationSamples,
+            cadence = cadenceSamples,
+            dynamics = runDynamics?.let { dyn -> RunDynamicsFigure.entries.associateWith { runDynamicsPoints(dyn.minutes, it, workout.endTime) } }.orEmpty(),
+            power = powerSamples,
+            pauses = chartPauses,
+        )
     }
+    val distanceTrack = remember(speedSamples, chartPauses) { OverlayDistanceTrack.of(speedSamples, chartPauses) }
+    val availableSeries = remember(overlaySeries) { overlaySeries.map { it.id }.toSet() }
+    var chartChoice by remember(workout.id, availableSeries) { mutableStateOf<Set<OverlaySeriesId>?>(null) }
+    val chartSelection = if (availableSeries.size == 1) availableSeries else chartChoice ?: remember(savedChartSeries, availableSeries, workout.exerciseType) {
+        resolveOverlaySelection(savedChartSeries, workout.exerciseType, availableSeries)
+    }
+    val watchFigures = remember(workout.notes) { WatchWorkoutFigures.parse(workout.notes) }
     LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
         item {
             WorkoutSummaryCard(
@@ -409,13 +430,21 @@ internal fun ActivityDetailContent(
                 )
             }
         }
-        if (heartRateSamples.isNotEmpty()) {
-            item {
-                ActivityHeartRateChartCard(
-                    samples = heartRateSamples,
+        if (overlaySeries.isNotEmpty()) {
+            item(key = "overlay-chart") {
+                ActivityOverlayChartCard(
+                    series = overlaySeries,
+                    selection = chartSelection,
+                    onSelectionChange = { chosen ->
+                        chartChoice = chosen
+                        onChartSeriesChange(chosen.mapTo(sortedSetOf()) { it.key })
+                    },
                     sessionStart = workout.startTime,
                     sessionEnd = workout.endTime,
-                    pauses = workout.segments.toSessionPauses(),
+                    pauses = chartPauses,
+                    distanceTrack = distanceTrack,
+                    usePace = overlayPrefersPace(workout.exerciseType),
+                    heartRateZones = heartRateZones?.bounds,
                     unitFormatter = unitFormatter,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -470,79 +499,6 @@ internal fun ActivityDetailContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
-                )
-            }
-        }
-        // Recorded speed, or the split-derived reconstruction, never both.
-        if (speedSamples.isNotEmpty()) {
-            item {
-                ActivitySpeedChartCard(
-                    samples = speedSamples,
-                    sessionStart = workout.startTime,
-                    sessionEnd = workout.endTime,
-                    pauses = workout.segments.toSessionPauses(),
-                    unitFormatter = unitFormatter,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                )
-            }
-        } else if (splitSpeedTrace != null && !skiDay) {
-            item {
-                ActivitySplitSpeedChartCard(
-                    trace = splitSpeedTrace,
-                    source = splits.source,
-                    splitDistanceMeters = splitDistanceMeters,
-                    sessionStart = workout.startTime,
-                    sessionEnd = workout.endTime,
-                    pauses = workout.segments.toSessionPauses(),
-                    unitFormatter = unitFormatter,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                )
-            }
-        }
-        if (elevationSamples.isNotEmpty()) {
-            item {
-                ActivityElevationChartCard(
-                    samples = elevationSamples,
-                    sessionStart = workout.startTime,
-                    sessionEnd = workout.endTime,
-                    pauses = workout.segments.toSessionPauses(),
-                    unitFormatter = unitFormatter,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                )
-            }
-        }
-        cadenceKinds.forEach { cadenceKind ->
-            item(key = "cadence-$cadenceKind") {
-                ActivityCadenceChartCard(
-                    samples = cadenceSamples,
-                    kind = cadenceKind,
-                    sessionStart = workout.startTime,
-                    sessionEnd = workout.endTime,
-                    pauses = workout.segments.toSessionPauses(),
-                    unitFormatter = unitFormatter,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                )
-            }
-        }
-        if (powerSamples.isNotEmpty()) {
-            item(key = "power") {
-                ActivityPowerChartCard(
-                    samples = powerSamples,
-                    sessionStart = workout.startTime,
-                    sessionEnd = workout.endTime,
-                    pauses = workout.segments.toSessionPauses(),
-                    unitFormatter = unitFormatter,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
                 )
             }
         }

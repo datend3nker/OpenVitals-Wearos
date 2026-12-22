@@ -4554,4 +4554,14 @@
     <string name="watch_live_lap_cd">Märgi kellal ring</string>
     <string name="watch_live_next_step_cd">Liigu kellal plaani järgmise sammu juurde</string>
     <string name="watch_live_notification_title">Treening sinu kellal</string>
+    <string name="workout_chart_title">Treeningu graafik</string>
+    <string name="workout_chart_pace">Tempo</string>
+    <string name="workout_chart_speed">Kiirus</string>
+    <string name="workout_chart_shown">Näidatud</string>
+    <string name="workout_chart_hidden">Peidetud</string>
+    <string name="workout_chart_none_selected">Vali ülal andmerida, mida joonistada.</string>
+    <string name="workout_chart_axis_time">Aeg</string>
+    <string name="workout_chart_axis_distance">Distants</string>
+    <string name="workout_chart_range">%1$s: %2$s kuni %3$s</string>
+    <string name="workout_chart_summary_item">%1$s vahemikus %2$s kuni %3$s</string>
 </resources>

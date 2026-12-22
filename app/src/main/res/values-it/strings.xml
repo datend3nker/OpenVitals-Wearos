@@ -4598,4 +4598,14 @@
     <string name="watch_live_lap_cd">Segna un giro sull\'orologio</string>
     <string name="watch_live_next_step_cd">Passa al passo successivo del piano sull\'orologio</string>
     <string name="watch_live_notification_title">Allenamento sul tuo orologio</string>
+    <string name="workout_chart_title">Grafico dell\'allenamento</string>
+    <string name="workout_chart_pace">Passo</string>
+    <string name="workout_chart_speed">Velocità</string>
+    <string name="workout_chart_shown">Visibile</string>
+    <string name="workout_chart_hidden">Nascosta</string>
+    <string name="workout_chart_none_selected">Scegli sopra una serie da disegnare.</string>
+    <string name="workout_chart_axis_time">Tempo</string>
+    <string name="workout_chart_axis_distance">Distanza</string>
+    <string name="workout_chart_range">%1$s: da %2$s a %3$s</string>
+    <string name="workout_chart_summary_item">%1$s da %2$s a %3$s</string>
 </resources>

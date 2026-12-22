@@ -4540,4 +4540,14 @@
     <string name="watch_live_lap_cd">在手表上标记一圈</string>
     <string name="watch_live_next_step_cd">在手表上进入计划的下一步</string>
     <string name="watch_live_notification_title">手表上的锻炼</string>
+    <string name="workout_chart_title">训练图表</string>
+    <string name="workout_chart_pace">配速</string>
+    <string name="workout_chart_speed">速度</string>
+    <string name="workout_chart_shown">已显示</string>
+    <string name="workout_chart_hidden">已隐藏</string>
+    <string name="workout_chart_none_selected">请在上方选择要绘制的数据。</string>
+    <string name="workout_chart_axis_time">时间</string>
+    <string name="workout_chart_axis_distance">距离</string>
+    <string name="workout_chart_range">%1$s：%2$s 至 %3$s</string>
+    <string name="workout_chart_summary_item">%1$s，%2$s 至 %3$s</string>
 </resources>

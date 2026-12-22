@@ -4625,4 +4625,14 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="watch_live_lap_cd">Marcar unha volta no reloxo</string>
     <string name="watch_live_next_step_cd">Pasar ao seguinte paso do plan no reloxo</string>
     <string name="watch_live_notification_title">Adestramento no teu reloxo</string>
+    <string name="workout_chart_title">Gráfico do adestramento</string>
+    <string name="workout_chart_pace">Ritmo</string>
+    <string name="workout_chart_speed">Velocidade</string>
+    <string name="workout_chart_shown">Visible</string>
+    <string name="workout_chart_hidden">Agochado</string>
+    <string name="workout_chart_none_selected">Escolle arriba unha serie para debuxala.</string>
+    <string name="workout_chart_axis_time">Tempo</string>
+    <string name="workout_chart_axis_distance">Distancia</string>
+    <string name="workout_chart_range">%1$s: de %2$s a %3$s</string>
+    <string name="workout_chart_summary_item">%1$s de %2$s a %3$s</string>
 </resources>

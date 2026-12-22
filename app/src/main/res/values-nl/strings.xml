@@ -4551,4 +4551,14 @@
     <string name="watch_live_lap_cd">Een ronde markeren op het horloge</string>
     <string name="watch_live_next_step_cd">Op het horloge naar de volgende stap van het plan gaan</string>
     <string name="watch_live_notification_title">Training op je horloge</string>
+    <string name="workout_chart_title">Workoutgrafiek</string>
+    <string name="workout_chart_pace">Tempo</string>
+    <string name="workout_chart_speed">Snelheid</string>
+    <string name="workout_chart_shown">Getoond</string>
+    <string name="workout_chart_hidden">Verborgen</string>
+    <string name="workout_chart_none_selected">Kies hierboven een reeks om te tekenen.</string>
+    <string name="workout_chart_axis_time">Tijd</string>
+    <string name="workout_chart_axis_distance">Afstand</string>
+    <string name="workout_chart_range">%1$s: %2$s tot %3$s</string>
+    <string name="workout_chart_summary_item">%1$s van %2$s tot %3$s</string>
 </resources>

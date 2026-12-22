@@ -4650,4 +4650,14 @@
     <string name="watch_live_lap_cd">Označit kolo na hodinkách</string>
     <string name="watch_live_next_step_cd">Přejít na hodinkách na další krok plánu</string>
     <string name="watch_live_notification_title">Trénink na hodinkách</string>
+    <string name="workout_chart_title">Graf tréninku</string>
+    <string name="workout_chart_pace">Tempo</string>
+    <string name="workout_chart_speed">Rychlost</string>
+    <string name="workout_chart_shown">Zobrazeno</string>
+    <string name="workout_chart_hidden">Skryto</string>
+    <string name="workout_chart_none_selected">Vyber nahoře řadu, kterou chceš vykreslit.</string>
+    <string name="workout_chart_axis_time">Čas</string>
+    <string name="workout_chart_axis_distance">Vzdálenost</string>
+    <string name="workout_chart_range">%1$s: %2$s až %3$s</string>
+    <string name="workout_chart_summary_item">%1$s od %2$s do %3$s</string>
 </resources>

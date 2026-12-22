@@ -5,6 +5,7 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import tech.mmarca.openvitals.data.repository.BloodPressureTimeOfDayStore
+import tech.mmarca.openvitals.data.repository.ActivityChartPreferencesRepository
 import tech.mmarca.openvitals.data.repository.CsvImportPreferencesRepository
 import tech.mmarca.openvitals.data.repository.CyclePreferencesRepository
 import tech.mmarca.openvitals.data.repository.DashboardWidgetSizePreferencesRepository
@@ -14,6 +15,7 @@ import tech.mmarca.openvitals.data.repository.PreferencesRepository
 import tech.mmarca.openvitals.data.repository.ScreenshotPreferencesStore
 import tech.mmarca.openvitals.data.repository.SessionDistancePreferencesRepository
 import tech.mmarca.openvitals.data.repository.WatchDrinkSizesStore
+import tech.mmarca.openvitals.data.repository.contract.ActivityChartPreferences
 import tech.mmarca.openvitals.data.repository.contract.ActivitySplitPreferences
 import tech.mmarca.openvitals.data.repository.contract.BloodPressureTimeOfDayPreferences
 import tech.mmarca.openvitals.data.repository.contract.CsvImportPreferences
@@ -106,6 +108,9 @@ abstract class PreferencesModule {
 
     @Binds
     abstract fun bindActivitySplitPreferences(impl: PreferencesRepository): ActivitySplitPreferences
+
+    @Binds
+    abstract fun bindActivityChartPreferences(impl: ActivityChartPreferencesRepository): ActivityChartPreferences
 
     @Binds
     abstract fun bindWidgetOrderPreferences(impl: PreferencesRepository): WidgetOrderPreferences

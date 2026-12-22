@@ -17,6 +17,7 @@ import tech.mmarca.openvitals.data.repository.ActivityMarkerRepository
 import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
 import tech.mmarca.openvitals.data.repository.contract.RunDynamicsRepository
 import tech.mmarca.openvitals.data.repository.contract.VitalsRepository
+import tech.mmarca.openvitals.data.repository.contract.ActivityChartPreferences
 import tech.mmarca.openvitals.data.repository.contract.ActivitySplitPreferences
 import tech.mmarca.openvitals.data.repository.contract.BodyEnergyCalibrationPreferences
 import tech.mmarca.openvitals.data.repository.contract.BodyProfilePreferences
@@ -130,6 +131,7 @@ internal class ActivityDetailViewModel @Inject constructor(
     private val bodyProfilePreferences: BodyProfilePreferences,
     private val calibrationPreferences: BodyEnergyCalibrationPreferences,
     private val splitPreferences: ActivitySplitPreferences,
+    private val chartPreferences: ActivityChartPreferences,
     private val coMapsNavigationRepository: CoMapsNavigationRepository? = null,
     private val runDynamicsRepository: RunDynamicsRepository? = null,
     private val observationRepository: ObservationRepository? = null,
@@ -475,6 +477,11 @@ internal class ActivityDetailViewModel @Inject constructor(
         val estimated = bodyProfilePreferences.bodyProfile().maxHeartRateBpm == null
         return lifts.copy(recoveries = SkiRunRecovery.fromSegments(summary, samples, estimated))
     }
+
+    /** The series the user last chose for [exerciseType]'s chart, null before they chose. */
+    fun savedChartSeries(exerciseType: Int): Set<String>? = chartPreferences.activityChartSeries(exerciseType)
+
+    fun saveChartSeries(exerciseType: Int, series: Set<String>) = chartPreferences.setActivityChartSeries(exerciseType, series)
 
     private fun currentSplitDistanceMeters(): Double =
         ActivitySplitDistance.normalize(

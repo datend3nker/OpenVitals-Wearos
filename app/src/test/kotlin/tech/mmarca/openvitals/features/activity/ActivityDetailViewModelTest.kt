@@ -537,6 +537,7 @@ class ActivityDetailViewModelTest {
         bodyProfilePreferences = preferences,
         calibrationPreferences = preferences,
         splitPreferences = preferences,
+        chartPreferences = preferences,
         dispatchers = mainDispatcherRule.dispatcherProvider,
         savedStateHandle = SavedStateHandle(mapOf(ACTIVITY_DETAIL_ID_ARG to activityId)),
     )

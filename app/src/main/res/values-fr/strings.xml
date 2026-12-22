@@ -4601,4 +4601,14 @@
     <string name="watch_live_lap_cd">Marquer un tour sur la montre</string>
     <string name="watch_live_next_step_cd">Passer à l\'étape suivante du plan sur la montre</string>
     <string name="watch_live_notification_title">Séance sur votre montre</string>
+    <string name="workout_chart_title">Graphique de la séance</string>
+    <string name="workout_chart_pace">Allure</string>
+    <string name="workout_chart_speed">Vitesse</string>
+    <string name="workout_chart_shown">Affichée</string>
+    <string name="workout_chart_hidden">Masquée</string>
+    <string name="workout_chart_none_selected">Choisis ci-dessus une série à tracer.</string>
+    <string name="workout_chart_axis_time">Temps</string>
+    <string name="workout_chart_axis_distance">Distance</string>
+    <string name="workout_chart_range">%1$s : de %2$s à %3$s</string>
+    <string name="workout_chart_summary_item">%1$s de %2$s à %3$s</string>
 </resources>

@@ -4649,4 +4649,14 @@
     <string name="watch_live_lap_cd">Позначити коло на годиннику</string>
     <string name="watch_live_next_step_cd">Перейти на годиннику до наступного кроку плану</string>
     <string name="watch_live_notification_title">Тренування на годиннику</string>
+    <string name="workout_chart_title">Графік тренування</string>
+    <string name="workout_chart_pace">Темп</string>
+    <string name="workout_chart_speed">Швидкість</string>
+    <string name="workout_chart_shown">Показано</string>
+    <string name="workout_chart_hidden">Приховано</string>
+    <string name="workout_chart_none_selected">Виберіть вище ряд даних для графіка.</string>
+    <string name="workout_chart_axis_time">Час</string>
+    <string name="workout_chart_axis_distance">Відстань</string>
+    <string name="workout_chart_range">%1$s: від %2$s до %3$s</string>
+    <string name="workout_chart_summary_item">%1$s від %2$s до %3$s</string>
 </resources>

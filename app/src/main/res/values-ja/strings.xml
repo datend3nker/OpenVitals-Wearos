@@ -4607,4 +4607,14 @@
     <string name="watch_live_lap_cd">ウォッチでラップを記録</string>
     <string name="watch_live_next_step_cd">ウォッチでプランの次のステップへ進む</string>
     <string name="watch_live_notification_title">ウォッチでのワークアウト</string>
+    <string name="workout_chart_title">ワークアウトのグラフ</string>
+    <string name="workout_chart_pace">ペース</string>
+    <string name="workout_chart_speed">速度</string>
+    <string name="workout_chart_shown">表示中</string>
+    <string name="workout_chart_hidden">非表示</string>
+    <string name="workout_chart_none_selected">上から描画するデータを選んでください。</string>
+    <string name="workout_chart_axis_time">時間</string>
+    <string name="workout_chart_axis_distance">距離</string>
+    <string name="workout_chart_range">%1$s：%2$s〜%3$s</string>
+    <string name="workout_chart_summary_item">%1$s、%2$sから%3$sまで</string>
 </resources>
