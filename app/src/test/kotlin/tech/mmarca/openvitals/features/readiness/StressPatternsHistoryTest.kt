@@ -15,7 +15,7 @@ class StressPatternsHistoryTest {
     private val end = LocalDate.of(2026, 12, 18)
 
     private fun sample(date: LocalDate, hour: Int, rmssd: Double) =
-        HrvSample(date.atTime(hour, 0).toInstant(zone), rmssd, "watch")
+        HrvSample(date.atTime(hour, 0).toInstant(zone), rmssd, "watch", meanNnMs = rmssd * 20.0)
 
     @Test
     fun `no windows is no data`() {

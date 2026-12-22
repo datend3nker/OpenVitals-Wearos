@@ -8,9 +8,9 @@ import tech.mmarca.healthcalculations.insights.DaytimeBaselineWindowDays
 import tech.mmarca.healthcalculations.insights.DaytimeStressPoint
 import tech.mmarca.healthcalculations.insights.StressPatternDefaultWindowDays
 import tech.mmarca.healthcalculations.insights.StressPatterns
-import tech.mmarca.healthcalculations.insights.daytimeRmssdBaseline
-import tech.mmarca.healthcalculations.insights.daytimeRmssdByDate
-import tech.mmarca.healthcalculations.insights.daytimeStressCurve
+import tech.mmarca.healthcalculations.insights.daytimeMeanNnBaseline
+import tech.mmarca.healthcalculations.insights.daytimeMeanNnByDate
+import tech.mmarca.healthcalculations.insights.daytimeMeanNnStressCurve
 import tech.mmarca.healthcalculations.insights.stressPatterns
 import tech.mmarca.healthcalculations.model.HrvSample
 
@@ -31,7 +31,7 @@ sealed interface StressPatternsState {
 data class StressPatternRow(
     val hour: Int?,
     val weekday: DayOfWeek?,
-    /** Negative is below the person's usual daytime HRV, so more strained. */
+    /** Negative is below the person's usual daytime mean NN (a faster heart at rest), so more strained. */
     val difference: Double,
     val days: Int,
 )
@@ -42,11 +42,11 @@ internal fun stressCurvesByDay(
     endDate: LocalDate,
     zone: ZoneId,
 ): Map<LocalDate, List<DaytimeStressPoint>> {
-    val dailyRmssd = daytimeRmssdByDate(emptyList(), windows, zone)
+    val dailyMeanNn = daytimeMeanNnByDate(emptyList(), windows, zone)
     val byDate = windows.groupBy { it.time.atZone(zone).toLocalDate() }
     return (0 until StressPatternDefaultWindowDays).mapNotNull { offset ->
         val date = endDate.minusDays(offset.toLong())
-        val curve = daytimeStressCurve(byDate[date].orEmpty(), daytimeRmssdBaseline(dailyRmssd, date))
+        val curve = daytimeMeanNnStressCurve(byDate[date].orEmpty(), daytimeMeanNnBaseline(dailyMeanNn, date))
         if (curve.isEmpty()) null else date to curve
     }.toMap()
 }

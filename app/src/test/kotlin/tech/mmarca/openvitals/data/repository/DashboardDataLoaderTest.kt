@@ -1091,8 +1091,9 @@ class DashboardDataLoaderTest {
             DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
         )
 
-        assertEquals(32.0, data.daytimeHrvRmssdMs ?: 0.0, 0.01)
-        assertEquals(40.0, data.daytimeHrvBaselineRmssdMs ?: 0.0, 0.01)
+        assertEquals(800.0, data.daytimeMeanNnMs ?: 0.0, 0.01)
+        assertEquals(75.0, data.daytimeRestHeartRateBpm ?: 0.0, 0.01)
+        assertEquals(1000.0, data.daytimeMeanNnBaselineMs ?: 0.0, 0.01)
         assertEquals(3, data.daytimeHrvSampleCount)
         // The curve is percent from the baseline, oldest first; the history days are not in it.
         assertEquals(listOf(-25.0, -20.0, -15.0), data.daytimeStressCurve.map { it.percentFromBaseline })
@@ -1109,9 +1110,9 @@ class DashboardDataLoaderTest {
             DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
         )
 
-        assertNull(data.daytimeHrvRmssdMs)
+        assertNull(data.daytimeMeanNnMs)
         assertEquals(0, data.daytimeHrvSampleCount)
-        assertEquals(40.0, data.daytimeHrvBaselineRmssdMs ?: 0.0, 0.01)
+        assertEquals(1000.0, data.daytimeMeanNnBaselineMs ?: 0.0, 0.01)
     }
 
     @Test fun `loadDashboard gives no daytime baseline or curve with too few history days`() = runTest {
@@ -1122,9 +1123,9 @@ class DashboardDataLoaderTest {
             DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
         )
 
-        assertEquals(32.0, data.daytimeHrvRmssdMs ?: 0.0, 0.01)
+        assertEquals(800.0, data.daytimeMeanNnMs ?: 0.0, 0.01)
         assertEquals(3, data.daytimeHrvSampleCount)
-        assertNull(data.daytimeHrvBaselineRmssdMs)
+        assertNull(data.daytimeMeanNnBaselineMs)
         assertTrue(data.daytimeStressCurve.isEmpty())
     }
 
@@ -1136,8 +1137,8 @@ class DashboardDataLoaderTest {
             DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
         )
 
-        assertNull(data.daytimeHrvRmssdMs)
-        assertNull(data.daytimeHrvBaselineRmssdMs)
+        assertNull(data.daytimeMeanNnMs)
+        assertNull(data.daytimeMeanNnBaselineMs)
         assertEquals(0, data.daytimeHrvSampleCount)
         assertTrue(data.daytimeStressCurve.isEmpty())
     }
@@ -1150,7 +1151,7 @@ class DashboardDataLoaderTest {
             DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
         )
 
-        assertNull(data.daytimeHrvRmssdMs)
+        assertNull(data.daytimeMeanNnMs)
         coVerify(exactly = 0) { hc.readDaytimeHrvSamples(any(), any()) }
     }
 
@@ -1165,8 +1166,8 @@ class DashboardDataLoaderTest {
         coEvery { hc.readHrvSamples(any(), any()) } returns emptyList()
         coEvery { hc.readDailyHRV(any(), any()) } returns emptyList()
         val windows = (1..historyDays).flatMap { back ->
-            List(3) { index -> HrvSample(atLocal(date.minusDays(back.toLong()), 10 + index), 40.0, "watch") }
-        } + today.mapIndexed { index, rmssd -> HrvSample(atLocal(date, 10 + index), rmssd, "watch") }
+            List(3) { index -> HrvSample(atLocal(date.minusDays(back.toLong()), 10 + index), 40.0, "watch", meanNnMs = 1000.0) }
+        } + today.mapIndexed { index, rmssd -> HrvSample(atLocal(date, 10 + index), rmssd, "watch", meanNnMs = rmssd * 25.0) }
         coEvery { hc.readDaytimeHrvSamples(any(), any()) } answers {
             windows.filter { !it.time.isBefore(firstArg()) && it.time.isBefore(secondArg()) }
         }

@@ -98,6 +98,28 @@ internal class HeartHealthReader(
         }
     }
 
+    /**
+     * The heart rate samples that lie inside one of the [windows] (`[time, time + 60 s]` each), and
+     * only those, so a long range does not hold every sample of it. Read apart from the window's
+     * own record: Health Connect keeps only the window's rMSSD.
+     */
+    suspend fun readHeartRateInWindows(windows: List<HrvSample>): List<HeartRateSample> {
+        if (windows.isEmpty()) return emptyList()
+        val starts = java.util.TreeSet(windows.map { it.time })
+        val start = starts.first()
+        val end = starts.last().plus(DaytimeWindowLength).plusMillis(1)
+        return support.withLongReadLogging("readHeartRateInWindows[$start..$end]", emptyList()) {
+            support.client().readSeriesSamples(HeartRateRecord::class, start, end) { record ->
+                val source = SyncedSourceOverlay.displaySource(record.metadata)
+                record.samples.mapNotNull { sample ->
+                    val windowStart = starts.floor(sample.time) ?: return@mapNotNull null
+                    if (sample.time.isAfter(windowStart.plus(DaytimeWindowLength))) return@mapNotNull null
+                    TimedSample(sample.time, HeartRateSample(sample.time, sample.beatsPerMinute, source))
+                }
+            }
+        }
+    }
+
     /** The highest bpm in `[start, end)`. Health Connect computes it, so no sample is loaded. */
     suspend fun readMaxHeartRate(start: Instant, end: Instant): Long? {
         if (!end.isAfter(start)) return null
