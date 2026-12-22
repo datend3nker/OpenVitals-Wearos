@@ -435,7 +435,8 @@ class DashboardDataLoader @Inject constructor(
                 .medianDoubleValuesOrNull()
         }
         // The daytime windows take their MeanNN from the heart rate in them, so the read needs that permission too
-        // (the night HRV read above does not).
+        // (the night HRV read above does not). It is optional enrichment: its absence is not reported as a missing
+        // permission, which would turn the night value displayable on HRV permission alone into a permission prompt.
         val daytimeHrvEnabled = calculateDerivedMetrics && wants(DashboardMetric.HRV) && readHeartRatePermission in granted
         val daytimeHrv = readIfNeeded(daytimeHrvEnabled, readHrvPermission, "daytime HRV") {
             hc.readDaytimeHrvDay(date, zone, effectiveDayEnd, query.includeHistoricalBaselines)
@@ -570,8 +571,7 @@ class DashboardDataLoader @Inject constructor(
         val missingPerms = dashboardPermissionsFor(
             metrics = metrics,
             showOpenVitalsCalculatedCalories = showOpenVitalsCalculatedCalories,
-        ).let { if (calculateDerivedMetrics && wants(DashboardMetric.HRV)) it + readHeartRatePermission else it }
-            .filterNot { it in granted }.toSet()
+        ).filterNot { it in granted }.toSet()
         val latestBloodPressure = bloodPressure?.await()
         val latestWeight = weight?.await()
         val latestHeight = height?.await()

@@ -16,6 +16,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
@@ -81,12 +82,14 @@ class WatchWorkoutNotifier @Inject constructor(
                 if (inForeground) metrics.onStart<OpenLinkSessionMetrics?> { emit(null) } else flowOf(null)
             }
             var last: OpenLinkSessionMetrics? = null
-            // Posted again every RENEW_MILLIS, so a paused workout (no new figures) keeps it before it expires.
-            val renewals = flow { while (true) { emit(Unit); delay(RENEW_MILLIS) } }
-            combine(foregroundGate.foregroundFlow, workout, figures, renewals) { inForeground, held, figure, _ ->
+            combine(foregroundGate.foregroundFlow, workout, figures) { inForeground, held, figure ->
                 if (figure != null) last = figure
                 val own = last?.takeIf { held != null && it.sessionId == held.sessionId }?.metrics
                 watchNotificationContent(inForeground, held?.phase, own)
+            }.distinctUntilChanged().flatMapLatest { content ->
+                // Posted again every RENEW_MILLIS while there is something to show, so a paused workout (no new
+                // figures) keeps its notification before it expires; no ticker runs when there is none.
+                if (content == null) flowOf<WatchNotificationContent?>(null) else flow { while (true) { emit(content); delay(RENEW_MILLIS) } }
             }.collect(::show)
         }
     }

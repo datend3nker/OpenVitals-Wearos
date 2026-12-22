@@ -38,6 +38,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
@@ -1102,7 +1103,7 @@ class DashboardDataLoaderTest {
         assertNull(data.hrvBaselineRmssdMs)
     }
 
-    @Test fun `loadDashboard asks for heart rate access when the daytime HRV needs it`() = runTest {
+    @Test fun `loadDashboard leaves the daytime value out without heart rate access and asks for nothing more`() = runTest {
         val date = LocalDate.of(2026, 6, 10)
         val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0, 34.0), historyDays = 8, granted = setOf(hrvPermission))
 
@@ -1111,7 +1112,7 @@ class DashboardDataLoaderTest {
         )
 
         assertNull(data.daytimeMeanNnMs)
-        assertTrue(heartRatePermission in data.missingPermissions)
+        assertFalse(heartRatePermission in data.missingPermissions)
     }
 
     @Test fun `loadDashboard leaves the daytime value out below the minimum windows per day`() = runTest {
@@ -1157,7 +1158,7 @@ class DashboardDataLoaderTest {
 
     @Test fun `loadDashboard reads no daytime HRV without the HRV permission`() = runTest {
         val date = LocalDate.of(2026, 6, 10)
-        val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0, 34.0), historyDays = 8, granted = emptySet())
+        val hc = daytimeHrvHc(date, today = listOf(30.0, 32.0, 34.0), historyDays = 8, granted = setOf(heartRatePermission))
 
         val data = dashboardDataLoader(hc).loadDashboard(
             DashboardQuery(date = date, visibleMetrics = setOf(DashboardMetric.HRV)),
