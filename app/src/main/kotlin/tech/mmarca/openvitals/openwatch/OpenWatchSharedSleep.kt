@@ -21,6 +21,7 @@ import tech.mmarca.openlink.OpenLinkSleepNights
 import tech.mmarca.openvitals.data.repository.contract.SleepWindowPreferences
 import tech.mmarca.openvitals.domain.model.HealthConnectAvailability
 import tech.mmarca.openvitals.healthconnect.HealthConnectManager
+import tech.mmarca.openvitals.healthconnect.withHealthConnectReadOutcome
 
 /**
  * The last nights as OpenVitals shows them, for OpenWatch's watch (OpenLink `sleep`): each night after
@@ -36,8 +37,14 @@ class OpenWatchSharedSleep internal constructor(
     @Inject
     constructor(hc: HealthConnectManager, window: SleepWindowPreferences) : this(
         read = { from, to, sleepWindow ->
-            if (hc.availability() == HealthConnectAvailability.AVAILABLE && READ_SLEEP in hc.grantedPermissions()) {
-                hc.readSleepData(from, to, sleepWindow).sessions
+            // Off-screen the data of other apps is read only with the background grant (readsOtherAppsDataNow), and
+            // a read Health Connect refused or limited is not "no nights": either keeps OpenWatch's list as it is.
+            if (hc.availability() == HealthConnectAvailability.AVAILABLE &&
+                READ_SLEEP in hc.grantedPermissions() &&
+                hc.readsOtherAppsDataNow()
+            ) {
+                withHealthConnectReadOutcome { hc.readSleepData(from, to, sleepWindow).sessions }
+                    .takeUnless { it.degraded }?.value
             } else {
                 null
             }
