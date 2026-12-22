@@ -3783,4 +3783,23 @@
     <string name="stress_trend_unavailable">Δεν ήταν δυνατή η ανάγνωση των ημερών.</string>
     <string name="stress_trend_description">Βαθμολογία στρες ανά ημέρα σε %1$d ημέρες, %2$d βαθμολογημένες, μέσος όρος %3$d</string>
     <string name="stress_trend_span_days">%1$d ημέρες</string>
+    <string name="watch_live_waiting">Αναμονή για τις πρώτες τιμές από το ρολόι σας…</string>
+    <string name="watch_live_waiting_short">Αναμονή για το ρολόι</string>
+    <string name="watch_live_no_heart_rate">Το ρολόι δεν στέλνει καρδιακό ρυθμό</string>
+    <string name="watch_live_heart_rate">Καρδιακός ρυθμός</string>
+    <string name="watch_live_zone">Ζώνη %1$d</string>
+    <string name="watch_live_heart_rate_cd">Καρδιακός ρυθμός %1$s</string>
+    <string name="watch_live_heart_rate_zone_cd">Καρδιακός ρυθμός %1$s, ζώνη %2$d</string>
+    <string name="watch_live_time">Χρόνος</string>
+    <string name="watch_live_distance">Απόσταση</string>
+    <string name="watch_live_speed">Ταχύτητα</string>
+    <string name="watch_live_altitude">Υψόμετρο</string>
+    <string name="watch_live_laps">Γύροι</string>
+    <string name="watch_live_step">Βήμα %1$d</string>
+    <string name="watch_live_step_left">απομένουν %1$s</string>
+    <string name="watch_live_lap">Γύρος</string>
+    <string name="watch_live_next_step">Επόμενο βήμα</string>
+    <string name="watch_live_lap_cd">Σήμανση γύρου στο ρολόι</string>
+    <string name="watch_live_next_step_cd">Μετάβαση στο επόμενο βήμα του προγράμματος στο ρολόι</string>
+    <string name="watch_live_notification_title">Προπόνηση στο ρολόι σας</string>
 </resources>
