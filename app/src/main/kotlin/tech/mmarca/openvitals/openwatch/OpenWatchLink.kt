@@ -172,13 +172,13 @@ class OpenWatchLink @Inject constructor(
         // The run plans, whole each time: the watch takes the list as it stands.
         scope.launch { sharedPlans.offers.collect { client.setPlans(it) } }
         // The nights as the sleep screen shows them, only while OpenWatch lets this app (`sleep`): when it is granted,
-        // when the sleep source or window changes, and when OpenWatch wrote new data.
+        // when the sleep source or window changes, and when OpenWatch wrote a sleep session.
         scope.launch {
             combine(
                 client.status.map { it.grantsSleep() }.distinctUntilChanged(),
                 sleepSources.choiceChanges,
                 sleepWindow.sleepWindowFlow,
-                merge(flowOf(Unit), client.dataWritten.map { }),
+                merge(flowOf(Unit), client.dataWritten.filter { "SleepSession" in it.recordTypes }.map { }),
             ) { granted, _, _, _ -> granted }.filter { it }.collectLatest {
                 sharedSleep.offer()?.let { nights ->
                     client.setSleepNights(nights)
