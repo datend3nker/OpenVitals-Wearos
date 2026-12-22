@@ -14,8 +14,9 @@ class StressPatternsHistoryTest {
     private val zone = ZoneOffset.UTC
     private val end = LocalDate.of(2026, 12, 18)
 
-    private fun sample(date: LocalDate, hour: Int, rmssd: Double) =
-        HrvSample(date.atTime(hour, 0).toInstant(zone), rmssd, "watch")
+    /** RMSSD is constant: only the mean NN varies, since that is what daytime stress reads. */
+    private fun sample(date: LocalDate, hour: Int, meanNnMs: Double) =
+        HrvSample(date.atTime(hour, 0).toInstant(zone), 30.0, "watch", meanNnMs = meanNnMs)
 
     @Test
     fun `no windows is no data`() {
@@ -24,13 +25,13 @@ class StressPatternsHistoryTest {
 
     @Test
     fun `a thin history is no data`() {
-        val windows = (0L until 5L).flatMap { d -> listOf(9, 12, 15).map { sample(end.minusDays(d), it, 50.0) } }
+        val windows = (0L until 5L).flatMap { d -> listOf(9, 12, 15).map { sample(end.minusDays(d), it, 1000.0) } }
         assertEquals(StressPatternsState.NotEnoughData, stressPatternsState(windows, end, zone))
     }
 
     @Test
     fun `a steady history gives a ready state with no bucket standing out`() {
-        val windows = (0L until 50L).flatMap { d -> listOf(9, 12, 15).map { sample(end.minusDays(d), it, 50.0) } }
+        val windows = (0L until 50L).flatMap { d -> listOf(9, 12, 15).map { sample(end.minusDays(d), it, 1000.0) } }
         val state = stressPatternsState(windows, end, zone) as StressPatternsState.Ready
         assertTrue(state.rows.isEmpty())
         assertTrue(state.daysUsed >= 20)
@@ -39,7 +40,7 @@ class StressPatternsHistoryTest {
     @Test
     fun `a low hour on every day stands out as more strained`() {
         val windows = (0L until 50L).flatMap { d ->
-            listOf(9 to 50.0, 12 to 50.0, 15 to 50.0, 17 to 20.0).map { (h, v) -> sample(end.minusDays(d), h, v) }
+            listOf(9 to 1000.0, 12 to 1000.0, 15 to 1000.0, 17 to 400.0).map { (h, v) -> sample(end.minusDays(d), h, v) }
         }
         val state = stressPatternsState(windows, end, zone) as StressPatternsState.Ready
         val row = state.rows.first { it.hour == 17 }

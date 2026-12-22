@@ -44,12 +44,18 @@ data class DashboardData(
     val hrvRmssdMs: Double? = null,
     val hrvBaselineRmssdMs: Double? = null,
     val hrvSampleCount: Int = 0,
-    /** The day's rMSSD from the watch's still daytime windows, apart from the night's [hrvRmssdMs]. */
-    val daytimeHrvRmssdMs: Double? = null,
+    /**
+     * The day's mean NN interval (ms) from the watch's daytime windows taken at rest, apart from the
+     * night's [hrvRmssdMs]. Approximated from the heart rate of each window, not measured (see
+     * `DaytimeWindowEnrichment`).
+     */
+    val daytimeMeanNnMs: Double? = null,
     /** The person's daytime baseline, never the night's [hrvBaselineRmssdMs]. */
-    val daytimeHrvBaselineRmssdMs: Double? = null,
+    val daytimeMeanNnBaselineMs: Double? = null,
+    /** The mean heart rate (bpm) of the same at-rest windows. */
+    val daytimeRestHeartRateBpm: Double? = null,
     val daytimeHrvSampleCount: Int = 0,
-    /** The day's daytime windows as percent from [daytimeHrvBaselineRmssdMs]; empty without a baseline. */
+    /** The day's daytime windows as percent from [daytimeMeanNnBaselineMs]; empty without a baseline. */
     val daytimeStressCurve: List<DaytimeStressPoint> = emptyList(),
     val hrvSampleStartTime: Instant? = null,
     val hrvSampleEndTime: Instant? = null,
@@ -185,11 +191,16 @@ fun DashboardData.mergeLoaded(other: DashboardData): DashboardData =
         hrvRmssdMs = if (DashboardMetric.HRV in other.loadedMetrics) other.hrvRmssdMs else hrvRmssdMs,
         hrvBaselineRmssdMs = if (DashboardMetric.HRV in other.loadedMetrics) other.hrvBaselineRmssdMs else hrvBaselineRmssdMs,
         hrvSampleCount = if (DashboardMetric.HRV in other.loadedMetrics) other.hrvSampleCount else hrvSampleCount,
-        daytimeHrvRmssdMs = if (DashboardMetric.HRV in other.loadedMetrics) other.daytimeHrvRmssdMs else daytimeHrvRmssdMs,
-        daytimeHrvBaselineRmssdMs = if (DashboardMetric.HRV in other.loadedMetrics) {
-            other.daytimeHrvBaselineRmssdMs
+        daytimeMeanNnMs = if (DashboardMetric.HRV in other.loadedMetrics) other.daytimeMeanNnMs else daytimeMeanNnMs,
+        daytimeMeanNnBaselineMs = if (DashboardMetric.HRV in other.loadedMetrics) {
+            other.daytimeMeanNnBaselineMs
         } else {
-            daytimeHrvBaselineRmssdMs
+            daytimeMeanNnBaselineMs
+        },
+        daytimeRestHeartRateBpm = if (DashboardMetric.HRV in other.loadedMetrics) {
+            other.daytimeRestHeartRateBpm
+        } else {
+            daytimeRestHeartRateBpm
         },
         daytimeHrvSampleCount = if (DashboardMetric.HRV in other.loadedMetrics) {
             other.daytimeHrvSampleCount
@@ -341,8 +352,9 @@ fun DashboardData.toDaySignals(countHydration: Boolean = true): DaySignals = Day
     hrvRmssdMs = hrvRmssdMs,
     hrvBaselineRmssdMs = hrvBaselineRmssdMs,
     hrvSampleCount = hrvSampleCount,
-    daytimeHrvRmssdMs = daytimeHrvRmssdMs,
-    daytimeHrvBaselineRmssdMs = daytimeHrvBaselineRmssdMs,
+    daytimeMeanNnMs = daytimeMeanNnMs,
+    daytimeMeanNnBaselineMs = daytimeMeanNnBaselineMs,
+    daytimeRestHeartRateBpm = daytimeRestHeartRateBpm,
     daytimeHrvSampleCount = daytimeHrvSampleCount,
     hrvSampleStartTime = hrvSampleStartTime,
     hrvSampleEndTime = hrvSampleEndTime,

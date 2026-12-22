@@ -72,6 +72,22 @@ internal class ActivityHealthReader(
     private val support: HealthConnectReaderSupport,
     private val appPackageName: String,
 ) {
+    /**
+     * The steps records that start in `[start, end)`, as their spans: what says a minute had steps.
+     * An empty answer is also a failed read; the caller treats both as "no step signal".
+     */
+    suspend fun readStepSpans(start: Instant, end: Instant): List<StepSpan> {
+        if (!end.isAfter(start)) return emptyList()
+        return support.withLongReadLogging("readStepSpans[$start..$end]", emptyList()) {
+            support.client().readRecordsPaged(
+                recordType = StepsRecord::class,
+                timeRangeFilter = TimeRangeFilter.between(start, end),
+                ascendingOrder = true,
+                pageSize = 1000,
+            ).map { StepSpan(it.startTime, it.endTime, it.count) }
+        }
+    }
+
     suspend fun readSteps(date: LocalDate): Long {
         val (start, end) = support.wholeDayRange(date)
         return support.withLogging("readSteps[$date][$start..$end]", 0L) {
