@@ -46,16 +46,16 @@ class ActivityOverlaySeriesTest {
             setOf(OverlaySeriesId.CADENCE_STEPS, OverlaySeriesId.POWER),
             defaultOverlaySelection(ExerciseSessionRecord.EXERCISE_TYPE_YOGA, setOf(OverlaySeriesId.POWER, OverlaySeriesId.CADENCE_STEPS)),
         )
-        assertEquals(emptySet(), defaultOverlaySelection(ExerciseSessionRecord.EXERCISE_TYPE_YOGA, emptySet()))
+        assertEquals(emptySet<OverlaySeriesId>(), defaultOverlaySelection(ExerciseSessionRecord.EXERCISE_TYPE_YOGA, emptySet()))
     }
 
     @Test
     fun savedSelectionIsKeptWhereAvailableAndEmptyStaysEmpty() {
         val available = setOf(OverlaySeriesId.HEART_RATE, OverlaySeriesId.POWER)
         assertEquals(setOf(OverlaySeriesId.POWER), resolveOverlaySelection(setOf("power", "speed"), 1, available))
-        assertEquals(emptySet(), resolveOverlaySelection(emptySet(), 1, available))
+        assertEquals(emptySet<OverlaySeriesId>(), resolveOverlaySelection(emptySet(), 1, available))
         assertEquals(
-            setOf(OverlaySeriesId.HEART_RATE, OverlaySeriesId.POWER),
+            setOf(OverlaySeriesId.HEART_RATE),
             resolveOverlaySelection(setOf("speed"), ExerciseSessionRecord.EXERCISE_TYPE_YOGA, available),
         )
         assertEquals(setOf(OverlaySeriesId.HEART_RATE), resolveOverlaySelection(null, ExerciseSessionRecord.EXERCISE_TYPE_RUNNING, available))

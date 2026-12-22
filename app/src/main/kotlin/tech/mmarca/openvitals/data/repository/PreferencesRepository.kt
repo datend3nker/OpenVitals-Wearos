@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.annotation.Keep
 import androidx.core.content.edit
 import dagger.hilt.android.qualifiers.ApplicationContext
-import tech.mmarca.openvitals.data.repository.contract.ActivityChartPreferences
 import tech.mmarca.openvitals.data.repository.contract.ActivitySplitPreferences
 import tech.mmarca.openvitals.data.repository.contract.BodyEnergyCalibrationPreferences
 import tech.mmarca.openvitals.data.repository.contract.BodyProfilePreferences
@@ -93,7 +92,6 @@ class PreferencesRepository @Inject constructor(
     CaffeineModelPreferences,
     MindfulnessTimerPreferences,
     ActivitySplitPreferences,
-    ActivityChartPreferences,
     WidgetOrderPreferences,
     RecordingPreferences,
     UnitPreferences,
@@ -292,14 +290,6 @@ class PreferencesRepository @Inject constructor(
             prefs.edit { putFloat(KEY_ACTIVITY_SPLIT_DISTANCE_METERS, normalized.toFloat()) }
             _activitySplitDistanceMeters.value = normalized
         }
-
-    override fun activityChartSeries(exerciseType: Int): Set<String>? =
-        prefs.getString(KEY_ACTIVITY_CHART_SERIES_PREFIX + exerciseType, null)
-            ?.split(',')?.filter { it.isNotEmpty() }?.toSet()
-
-    override fun setActivityChartSeries(exerciseType: Int, series: Set<String>) {
-        prefs.edit { putString(KEY_ACTIVITY_CHART_SERIES_PREFIX + exerciseType, series.sorted().joinToString(",")) }
-    }
 
     override var showOpenVitalsCalculatedCalories: Boolean
         get() = _showOpenVitalsCalculatedCalories.value
@@ -1312,7 +1302,6 @@ class PreferencesRepository @Inject constructor(
         private const val KEY_SLEEP_NIGHT_END_HOUR = "sleep_night_end_hour"
         private const val KEY_ACTIVITY_WEEK_MODE = "activity_week_mode"
         private const val KEY_ACTIVITY_SPLIT_DISTANCE_METERS = "activity_split_distance_meters"
-        private const val KEY_ACTIVITY_CHART_SERIES_PREFIX = "activity_chart_series_"
         private const val KEY_ACTIVITY_RECORDING_AUTO_IDLE_ENABLED = "activity_recording_auto_idle_enabled"
         private const val KEY_ACTIVITY_RECORDING_AUTO_IDLE_TIMEOUT_SECONDS = "activity_recording_auto_idle_timeout_seconds"
         private const val KEY_ACTIVITY_RECORDING_KEEP_SCREEN_ON = "activity_recording_keep_screen_on"
