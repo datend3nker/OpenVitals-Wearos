@@ -24,6 +24,11 @@ internal val DaytimeWindowLength: Duration = Duration.ofSeconds(60)
  *   already starts a window only after a still probe; this is the second, independent check.
  *   Without any steps record the window counts as at rest, which is what the watch measured.
  *
+ * Limits, accepted: the heart rate samples are any writer's, the window's own record only says whose
+ * window it is; a failed steps read answers like no steps (the watch's still probe is then the only rest
+ * check); a steps record spanning more than the window marks it moving though the steps may not have
+ * fallen in it (the safe direction: the window is left out).
+ *
  * Evidence: MeanNN is a valid ultra-short feature for stress, rMSSD of 60 s is not (Castaldo et al.
  * 2019, doi:10.1186/s12911-019-0742-y).
  */
@@ -32,11 +37,13 @@ internal fun enrichDaytimeWindows(
     heartRates: List<HeartRateSample>,
     steps: List<StepSpan>,
 ): List<HrvSample> {
-    val sortedHr = heartRates.sortedBy { it.time }
+    val sortedHr = heartRates.filter { it.beatsPerMinute > 0 }.sortedBy { it.time }
+    val hrTimes = sortedHr.map { it.time }
     return windows.map { window ->
         val from = window.time
         val to = from.plus(DaytimeWindowLength)
-        val inside = sortedHr.filter { !it.time.isBefore(from) && !it.time.isAfter(to) && it.beatsPerMinute > 0 }
+        val first = hrTimes.binarySearch { it.compareTo(from).let { c -> if (c >= 0) 1 else -1 } }.let { -it - 1 }
+        val inside = sortedHr.subList(first, sortedHr.size).takeWhile { !it.time.isAfter(to) }
         val meanNn = inside.takeIf { it.isNotEmpty() }
             ?.let { 60_000.0 / it.map { sample -> sample.beatsPerMinute.toDouble() }.average() }
         val moving = steps.any { it.count > 0 && spanOverlaps(it, from, to) }

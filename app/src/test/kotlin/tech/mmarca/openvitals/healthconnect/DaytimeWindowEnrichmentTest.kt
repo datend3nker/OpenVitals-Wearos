@@ -16,7 +16,8 @@ class DaytimeWindowEnrichmentTest {
     private fun hr(offsetSeconds: Long, bpm: Long) = HeartRateSample(t0.plusSeconds(offsetSeconds), bpm, "watch")
 
     @Test fun `mean NN is 60000 over the mean heart rate inside the window`() {
-        val out = enrichDaytimeWindows(listOf(window), listOf(hr(5, 60), hr(30, 60), hr(50, 60), hr(120, 100)), emptyList())
+        val out = enrichDaytimeWindows(listOf(window), listOf(hr(5, 40), hr(30, 60), hr(50, 80), hr(120, 100)), emptyList())
+        // mean rate 60, not the mean of 1500/1000/750 ms intervals (1083)
         assertEquals(1000.0, out.single().meanNnMs ?: 0.0, 0.001)
         assertFalse(out.single().moving)
     }
