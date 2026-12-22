@@ -558,7 +558,9 @@ internal fun ActivityDetailContent(
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             )
         }
-        if (workout.route.status != ExerciseRouteStatus.NO_DATA) item {
+        if (workout.route.status != ExerciseRouteStatus.NO_DATA &&
+            !(workout.route.status == ExerciseRouteStatus.DATA && workout.route.points.isEmpty())
+        ) item {
             RouteCard(
                 route = workout.route,
                 unitFormatter = unitFormatter,

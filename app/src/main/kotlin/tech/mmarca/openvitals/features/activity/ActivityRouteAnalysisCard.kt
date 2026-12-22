@@ -132,7 +132,12 @@ private fun SavedStatsTab(
     val maxSpeed = intervalSplits.maxOfOrNull { it.maxSpeedMetersPerSecond } ?: 0.0
     val climb = workout.elevationGainedMeters ?: intervalSplits.sumOf { it.climbMeters }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        // Distance, duration and the average are the tiles' and the summary's; this tab holds what only the route knows.
+        // Distance, duration and the average are the tiles' and the summary's; this tab holds what only the route knows,
+        // and the total the laps add up to when no headline distance (so no tile) shows it.
+        val lapDistance = intervalSplits.sumOf { it.distanceMeters }
+        if (workout.totalDistanceMeters?.takeIf { it > 0.0 } == null && lapDistance > 0.0) {
+            SavedDetailRow(stringResource(R.string.activity_entry_recording_distance), unitFormatter.distance(lapDistance).text)
+        }
         if (maxSpeed > 0.0) {
             SavedDetailRow(stringResource(R.string.activity_entry_recording_max_speed), unitFormatter.speed(maxSpeed).text)
         }
