@@ -145,4 +145,11 @@ class ActivityOverlaySeriesTest {
     fun aSpotIsNoDistanceAxis() {
         assertNull(OverlayDistanceTrack.of(listOf(SpeedSample(at(0), 1.0, "t"), SpeedSample(at(10), 1.0, "t"))))
     }
+
+    @Test
+    fun pausedTimeAddsNoDistance() {
+        val speed = (0..20).map { SpeedSample(at(it * 10L), 5.0, "t") }
+        val track = OverlayDistanceTrack.of(speed, listOf(SessionPause(at(50), at(80))))!!
+        assertEquals(850.0, track.totalMeters, 1.0)
+    }
 }

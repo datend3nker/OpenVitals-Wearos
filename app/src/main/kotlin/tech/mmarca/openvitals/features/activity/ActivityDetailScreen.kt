@@ -330,10 +330,10 @@ internal fun ActivityDetailContent(
             pauses = chartPauses,
         )
     }
-    val distanceTrack = remember(speedSamples) { OverlayDistanceTrack.of(speedSamples) }
+    val distanceTrack = remember(speedSamples, chartPauses) { OverlayDistanceTrack.of(speedSamples, chartPauses) }
     val availableSeries = remember(overlaySeries) { overlaySeries.map { it.id }.toSet() }
     var chartChoice by remember(workout.id, availableSeries) { mutableStateOf<Set<OverlaySeriesId>?>(null) }
-    val chartSelection = chartChoice ?: remember(savedChartSeries, availableSeries, workout.exerciseType) {
+    val chartSelection = if (availableSeries.size == 1) availableSeries else chartChoice ?: remember(savedChartSeries, availableSeries, workout.exerciseType) {
         resolveOverlaySelection(savedChartSeries, workout.exerciseType, availableSeries)
     }
     val watchFigures = remember(workout.notes) { WatchWorkoutFigures.parse(workout.notes) }

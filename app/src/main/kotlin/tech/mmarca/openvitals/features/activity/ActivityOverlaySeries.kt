@@ -92,11 +92,8 @@ internal fun overlaySeriesOf(
         series(OverlaySeriesId.HEART_RATE, heartRate.map { OverlayPoint(it.time, it.beatsPerMinute.toDouble()) }),
         series(OverlaySeriesId.SPEED, speedReadings),
         series(OverlaySeriesId.ELEVATION, elevation.map { OverlayPoint(it.time, it.meters) }),
-        if (stepsReadings.isNotEmpty()) {
-            series(OverlaySeriesId.CADENCE_STEPS, stepsReadings, DynamicsMinuteGap)
-        } else {
-            series(OverlaySeriesId.CADENCE_STEPS, cadence.cadenceOf(ActivityCadenceKind.STEPS))
-        },
+        series(OverlaySeriesId.CADENCE_STEPS, stepsReadings, DynamicsMinuteGap)
+            ?: series(OverlaySeriesId.CADENCE_STEPS, cadence.cadenceOf(ActivityCadenceKind.STEPS)),
         series(OverlaySeriesId.CADENCE_CYCLING, cadence.cadenceOf(ActivityCadenceKind.CYCLING)),
         series(OverlaySeriesId.POWER, power.map { OverlayPoint(it.time, it.watts) }),
     ) + OverlaySeriesId.entries.mapNotNull { id ->
@@ -274,14 +271,17 @@ internal class OverlayDistanceTrack private constructor(
         /** Shorter than this is a spot on the map, not a route to put on an axis. */
         const val MinTotalMeters = 100.0
 
-        fun of(speed: List<SpeedSample>): OverlayDistanceTrack? {
+        fun of(speed: List<SpeedSample>, pauses: List<SessionPause> = emptyList()): OverlayDistanceTrack? {
             val sorted = speed.sortedBy { it.time }
                 .filter { it.metersPerSecond.isFinite() && it.metersPerSecond >= 0.0 }
             if (sorted.size < 2) return null
             val times = LongArray(sorted.size) { sorted[it].time.toEpochMilli() }
             val meters = DoubleArray(sorted.size)
             for (i in 1 until sorted.size) {
-                val seconds = (times[i] - times[i - 1]) / 1000.0
+                val pausedMs = pauses.sumOf {
+                    (minOf(times[i], it.end.toEpochMilli()) - maxOf(times[i - 1], it.start.toEpochMilli())).coerceAtLeast(0L)
+                }
+                val seconds = (times[i] - times[i - 1] - pausedMs) / 1000.0
                 val step = if (seconds in 0.0..MaxStepSeconds.toDouble()) {
                     (sorted[i].metersPerSecond + sorted[i - 1].metersPerSecond) / 2 * seconds
                 } else {
