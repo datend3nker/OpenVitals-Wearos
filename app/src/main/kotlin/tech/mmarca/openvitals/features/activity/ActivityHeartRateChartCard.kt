@@ -88,19 +88,10 @@ internal fun ActivityHeartRateChartCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                ActivityHeartRateStat(
-                    label = stringResource(R.string.summary_average),
-                    value = unitFormatter.heartRate(avgBpm.toLong()).text,
-                    modifier = Modifier.weight(1f),
-                )
+                // The average is the headline tile's, the samples' count says nothing: the range is the chart's own.
                 ActivityHeartRateStat(
                     label = stringResource(R.string.summary_range),
                     value = "${unitFormatter.heartRate(minBpm).text}-${unitFormatter.heartRate(maxBpm).text}",
-                    modifier = Modifier.weight(1f),
-                )
-                ActivityHeartRateStat(
-                    label = stringResource(R.string.summary_samples),
-                    value = unitFormatter.count(sorted.size),
                     modifier = Modifier.weight(1f),
                 )
             }

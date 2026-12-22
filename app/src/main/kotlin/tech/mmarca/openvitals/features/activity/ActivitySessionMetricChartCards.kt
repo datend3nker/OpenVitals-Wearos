@@ -274,12 +274,15 @@ internal fun ActivitySessionMetricChartCard(
                     accentColor = accentColor,
                     modifier = Modifier.weight(1f),
                 )
-                ActivitySessionMetricStat(
-                    label = countLabel ?: stringResource(R.string.summary_samples),
-                    value = countText ?: unitFormatter.count(sortedValues.size),
-                    accentColor = accentColor,
-                    modifier = Modifier.weight(1f),
-                )
+                // A bare sample count says nothing; only a labelled count (the splits) is shown.
+                if (countLabel != null) {
+                    ActivitySessionMetricStat(
+                        label = countLabel,
+                        value = countText ?: unitFormatter.count(sortedValues.size),
+                        accentColor = accentColor,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
             // Plot and elapsed row share the one viewport.
             ChartZoom(sessionStart, sessionEnd, sortedValues) { zoom ->

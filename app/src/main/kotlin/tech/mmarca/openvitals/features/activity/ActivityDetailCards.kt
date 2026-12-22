@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.health.connect.client.records.ExerciseSegment
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import tech.mmarca.openvitals.R
@@ -85,11 +86,14 @@ internal fun WorkoutSummaryCard(
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                         )
-                        Text(
-                            text = exerciseTypeLabel(workout.exerciseType, workout.notes),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        // Without a title of its own the type is the title already: say it once.
+                        if (workout.title != null) {
+                            Text(
+                                text = exerciseTypeLabel(workout.exerciseType, workout.notes),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
                 SourceChip(
@@ -118,134 +122,84 @@ internal fun WorkoutSummaryCard(
     }
 }
 
+/**
+ * The figures the headline tiles already carry, which the grid below them does not repeat: the duration is the
+ * summary's, a distance, pace or speed, heart rate and calories are [WorkoutKeyStats]'s.
+ */
+internal data class KeyStatsShown(
+    val distance: Boolean,
+    val pace: Boolean,
+    val speed: Boolean,
+    val heartRate: Boolean,
+    val totalCalories: Boolean,
+    val activeCalories: Boolean,
+)
+
+internal fun ExerciseData.keyStatsShown(unitFormatter: UnitFormatter): KeyStatsShown {
+    val paceOrSpeed = averagePaceOrSpeed(unitFormatter) != null
+    val total = totalCaloriesKcal?.takeIf { it > 0.0 } != null
+    return KeyStatsShown(
+        distance = totalDistanceMeters?.takeIf { it > 0.0 } != null,
+        pace = paceOrSpeed && readByPace(),
+        speed = paceOrSpeed && !readByPace(),
+        heartRate = averageHeartRateBpm?.takeIf { it > 0 } != null,
+        totalCalories = total,
+        activeCalories = !total && activeCaloriesKcal?.takeIf { it > 0.0 } != null,
+    )
+}
+
+/** Whether the segments hold more than a pause: a lone pause is the moving time's business, not a card. */
+internal fun List<ExerciseSegmentData>.worthACard(): Boolean =
+    any { it.segmentType != ExerciseSegment.EXERCISE_SEGMENT_TYPE_PAUSE }
+
+/** What the table of further metrics holds: a value each, nothing the tiles carry and no row without a value. */
 @Composable
 internal fun MetricsCard(
     workout: ExerciseData,
     unitFormatter: UnitFormatter,
     modifier: Modifier = Modifier,
 ) {
-    val movingDurationMs = workout.movingDurationMs()
-    val exerciseType = workout.exerciseType
-    val notAvailable = stringResource(R.string.not_available)
-    CollapsibleSectionCard(title = stringResource(R.string.detail_metrics), modifier = modifier) {
-        // Made in here: the content runs again each time the card opens, and a list from outside would keep the last cells.
-        val cells = mutableListOf<Pair<String, String>>()
-        // A cell of the grid, or nothing: shown with a value, or when its absence matters; see [isMetricRelevant].
-        fun metricCell(label: String, value: String?, metric: ActivityDetailMetric, exerciseType: Int) {
-            if (showsMetricRow(hasValue = value != null, metric = metric, exerciseType = exerciseType)) {
-                cells += label to (value ?: notAvailable)
-            }
-        }
-        metricCell(
-            label = stringResource(R.string.detail_duration),
-            value = unitFormatter.duration(workout.durationMs),
-            metric = ActivityDetailMetric.DURATION,
-            exerciseType = exerciseType,
-        )
-        if (workout.pausedDurationMs() > 0L) {
-            metricCell(
-                label = stringResource(R.string.detail_moving_time),
-                value = unitFormatter.duration(movingDurationMs),
-                metric = ActivityDetailMetric.MOVING_TIME,
-                exerciseType = exerciseType,
-            )
-        }
-        metricCell(
-            label = stringResource(R.string.metric_steps),
-            value = workout.steps?.let { unitFormatter.count(it) },
-            metric = ActivityDetailMetric.STEPS,
-            exerciseType = exerciseType,
-        )
-        metricCell(
-            label = stringResource(R.string.metric_distance),
-            value = workout.totalDistanceMeters?.let { unitFormatter.distance(it).text },
-            metric = ActivityDetailMetric.DISTANCE,
-            exerciseType = exerciseType,
-        )
-        // Pace is not even computed when irrelevant: "13:07 min/km" for a ride is speed misdressed.
-        metricCell(
-            label = stringResource(R.string.metric_average_pace),
-            value = if (isMetricRelevant(ActivityDetailMetric.AVERAGE_PACE, exerciseType)) {
-                workout.averagePace(unitFormatter)?.text
-            } else {
-                null
-            },
-            metric = ActivityDetailMetric.AVERAGE_PACE,
-            exerciseType = exerciseType,
-        )
-        metricCell(
-            label = stringResource(R.string.metric_average_speed),
-            value = workout.averageSpeed(unitFormatter)?.text,
-            metric = ActivityDetailMetric.AVERAGE_SPEED,
-            exerciseType = exerciseType,
-        )
-        metricCell(
-            label = stringResource(R.string.metric_recorded_speed),
-            value = workout.averageSpeedMetersPerSecond?.let { unitFormatter.speed(it).text },
-            metric = ActivityDetailMetric.RECORDED_SPEED,
-            exerciseType = exerciseType,
-        )
-        metricCell(
-            label = stringResource(R.string.metric_average_heart_rate),
-            value = workout.averageHeartRateBpm?.let { unitFormatter.heartRate(it).text },
-            metric = ActivityDetailMetric.AVERAGE_HEART_RATE,
-            exerciseType = exerciseType,
-        )
-        metricCell(
-            label = stringResource(R.string.metric_average_power),
-            value = workout.averagePowerWatts?.let { unitFormatter.power(it).text },
-            metric = ActivityDetailMetric.AVERAGE_POWER,
-            exerciseType = exerciseType,
-        )
-        metricCell(
-            label = stringResource(R.string.metric_steps_cadence),
-            value = workout.averageStepsCadenceRate?.let { unitFormatter.cadence(it).text },
-            metric = ActivityDetailMetric.STEPS_CADENCE,
-            exerciseType = exerciseType,
-        )
-        metricCell(
-            label = stringResource(R.string.metric_cycling_cadence),
-            value = workout.averageCyclingCadenceRpm?.let { unitFormatter.cadence(it).text },
-            metric = ActivityDetailMetric.CYCLING_CADENCE,
-            exerciseType = exerciseType,
-        )
-        metricCell(
-            label = stringResource(R.string.metric_calories_burned),
-            value = workout.totalCaloriesKcal?.let { calories ->
+    val shown = workout.keyStatsShown(unitFormatter)
+    val cells = mutableListOf<Pair<String, String>>()
+    fun cell(label: String, value: String?) {
+        if (value != null) cells += label to value
+    }
+    if (workout.pausedDurationMs() > 0L) {
+        cell(stringResource(R.string.detail_moving_time), unitFormatter.duration(workout.movingDurationMs()))
+    }
+    cell(stringResource(R.string.metric_steps), workout.steps?.let { unitFormatter.count(it) })
+    if (!shown.distance) {
+        cell(stringResource(R.string.metric_distance), workout.totalDistanceMeters?.let { unitFormatter.distance(it).text })
+    }
+    if (!shown.speed) {
+        cell(stringResource(R.string.metric_average_speed), workout.averageSpeed(unitFormatter)?.text.takeIf { !shown.pace })
+    }
+    cell(stringResource(R.string.metric_recorded_speed), workout.averageSpeedMetersPerSecond?.let { unitFormatter.speed(it).text })
+    if (!shown.heartRate) {
+        cell(stringResource(R.string.metric_average_heart_rate), workout.averageHeartRateBpm?.let { unitFormatter.heartRate(it).text })
+    }
+    cell(stringResource(R.string.metric_average_power), workout.averagePowerWatts?.let { unitFormatter.power(it).text })
+    cell(stringResource(R.string.metric_steps_cadence), workout.averageStepsCadenceRate?.let { unitFormatter.cadence(it).text })
+    cell(stringResource(R.string.metric_cycling_cadence), workout.averageCyclingCadenceRpm?.let { unitFormatter.cadence(it).text })
+    // The tile says the total; an estimate's mark lives here.
+    val estimated = workout.totalCaloriesSource == CaloriesBurnedSource.ESTIMATED_ACTIVE_AND_BMR
+    if (!shown.totalCalories || estimated) {
+        cell(
+            stringResource(R.string.metric_calories_burned),
+            workout.totalCaloriesKcal?.let { calories ->
                 val value = unitFormatter.energy(calories).text
-                if (workout.totalCaloriesSource == CaloriesBurnedSource.ESTIMATED_ACTIVE_AND_BMR) {
-                    stringResource(R.string.calories_estimated_value, value)
-                } else {
-                    value
-                }
+                if (estimated) stringResource(R.string.calories_estimated_value, value) else value
             },
-            metric = ActivityDetailMetric.CALORIES_BURNED,
-            exerciseType = exerciseType,
         )
-        metricCell(
-            label = stringResource(R.string.metric_active_calories),
-            value = workout.activeCaloriesKcal?.let { unitFormatter.energy(it).text },
-            metric = ActivityDetailMetric.ACTIVE_CALORIES,
-            exerciseType = exerciseType,
-        )
-        metricCell(
-            label = stringResource(R.string.metric_wheelchair_pushes),
-            value = workout.wheelchairPushes?.takeIf { it > 0 }?.let { unitFormatter.count(it) },
-            metric = ActivityDetailMetric.WHEELCHAIR_PUSHES,
-            exerciseType = exerciseType,
-        )
-        metricCell(
-            label = stringResource(R.string.metric_floors_climbed),
-            value = workout.floorsClimbed?.let { unitFormatter.count(it) },
-            metric = ActivityDetailMetric.FLOORS_CLIMBED,
-            exerciseType = exerciseType,
-        )
-        metricCell(
-            label = stringResource(R.string.metric_elevation_gained),
-            value = workout.elevationGainedMeters?.let { unitFormatter.elevation(it).text },
-            metric = ActivityDetailMetric.ELEVATION_GAINED,
-            exerciseType = exerciseType,
-        )
+    }
+    if (!shown.activeCalories) {
+        cell(stringResource(R.string.metric_active_calories), workout.activeCaloriesKcal?.let { unitFormatter.energy(it).text })
+    }
+    cell(stringResource(R.string.metric_wheelchair_pushes), workout.wheelchairPushes?.takeIf { it > 0 }?.let { unitFormatter.count(it) })
+    cell(stringResource(R.string.metric_floors_climbed), workout.floorsClimbed?.let { unitFormatter.count(it) })
+    cell(stringResource(R.string.metric_elevation_gained), workout.elevationGainedMeters?.let { unitFormatter.elevation(it).text })
+    if (cells.isEmpty()) return
+    CollapsibleSectionCard(title = stringResource(R.string.detail_metrics), modifier = modifier) {
         FigureGrid(cells)
     }
 }
@@ -402,7 +356,6 @@ internal fun RouteCard(
                             )
                         }
                     }
-                    DetailRow(stringResource(R.string.detail_status), stringResource(R.string.detail_status_available))
                     DetailRow(stringResource(R.string.detail_points), route.points.size.toString())
                     route.points.minByOrNull { it.time }?.let { point ->
                         DetailRow(stringResource(R.string.detail_start_point), formatRoutePoint(point, unitFormatter, dateTimeFormatterProvider))
@@ -449,10 +402,9 @@ private fun SegmentBlock(
         DetailRow(stringResource(R.string.detail_set), unitFormatter.count(setIndex + 1))
     }
     DetailRow(stringResource(R.string.detail_duration), unitFormatter.duration(segment.durationMs))
-    DetailRow(
-        stringResource(R.string.detail_repetitions),
-        if (segment.repetitions > 0) unitFormatter.count(segment.repetitions) else stringResource(R.string.not_recorded),
-    )
+    if (segment.repetitions > 0) {
+        DetailRow(stringResource(R.string.detail_repetitions), unitFormatter.count(segment.repetitions))
+    }
     segment.weightKg?.let { weightKg ->
         DetailRow(stringResource(R.string.detail_weight), unitFormatter.weight(weightKg).text)
     }
