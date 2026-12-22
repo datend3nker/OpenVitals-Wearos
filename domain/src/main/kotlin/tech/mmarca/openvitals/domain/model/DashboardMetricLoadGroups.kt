@@ -31,13 +31,18 @@ private val CoupledDashboardMetricGroups: List<Set<DashboardMetric>> = listOf(
  * Splits the metrics into load passes in [orderedMetrics]' order, so the
  * visible tiles fill first. A coupled group is narrowed to what is asked for.
  */
-fun dashboardMetricLoadGroups(orderedMetrics: List<DashboardMetric>): List<Set<DashboardMetric>> {
+fun dashboardMetricLoadGroups(
+    orderedMetrics: List<DashboardMetric>,
+    /** A tile derived from several metrics: they load together, whichever group they would sit in. */
+    coupled: Set<DashboardMetric> = emptySet(),
+): List<Set<DashboardMetric>> {
     val wanted = orderedMetrics.toSet()
+    val coupledGroups = if (coupled.isEmpty()) CoupledDashboardMetricGroups else listOf(coupled) + CoupledDashboardMetricGroups
     val groups = mutableListOf<Set<DashboardMetric>>()
     val claimed = mutableSetOf<DashboardMetric>()
     orderedMetrics.forEach { metric ->
         if (metric in claimed) return@forEach
-        val group = CoupledDashboardMetricGroups
+        val group = coupledGroups
             .firstOrNull { metric in it }
             ?.intersect(wanted)
             ?: setOf(metric)

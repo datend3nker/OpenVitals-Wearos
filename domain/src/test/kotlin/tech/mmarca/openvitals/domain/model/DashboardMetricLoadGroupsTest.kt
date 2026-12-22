@@ -86,4 +86,16 @@ class DashboardMetricLoadGroupsTest {
         assertEquals(all.size, groups.sumOf { it.size })
         assertTrue(groups.all { it.isNotEmpty() })
     }
+
+    @Test
+    fun `a derived tile's metrics load together even across coupled groups`() {
+        val stress = setOf(DashboardMetric.HRV, DashboardMetric.SLEEP, DashboardMetric.WORKOUT)
+
+        val groups = dashboardMetricLoadGroups(
+            listOf(DashboardMetric.STEPS, DashboardMetric.HRV, DashboardMetric.SLEEP, DashboardMetric.WORKOUT),
+            coupled = stress,
+        )
+
+        assertEquals(listOf(setOf(DashboardMetric.STEPS), stress), groups)
+    }
 }

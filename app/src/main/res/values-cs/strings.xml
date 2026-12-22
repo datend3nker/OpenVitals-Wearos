@@ -2930,6 +2930,9 @@
     <string name="body_energy_calculation_inputs_body">Odhad může zpřesnit srdeční tep, klidový tep, osobní zóny, spánek, tréninky, HRV i dechová frekvence. Chybějící vstupy odhad zkonzervativní a snižují spolehlivost.</string>
     <string name="body_energy_calculation_limits_body">Jde o odhad kondice počítaný v zařízení, ne o přímé měření ani lékařskou radu. Zobrazené vstupy a důvody jsou uvedené proto, aby šlo metodu zkontrolovat a vylepšit.</string>
     <string name="metric_body_energy">Tělesná energie</string>
+    <string name="metric_stress">Stres</string>
+    <string name="message_no_stress">Zatím žádný odhad stresu.</string>
+    <string name="dashboard_stress_score_subtitle">Skóre %1$d/100</string>
     <string name="privacy_policy_title">Zásady ochrany soukromí</string>
     <string name="privacy_policy_body_1">OpenVitals čte data z Health Connect, aby ve vašem zařízení zobrazil kroky, tréninky, spánek, srdeční tep, hmotnost, kalorie, hydrataci, výživu, všímavost a vitální funkce. Záznamy, které sami vytvoříte, včetně naimportovaných tras GPX/KML/KMZ a souborů FIT, se zapisují do Health Connect.</string>
     <string name="privacy_policy_body_2">Tato aplikace nenahrává vaše zdravotní data do cloudu, neobsahuje reklamy a nesdílí data s třetími stranami.</string>

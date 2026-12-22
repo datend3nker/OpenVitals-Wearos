@@ -92,6 +92,7 @@ class DashboardViewModelTest {
         every { it.dailyGoalFor(any()) } answers { firstArg<MetricDailyGoalKey>().defaultValue }
         every { it.hydrationDailyGoalLiters } returns 2.0
         every { it.dashboardWidgetOrder() } returns null
+        every { it.hydrationCountsInReadiness } returns true
         every { it.dashboardSortEmptyTilesLast } returns true
         every { it.setDashboardWidgetOrder(any()) } returns Unit
         // Every id already offered, so the migration is a no-op. The append path is tested in DashboardWidgetOrderMigrationTest.

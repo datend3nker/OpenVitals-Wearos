@@ -2,6 +2,8 @@ package tech.mmarca.openvitals.features.dashboard
 
 import androidx.compose.runtime.Immutable
 import java.time.Instant
+import tech.mmarca.healthcalculations.insights.PhysiologicalStressConfidence
+import tech.mmarca.healthcalculations.insights.PhysiologicalStressLevel
 import tech.mmarca.healthcalculations.insights.SleepScoreConfidence
 import tech.mmarca.healthcalculations.model.CaloriesBurnedSource
 import tech.mmarca.healthcalculations.model.DashboardWeeklyCardioLoad
@@ -36,6 +38,8 @@ data class DashboardWidgetDisplayModel(
     /** Consumed-today figure shown under the active-caffeine headline. */
     val caffeineConsumedTodayMg: Long? = null,
     val bodyEnergySubtitle: BodyEnergyTileSubtitle? = null,
+    /** The day's stress band and score, for [DashboardWidgetId.STRESS]; null while the estimate needs more data. */
+    val stress: StressTileDisplay? = null,
     val showTitle: Boolean = true,
     val requiresNoDataMessage: Boolean = false,
     val isNotSetUp: Boolean = false,
@@ -106,6 +110,14 @@ data class BodyEnergyTileSubtitle(
     val drained: Int,
 )
 
+/** The stress tile's figures: the library's band and score, which the tile words through the string catalog. */
+@Immutable
+data class StressTileDisplay(
+    val level: PhysiologicalStressLevel,
+    val score: Int?,
+    val confidence: PhysiologicalStressConfidence,
+)
+
 /**
  * Whether this tile may be sorted to the back. Only a tile empty today and
  * with nothing in its recent lookback: a sleep tile empty every morning must
@@ -155,6 +167,7 @@ internal fun DashboardWidgetDisplayModel.showsNoDataMessage(): Boolean = when {
     id == DashboardWidgetId.MEDICAL_RECORDS -> false
     id == DashboardWidgetId.OPENWATCH -> openWatch == null
     id == DashboardWidgetId.MEDICATIONS -> medications == null
+    id == DashboardWidgetId.STRESS -> stress == null
     id == DashboardWidgetId.WEEKLY_CARDIO_LOAD || id == DashboardWidgetId.CARDIO_LOAD ->
         weeklyCardioLoad == null
     else -> value == null || !hasValue

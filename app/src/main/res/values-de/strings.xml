@@ -2293,6 +2293,9 @@
     <string name="body_energy_calculation_inputs_body">Herzfrequenz, Ruheherzfrequenz, persönliche Zonen, Schlaf, Trainings, HRV und Atemfrequenz können die Schätzung verbessern. Fehlende Eingaben machen die Schätzung konservativer und senken das Vertrauen.</string>
     <string name="body_energy_calculation_limits_body">Dies ist eine Wellness-Schätzung auf dem Gerät, keine direkte Messung und kein medizinischer Rat. Die angezeigten Eingaben und Gründe werden offengelegt, damit die Methode geprüft und verbessert werden kann.</string>
     <string name="metric_body_energy">Körperenergie</string>
+    <string name="metric_stress">Stress</string>
+    <string name="message_no_stress">Noch keine Stressschätzung.</string>
+    <string name="dashboard_stress_score_subtitle">Wert %1$d/100</string>
     <string name="settings_apple_health_import_routes_incomplete">Die Gesundheitsdaten wurden importiert, aber einige Trainingsrouten waren nicht verfügbar, weil die ZIP-Datei unerwartet endete. Die betroffenen Trainings stehen unten.</string>
     <plurals name="settings_apple_health_workouts_without_route_title">
         <item quantity="one">%d Training kam ohne seine Route</item>

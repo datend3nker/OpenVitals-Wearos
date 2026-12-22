@@ -3258,6 +3258,9 @@
     <string name="body_energy_calculation_inputs_body">Hartslag, rusthartslag, persoonlijke zones, slaap, trainingen, HRV en ademhalingsfrequentie kunnen de schatting verbeteren. Ontbrekende invoer maakt de schatting voorzichtiger en minder betrouwbaar.</string>
     <string name="body_energy_calculation_limits_body">Dit is een welzijnsschatting op je apparaat, geen directe meting en geen medisch advies. De getoonde invoer en redenen zijn zichtbaar zodat de methode kan worden gecontroleerd en verbeterd.</string>
     <string name="metric_body_energy">Lichaamsenergie</string>
+    <string name="metric_stress">Stress</string>
+    <string name="message_no_stress">Nog geen stressschatting.</string>
+    <string name="dashboard_stress_score_subtitle">Score %1$d/100</string>
     <string name="privacy_policy_title">Privacybeleid</string>
     <string name="privacy_policy_body_1">OpenVitals leest gegevens uit Health Connect om stappen, trainingen, slaap, hartslag, gewicht, calorieën, hydratatie, voeding, mindfulness en vitale functies op je apparaat te tonen. Invoer die je zelf vastlegt, waaronder geïmporteerde GPX/KML/KMZ-routes en geïmporteerde FIT-bestanden, wordt naar Health Connect geschreven.</string>
     <string name="privacy_policy_body_2">Deze app uploadt je gezondheidsgegevens niet naar een clouddienst, bevat geen advertenties en deelt geen gegevens met derden.</string>

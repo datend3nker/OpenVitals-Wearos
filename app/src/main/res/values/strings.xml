@@ -3316,6 +3316,9 @@
     <string name="body_energy_calculation_inputs_body">Heart rate, resting heart rate, personal zones, sleep, workouts, HRV, and respiratory rate can all improve the estimate. Missing inputs make the estimate more conservative and lower confidence.</string>
     <string name="body_energy_calculation_limits_body">This is an on-device wellness estimate, not a direct measurement or medical advice. The displayed inputs and reasons are exposed so the method can be reviewed and improved.</string>
     <string name="metric_body_energy">Body energy</string>
+    <string name="metric_stress">Stress</string>
+    <string name="message_no_stress">No stress estimate yet.</string>
+    <string name="dashboard_stress_score_subtitle">Score %1$d/100</string>
 
     <string name="privacy_policy_title">Privacy policy</string>
     <string name="privacy_policy_body_1">OpenVitals reads data from Health Connect to show steps, workouts, sleep, heart rate, weight, calories, hydration, nutrition, mindfulness, and vitals on your device. Entries you explicitly log, including imported GPX/KML/KMZ routes and imported FIT files, are written to Health Connect.</string>

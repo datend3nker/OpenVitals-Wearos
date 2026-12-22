@@ -2890,6 +2890,9 @@
     <string name="body_energy_calculation_inputs_body">心率、静息心率、个人区间、睡眠、锻炼、HRV 和呼吸频率都可改善估算。缺失输入使估算更保守、可信度更低。</string>
     <string name="body_energy_calculation_limits_body">这是设备端健康估算，不是直接测量或医疗建议。展示输入和原因是为了让方法可审查和改进。</string>
     <string name="metric_body_energy">身体电量</string>
+    <string name="metric_stress">压力</string>
+    <string name="message_no_stress">暂无压力估算。</string>
+    <string name="dashboard_stress_score_subtitle">得分 %1$d/100</string>
     <string name="privacy_policy_title">隐私政策</string>
     <string name="privacy_policy_body_1">OpenVitals 从 Health Connect 读取数据，在你的设备上显示步数、锻炼、睡眠、心率、体重、卡路里、饮水、营养、正念和生命体征。你明确记录的内容，包括导入的 GPX/KML/KMZ 路线和导入的 FIT 文件，会写入 Health Connect。</string>
     <string name="privacy_policy_body_2">此应用不会将你的健康数据上传到云服务，不包含广告，也不与第三方分享数据。</string>

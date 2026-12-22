@@ -407,9 +407,13 @@ class DashboardViewModel @Inject constructor(
         // A partial pass reads the tiles it was given and leaves the others as they are.
         val widgets = _uiState.value.dashboardWidgets.filter { onlyWidgets == null || it in onlyWidgets }
         // Widget order is load order: first-screen tiles read first.
-        val orderedMetrics = widgets.mapNotNull { it.toDashboardMetricOrNull() }.distinct()
-        val groups = dashboardMetricLoadGroups(orderedMetrics)
-        val metricWidgetIds = widgets.filter { it.toDashboardMetricOrNull() != null }.toSet()
+        val orderedMetrics = widgets.flatMap { it.dashboardMetricsNeeded() }.distinct()
+        // The stress estimate folds the heart signals together, so they are read in one pass.
+        val groups = dashboardMetricLoadGroups(
+            orderedMetrics,
+            coupled = StressTileMetrics.takeIf { DashboardWidgetId.STRESS in widgets }.orEmpty(),
+        )
+        val metricWidgetIds = widgets.filter { it.dashboardMetricsNeeded().isNotEmpty() }.toSet()
         val wantsBodyEnergy = bodyEnergyRepository != null &&
             DashboardWidgetId.BODY_ENERGY in widgets
 
@@ -493,7 +497,7 @@ class DashboardViewModel @Inject constructor(
         generation: Long,
     ): Throwable? {
         val widgetIds = _uiState.value.dashboardWidgets
-            .filter { it.toDashboardMetricOrNull() in metrics }
+            .filter { widget -> widget.dashboardMetricsNeeded().any { it in metrics } }
             .toSet()
         val query = DashboardQuery(
             date = date,
@@ -767,6 +771,7 @@ class DashboardViewModel @Inject constructor(
             medicalRecordsAvailable = medicalRecords?.isAvailable() == true,
             openWatch = _uiState.value.openWatch,
             medications = _uiState.value.medications,
+            countHydration = prefs.hydrationCountsInReadiness,
         )
             // A reload marks every tile loading. Without the last answers, the sort would reshuffle.
             .withLastDemoted(_uiState.value.display.lastDemoted)

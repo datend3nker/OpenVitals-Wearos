@@ -3306,6 +3306,9 @@
     <string name="body_energy_calculation_inputs_body">Tętno, tętno spoczynkowe, osobiste strefy, sen, treningi, HRV i częstość oddechów mogą poprawić szacunek. Brakujące dane czynią szacunek ostrożniejszym i obniżają wiarygodność.</string>
     <string name="body_energy_calculation_limits_body">To szacunek dobrostanu liczony na urządzeniu, a nie bezpośredni pomiar ani porada medyczna. Pokazane dane wejściowe i powody są jawne, aby metodę można było sprawdzać i ulepszać.</string>
     <string name="metric_body_energy">Energia ciała</string>
+    <string name="metric_stress">Stres</string>
+    <string name="message_no_stress">Brak jeszcze oszacowania stresu.</string>
+    <string name="dashboard_stress_score_subtitle">Wynik %1$d/100</string>
     <string name="privacy_policy_title">Polityka prywatności</string>
     <string name="privacy_policy_body_1">OpenVitals odczytuje dane z Health Connect, aby pokazywać na Twoim urządzeniu kroki, treningi, sen, tętno, wagę, kalorie, nawodnienie, odżywianie, mindfulness i parametry życiowe. Wpisy, które sam zapisujesz, w tym importowane trasy GPX/KML/KMZ i pliki FIT, są zapisywane w Health Connect.</string>
     <string name="privacy_policy_body_2">Ta aplikacja nie wysyła Twoich danych zdrowotnych do chmury, nie zawiera reklam i nie udostępnia danych osobom trzecim.</string>

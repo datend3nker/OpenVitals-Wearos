@@ -3,11 +3,14 @@ package tech.mmarca.openvitals.features.dashboard
 import tech.mmarca.openvitals.core.presentation.DateTimeFormatterProvider
 import tech.mmarca.openvitals.core.presentation.DisplayValue
 import tech.mmarca.openvitals.core.presentation.UnitFormatter
+import tech.mmarca.healthcalculations.insights.PhysiologicalStressLevel
 import tech.mmarca.healthcalculations.insights.SleepScoreConfidence
+import tech.mmarca.healthcalculations.insights.calculatePhysiologicalStress
 import tech.mmarca.healthcalculations.model.CaloriesBurnedSource
 import tech.mmarca.openvitals.domain.model.DashboardData
 import tech.mmarca.openvitals.domain.model.DashboardMetric
 import tech.mmarca.openvitals.domain.model.NutritionNutrient
+import tech.mmarca.openvitals.domain.model.toDaySignals
 import tech.mmarca.healthcalculations.model.asleepDurationMs
 import tech.mmarca.openvitals.features.cycle.cycleSecondaryLine
 import tech.mmarca.openvitals.features.nutrition.displayValue
@@ -38,6 +41,8 @@ object DashboardPresentationMapper {
         degradedWidgets: Set<DashboardWidgetId> = emptySet(),
         /** The medications tile; null hides it. */
         medications: tech.mmarca.openvitals.features.medications.MedicationsTileDisplay? = null,
+        /** Whether a hydration the user does not log weighs on the stress estimate; the readiness's own switch. */
+        countHydration: Boolean = true,
     ): DashboardDisplayState {
         val sleepGoalMs = (dailyGoals.sleepHours * 60.0 * 60.0 * 1000.0).toLong()
         val supportedMetrics = data.supportedMetrics
@@ -59,6 +64,7 @@ object DashboardPresentationMapper {
                     medicalRecordsAvailable = medicalRecordsAvailable,
                     openWatch = openWatch,
                     medications = medications,
+                    countHydration = countHydration,
                 ) ?: return@forEach
                 if (!isSupported) unsupportedIds += widgetId
                 val detail = DashboardTileDetailMapper.detailFor(
@@ -87,6 +93,7 @@ object DashboardPresentationMapper {
         medicalRecordsAvailable: Boolean = false,
         openWatch: tech.mmarca.openvitals.openwatch.OpenWatchTileDisplay? = null,
         medications: tech.mmarca.openvitals.features.medications.MedicationsTileDisplay? = null,
+        countHydration: Boolean = true,
     ): DashboardWidgetDisplayModel? = when (widgetId) {
         DashboardWidgetId.STEPS -> metricWidget(
             id = widgetId,
@@ -232,6 +239,7 @@ object DashboardPresentationMapper {
             isNotSetUp = !bodyEnergySetupCompleted,
             isLoading = isLoading,
         )
+        DashboardWidgetId.STRESS -> stressWidget(widgetId, data, countHydration, isLoading)
         DashboardWidgetId.HYDRATION -> metricWidget(
             id = widgetId,
             value = unitFormatter.hydration(data.hydrationLiters),
@@ -462,6 +470,7 @@ object DashboardPresentationMapper {
         measurementSubtitle: String? = null,
         caffeineConsumedTodayMg: Long? = null,
         bodyEnergySubtitle: BodyEnergyTileSubtitle? = null,
+        stress: StressTileDisplay? = null,
         showTitle: Boolean = true,
         requiresNoDataMessage: Boolean = false,
         isNotSetUp: Boolean = false,
@@ -480,6 +489,7 @@ object DashboardPresentationMapper {
             measurementSubtitle = measurementSubtitle,
             caffeineConsumedTodayMg = caffeineConsumedTodayMg,
             bodyEnergySubtitle = bodyEnergySubtitle,
+            stress = stress,
             showTitle = showTitle,
             requiresNoDataMessage = requiresNoDataMessage,
             isNotSetUp = isNotSetUp,
@@ -497,6 +507,27 @@ object DashboardPresentationMapper {
             hasRecentHistory = hasRecentHistory,
             isLoading = isLoading,
         )
+
+    /** The library's estimate for the day; "needs more data" is no tile value, so the tile says there is no data. */
+    private fun stressWidget(
+        id: DashboardWidgetId,
+        data: DashboardData,
+        countHydration: Boolean,
+        isLoading: Boolean,
+    ): DashboardWidgetDisplayModel {
+        val estimate = calculatePhysiologicalStress(data.toDaySignals(countHydration))
+        val display = estimate.takeIf { it.level != PhysiologicalStressLevel.NEEDS_MORE_DATA }
+            ?.let { StressTileDisplay(level = it.level, score = it.score, confidence = it.confidence) }
+        return optionalMetricWidget(
+            id = id,
+            // The spec words the band from [stress]; the value only marks that the tile has an answer.
+            value = DisplayValue("", ""),
+            hasValue = display != null,
+            stress = display,
+            requiresNoDataMessage = true,
+            isLoading = isLoading,
+        )
+    }
 
     private fun gramDisplayValue(value: Double, unitFormatter: UnitFormatter): DisplayValue =
         DisplayValue(unitFormatter.count(value.roundToInt()), "g")

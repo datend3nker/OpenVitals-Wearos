@@ -112,6 +112,8 @@ import java.time.ZoneId
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import tech.mmarca.openvitals.R
+import tech.mmarca.openvitals.features.readiness.stressConfidenceLabelRes
+import tech.mmarca.openvitals.features.readiness.stressLevelLabelRes
 import tech.mmarca.healthcalculations.insights.SleepScoreConfidence
 import tech.mmarca.openvitals.core.presentation.DateTimeFormatterProvider
 import tech.mmarca.openvitals.core.presentation.DisplayValue
@@ -148,6 +150,7 @@ import tech.mmarca.openvitals.ui.theme.WorkoutColor
 import tech.mmarca.openvitals.openwatch.OpenWatchTileDisplay
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.Watch
 import androidx.compose.material.icons.outlined.Sync
 import android.text.format.DateUtils
@@ -247,6 +250,22 @@ internal fun dashboardWidgetSpecs(
                     },
                 )
             }
+            model.id == DashboardWidgetId.STRESS -> {
+                val stress = model.stress
+                addOptionalMetric(
+                    id = widgetId,
+                    title = title,
+                    value = stress?.let { DisplayValue(stringResource(stressLevelLabelRes(it.level)), "") },
+                    icon = meta.icon,
+                    accentColor = meta.accentColor,
+                    noDataMessage = stringResource(R.string.message_no_stress),
+                    subtitle = stress?.let { stressSubtitle(it) },
+                    subtitleColor = MaterialTheme.colorScheme.onSurface,
+                    showTitle = model.showTitle,
+                    loadingMessage = loadingMessage.takeIf { model.isLoading },
+                    onClick = openMetric(widgetId),
+                )
+            }
             widgetId in dashboardRequiredMetricWidgets && model.value != null -> {
                 addMetric(
                     id = widgetId,
@@ -297,6 +316,12 @@ private val dashboardRequiredMetricWidgets = setOf(
     DashboardWidgetId.RESTING_HEART_RATE,
     DashboardWidgetId.MINDFULNESS,
 )
+
+/** The library's 0-100 score, or how sure it is when it gave none. */
+@Composable
+private fun stressSubtitle(stress: StressTileDisplay): String =
+    stress.score?.let { stringResource(R.string.dashboard_stress_score_subtitle, it) }
+        ?: stringResource(stressConfidenceLabelRes(stress.confidence))
 
 @Composable
 private fun caffeineSubtitleFor(model: DashboardWidgetDisplayModel): String? =
@@ -388,6 +413,7 @@ private fun dashboardWidgetTitle(widgetId: DashboardWidgetId): String =
             DashboardWidgetId.WHEELCHAIR_PUSHES -> R.string.metric_wheelchair_pushes
             DashboardWidgetId.SLEEP -> R.string.metric_sleep
             DashboardWidgetId.BODY_ENERGY -> R.string.metric_body_energy
+            DashboardWidgetId.STRESS -> R.string.metric_stress
             DashboardWidgetId.HYDRATION -> R.string.metric_hydration
             DashboardWidgetId.CALORIES_IN -> R.string.metric_calories_in
             DashboardWidgetId.PROTEIN -> R.string.metric_protein
@@ -447,6 +473,7 @@ internal fun dashboardWidgetMeta(widgetId: DashboardWidgetId): DashboardWidgetMe
         DashboardWidgetId.SLEEP -> DashboardWidgetMeta(Icons.Outlined.Bed, SleepColor)
         // The battery, matching the screen the tile opens.
         DashboardWidgetId.BODY_ENERGY -> DashboardWidgetMeta(Icons.Outlined.BatteryChargingFull, VitalsColor)
+        DashboardWidgetId.STRESS -> DashboardWidgetMeta(Icons.Outlined.Psychology, VitalsColor)
         DashboardWidgetId.HYDRATION -> DashboardWidgetMeta(Icons.Outlined.LocalDrink, HydrationColor)
         DashboardWidgetId.CALORIES_IN,
         DashboardWidgetId.PROTEIN,
