@@ -6,9 +6,11 @@ import androidx.core.content.edit
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import java.time.LocalDate
 import tech.mmarca.openvitals.domain.preferences.SleepSourceChoice
 import tech.mmarca.openvitals.domain.preferences.SleepSourcePreferences
@@ -31,11 +33,16 @@ class SleepSourceStore internal constructor(
 
     override val preferredSleepSourceFlow: StateFlow<String> = source.asStateFlow()
 
+    private val revision = MutableStateFlow(0)
+
+    override val choiceChanges: Flow<Unit> = revision.map { }
+
     override var preferredSleepSource: String
         get() = source.value
         @Synchronized set(value) {
             prefs.edit { putString(KEY, value.trim().ifEmpty { SleepSourcePreferences.DEFAULT }) }
             source.value = read()
+            revision.value++
         }
 
     override fun nightSource(date: LocalDate): String? = readNights()[date]
@@ -47,6 +54,7 @@ class SleepSourceStore internal constructor(
         if (key != null && date >= cutoff) next[date] = key
         prefs.edit { putString(NIGHTS_KEY, next.entries.joinToString(";") { (d, k) -> "$d=$k" }) }
         source.value = read()
+        revision.value++
     }
 
     override fun choice(): SleepSourceChoice = SleepSourceChoice(source.value, readNights())
