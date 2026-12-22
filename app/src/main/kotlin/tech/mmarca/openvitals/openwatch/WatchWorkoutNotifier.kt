@@ -12,10 +12,12 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.onStart
@@ -58,8 +60,9 @@ internal fun watchNotificationContent(
 
 /**
  * The ongoing notification of a workout a watch records, while the app is in the foreground. It is posted
- * from the app's process only: no foreground service (the watch records, this app shows), so when the system
- * ends the process the notification goes with it. It uses the recording notification's channel.
+ * from the app's process only: no foreground service (the watch records, this app shows). A notification outlives
+ * the process that posted it, so each post expires after [EXPIRY_MILLIS] and is posted again with every new figure;
+ * the normal ways out (backgrounding, the workout's end) cancel it. It uses the recording notification's channel.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 @Singleton
@@ -83,7 +86,11 @@ class WatchWorkoutNotifier @Inject constructor(
                 if (figure != null) last = figure
                 val own = last?.takeIf { held != null && it.sessionId == held.sessionId }?.metrics
                 watchNotificationContent(inForeground, held?.phase, own)
-            }.distinctUntilChanged().collect(::show)
+            }.distinctUntilChanged().flatMapLatest { content ->
+                // Posted again every RENEW_MILLIS while there is something to show, so a paused workout (no new
+                // figures) keeps its notification before it expires; no ticker runs when there is none.
+                if (content == null) flowOf<WatchNotificationContent?>(null) else flow { while (true) { emit(content); delay(RENEW_MILLIS) } }
+            }.collect(::show)
         }
     }
 
@@ -120,6 +127,7 @@ class WatchWorkoutNotifier @Inject constructor(
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOnlyAlertOnce(true)
             .setOngoing(true)
+            .setTimeoutAfter(EXPIRY_MILLIS)
             .setSilent(true)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .build()
@@ -138,5 +146,7 @@ class WatchWorkoutNotifier @Inject constructor(
         const val CHANNEL_ID = "activity_recording"
         const val NOTIFICATION_ID = 4028
         const val REQUEST_OPEN = 4028
+        const val EXPIRY_MILLIS = 3 * 60_000L
+        const val RENEW_MILLIS = 60_000L
     }
 }

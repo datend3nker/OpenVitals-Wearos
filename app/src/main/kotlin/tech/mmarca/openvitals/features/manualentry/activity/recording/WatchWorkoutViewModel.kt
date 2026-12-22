@@ -35,7 +35,8 @@ class WatchWorkoutViewModel @Inject constructor(
     val state: StateFlow<WatchWorkoutState?> = workout.state
     val devices: StateFlow<List<OpenLinkDevice>> = workout.devices
 
-    private val lastMetrics = MutableStateFlow<OpenLinkLiveMetrics?>(null)
+    /** The last figure heard, with the session it belongs to, so a resumed collection of the same session keeps it. */
+    private val lastMetrics = MutableStateFlow<Pair<String, OpenLinkLiveMetrics>?>(null)
 
     /**
      * The live figures of the workout held. The watch's figures are heard only while this is collected (the
@@ -47,15 +48,14 @@ class WatchWorkoutViewModel @Inject constructor(
         coroutineScope {
             launch {
                 state.map { it?.sessionId }.distinctUntilChanged().flatMapLatest { session ->
-                    lastMetrics.value = null
-                    if (session == null) emptyFlow() else workout.metrics(session)
+                    if (session == null) emptyFlow() else workout.metrics(session).map { session to it }
                 }.collect { lastMetrics.value = it }
             }
             val zoneBounds = workout.zoneBounds()
             emitAll(
                 combine(state, devices, lastMetrics) { held, devices, metrics ->
                     watchLiveState(
-                        metrics = metrics,
+                        metrics = metrics?.takeIf { held != null && it.first == held.sessionId }?.second,
                         phase = held?.phase ?: OpenLinkRecordingPhase.STARTING,
                         device = held?.let { h -> devices.firstOrNull { it.id == h.deviceId } },
                         zoneBounds = zoneBounds,

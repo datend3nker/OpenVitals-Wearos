@@ -169,7 +169,8 @@ internal fun MetricsCard(
     }
     cell(stringResource(R.string.metric_steps), workout.steps?.let { unitFormatter.count(it) })
     if (!shown.distance) {
-        cell(stringResource(R.string.metric_distance), workout.totalDistanceMeters?.let { unitFormatter.distance(it).text })
+        // A non-positive total is no distance: the route card's laps row then shows the laps' total instead.
+        cell(stringResource(R.string.metric_distance), workout.totalDistanceMeters?.takeIf { it > 0.0 }?.let { unitFormatter.distance(it).text })
     }
     if (!shown.speed) {
         cell(stringResource(R.string.metric_average_speed), workout.averageSpeed(unitFormatter)?.text.takeIf { !shown.pace })
