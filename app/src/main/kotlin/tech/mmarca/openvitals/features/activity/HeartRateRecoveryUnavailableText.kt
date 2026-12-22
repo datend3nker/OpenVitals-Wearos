@@ -22,7 +22,7 @@ import tech.mmarca.healthcalculations.insights.HeartRateRecoveryReading
 import tech.mmarca.healthcalculations.insights.HeartRateRecoveryUnavailable
 import tech.mmarca.healthcalculations.insights.SkiRunRecovery
 import tech.mmarca.healthcalculations.insights.heartRateRecoveryEffortBandBpm
-import tech.mmarca.healthcalculations.insights.heartRateRecoveryUnavailableFor
+import tech.mmarca.openvitals.healthconnect.recoveryUnavailableOf
 import tech.mmarca.healthcalculations.model.ExerciseData
 import tech.mmarca.healthcalculations.model.HeartRateSample
 import tech.mmarca.openvitals.R
@@ -46,7 +46,7 @@ internal fun heartRateRecoveryCardUnavailable(
     if (heartRateSamples.isEmpty()) return null
     if (Duration.between(workout.startTime, workout.endTime) < RECOVERY_REASON_MIN_DURATION) return null
     if (skiRecoveries.any { it.isUsable }) return null
-    return heartRateRecoveryUnavailableFor(workout, reading)
+    return recoveryUnavailableOf(workout, reading)
 }
 
 /** The recovery card's stand-in when there is none: the reason and nothing else. */

@@ -1,6 +1,9 @@
 package tech.mmarca.openvitals.healthconnect
 
 import tech.mmarca.healthcalculations.insights.HeartRateRecoveryWindow
+import tech.mmarca.healthcalculations.insights.HeartRateRecoveryReading
+import tech.mmarca.healthcalculations.insights.HeartRateRecoveryUnavailable
+import tech.mmarca.healthcalculations.insights.heartRateRecoveryUnavailableFor
 import tech.mmarca.healthcalculations.insights.heartRateRecoveryWindowFor
 import tech.mmarca.healthcalculations.model.ExerciseData
 
@@ -16,3 +19,7 @@ internal fun ExerciseData.isWatchRecorded(): Boolean = clientRecordId?.startsWit
  */
 internal fun recoveryWindowOf(workout: ExerciseData): HeartRateRecoveryWindow? =
     heartRateRecoveryWindowFor(workout, endsAtStop = workout.isWatchRecorded())
+
+/** Why [workout] has no comparable recovery, by the same stop [recoveryWindowOf] takes. */
+internal fun recoveryUnavailableOf(workout: ExerciseData, reading: HeartRateRecoveryReading?): HeartRateRecoveryUnavailable? =
+    heartRateRecoveryUnavailableFor(workout, reading, endsAtStop = workout.isWatchRecorded())

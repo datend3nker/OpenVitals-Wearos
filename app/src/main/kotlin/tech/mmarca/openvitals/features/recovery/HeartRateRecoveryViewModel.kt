@@ -37,7 +37,6 @@ import tech.mmarca.openvitals.data.repository.contract.loadObservedMaxHeartRate
 import tech.mmarca.openvitals.data.repository.contract.PeriodPreferences
 import tech.mmarca.healthcalculations.insights.HeartRateRecoveryReading
 import tech.mmarca.healthcalculations.insights.calculateHeartRateRecovery
-import tech.mmarca.healthcalculations.insights.heartRateRecoveryWindowFor
 import tech.mmarca.openvitals.healthconnect.recoveryWindowOf
 import tech.mmarca.healthcalculations.model.ExerciseData
 import tech.mmarca.healthcalculations.preferences.BodyProfile
@@ -213,7 +212,7 @@ class HeartRateRecoveryViewModel @Inject constructor(
             .filter { workout ->
                 Duration.between(workout.startTime, workout.endTime) >=
                     minimumHeartRateRecoverySessionDuration &&
-                    heartRateRecoveryWindowFor(workout) != null
+                    recoveryWindowOf(workout) != null
             }
             .sortedByDescending { it.startTime }
 

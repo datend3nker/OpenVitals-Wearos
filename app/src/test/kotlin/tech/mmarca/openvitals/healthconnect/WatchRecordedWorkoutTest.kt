@@ -35,4 +35,16 @@ class WatchRecordedWorkoutTest {
         assertNull(recoveryWindowOf(workout("manual_1")))
         assertNull(recoveryWindowOf(workout("wearos_workout_abc", minutes = 3)))
     }
+
+    @Test
+    fun `the unavailable reason follows the same stop as the window`() {
+        assertEquals(
+            tech.mmarca.healthcalculations.insights.HeartRateRecoveryUnavailable.NO_STOP_DETECTED,
+            recoveryUnavailableOf(workout("manual_1"), null),
+        )
+        assertEquals(
+            tech.mmarca.healthcalculations.insights.HeartRateRecoveryUnavailable.NO_HEART_RATE_AT_STOP,
+            recoveryUnavailableOf(workout("wearos_workout_abc"), null),
+        )
+    }
 }
