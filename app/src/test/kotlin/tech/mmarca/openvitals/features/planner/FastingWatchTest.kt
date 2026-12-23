@@ -147,6 +147,17 @@ class FastingWatchTest {
     }
 
     @Test
+    fun `what the watch did before the times changed does not touch the new plan`() {
+        val changed = settings.copy(planChangedAt = at(3, 8))
+
+        val broken = changed.applyWatchEvent(event(OpenLinkFastingAction.BREAK, at(3, 7)), at(3, 9), zone)
+        val stopped = changed.applyWatchEvent(event(OpenLinkFastingAction.STOP, at(3, 7)), at(3, 9), zone)
+
+        assertThat(broken.history).isEmpty()
+        assertThat(stopped.watchStopped).isFalse()
+    }
+
+    @Test
     fun `an event is kept and acknowledged before the plan it changed is sent`() = runTest {
         val stored = MutableStateFlow(settings)
         val preferences = object : PlannerPreferences {

@@ -39,6 +39,8 @@ data class PlannerSettings(
     val skipWindowsBefore: Instant? = null,
     /** When a fast was last ended or discarded: a start the watch made before that is over. */
     val fastClosedAt: Instant? = null,
+    /** When the plan's times last changed: what the watch did before was for other windows. */
+    val planChangedAt: Instant? = null,
     /** The ids of the watch's actions already applied, newest last, at most [MaxWatchEvents]. */
     val appliedWatchEvents: List<String> = emptyList(),
 ) {

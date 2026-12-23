@@ -141,6 +141,7 @@ class PlannerViewModel @Inject constructor(
             activeFast = active,
             watchStopped = it.watchStopped && !newTimes,
             skipWindowsBefore = it.skipWindowsBefore.takeUnless { newTimes },
+            planChangedAt = if (newTimes) Instant.now() else it.planChangedAt,
         )
     }
 }

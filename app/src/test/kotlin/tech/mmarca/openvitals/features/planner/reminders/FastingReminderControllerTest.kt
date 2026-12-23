@@ -6,7 +6,8 @@ import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
 import io.mockk.verify
-import java.time.Instant
+import java.time.LocalDateTime
+import java.time.ZoneId
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Before
@@ -23,7 +24,8 @@ class FastingReminderControllerTest {
     private val context = mockk<Context>()
     private val notifications = mockk<FastingReminderNotificationService>(relaxed = true)
     private val alarms = mockk<FastingReminderAlarmManager>(relaxed = true)
-    private val now = Instant.parse("2026-03-02T10:00:00Z")
+    // The default plan's eating window opens at this local time.
+    private val now = LocalDateTime.of(2026, 3, 2, 10, 0).atZone(ZoneId.systemDefault()).toInstant()
     private val stored = MutableStateFlow(PlannerSettings())
     private val preferences = object : PlannerPreferences {
         override val settings = stored
@@ -69,6 +71,15 @@ class FastingReminderControllerTest {
 
         verify(exactly = 0) { notifications.show(any()) }
         verify { alarms.schedule(any()) }
+    }
+
+    @Test
+    fun `an alarm of a replaced plan is not shown`() {
+        stored.value = plan(allowed = true, reminders = true)
+
+        controller.handleReminderAlarm(FastingEventKind.EATING_OPENS, at = now.minusSeconds(600), now = now)
+
+        verify(exactly = 0) { notifications.show(any()) }
     }
 
     @Test

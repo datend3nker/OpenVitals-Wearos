@@ -33,7 +33,11 @@ fun PlannerSettings.applyWatchEvent(
         // Off until a new plan: whatever ran is ended, and nothing is sent back.
         // A stop older than the running fast was for an earlier one.
         OpenLinkFastingAction.STOP ->
-            if (activeFast?.start?.isAfter(at) == true) this else brokenOnWatch(at, zone).copy(watchStopped = true)
+            if (activeFast?.start?.isAfter(at) == true || planChangedAfter(at)) {
+                brokenOnWatch(at, zone)
+            } else {
+                brokenOnWatch(at, zone).copy(watchStopped = true)
+            }
     }
     return applied.copy(
         appliedWatchEvents = (appliedWatchEvents + event.id).takeLast(PlannerSettings.MaxWatchEvents),
@@ -47,10 +51,14 @@ private fun PlannerSettings.startedOnWatch(at: Instant, now: Instant): PlannerSe
     return startFast(at)
 }
 
+private fun PlannerSettings.planChangedAfter(at: Instant): Boolean = planChangedAt?.isAfter(at) == true
+
 /** Ends the running fast, or the fast of the fasting window the watch was showing. */
 private fun PlannerSettings.brokenOnWatch(at: Instant, zone: ZoneId): PlannerSettings {
     val active = activeFast
     if (active != null) return if (at < active.start) this else endFast(at, zone)
+    // Without a timer the window is worked out from the plan, which must be the one the watch had.
+    if (planChangedAfter(at)) return this
     val plan = fasting.plan() as? FastingPlan.DailyWindow ?: return this
     val state = plan.stateAt(at, zone)
     val over = skipWindowsBefore?.let { state.since < it } ?: false

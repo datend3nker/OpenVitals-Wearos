@@ -36,7 +36,10 @@ class FastingReminderController @Inject constructor(
     /** The alarm for [kind] at [at] rang. */
     fun handleReminderAlarm(kind: FastingEventKind, at: Instant, now: Instant = Instant.now()) {
         val settings = planner.settings.value
-        if (settings.remindsAboutFasting() && hasNotificationPermission(context) &&
+        // An alarm already on its way may belong to a plan or a timer that has since been replaced.
+        val planned = settings.nextFastingEvent(at.minusMillis(1), ZoneId.systemDefault())
+        val current = planned?.kind == kind && planned.at.toEpochMilli() == at.toEpochMilli()
+        if (current && settings.remindsAboutFasting() && hasNotificationPermission(context) &&
             Duration.between(at, now) < MaxDelay
         ) {
             notifications.show(FastingEvent(kind, at))

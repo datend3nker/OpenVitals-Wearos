@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="screen_planner">Ernährung &amp; Fasten</string>
-    <string name="health_connect_promote_planner_title">Essen und Gewicht</string>
-    <string name="health_connect_promote_planner_body">Erlaube das Lesen von Ernährungs- und Körperdaten, um dein Essen mit deinen Zielen zu vergleichen und dein Gewicht zu verfolgen. Essen erfasst du in deiner Ernährungs-App, die es über Health Connect teilt.</string>
+    <string name="health_connect_promote_planner_title">Essen, Gewicht und Training</string>
+    <string name="health_connect_promote_planner_body">Erlaube das Lesen von Ernährung, Körperdaten, Trainings und verbrannten Kalorien, um dein Essen mit den Zielen zu vergleichen, dein Gewicht zu verfolgen und zu prüfen, ob du für dein Training genug isst. Essen erfasst du in deiner Essens-App, die es über Health Connect teilt.</string>
     <string name="planner_tab_diet">Ernährung</string>
     <string name="planner_tab_fasting">Fasten</string>
     <string name="planner_intro_title">Plane, was und wann du isst</string>
