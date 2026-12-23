@@ -83,6 +83,11 @@ internal fun FastingTab(
                 )
             }
         }
+        // A fast that is already running can always be ended, whatever screening says now.
+        val running = ui.settings.fasting.plan() as? FastingPlan.DailyWindow
+        if (ui.fastingBlocked && ui.settings.activeFast != null && running != null) {
+            item { TimerCard(ui, running, now, viewModel, dateTimeFormatterProvider) }
+        }
         if (!ui.fastingBlocked) {
             when (val plan = ui.settings.fasting.plan()) {
                 is FastingPlan.DailyWindow -> item {
@@ -141,11 +146,17 @@ private fun TimerCard(
                     clockText(state.until, now, formatter),
                 ),
             )
-            OpenVitalsFilledButton(onClick = { viewModel.startFast() }) {
+            OpenVitalsFilledButton(
+                onClick = { viewModel.startFast() },
+                enabled = ui.settings.fastingAllowed,
+            ) {
                 Text(stringResource(R.string.planner_start_fast))
             }
             if (fasting) {
-                OpenVitalsTextButton(onClick = { viewModel.startFast(state.since) }) {
+                OpenVitalsTextButton(
+                    onClick = { viewModel.startFast(state.since) },
+                    enabled = ui.settings.fastingAllowed,
+                ) {
                     Text(stringResource(R.string.planner_started_at, clockText(state.since, now, formatter)))
                 }
             }
@@ -226,6 +237,12 @@ private fun PlanCard(ui: PlannerUi, viewModel: PlannerViewModel, formatter: Date
         }
         if (fasting.kind != FastingKind.NONE) {
             ReminderSwitch(fasting, viewModel::setRemindersEnabled)
+            if (ui.settings.watchStopped && fasting.kind == FastingKind.WINDOW) {
+                NoteRow(stringResource(R.string.planner_watch_stopped))
+                OpenVitalsOutlinedButton(onClick = viewModel::sendToWatchAgain) {
+                    Text(stringResource(R.string.planner_watch_resume))
+                }
+            }
             OpenVitalsTextButton(onClick = viewModel::clearFastingPlan) {
                 Text(stringResource(R.string.planner_turn_off))
             }

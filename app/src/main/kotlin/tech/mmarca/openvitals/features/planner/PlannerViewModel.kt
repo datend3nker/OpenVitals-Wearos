@@ -38,6 +38,7 @@ class PlannerViewModel @Inject constructor(
     private val dataSource: PlannerDataSource,
     private val bodyProfile: BodyProfilePreferences,
     private val reminders: FastingReminderSettings,
+    private val screening: FastingScreening,
 ) : ViewModel() {
 
     private val data = MutableStateFlow<PlannerHealthData?>(null)
@@ -48,9 +49,6 @@ class PlannerViewModel @Inject constructor(
             .stateIn(viewModelScope, SharingStarted.Eagerly, PlannerUi(planner.settings.value))
 
     init {
-        viewModelScope.launch {
-            uiState.collect { ui -> planner.update { it.withScreening(ui) } }
-        }
         viewModelScope.launch {
             planner.settings
                 .map { Triple(it.fasting, it.activeFast, it.fastingAllowed) }
@@ -64,6 +62,7 @@ class PlannerViewModel @Inject constructor(
 
     /** Reads Health Connect and the body profile again; the last figures stay up meanwhile. */
     fun refresh() {
+        screening.rescreenInBackground()
         loading?.cancel()
         loading = viewModelScope.launch {
             data.value = dataSource.load(bodyProfile.bodyProfile(), LocalDate.now())
@@ -73,6 +72,7 @@ class PlannerViewModel @Inject constructor(
     fun saveAnswers(answers: PlannerHealthAnswers) {
         // Not allowed until the new answers were screened.
         planner.update { it.copy(answers = answers, fastingAllowed = false) }
+        screening.rescreenInBackground()
     }
 
     fun setGoal(goal: DietGoal) = planner.update { it.copy(goal = goal) }
@@ -107,13 +107,21 @@ class PlannerViewModel @Inject constructor(
     }
 
     fun clearFastingPlan() = planner.update {
-        it.copy(fasting = it.fasting.copy(kind = FastingKind.NONE), activeFast = null)
+        it.copy(
+            fasting = it.fasting.copy(kind = FastingKind.NONE),
+            activeFast = null,
+            watchStopped = false,
+            skipWindowsBefore = null,
+        )
     }
 
     fun setRemindersEnabled(enabled: Boolean) = updateFasting { it.copy(remindersEnabled = enabled) }
 
+    fun sendToWatchAgain() = planner.update { it.copy(watchStopped = false) }
+
     fun startFast(start: Instant = Instant.now()) {
         if (uiState.value.eligibility == null || uiState.value.fastingBlocked) return
+        if (!planner.settings.value.fastingAllowed) return
         planner.update { it.startFast(start) }
     }
 
@@ -127,6 +135,13 @@ class PlannerViewModel @Inject constructor(
         val fasting = change(it.fasting)
         // A plan without a daily window has nothing to time.
         val active = it.activeFast.takeIf { fasting.kind == FastingKind.WINDOW }
-        it.copy(fasting = fasting, activeFast = active)
+        // Other times are a new plan, also for a watch that stopped the old one.
+        val newTimes = fasting.copy(remindersEnabled = it.fasting.remindersEnabled) != it.fasting
+        it.copy(
+            fasting = fasting,
+            activeFast = active,
+            watchStopped = it.watchStopped && !newTimes,
+            skipWindowsBefore = it.skipWindowsBefore.takeUnless { newTimes },
+        )
     }
 }

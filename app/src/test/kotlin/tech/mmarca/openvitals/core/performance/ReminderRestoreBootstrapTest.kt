@@ -9,6 +9,8 @@ import tech.mmarca.openvitals.features.hydration.reminders.HydrationReminderCont
 import tech.mmarca.openvitals.features.medical.reminders.VisitReminderController
 import tech.mmarca.openvitals.features.medications.reminders.MedicationReminderController
 import tech.mmarca.openvitals.features.mindfulness.reminders.MindfulnessReminderController
+import tech.mmarca.openvitals.features.planner.FastingScreeningKeeper
+import tech.mmarca.openvitals.features.planner.reminders.FastingReminderController
 
 /**
  * Foregrounding re-plans every reminder schedule. A reminder firing without `POST_NOTIFICATIONS`
@@ -22,6 +24,8 @@ class ReminderRestoreBootstrapTest {
     private val cycle = mockk<CycleReminderController>(relaxed = true)
     private val medication = mockk<MedicationReminderController>(relaxed = true)
     private val visit = mockk<VisitReminderController>(relaxed = true)
+    private val fasting = mockk<FastingReminderController>(relaxed = true)
+    private val screening = mockk<FastingScreeningKeeper>(relaxed = true)
 
     @Test
     fun `coming to the foreground restores every schedule`() {
@@ -32,6 +36,8 @@ class ReminderRestoreBootstrapTest {
         verify(exactly = 1) { cycle.restoreSchedule(any()) }
         // Coming to the foreground does not put back a reminder the user swiped away.
         verify(exactly = 1) { medication.restoreSchedule(repost = false, onComplete = any()) }
+        verify(exactly = 1) { fasting.applyStoredConfig() }
+        verify(exactly = 1) { screening.onForeground() }
     }
 
     @Test
@@ -68,5 +74,7 @@ class ReminderRestoreBootstrapTest {
         cycleReminderController = cycle,
         medicationReminderController = medication,
         visitReminderController = visit,
+        fastingReminderController = fasting,
+        fastingScreeningKeeper = screening,
     )
 }

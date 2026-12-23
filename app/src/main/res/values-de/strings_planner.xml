@@ -54,6 +54,8 @@
     <string name="planner_fibre">Ballaststoffe</string>
     <string name="planner_grams">%1$s g</string>
     <string name="planner_of_target">%1$s von %2$s</string>
+    <string name="planner_intake_unreadable">Die Essensdaten konnten gerade nicht aus Health Connect gelesen werden.</string>
+    <string name="planner_weight_unreadable">Die Gewichtsdaten konnten gerade nicht aus Health Connect gelesen werden.</string>
     <string name="planner_nothing_logged">Heute noch nichts erfasst. Trag dein Essen in deiner Ernährungs-App ein und lass sie in Health Connect schreiben.</string>
     <string name="planner_maintenance_formula">Erhaltungsbedarf etwa %1$s, aus deinen Körperdaten geschätzt.</string>
     <string name="planner_maintenance_measured">Erhaltungsbedarf etwa %1$s, aus deinen eigenen Ess- und Gewichtsdaten.</string>
@@ -150,6 +152,8 @@
     <string name="planner_reminders">Erinnerungen</string>
     <string name="planner_reminders_window">Wenn das Essensfenster öffnet und schließt und wenn ein Fasten sein Ziel erreicht</string>
     <string name="planner_reminders_low_days">Am Morgen eines energiearmen Tages</string>
+    <string name="planner_watch_stopped">Der Timer wurde auf der Uhr ausgeschaltet.</string>
+    <string name="planner_watch_resume">Wieder an die Uhr senden</string>
     <string name="planner_turn_off">Fastenplan ausschalten</string>
     <string name="planner_history">Verlauf</string>
     <string name="planner_history_done">%1$s · Ziel %2$s erreicht</string>

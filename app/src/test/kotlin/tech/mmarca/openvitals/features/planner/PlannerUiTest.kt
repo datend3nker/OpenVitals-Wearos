@@ -1,6 +1,8 @@
 package tech.mmarca.openvitals.features.planner
 
 import com.google.common.truth.Truth.assertThat
+import io.mockk.every
+import io.mockk.mockk
 import java.time.LocalDate
 import java.time.ZoneOffset
 import org.junit.Test
@@ -8,10 +10,10 @@ import tech.mmarca.healthcalculations.insights.DietGoal
 import tech.mmarca.healthcalculations.insights.DietPlan
 import tech.mmarca.healthcalculations.insights.ExpenditureEstimate
 import tech.mmarca.healthcalculations.insights.PlannerHealthAnswers
-import tech.mmarca.healthcalculations.insights.ScreeningLevel
+import tech.mmarca.healthcalculations.insights.WeighIn
+import tech.mmarca.healthcalculations.model.ExerciseData
 import tech.mmarca.healthcalculations.preferences.BiologicalSex
 import tech.mmarca.healthcalculations.preferences.BodyProfile
-import tech.mmarca.openvitals.domain.model.ActiveFast
 import tech.mmarca.openvitals.domain.model.DailyMacros
 import tech.mmarca.openvitals.domain.model.FastingKind
 import tech.mmarca.openvitals.domain.model.FastingSettings
@@ -76,37 +78,6 @@ class PlannerUiTest {
     }
 
     @Test
-    fun `a block ends a running fast and silences reminders`() {
-        val settings = PlannerSettings(
-            answers = healthy.copy(pregnant = true),
-            activeFast = ActiveFast(java.time.Instant.EPOCH, java.time.Duration.ofHours(16)),
-            fastingAllowed = true,
-        )
-
-        val after = settings.withScreening(build(settings, PlannerHealthData(profile)))
-
-        assertThat(after.fastingAllowed).isFalse()
-        assertThat(after.activeFast).isNull()
-    }
-
-    @Test
-    fun `a failed read takes nothing away`() {
-        val settings = PlannerSettings(answers = healthy, fastingAllowed = true)
-        val ui = build(settings, PlannerHealthData(profile.copy(weightKg = null), profileReadFailed = true))
-
-        assertThat(ui.eligibility?.fasting?.level).isEqualTo(ScreeningLevel.BLOCK)
-        assertThat(settings.withScreening(ui)).isEqualTo(settings)
-    }
-
-    @Test
-    fun `a failed read does not soften a block the answers give`() {
-        val settings = PlannerSettings(answers = healthy.copy(pregnant = true), fastingAllowed = true)
-        val ui = build(settings, PlannerHealthData(profile.copy(weightKg = null), profileReadFailed = true))
-
-        assertThat(settings.withScreening(ui).fastingAllowed).isFalse()
-    }
-
-    @Test
     fun `a 5 to 2 low day is flagged instead of one daily target`() {
         val settings = PlannerSettings(
             answers = healthy,
@@ -145,11 +116,31 @@ class PlannerUiTest {
     }
 
     @Test
-    fun `the weight trend needs a week`() {
-        val weights = (0..2).map { tech.mmarca.healthcalculations.insights.WeighIn(today.minusDays(14L - it * 7), 80.0 - it) }
+    fun `the weight trend is the change a week`() {
+        val weights = (0..2).map { WeighIn(today.minusDays(14L - it * 7), 80.0 - it) }
 
         assertThat(weeklyWeightChangeKg(weights, today)).isWithin(1e-9).of(-1.0)
-        assertThat(weeklyWeightChangeKg(weights.takeLast(1), today)).isNull()
+    }
+
+    @Test
+    fun `the weight trend needs two weigh-ins a week apart`() {
+        fun twoApart(days: Long) = listOf(WeighIn(today.minusDays(days), 80.0), WeighIn(today, 79.0))
+
+        assertThat(weeklyWeightChangeKg(twoApart(6), today)).isNull()
+        assertThat(weeklyWeightChangeKg(twoApart(7), today)).isNotNull()
+    }
+
+    @Test
+    fun `workouts that say nothing about energy leave it unknown`() {
+        assertThat(exerciseKcalPerDay(emptyList(), 1800.0, 28)).isEqualTo(0.0)
+        assertThat(exerciseKcalPerDay(listOf(workout(active = null)), 1800.0, 28)).isNull()
+        assertThat(exerciseKcalPerDay(listOf(workout(active = 280.0), workout(active = null)), 1800.0, 28))
+            .isEqualTo(10.0)
+    }
+
+    private fun workout(active: Double?) = mockk<ExerciseData> {
+        every { activeCaloriesKcal } returns active
+        every { totalCaloriesKcal } returns null
     }
 
     @Test

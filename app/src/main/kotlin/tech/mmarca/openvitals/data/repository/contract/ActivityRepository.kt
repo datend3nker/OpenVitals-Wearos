@@ -47,6 +47,9 @@ interface ActivityRepository {
 
     suspend fun loadWorkoutsWithMetrics(start: LocalDate, end: LocalDate): List<ExerciseData>
 
+    /** The workouts with the calories recorded during each; null without the permissions for both. */
+    suspend fun loadWorkoutsWithEnergy(start: LocalDate, end: LocalDate): List<ExerciseData>?
+
     suspend fun loadWorkout(id: String): ExerciseData?
 
     /**

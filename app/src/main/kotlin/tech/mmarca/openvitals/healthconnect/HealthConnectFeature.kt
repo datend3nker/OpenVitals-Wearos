@@ -4,6 +4,8 @@ import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord
+import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
+import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.NutritionRecord
 import androidx.health.connect.client.records.RespiratoryRateRecord
 import androidx.health.connect.client.records.RestingHeartRateRecord
@@ -74,8 +76,13 @@ enum class HealthConnectFeature {
         MEDICAL_RECORDS_BROWSE -> emptySet()
         // The wizard asks for write itself, before it reads anything, like the CSV import.
         MEDICAL_IMPORT -> emptySet()
-        // Food, and what the body weighs: the two the diet planner works from.
-        PLANNER -> setOf(HealthPermission.getReadPermission(NutritionRecord::class)) + manager.bodyPermissions
+        // Food and body weight, and the training the energy check subtracts.
+        PLANNER -> setOf(
+            HealthPermission.getReadPermission(NutritionRecord::class),
+            HealthPermission.getReadPermission(ExerciseSessionRecord::class),
+            HealthPermission.getReadPermission(ActiveCaloriesBurnedRecord::class),
+            HealthPermission.getReadPermission(TotalCaloriesBurnedRecord::class),
+        ) + manager.bodyPermissions
     }
 
     fun missingReadPermissions(

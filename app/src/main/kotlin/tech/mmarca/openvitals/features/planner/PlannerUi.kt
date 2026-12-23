@@ -11,7 +11,6 @@ import tech.mmarca.healthcalculations.insights.FastingPlan
 import tech.mmarca.healthcalculations.insights.PlannerEligibility
 import tech.mmarca.healthcalculations.insights.PlannerScreening
 import tech.mmarca.healthcalculations.insights.ScreeningLevel
-import tech.mmarca.healthcalculations.insights.ScreeningReason
 import tech.mmarca.healthcalculations.insights.WeighIn
 import tech.mmarca.healthcalculations.insights.basalMetabolicRateKcal
 import tech.mmarca.openvitals.domain.model.PlannerSettings
@@ -86,23 +85,4 @@ fun buildPlannerUi(
         lowDayToday = lowDay,
         lowDayKcal = if (lowDay) maintenance?.let(FastingPlan.WeeklyLowDays::lowDayEnergyKcal) else null,
     )
-}
-
-/** Block reasons that only mean a value could not be read. */
-private val UnreadableReasons = setOf(ScreeningReason.BODY_SIZE_UNKNOWN, ScreeningReason.ABOVE_STUDIED_AGE)
-
-/**
- * Keeps what screening just said where the reminders can ask it, and drops a running fast once
- * fasting is no longer offered. When the profile could not be read and only a missing value
- * blocks, nothing is taken away.
- */
-fun PlannerSettings.withScreening(ui: PlannerUi): PlannerSettings {
-    // Worked out from older answers: the next result is on its way.
-    if (ui.settings.answers != answers) return this
-    val verdict = ui.eligibility?.fasting ?: return this
-    return when {
-        verdict.level != ScreeningLevel.BLOCK -> copy(fastingAllowed = true)
-        ui.data?.profileReadFailed == true && UnreadableReasons.containsAll(verdict.reasons) -> this
-        else -> copy(fastingAllowed = false, activeFast = null)
-    }
 }

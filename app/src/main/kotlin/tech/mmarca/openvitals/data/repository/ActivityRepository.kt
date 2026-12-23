@@ -295,6 +295,30 @@ class ActivityRepositoryImpl @Inject constructor(
         return loadWorkoutsWithMetrics(start, end, granted)
     }
 
+    override suspend fun loadWorkoutsWithEnergy(start: LocalDate, end: LocalDate): List<ExerciseData>? {
+        val granted = grantedPermissionsIfAvailable()
+        val includeTotal = readCaloriesPermission in granted
+        val includeActive = readActiveCaloriesPermission in granted
+        if (readExercisePermission !in granted || !(includeTotal || includeActive)) return null
+        // One session at a time: that read already knows a workout's own stored calories.
+        return loadWorkouts(start, end, granted).mapNotNull { session ->
+            hc.readExerciseSession(
+                id = session.id,
+                includeSteps = false,
+                includeDistance = false,
+                includeTotalCalories = includeTotal,
+                includeActiveCalories = includeActive,
+                includeWheelchairPushes = false,
+                includeFloors = false,
+                includeElevation = false,
+                includeSpeed = false,
+                includePower = false,
+                includeStepsCadence = false,
+                includeCyclingCadence = false,
+            )
+        }
+    }
+
     private suspend fun loadWorkouts(
         start: LocalDate,
         end: LocalDate,

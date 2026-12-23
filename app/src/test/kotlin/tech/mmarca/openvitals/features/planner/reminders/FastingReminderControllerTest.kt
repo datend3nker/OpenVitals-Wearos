@@ -23,11 +23,8 @@ class FastingReminderControllerTest {
     private val context = mockk<Context>()
     private val notifications = mockk<FastingReminderNotificationService>(relaxed = true)
     private val alarms = mockk<FastingReminderAlarmManager>(relaxed = true)
-    private val asked = PlannerSettings(
-        fasting = FastingSettings(kind = FastingKind.WINDOW, remindersEnabled = true),
-        fastingAllowed = true,
-    )
-    private val stored = MutableStateFlow(asked)
+    private val now = Instant.parse("2026-03-02T10:00:00Z")
+    private val stored = MutableStateFlow(PlannerSettings())
     private val preferences = object : PlannerPreferences {
         override val settings = stored
         override fun update(transform: (PlannerSettings) -> PlannerSettings) {
@@ -45,9 +42,16 @@ class FastingReminderControllerTest {
     @After
     fun tearDown() = unmockkStatic("tech.mmarca.openvitals.core.reminders.ReminderPlatformKt")
 
+    private fun plan(allowed: Boolean, reminders: Boolean) = PlannerSettings(
+        fasting = FastingSettings(kind = FastingKind.WINDOW, remindersEnabled = reminders),
+        fastingAllowed = allowed,
+    )
+
     @Test
     fun `an alarm that rang is shown and the next one planned`() {
-        controller.handleReminderAlarm(FastingEventKind.EATING_OPENS, Instant.now())
+        stored.value = plan(allowed = true, reminders = true)
+
+        controller.handleReminderAlarm(FastingEventKind.EATING_OPENS, at = now, now = now)
 
         verify { notifications.show(any()) }
         verify { alarms.schedule(any()) }
@@ -55,7 +59,9 @@ class FastingReminderControllerTest {
 
     @Test
     fun `a stale alarm is not shown`() {
-        controller.handleReminderAlarm(FastingEventKind.EATING_OPENS, Instant.now().minusSeconds(3 * 3600))
+        stored.value = plan(allowed = true, reminders = true)
+
+        controller.handleReminderAlarm(FastingEventKind.EATING_OPENS, at = now.minusSeconds(3 * 3600), now = now)
 
         verify(exactly = 0) { notifications.show(any()) }
         verify { alarms.schedule(any()) }
@@ -63,9 +69,9 @@ class FastingReminderControllerTest {
 
     @Test
     fun `a screened out plan stays silent`() {
-        stored.value = asked.copy(fastingAllowed = false)
+        stored.value = plan(allowed = false, reminders = true)
 
-        controller.handleReminderAlarm(FastingEventKind.EATING_OPENS, Instant.now())
+        controller.handleReminderAlarm(FastingEventKind.EATING_OPENS, at = now, now = now)
         controller.applyStoredConfig()
 
         verify(exactly = 0) { notifications.show(any()) }

@@ -15,20 +15,35 @@ import tech.mmarca.openvitals.domain.model.PlannerSettings
 fun PlannerSettings.startFast(start: Instant): PlannerSettings {
     val plan = fasting.plan() as? FastingPlan.DailyWindow ?: return this
     if (activeFast != null) return this
-    return copy(activeFast = ActiveFast(start, plan.fastingLength))
+    return copy(
+        activeFast = ActiveFast(start, plan.fastingLength),
+        watchStopped = false,
+        skipWindowsBefore = null,
+    )
 }
 
 /** Ends the running fast and keeps it in the history. */
-fun PlannerSettings.endFast(end: Instant): PlannerSettings {
+fun PlannerSettings.endFast(end: Instant, zone: ZoneId = ZoneId.systemDefault()): PlannerSettings {
     val active = activeFast ?: return this
     // Under a minute is a mis-tap, not a fast.
-    if (Duration.between(active.start, end) < Duration.ofMinutes(1)) return discardFast()
+    if (Duration.between(active.start, end) < Duration.ofMinutes(1)) return discardFast(end, zone)
     val record = FastRecord(active.start, end, active.target)
-    return copy(activeFast = null, history = (listOf(record) + history).take(PlannerSettings.MaxHistory))
+    return copy(activeFast = null).withRecord(record).skippingWindowAt(end, zone)
 }
 
 /** Drops the running fast without a record. */
-fun PlannerSettings.discardFast(): PlannerSettings = copy(activeFast = null)
+fun PlannerSettings.discardFast(at: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): PlannerSettings =
+    if (activeFast == null) this else copy(activeFast = null).skippingWindowAt(at, zone)
+
+internal fun PlannerSettings.withRecord(record: FastRecord): PlannerSettings =
+    copy(history = (listOf(record) + history).take(PlannerSettings.MaxHistory))
+
+/** Whoever ends a fast inside a fasting window is done with that window: the watch must not run it on. */
+internal fun PlannerSettings.skippingWindowAt(at: Instant, zone: ZoneId): PlannerSettings {
+    val plan = fasting.plan() as? FastingPlan.DailyWindow ?: return this
+    val state = plan.stateAt(at, zone)
+    return if (state.phase == FastingPhase.FASTING) copy(skipWindowsBefore = state.until) else this
+}
 
 fun PlannerSettings.deleteRecord(record: FastRecord): PlannerSettings = copy(history = history - record)
 

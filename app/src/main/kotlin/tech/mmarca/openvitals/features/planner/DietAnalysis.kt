@@ -69,16 +69,19 @@ data class TodayIntake(
 
 /**
  * Mean daily energy spent in training above rest over [days] days. A workout without active
- * energy counts its total less the basal rate over its length.
+ * energy counts its total less the basal rate over its length. Null when there were workouts
+ * and none says what it burned; with only some silent the result is a lower bound.
  */
-fun exerciseKcalPerDay(workouts: List<ExerciseData>, bmrKcal: Double?, days: Long): Double =
-    workouts.sumOf { workout ->
+fun exerciseKcalPerDay(workouts: List<ExerciseData>, bmrKcal: Double?, days: Long): Double? {
+    val energies = workouts.mapNotNull { workout ->
         workout.activeCaloriesKcal
             ?: workout.totalCaloriesKcal?.let { total ->
                 val resting = (bmrKcal ?: 0.0) * Duration.ofMillis(workout.durationMs).toMinutes() / MinutesPerDay
                 max(0.0, total - resting)
             }
-            ?: 0.0
-    } / days
+    }
+    if (workouts.isNotEmpty() && energies.isEmpty()) return null
+    return energies.sum() / days
+}
 
 private const val MinutesPerDay = 1440.0

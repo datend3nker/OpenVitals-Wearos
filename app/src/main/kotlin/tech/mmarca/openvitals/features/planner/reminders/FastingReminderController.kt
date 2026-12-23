@@ -32,8 +32,7 @@ class FastingReminderController @Inject constructor(
     override fun applyStoredConfig() = schedule(Instant.now())
 
     /** The alarm for [kind] at [at] rang. */
-    fun handleReminderAlarm(kind: FastingEventKind, at: Instant) {
-        val now = Instant.now()
+    fun handleReminderAlarm(kind: FastingEventKind, at: Instant, now: Instant = Instant.now()) {
         val settings = planner.settings.value
         if (settings.remindsAboutFasting() && hasNotificationPermission(context) &&
             Duration.between(at, now) < MaxDelay

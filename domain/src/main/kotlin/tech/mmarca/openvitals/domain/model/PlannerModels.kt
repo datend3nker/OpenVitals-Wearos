@@ -33,11 +33,18 @@ data class PlannerSettings(
      * background, where weight and height may not be readable, so it asks this.
      */
     val fastingAllowed: Boolean = false,
+    /** The watch turned its timer off; no plan goes there until the user starts or changes one. */
+    val watchStopped: Boolean = false,
+    /** A fast was ended inside a fasting window: the windows that began before this are over. */
+    val skipWindowsBefore: Instant? = null,
+    /** The ids of the watch's actions already applied, newest last, at most [MaxWatchEvents]. */
+    val appliedWatchEvents: List<String> = emptyList(),
 ) {
     fun overridesFor(goal: DietGoal): DietOverrides = overrides[goal] ?: DietOverrides()
 
     companion object {
         const val MaxHistory = 200
+        const val MaxWatchEvents = 64
     }
 }
 

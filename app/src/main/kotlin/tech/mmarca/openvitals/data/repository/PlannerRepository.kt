@@ -32,7 +32,8 @@ class PlannerRepository @Inject constructor(
         synchronized(this) {
             val next = transform(state.value)
             if (next == state.value) return
-            prefs.edit { putString(KeySettings, encodePlannerSettings(next)) }
+            // Written through: a watch's action is acknowledged, and forgotten there, once this returns.
+            prefs.edit(commit = true) { putString(KeySettings, encodePlannerSettings(next)) }
             state.value = next
         }
     }

@@ -13,6 +13,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -165,7 +166,17 @@ private fun TargetRows(
         { stringResource(R.string.planner_grams, unitFormatter.count(it.roundToInt())) }
     NutrientRow(stringResource(R.string.planner_protein), intake?.proteinGrams, plan.proteinGrams, grams)
     NutrientRow(stringResource(R.string.planner_fibre), intake?.fibreGrams, plan.fibreGrams, grams)
-    if (intake == null) SecondaryText(stringResource(R.string.planner_nothing_logged))
+    if (intake == null) {
+        SecondaryText(
+            stringResource(
+                if (ui.data?.intakeReadFailed == true) {
+                    R.string.planner_intake_unreadable
+                } else {
+                    R.string.planner_nothing_logged
+                },
+            ),
+        )
+    }
 
     val maintenance = stringResource(
         if (plan.maintenanceSource == MaintenanceSource.MEASURED) {
@@ -234,7 +245,15 @@ private fun WeightCard(
     PlannerCard(title = stringResource(R.string.planner_weight_trend)) {
         val latest = ui.weights.lastOrNull()
         if (latest == null) {
-            SecondaryText(stringResource(R.string.planner_no_weigh_ins))
+            SecondaryText(
+                stringResource(
+                    if (ui.data?.weightReadFailed == true) {
+                        R.string.planner_weight_unreadable
+                    } else {
+                        R.string.planner_no_weigh_ins
+                    },
+                ),
+            )
             return@PlannerCard
         }
         Text(unitFormatter.bodyMass(latest.weightKg).text, style = MaterialTheme.typography.headlineMedium)
@@ -244,7 +263,7 @@ private fun WeightCard(
                 dateTimeFormatterProvider.mediumDate().format(latest.date),
             ),
         )
-        val change = weeklyWeightChangeKg(ui.weights, latest.date)
+        val change = remember(ui.weights) { weeklyWeightChangeKg(ui.weights, latest.date) }
         SecondaryText(
             when {
                 change == null -> stringResource(R.string.planner_weight_no_trend)

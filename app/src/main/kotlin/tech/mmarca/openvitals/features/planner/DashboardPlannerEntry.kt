@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -13,6 +14,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Instant
 import java.time.ZoneId
 import javax.inject.Inject
+import kotlinx.coroutines.delay
 import tech.mmarca.healthcalculations.insights.FastingPhase
 import tech.mmarca.healthcalculations.insights.stateAt
 import tech.mmarca.openvitals.R
@@ -21,6 +23,8 @@ import tech.mmarca.openvitals.data.repository.contract.PlannerPreferences
 import tech.mmarca.openvitals.domain.model.FastingKind
 import tech.mmarca.openvitals.domain.model.PlannerSettings
 import tech.mmarca.openvitals.ui.components.OpenVitalsListRow
+
+private const val SummaryTickMillis = 30_000L
 
 /** Only the stored plan: the dashboard reads nothing from Health Connect for this row. */
 @HiltViewModel
@@ -37,10 +41,17 @@ internal fun DashboardPlannerEntry(
     viewModel: DashboardPlannerViewModel = hiltViewModel(),
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    // The row's text changes with the clock, not only with the settings.
+    val now by produceState(Instant.now(), settings) {
+        while (true) {
+            value = Instant.now()
+            delay(SummaryTickMillis)
+        }
+    }
     OpenVitalsListRow(
         title = stringResource(R.string.screen_planner),
         icon = Icons.Outlined.Restaurant,
-        supporting = plannerSummary(settings, Instant.now(), dateTimeFormatterProvider),
+        supporting = plannerSummary(settings, now, dateTimeFormatterProvider),
         onClick = onOpen,
         modifier = modifier,
     )

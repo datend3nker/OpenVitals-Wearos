@@ -54,6 +54,8 @@
     <string name="planner_fibre">Fibre</string>
     <string name="planner_grams">%1$s g</string>
     <string name="planner_of_target">%1$s of %2$s</string>
+    <string name="planner_intake_unreadable">Food data could not be read from Health Connect just now.</string>
+    <string name="planner_weight_unreadable">Weight data could not be read from Health Connect just now.</string>
     <string name="planner_nothing_logged">Nothing logged today. Log food in your food app and let it write to Health Connect.</string>
     <string name="planner_maintenance_formula">Maintenance about %1$s, estimated from your body data.</string>
     <string name="planner_maintenance_measured">Maintenance about %1$s, from your own food and weight data.</string>
@@ -150,6 +152,8 @@
     <string name="planner_reminders">Reminders</string>
     <string name="planner_reminders_window">When the eating window opens and closes, and when a fast reaches its goal</string>
     <string name="planner_reminders_low_days">On the morning of a low-energy day</string>
+    <string name="planner_watch_stopped">The timer was turned off on your watch.</string>
+    <string name="planner_watch_resume">Send to the watch again</string>
     <string name="planner_turn_off">Turn fasting plan off</string>
     <string name="planner_history">History</string>
     <string name="planner_history_done">%1$s · goal %2$s reached</string>

@@ -47,7 +47,7 @@ internal fun parseOwnValue(text: String, range: ClosedFloatingPointRange<Double>
 private fun Double?.asInput(): String = when {
     this == null -> ""
     this == roundToInt().toDouble() -> roundToInt().toString()
-    else -> String.format(Locale.getDefault(), "%.2f", this).trimEnd('0')
+    else -> String.format(Locale.ROOT, "%.2f", this).trimEnd('0')
 }
 
 @Composable

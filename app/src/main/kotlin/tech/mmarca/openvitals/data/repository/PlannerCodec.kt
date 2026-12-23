@@ -43,6 +43,9 @@ internal fun encodePlannerSettings(settings: PlannerSettings): String = JSONObje
         },
     )
     put("fastingAllowed", settings.fastingAllowed)
+    put("watchStopped", settings.watchStopped)
+    settings.skipWindowsBefore?.let { put("skipWindowsBefore", it.toEpochMilli()) }
+    put("watchEvents", JSONArray(settings.appliedWatchEvents))
 }.toString()
 
 /** Nothing stored, or a file that cannot be read, is a planner not yet set up. */
@@ -59,6 +62,7 @@ private fun decode(json: JSONObject): PlannerSettings {
     val overrides = json.optJSONObject("overrides")
     val active = json.optJSONObject("activeFast")
     val history = json.optJSONArray("history")
+    val events = json.optJSONArray("watchEvents")
     return PlannerSettings(
         answers = json.optJSONObject("answers")?.let(::decodeAnswers),
         goal = enumOrNull<DietGoal>(json.optString("goal")),
@@ -79,6 +83,13 @@ private fun decode(json: JSONObject): PlannerSettings {
             )
         },
         fastingAllowed = json.optBoolean("fastingAllowed"),
+        watchStopped = json.optBoolean("watchStopped"),
+        skipWindowsBefore = if (json.has("skipWindowsBefore")) {
+            Instant.ofEpochMilli(json.getLong("skipWindowsBefore"))
+        } else {
+            null
+        },
+        appliedWatchEvents = List(events?.length() ?: 0) { events!!.getString(it) },
     )
 }
 

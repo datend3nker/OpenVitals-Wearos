@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
@@ -44,6 +45,19 @@ internal fun weeklyWeightChangeKg(weights: List<WeighIn>, latest: LocalDate): Do
 @Composable
 internal fun WeightSparkline(weights: List<WeighIn>, description: String) {
     val color = MaterialTheme.colorScheme.primary
+    // Each day as a share of the width and height, worked out once.
+    val shares = remember(weights) {
+        val first = weights.first().date
+        val days = max(1L, ChronoUnit.DAYS.between(first, weights.last().date))
+        val low = weights.minOf { it.weightKg }
+        val range = max(MinRangeKg, weights.maxOf { it.weightKg } - low)
+        weights.map {
+            Offset(
+                x = ChronoUnit.DAYS.between(first, it.date).toFloat() / days,
+                y = 1f - ((it.weightKg - low) / range).toFloat(),
+            )
+        }
+    }
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
@@ -51,16 +65,7 @@ internal fun WeightSparkline(weights: List<WeighIn>, description: String) {
             .padding(top = Spacing.sm)
             .semantics { contentDescription = description },
     ) {
-        val first = weights.first().date
-        val days = max(1L, ChronoUnit.DAYS.between(first, weights.last().date))
-        val low = weights.minOf { it.weightKg }
-        val range = max(MinRangeKg, weights.maxOf { it.weightKg } - low)
-        val points = weights.map {
-            Offset(
-                x = size.width * ChronoUnit.DAYS.between(first, it.date) / days,
-                y = size.height * (1f - ((it.weightKg - low) / range).toFloat()),
-            )
-        }
+        val points = shares.map { Offset(size.width * it.x, size.height * it.y) }
         val path = Path().apply {
             moveTo(points.first().x, points.first().y)
             points.drop(1).forEach { lineTo(it.x, it.y) }
