@@ -103,6 +103,9 @@ any part of this can be switched off.
   OpenWatch, which keeps a copy and corrects the altitude a Garmin watch recorded with them.
   The tiles are public terrain data; they say which regions you have tiles for, nothing else.
   Switching the correction off, or deleting a tile, removes it from OpenWatch too.
+- If you allow it in OpenWatch (`sleep`), the last 14 nights as the sleep screen shows them (minutes
+  asleep, awake, per stage and in bed, and when you went to bed and got up, after your choice of sleep
+  source) go to OpenWatch, which shows the same night on your Wear OS watch.
 - OpenVitals shows the watch OpenWatch syncs on its dashboard (name, battery, last sync)
   and can ask OpenWatch to sync it.
 - Your runs' dynamics, which OpenWatch works out from a Wear OS watch's motion sensors

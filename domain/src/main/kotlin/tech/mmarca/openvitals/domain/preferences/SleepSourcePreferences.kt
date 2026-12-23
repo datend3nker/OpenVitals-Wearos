@@ -3,7 +3,9 @@ package tech.mmarca.openvitals.domain.preferences
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 
 /**
  * Which app's sleep is used when several write the same night to Health Connect. Health Connect's
@@ -21,6 +23,9 @@ interface SleepSourcePreferences {
 
     /** Chooses [key] for the night, or with null goes back to the default. Choices older than a year are dropped. */
     fun setNightSource(date: LocalDate, key: String?)
+
+    /** Emits when the default or a night's own choice changes, starting with the current one. */
+    val choiceChanges: Flow<Unit> get() = preferredSleepSourceFlow.map { }
 
     /** The default and every night's own choice, as the sleep merge reads them. */
     fun choice(): SleepSourceChoice

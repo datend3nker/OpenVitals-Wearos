@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.stateIn
@@ -39,6 +40,8 @@ import tech.mmarca.openvitals.core.performance.AppForegroundGate
 import tech.mmarca.openvitals.data.repository.contract.BodyProfilePreferences
 import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
 import tech.mmarca.openvitals.data.repository.contract.RunDynamicsRepository
+import tech.mmarca.openvitals.data.repository.contract.SleepWindowPreferences
+import tech.mmarca.openvitals.domain.preferences.SleepSourcePreferences
 import tech.mmarca.openvitals.features.manualentry.activity.recording.ActivityRecordingController
 import tech.mmarca.openvitals.sensors.ble.BleSensorCoordinator
 
@@ -51,6 +54,7 @@ import tech.mmarca.openvitals.sensors.ble.BleSensorCoordinator
  *   ([OpenWatchSharedSettings]);
  * - the run plans among the workout plans, to OpenWatch only ([OpenWatchSharedPlans]), which gives them
  *   to a watch to run without the phone;
+ * - the last 14 nights as the sleep screen shows them, to OpenWatch only, for its watch ([OpenWatchSharedSleep]);
  * - the elevation tiles imported here, to OpenWatch only, while altitude correction is on
  *   ([OpenWatchElevationTiles]);
  * - the paired watches for the dashboard tile, and "sync now";
@@ -78,6 +82,9 @@ class OpenWatchLink @Inject constructor(
     private val runDynamics: RunDynamicsRepository,
     private val observations: ObservationRepository,
     private val sharedPlans: OpenWatchSharedPlans,
+    private val sharedSleep: OpenWatchSharedSleep,
+    private val sleepSources: SleepSourcePreferences,
+    private val sleepWindow: SleepWindowPreferences,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -164,6 +171,21 @@ class OpenWatchLink @Inject constructor(
         scope.launch { client.hostSettings.collect(sharedSettings::onHostSettings) }
         // The run plans, whole each time: the watch takes the list as it stands.
         scope.launch { sharedPlans.offers.collect { client.setPlans(it) } }
+        // The nights as the sleep screen shows them, only while OpenWatch lets this app (`sleep`): when it is granted,
+        // when the sleep source or window changes, and when OpenWatch wrote a sleep session.
+        scope.launch {
+            combine(
+                client.status.map { it.grantsSleep() }.distinctUntilChanged(),
+                sleepSources.choiceChanges,
+                sleepWindow.sleepWindowFlow,
+                merge(flowOf(Unit), client.dataWritten.filter { "SleepSession" in it.recordTypes }.map { }),
+            ) { granted, _, _, _ -> granted }.filter { it }.collectLatest {
+                sharedSleep.offer()?.let { nights ->
+                    client.setSleepNights(nights)
+                    Log.i(TAG, "shared ${nights.nights.size} sleep night(s)")
+                }
+            }
+        }
         // Every tile is named; the library hands over the files OpenWatch says it lacks.
         scope.launch { elevationTiles.offers.collect { client.setElevationTiles(it, elevationTiles::open) } }
         scope.launch {
@@ -245,6 +267,9 @@ class OpenWatchLink @Inject constructor(
 
     /** [ecgGranted] as it changes: a grant given or taken back on OpenWatch's Connected apps screen. */
     val ecgGrants: Flow<Boolean> = client.status.map { it.grantsEcg() }.distinctUntilChanged()
+
+    private fun OpenLinkStatus.grantsSleep(): Boolean =
+        (this as? OpenLinkStatus.Connected)?.state?.grantedCapabilities?.contains(OpenLink.CAPABILITY_SLEEP) == true
 
     private fun OpenLinkStatus.grantsEcg(): Boolean =
         (this as? OpenLinkStatus.Connected)?.state?.grantedCapabilities?.contains(OpenLink.CAPABILITY_ECG) == true
