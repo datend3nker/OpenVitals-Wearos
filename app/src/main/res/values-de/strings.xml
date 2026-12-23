@@ -4121,6 +4121,11 @@
     <string name="watch_workout_trimp">Trainingsbelastung (TRIMP): %1$s</string>
     <string name="watch_workout_hrr_1">Herzfrequenzerholung nach 1 Minute: %1$d bpm</string>
     <string name="watch_workout_hrr_2">Herzfrequenzerholung nach 2 Minuten: %1$d bpm</string>
+    <string name="watch_workout_phone_gps_title">GPS dieses Handys nutzen</string>
+    <string name="watch_workout_phone_gps_body">Die Uhr lässt ihr eigenes GPS aus und spart Akku, solange dieses Handy, das du bei dir trägst, ihr die Positionen liefert. Bleiben sie aus, nutzt sie wieder ihr eigenes GPS. Braucht außerdem „Handy-GPS für Trainings auf der Uhr“ in OpenWatch.</string>
+    <string name="watch_workout_phone_segments_title">Vom Handy aufgezeichnet</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s, Uhr nicht erreichbar</string>
+    <string name="watch_workout_phone_ascent">%1$s Anstieg</string>
     <string name="watch_workout_done">Fertig</string>
     <string name="health_mirror_title">Lokale Kopie</string>
     <string name="health_mirror_body">OpenVitals behält eine Kopie dessen, was es aus Health Connect liest, damit sich Bildschirme ohne Warten öffnen. Sie wird bei jedem Öffnen der App aktualisiert.</string>

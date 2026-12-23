@@ -13,6 +13,18 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import tech.mmarca.openvitals.openwatch.offers
+import tech.mmarca.openlink.OpenLinkRecordingFeature
+import tech.mmarca.openlink.OpenLinkDevice
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -52,6 +64,24 @@ internal fun RecordOnWatchSwitch(
             )
         }
         Switch(checked = checked, onCheckedChange = onCheckedChange)
+    }
+}
+
+/** The phone's GPS for the watch's workout, offered where the watch takes it (OpenWatch's `PHONE_GPS`). */
+@Composable
+internal fun WatchPhoneGpsSwitch(device: OpenLinkDevice, chosen: Boolean, onChosen: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+    if (!device.offers(OpenLinkRecordingFeature.PHONE_GPS)) return
+    var checked by rememberSaveable { mutableStateOf(chosen) }
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = stringResource(R.string.watch_workout_phone_gps_title), style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = stringResource(R.string.watch_workout_phone_gps_body),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(checked = checked, onCheckedChange = { checked = it; onChosen(it) })
     }
 }
 
@@ -133,7 +163,7 @@ internal fun WatchWorkoutScreen(
                     Text(stringResource(R.string.action_finish))
                 }
             }
-            state.summary?.let { WatchWorkoutSummary(it) }
+            state.summary?.let { WatchWorkoutSummary(it, unitFormatter) }
             if (state.phase.isOver) {
                 OpenVitalsButton(onClick = onDone, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.watch_workout_done))
@@ -144,7 +174,7 @@ internal fun WatchWorkoutScreen(
 }
 
 @Composable
-private fun WatchWorkoutSummary(summary: OpenLinkWorkoutSummary) {
+private fun WatchWorkoutSummary(summary: OpenLinkWorkoutSummary, unitFormatter: UnitFormatter) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(text = stringResource(R.string.watch_workout_summary_title), style = MaterialTheme.typography.titleSmall)
         summary.zoneSeconds.forEachIndexed { index, seconds ->
@@ -160,6 +190,26 @@ private fun WatchWorkoutSummary(summary: OpenLinkWorkoutSummary) {
         }
         summary.heartRateRecovery1MinBpm?.let { Text(stringResource(R.string.watch_workout_hrr_1, it)) }
         summary.heartRateRecovery2MinBpm?.let { Text(stringResource(R.string.watch_workout_hrr_2, it)) }
+        if (summary.phoneSegments.isNotEmpty()) {
+            Text(
+                text = stringResource(R.string.watch_workout_phone_segments_title),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            val time = remember { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withZone(ZoneId.systemDefault()) }
+            summary.phoneSegments.forEach { segment ->
+                val span = stringResource(
+                    R.string.watch_workout_phone_segment,
+                    time.format(Instant.ofEpochMilli(segment.startMillis)),
+                    time.format(Instant.ofEpochMilli(segment.endMillis)),
+                )
+                val figures = listOfNotNull(
+                    segment.distanceMeters?.let { unitFormatter.distance(it.toDouble()).text },
+                    segment.ascentMeters?.takeIf { it > 0 }?.let { stringResource(R.string.watch_workout_phone_ascent, unitFormatter.elevation(it.toDouble()).text) },
+                )
+                Text(text = (listOf(span) + figures).joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
     }
 }
 

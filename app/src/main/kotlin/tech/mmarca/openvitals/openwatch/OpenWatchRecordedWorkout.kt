@@ -76,6 +76,11 @@ class OpenWatchRecordedWorkout @Inject constructor(
     /** The workout held, running or just ended; null for none. */
     val state: StateFlow<WatchWorkoutState?> = _state.asStateFlow()
 
+    /** The user's choice to have the phone give the watch its GPS; sent only to a watch that offers it. */
+    var phoneGps: Boolean
+        get() = prefs.getBoolean(KEY_PHONE_GPS, false)
+        set(value) = prefs.edit { putBoolean(KEY_PHONE_GPS, value) }
+
     /** The watches and scale OpenWatch reports, for the start screen's offer. */
     val devices: StateFlow<List<OpenLinkDevice>> = link.devices
 
@@ -113,6 +118,7 @@ class OpenWatchRecordedWorkout @Inject constructor(
         )
         _state.value = held
         persist(held)
+        if (phoneGps) link.lendLocation()
         send(held, goal)
     }
 
@@ -135,7 +141,10 @@ class OpenWatchRecordedWorkout @Inject constructor(
         val next = held.after(report)
         if (next == held) return
         _state.value = next
-        if (next.phase.isOver) clearPersisted()
+        if (next.phase.isOver) {
+            clearPersisted()
+            link.endLocationLoan()
+        }
     }
 
     /**
@@ -158,7 +167,7 @@ class OpenWatchRecordedWorkout @Inject constructor(
     }
 
     private fun send(held: WatchWorkoutState, goal: String? = null) = link.startRecording(
-        watchRecordingRequest(held, goal, watchRecordingProfile(bodyProfile.bodyProfile(), unitPreferences.unitSystem)),
+        watchRecordingRequest(held, goal, watchRecordingProfile(bodyProfile.bodyProfile(), unitPreferences.unitSystem), phoneGps),
     )
 
     private fun persist(held: WatchWorkoutState) = prefs.edit {
@@ -179,6 +188,7 @@ class OpenWatchRecordedWorkout @Inject constructor(
         const val PREFS = "openwatch_link"
         const val SESSION_PREFIX = "openvitals-watch-"
         const val KEY_SESSION = "watch_workout_session"
+        const val KEY_PHONE_GPS = "watch_workout_phone_gps"
         const val KEY_DEVICE = "watch_workout_device"
         const val KEY_TYPE = "watch_workout_type"
         const val KEY_STARTED_AT = "watch_workout_started_at"

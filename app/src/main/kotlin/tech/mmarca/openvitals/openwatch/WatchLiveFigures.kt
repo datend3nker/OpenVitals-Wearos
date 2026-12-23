@@ -5,6 +5,7 @@ import tech.mmarca.healthcalculations.insights.HeartRateZoneBasis
 import tech.mmarca.healthcalculations.insights.HeartRateZones
 import tech.mmarca.healthcalculations.preferences.BodyProfile
 import tech.mmarca.openlink.OpenLinkDevice
+import tech.mmarca.openlink.OpenLinkGpsSource
 import tech.mmarca.openlink.OpenLinkLiveMetrics
 import tech.mmarca.openlink.OpenLinkRecordingFeature
 import tech.mmarca.openlink.OpenLinkRecordingMode
@@ -55,6 +56,7 @@ internal fun watchRecordingRequest(
     held: WatchWorkoutState,
     goal: String?,
     profile: WatchRecordingProfile,
+    phoneGps: Boolean = false,
 ): OpenLinkRecordingRequest = OpenLinkRecordingRequest(
     sessionId = held.sessionId,
     exerciseType = held.exerciseType,
@@ -62,6 +64,8 @@ internal fun watchRecordingRequest(
     deviceId = held.deviceId,
     mode = OpenLinkRecordingMode.RECORD,
     goal = goal,
+    // The client library sends it only to a watch that offers it, and the watch's own GPS stands otherwise.
+    gpsSource = if (phoneGps) OpenLinkGpsSource.PHONE else OpenLinkGpsSource.WATCH,
     maxHeartRateBpm = profile.maxHeartRateBpm,
     zoneBounds = profile.zoneBounds,
     units = profile.units,

@@ -13,6 +13,7 @@ import tech.mmarca.openlink.OpenLinkDeviceKind
 import tech.mmarca.openlink.OpenLinkIntegration
 import tech.mmarca.openlink.OpenLinkLiveMetrics
 import tech.mmarca.openlink.OpenLinkRecordingFeature
+import tech.mmarca.openlink.OpenLinkGpsSource
 import tech.mmarca.openlink.OpenLinkRecordingMode
 import tech.mmarca.openlink.OpenLinkRecordingPhase
 import tech.mmarca.openlink.OpenLinkUnits
@@ -121,6 +122,8 @@ class WatchLiveFiguresTest {
         assertEquals(190, request.maxHeartRateBpm)
         assertEquals(sent.zoneBounds, request.zoneBounds)
         assertEquals(OpenLinkUnits.IMPERIAL, request.units)
+        assertEquals(OpenLinkGpsSource.WATCH, request.gpsSource)
+        assertEquals(OpenLinkGpsSource.PHONE, watchRecordingRequest(held, null, sent, phoneGps = true).gpsSource)
     }
 
     @Test

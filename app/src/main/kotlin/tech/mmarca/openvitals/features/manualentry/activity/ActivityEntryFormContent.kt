@@ -30,6 +30,8 @@ internal fun ActivityEntryFormContent(
     viewModel: ActivityEntryViewModel,
     watchDevice: OpenLinkDevice? = null,
     onStartOnWatch: (String, String?) -> Unit = { _, _ -> },
+    phoneGps: Boolean = false,
+    onPhoneGpsChange: (Boolean) -> Unit = {},
 ) {
     val goalChoices by viewModel.recordingGoalChoices.collectAsState()
     // The zones read the year's maximum and the day's resting rate: once, when the setup shows.
@@ -57,6 +59,8 @@ internal fun ActivityEntryFormContent(
                     onRequestWritePermission = onRequestWritePermissions,
                     watchDevice = watchDevice,
                     onStartOnWatch = onStartOnWatch,
+                    phoneGps = phoneGps,
+                    onPhoneGpsChange = onPhoneGpsChange,
                     modifier = cardModifier,
                 )
                 ActivityEntryMode.START_HUB -> ActivityStartHub(

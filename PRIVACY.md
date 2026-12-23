@@ -111,6 +111,10 @@ any part of this can be switched off.
   there comes back. No food, weight or other health figure goes with them.
 - OpenVitals shows the watch OpenWatch syncs on its dashboard (name, battery, last sync)
   and can ask OpenWatch to sync it.
+- For a workout your watch records, you can let this phone give the watch its GPS (off by
+  default). OpenVitals only asks OpenWatch for that; OpenWatch reads the position and sends it
+  to your watch. A finished workout may list the stretches OpenWatch recorded on the phone while
+  the watch was out of reach (times, distance, ascent); no positions reach OpenVitals for them.
 - Your runs' dynamics, which OpenWatch works out from a Wear OS watch's motion sensors
   (cadence, step-time variation, estimated ground contact and flight time, the impact at the
   wrist, arm swing and carriage, and the difference between the two feet, a row per minute),
