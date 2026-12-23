@@ -386,11 +386,6 @@ fun AppNavigation(
                             Screen.ActivityEntry.createRoute(mode = Screen.ActivityEntryMode.RECORD),
                         )
                     },
-                    onOpenDeviceStatus = {
-                        navController.navigate(Screen.SettingsSensors.route) {
-                            launchSingleTop = true
-                        }
-                    },
                     plannerEntry = { modifier ->
                         DashboardPlannerEntry(
                             dateTimeFormatterProvider = dateTimeFormatterProvider,

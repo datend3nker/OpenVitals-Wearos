@@ -1,5 +1,6 @@
 package tech.mmarca.openvitals.features.manualentry.activity.recording
 
+import tech.mmarca.openvitals.ui.components.NotificationPermissionRequest
 import tech.mmarca.openvitals.ui.components.OpenVitalsCard
 
 import tech.mmarca.openvitals.features.manualentry.*
@@ -35,12 +36,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.MyLocation
 import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -53,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -70,6 +69,7 @@ import tech.mmarca.openvitals.ui.theme.WorkoutColor
 import tech.mmarca.openvitals.ui.components.OpenVitalsButton
 import tech.mmarca.openvitals.ui.components.OpenVitalsOutlinedButton
 import tech.mmarca.openvitals.ui.components.OpenVitalsSurface
+import tech.mmarca.openvitals.ui.components.SwitchRow
 import androidx.compose.foundation.layout.PaddingValues
 import tech.mmarca.openvitals.ui.theme.Spacing
 import tech.mmarca.openvitals.features.workoutplans.durationText
@@ -88,7 +88,8 @@ internal fun ActivityRecordingSetupScreen(
     onRequestLocationPermission: () -> Unit,
     onStartPlan: () -> Unit = {},
     onStartTodayPlan: (String) -> Unit = {},
-    onRequestActivityRecognitionPermission: () -> Unit,
+    onRequestActivityRecognitionPermission: (withoutGps: Boolean) -> Unit,
+    notifications: NotificationPermissionRequest,
     onChooseSource: () -> Unit,
     onRequestWritePermission: () -> Unit,
     watchDevice: OpenLinkDevice? = null,
@@ -234,24 +235,13 @@ internal fun ActivityRecordingSetupScreen(
                         BleSensorCapability.HEART_RATE in status.capabilities
                 }
                 if (hasHeartRateSensor) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.activity_recording_hrr_title),
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                            Text(
-                                text = stringResource(R.string.activity_recording_hrr_body),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Switch(
-                            checked = hrrTest,
-                            onCheckedChange = { hrrTest = it },
-                            enabled = baseEnabled,
-                        )
-                    }
+                    SwitchRow(
+                        title = stringResource(R.string.activity_recording_hrr_title),
+                        body = stringResource(R.string.activity_recording_hrr_body),
+                        checked = hrrTest,
+                        onCheckedChange = { hrrTest = it },
+                        enabled = baseEnabled,
+                    )
                     if (hrrTest) {
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             OutlinedTextField(
@@ -287,36 +277,38 @@ internal fun ActivityRecordingSetupScreen(
             OpenVitalsButton(
                 onClick = {
                     if (guidedPlan != null) {
-                        onStartPlan()
+                        notifications.request(onStartPlan)
                         return@OpenVitalsButton
                     }
                     if (watchMode) {
                         onStartOnWatch(watchDevice!!.id, (watchPlan as? WatchWorkoutPlan.Parsed.Plan)?.goal)
                         return@OpenVitalsButton
                     }
-                    when (
-                        val action = activityRecordingStartAction(
-                            supportsStepCounting = selectedType.supportsStepCounting,
-                            hasActivityRecognitionPermission = sensorReadiness.hasActivityRecognitionPermission,
-                            supportsGpsRoute = selectedType.supportsGpsRoute,
-                            recordingWithoutGps = recordingWithoutGps,
-                            hasPrecisePermission = gpsFixState.hasPrecisePermission,
-                            hrrTest = hrrTest,
-                            recordingSensor = selectedType.recordingSensor,
-                            latestPreciseFix = latestPreciseFix,
-                            restSecondsText = restSecondsText,
-                            hrrWarmupMinutesText = hrrWarmupMinutesText,
-                            hrrTargetBpmText = hrrTargetBpmText,
-                        )
-                    ) {
-                        ActivityRecordingStartAction.RequestActivityRecognitionPermission ->
-                            onRequestActivityRecognitionPermission()
+                    fun startAction(hasActivityRecognitionPermission: Boolean) = activityRecordingStartAction(
+                        supportsStepCounting = selectedType.supportsStepCounting,
+                        hasActivityRecognitionPermission = hasActivityRecognitionPermission,
+                        supportsGpsRoute = selectedType.supportsGpsRoute,
+                        recordingWithoutGps = recordingWithoutGps,
+                        hasPrecisePermission = gpsFixState.hasPrecisePermission,
+                        hrrTest = hrrTest,
+                        recordingSensor = selectedType.recordingSensor,
+                        latestPreciseFix = latestPreciseFix,
+                        restSecondsText = restSecondsText,
+                        hrrWarmupMinutesText = hrrWarmupMinutesText,
+                        hrrTargetBpmText = hrrTargetBpmText,
+                    )
+                    when (val action = startAction(sensorReadiness.hasActivityRecognitionPermission)) {
+                        ActivityRecordingStartAction.RequestActivityRecognitionPermission -> {
+                            val startsAtGrant = startsAtActivityRecognitionGrant(startAction(hasActivityRecognitionPermission = true))
+                            notifications.request { onRequestActivityRecognitionPermission(startsAtGrant) }
+                        }
                         ActivityRecordingStartAction.RequestLocationPermission ->
                             onRequestLocationPermission()
                         is ActivityRecordingStartAction.StartHeartRateRecoveryTest ->
-                            onStartHeartRateRecoveryTest(action.config)
-                        is ActivityRecordingStartAction.StartRecording ->
+                            notifications.request { onStartHeartRateRecoveryTest(action.config) }
+                        is ActivityRecordingStartAction.StartRecording -> notifications.request {
                             onStartRecording(action.initialFix, action.restSeconds, action.withoutGps)
+                        }
                     }
                 },
                 enabled = if (guidedPlan != null || watchMode) baseEnabled && watchPlan != WatchWorkoutPlan.Parsed.Invalid else enabled,
@@ -341,13 +333,7 @@ internal fun ActivityRecordingSetupScreen(
                 Text(stringResource(R.string.activity_entry_choose_another_source))
             }
 
-            state.entryError?.let { error ->
-                Text(
-                    text = activityEntryErrorText(error, state.detailError),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
+            ActivityEntryStartError(state)
         }
     }
 }
@@ -418,6 +404,14 @@ internal fun activityRecordingStartAction(
         withoutGps = recordingWithoutGps,
     )
 }
+
+/**
+ * Whether a recording starts as soon as the activity recognition grant comes in: only when
+ * [afterGrant], the start action with that grant held, is starting without GPS. A recovery test
+ * is set up first, and with GPS the location grant and a fix come first.
+ */
+internal fun startsAtActivityRecognitionGrant(afterGrant: ActivityRecordingStartAction): Boolean =
+    afterGrant is ActivityRecordingStartAction.StartRecording && afterGrant.withoutGps
 
 internal data class RecordingSensorReadiness(
     val hasRequiredSensor: Boolean,
@@ -720,7 +714,11 @@ internal fun ActivityPlanRunSetupCard(
             style = MaterialTheme.typography.titleMedium,
         )
         Text(
-            text = stringResource(R.string.activity_recording_plan_setup_summary, guidedPlan.steps.size, plannedMinutes),
+            text = stringResource(
+                R.string.activity_recording_plan_setup_summary,
+                pluralStringResource(R.plurals.workout_plan_step_count, guidedPlan.steps.size, guidedPlan.steps.size),
+                plannedMinutes,
+            ),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -746,7 +744,7 @@ internal fun ActivityPlanRunSetupCard(
                         }
                     }
                     val goal = when (step.goalKind) {
-                        ActivityPlanGoalKind.REPS -> stringResource(R.string.activity_entry_plan_preview_reps, step.goalValue.toInt())
+                        ActivityPlanGoalKind.REPS -> pluralStringResource(R.plurals.activity_entry_plan_preview_reps, step.goalValue.toInt(), step.goalValue.toInt())
                         ActivityPlanGoalKind.SECONDS -> durationText(step.goalValue)
                     }
                     val weight = step.weightKg?.let { unitFormatter.load(it).text }

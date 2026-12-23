@@ -196,7 +196,10 @@ data class ActivityEntryUiState(
     val detailError: ScreenError? = null,
     val validationErrors: Set<ActivityEntryValidationError> = emptySet(),
     val editRecordId: String? = null,
+    val editClientRecordId: String? = null,
     val isRecordingDraft: Boolean = false,
+    val recordingFinishedAt: Long? = null,
+    val needsSavedWorkout: Boolean = false,
     /** Set once the stored workout has filled the form. See [canSaveEdit]. */
     val editEntryLoaded: Boolean = false,
     /**
@@ -225,5 +228,12 @@ data class ActivityEntryUiState(
      * load failed. Saving then would overwrite the workout with the form's defaults.
      */
     val canSaveEdit: Boolean
-        get() = !isEditMode || editEntryLoaded
+        get() = !needsSavedWorkout && (!isEditMode || editEntryLoaded)
 }
+
+/**
+ * This state without the notification message once the permission is [granted]: the user came
+ * back from the notification settings. Any other message stays.
+ */
+internal fun ActivityEntryUiState.withNotificationGrant(granted: Boolean): ActivityEntryUiState =
+    if (granted && entryError == ActivityEntryError.NOTIFICATION_PERMISSION_NEEDED) copy(entryError = null) else this

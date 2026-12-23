@@ -2,8 +2,6 @@ package tech.mmarca.openvitals.healthconnect
 
 import android.content.Context
 import androidx.health.connect.client.permission.HealthPermission
-import androidx.health.connect.client.request.ReadRecordsRequest
-import androidx.health.connect.client.time.TimeRangeFilter
 import androidx.health.connect.client.records.Record
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.StateFlow
@@ -192,6 +190,16 @@ class HealthConnectManager @Inject constructor(
         if (foregroundGate.isForeground) return true
         if (!permissionService.isBackgroundHealthDataReadAvailable()) return false
         return HealthPermission.PERMISSION_READ_HEALTH_DATA_IN_BACKGROUND in grantedPermissions()
+    }
+
+    /**
+     * [readsOtherAppsDataNow] for the reads just made, asked after them. It waits until the gate
+     * knows whether the app was left by now: without that, reads made in the background right after
+     * it was left passed for complete.
+     */
+    suspend fun readOtherAppsDataUntilNow(): Boolean {
+        foregroundGate.awaitStopReport()
+        return readsOtherAppsDataNow()
     }
 
     /** Health Connect gives another app's route only to an app on screen that holds the route grant. */
@@ -751,38 +759,17 @@ class HealthConnectManager @Inject constructor(
         action: suspend (List<Record>) -> Unit,
     ) = syncRecordsReader.forEachRecordPage(recordType, start, end, action)
 
-    @Suppress("UNCHECKED_CAST")
+    internal suspend fun workoutIds(id: String, clientId: String? = null) = access.workoutIds(id, clientId)
+
     suspend fun findMatchingImportedClientRecordIds(
         recordType: KClass<out Record>,
         start: Instant,
         end: Instant,
         wantedIds: Set<String>,
     ): Set<String> {
-        if (wantedIds.isEmpty()) return emptySet()
-        val typedRecordType = recordType as KClass<Record>
-        val matches = mutableSetOf<String>()
-        var pageToken: String? = null
-        do {
-            val response = readerSupport.client().readRecords(
-                ReadRecordsRequest(
-                    recordType = typedRecordType,
-                    timeRangeFilter = TimeRangeFilter.between(start, end),
-                    pageSize = ImportedClientRecordIdPageSize,
-                    pageToken = pageToken,
-                ),
-            )
-            for (record in response.records) {
-                val clientRecordId = record.metadata.clientRecordId ?: continue
-                // No namespace filter: [wantedIds] is the authority. A hardcoded
-                // "apple_health_" check here once hid every CSV duplicate.
-                if (clientRecordId in wantedIds) {
-                    matches += clientRecordId
-                }
-            }
-            if (matches.size == wantedIds.size) break
-            pageToken = response.pageToken
-        } while (!pageToken.isNullOrBlank())
-        return matches
+        val known = access.knownImportedClientRecordIds(recordType, start, end, wantedIds)
+        if (known.size == wantedIds.size || access.coversImports(recordType, start)) return known
+        return known + syncRecordsReader.findMatchingImportedClientRecordIds(recordType, start, end, wantedIds - known, context.packageName)
     }
 
     private suspend fun <T> withSyncEnabled(block: suspend () -> T): T {
@@ -796,5 +783,3 @@ class HealthConnectManager @Inject constructor(
         availabilityService.invalidate()
     }
 }
-
-private const val ImportedClientRecordIdPageSize = 500

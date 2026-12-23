@@ -28,6 +28,7 @@ import io.mockk.every
 import io.mockk.Runs
 import io.mockk.just
 import io.mockk.mockk
+import io.mockk.mockkObject
 import io.mockk.verify
 import java.io.File
 import java.nio.ByteBuffer
@@ -1535,6 +1536,29 @@ class ActivityEntryViewModelTest {
         coVerify(exactly = 0) { repo.writeActivityEntry(any()) }
     }
 
+    @Test fun `returning from settings clears only a resolved notification error`() = runTest {
+        val context = mockk<Context>()
+        val vm = ActivityEntryViewModel(repository = activityRepo(canWrite = true), appContext = context)
+        advanceUntilIdle()
+        mockkObject(ActivityRecordingController.Companion) {
+            every { ActivityRecordingController.hasNotificationPermission(context) } returns false
+            vm.reportNotificationPermissionNeeded()
+            vm.refreshPermission()
+            advanceUntilIdle()
+            assertEquals(ActivityEntryError.NOTIFICATION_PERMISSION_NEEDED, vm.uiState.value.entryError)
+
+            every { ActivityRecordingController.hasNotificationPermission(context) } returns true
+            vm.refreshPermission()
+            advanceUntilIdle()
+            assertNull(vm.uiState.value.entryError)
+
+            vm.reportLocationPermissionNeeded()
+            vm.refreshPermission()
+            advanceUntilIdle()
+            assertEquals(ActivityEntryError.LOCATION_PERMISSION_NEEDED, vm.uiState.value.entryError)
+        }
+    }
+
     @Test fun `refreshPermission probes the repository and publishes the verdict`() = runTest {
         val repo = activityRepo(canWrite = true)
         val vm = manualViewModel(repo)
@@ -2013,8 +2037,8 @@ class ActivityEntryViewModelTest {
             state.value = state.value.copy(status = ActivityRecordingStatus.RECORDING)
         }
         every { recorder.discardRecording() } answers { state.value = ActivityRecordingState() }
-        every { recorder.stopBlePreview() } returns Unit
-        every { recorder.previewBleConnections(any()) } returns Unit
+        every { recorder.stopSensorPreview() } returns Unit
+        every { recorder.previewSensors(any()) } returns Unit
         every { recorder.clearPreparedRecording() } returns Unit
         every { recorder.startPlanRecording(any(), any()) } answers {
             state.value = ActivityRecordingState(status = ActivityRecordingStatus.RECORDING)
@@ -2165,6 +2189,7 @@ class ActivityEntryViewModelTest {
             coEvery { repo.loadWorkout(any()) } answers {
                 if (loadWorkoutFailure != null) throw loadWorkoutFailure else workout
             }
+            coEvery { repo.workoutIds(any(), workout?.clientRecordId) } answers { listOf(firstArg<String>()) }
             coEvery { repo.loadWorkoutForEdit(any()) } answers {
                 if (loadWorkoutFailure != null) throw loadWorkoutFailure else workout
             }

@@ -38,6 +38,9 @@ internal fun SharedPreferences.restoreRecordingState(): ActivityRecordingState {
         startTime = getLong(KeyStartTime, MissingLong).toInstantOrNull(),
         endTime = getLong(KeyEndTime, MissingLong).toInstantOrNull(),
         pausedStartedAt = getLong(KeyPausedStartedAt, MissingLong).toInstantOrNull(),
+        motionPauseEnabled = getBoolean(KeyMotionPauseEnabled, false),
+        pauseReason = getString(KeyPauseReason, null)
+            ?.let { runCatching { ActivityRecordingPauseReason.valueOf(it) }.getOrNull() },
         totalPausedMillis = getLong(KeyTotalPausedMillis, 0L),
         pauseIntervals = getString(KeyPauseIntervals, null).orEmpty().decodePauseIntervals(),
         points = getString(KeyPoints, null).orEmpty().decodeRoutePoints(),
@@ -108,6 +111,8 @@ internal fun SharedPreferences.storeRecordingMetadata(state: ActivityRecordingSt
         putLong(KeyStartTime, state.startTime?.toEpochMilli() ?: MissingLong)
         putLong(KeyEndTime, state.endTime?.toEpochMilli() ?: MissingLong)
         putLong(KeyPausedStartedAt, state.pausedStartedAt?.toEpochMilli() ?: MissingLong)
+        putBoolean(KeyMotionPauseEnabled, state.motionPauseEnabled)
+        putString(KeyPauseReason, state.pauseReason?.name)
         putLong(KeyTotalPausedMillis, state.totalPausedMillis)
         putString(KeyPauseIntervals, state.pauseIntervals.encodePauseIntervals())
         putString(KeyRouteBreakIndexes, state.routeBreakIndexes.encodeIntList())
@@ -358,9 +363,12 @@ private fun String.decodeDashboardItems(): List<Pair<ActivityRecordingDashboardF
             field to size
         }
 
-/** One sample per line: kind, epoch millis, value. Plain text, like the route points beside it. */
+/**
+ * One sample per line: kind, epoch millis, value. Plain text, like the route points beside it.
+ * A heart rate in Health Connect already ends in `,1`.
+ */
 internal fun BleRecordingSampleBuffer.encodeSamples(): String = buildString {
-    heartRateSamples.forEach { append("H,${it.time.toEpochMilli()},${it.beatsPerMinute}\n") }
+    heartRateSamples.forEach { append("H,${it.time.toEpochMilli()},${it.beatsPerMinute}${if (it.stored) ",1" else ""}\n") }
     powerSamples.forEach { append("P,${it.time.toEpochMilli()},${it.watts}\n") }
     cyclingCadenceSamples.forEach { append("C,${it.time.toEpochMilli()},${it.rpm}\n") }
     speedSamples.forEach { append("S,${it.time.toEpochMilli()},${it.metersPerSecond},${if (it.isRunning) 1 else 0}\n") }
@@ -379,7 +387,7 @@ internal fun String.decodeSamples(): BleRecordingSampleBuffer {
         val time = parts.getOrNull(1)?.toLongOrNull()?.let(Instant::ofEpochMilli) ?: return@forEach
         val value = parts.getOrNull(2) ?: return@forEach
         when (parts[0]) {
-            "H" -> value.toLongOrNull()?.let { heartRate += BleHeartRateSample(time, it) }
+            "H" -> value.toLongOrNull()?.let { heartRate += BleHeartRateSample(time, it, stored = parts.getOrNull(3) == "1") }
             "P" -> value.toDoubleOrNull()?.let { power += BlePowerSample(time, it) }
             "C" -> value.toLongOrNull()?.let { cyclingCadence += BleCyclingCadenceSample(time, it) }
             "S" -> value.toDoubleOrNull()?.let { speed += BleSpeedSample(time, it, isRunning = parts.getOrNull(3) == "1") }

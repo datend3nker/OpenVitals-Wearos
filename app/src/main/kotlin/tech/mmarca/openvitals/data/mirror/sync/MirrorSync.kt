@@ -10,6 +10,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import tech.mmarca.openvitals.data.repository.preserveWorkoutExtras
 import androidx.health.connect.client.records.Record
 import tech.mmarca.openvitals.data.mirror.codec.MirrorRecordType
 import kotlin.reflect.KClass
@@ -121,6 +123,24 @@ class MirrorSync @Inject internal constructor(
         return written > 0 || deleted > 0
     }
 
+    /**
+     * Gives Health Connect what waits. False when some of workout [id] waits even then: the totals
+     * are asked of Health Connect, which would leave that part out.
+     */
+    internal suspend fun pushWorkout(id: String): Boolean {
+        push()
+        return !outboxDao.isWaiting(id, WorkoutTypes.map { it.code })
+    }
+
+    /**
+     * The totals over workout [id] were asked in the background, where Health Connect leaves other
+     * apps' data out: the next read asks again. Kept, the workout's own screen showed them for days.
+     */
+    internal suspend fun forgetWorkoutTotals(id: String) {
+        val workout = recordDao.keyByAnyId(id) ?: return
+        WorkoutTypes.forEach { aggregates.recordsChanged(it, workout.startMillis, workout.endMillis) }
+    }
+
     /** One push and one pull, waited for. The background worker's. */
     internal suspend fun pull(): MirrorPullResult {
         val (result, moved) = pullOnce()
@@ -176,7 +196,9 @@ class MirrorSync @Inject internal constructor(
 
     /** Forgets the copy and fills it again from Health Connect. */
     suspend fun rebuild() {
-        engine.reset()
+        withContext(Dispatchers.IO) {
+            engine.reset { context.preserveWorkoutExtras(recordDao) }
+        }
         changed()
         pullSoon()
     }
@@ -192,6 +214,15 @@ class MirrorSync @Inject internal constructor(
 
         /** At most this many pushes in a row; what is left goes at the next run. */
         const val MaxPushRounds = 100
+
+        /** What a workout is saved as. */
+        val WorkoutTypes = listOf(
+            MirrorRecordType.ExerciseSession, MirrorRecordType.Steps, MirrorRecordType.Distance,
+            MirrorRecordType.ActiveCaloriesBurned, MirrorRecordType.TotalCaloriesBurned, MirrorRecordType.FloorsClimbed,
+            MirrorRecordType.ElevationGained, MirrorRecordType.WheelchairPushes, MirrorRecordType.Speed,
+            MirrorRecordType.StepsCadence, MirrorRecordType.CyclingPedalingCadence, MirrorRecordType.Power,
+            MirrorRecordType.HeartRate,
+        )
 
         /** SQLite keeps a database in its main file and up to two beside it. */
         val DatabaseFileSuffixes = listOf("", "-wal", "-shm")

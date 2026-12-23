@@ -8,6 +8,8 @@
 
 OpenVitals can import GPX, KML, KMZ, and TCX activity files from Settings, Data Importers, preview one file in Activity Entry, and save supported activities to Health Connect. It can also bulk import multiple route files directly into Health Connect.
 
+The bulk picker also accepts FIT and ZIP. A ZIP imports each supported file in turn, including files in subfolders. The importer does not unpack files to storage or follow nested ZIPs. A file can be up to 15 MiB. A ZIP can contain at most 1,024 entries and expand to at most 48 MiB, including files the importer ignores. A malformed entry can fail while other workouts import. An entry with no times fails, as in a folder import. Choose a ZIP explicitly: picking a folder never opens unrelated ZIP backups. A ZIP picked as a single file must hold exactly one workout; otherwise the error points to the bulk action.
+
 ## Supported Formats
 
 - GPX for route tracks and timestamps where present.
@@ -64,4 +66,10 @@ When elevation correction is on and imported tiles cover the whole route, the fi
 
 ## Export
 
-Saved route data can also be exported as GPX or KMZ when the activity has route points available.
+Saved route data can also be exported as GPX or KMZ when the activity has route points available. To export only part of a workout, see **Trim start or end** in [Activity metrics](activity-metrics.md).
+
+**Hide the start and end of the route**, on the export card of a workout, applies to its GPX, KMZ and FIT with the route, saved or shared. The file then has no point within 300 m of where the route starts and ends, also where it comes past again later; GPX and KMZ break the line there. It covers only what is left: it starts with the first point left, its distance is that of the points, with none for a hidden stretch or a pause, a FIT file's timer stands still in both, and it has no samples from a hidden stretch and no calories, since the time or the distance from the real start would say how far away that is. The workout's notes are left out for the same reason: OpenWatch writes figures there that it counted from the start. The hidden area is centered on a grid point near each end and is up to 395 m wider for it, because the points left around a circle would give its center away. What a file can still give away is the grid square of an end, 556 m wide. When a route begins or ends with a jump, such as from a stale fix, both sides of it are hidden. The option is not offered when nothing of the route would be left. The formats without the route, **Trim start or end**, **Open route in map app** and the export from the Activities app bar do not change.
+
+In Activities, the export button in the app bar (**Export workout files**) selects workouts in the current view or all available history; Health Connect limits how far back the history reads. Pick any folder the system picker offers, as for a single export. Each file is named as a single export names it, after the workout's title and start, and a second workout of the same name and minute gets "(2)"; anyone with access to the folder can read the files.
+
+FIT, TCX and CSV omit GPS by default. Choose FIT with a route, GPX or KMZ to include locations; GPX and KMZ break the line where the recording broke it, as a single export does. OpenVitals skips workouts with no readable route in those formats. GPX can also put the tracks in a single ZIP file, named after the time of the export.
