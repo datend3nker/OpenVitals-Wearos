@@ -179,4 +179,27 @@
         <item quantity="one">%1$d Tag mit fehlenden oder unvollständigen Essensdaten blieb außen vor.</item>
         <item quantity="other">%1$d Tage mit fehlenden oder unvollständigen Essensdaten blieben außen vor.</item>
     </plurals>
+    <string name="health_connect_promote_trends_title">Verläufe zu deinem Plan</string>
+    <string name="health_connect_promote_trends_body">Erlaube das Lesen von Gewicht, fettfreier Masse, Schlaf, Ruheherzfrequenz, Herzfrequenz, Trainings, Schritten, Strecke und aktiven Kalorien, um ihren Verlauf während deines Plans zu zeigen. Was du nicht erlaubst, fehlt hier; die anderen Verläufe werden trotzdem gezeigt.</string>
+    <string name="planner_trends_title">Verläufe</string>
+    <string name="planner_trends_entry_body">Gewicht, Training, Schlaf und Ruheherzfrequenz</string>
+    <string name="planner_trends_period">%1$s – %2$s</string>
+    <string name="planner_trends_plan_started">Dein Plan begann am %1$s.</string>
+    <string name="planner_trends_note">Das sind deine Aufzeichnungen im Zeitverlauf. Sie zeigen nicht, was eine Veränderung verursacht hat.</string>
+    <string name="planner_trends_not_allowed">Kein Zugriff darauf in Health Connect.</string>
+    <string name="planner_trends_unreadable">Konnte gerade nicht aus Health Connect gelesen werden.</string>
+    <string name="planner_trends_no_data">In diesem Zeitraum nichts aufgezeichnet.</string>
+    <string name="planner_trends_load">Trainingsbelastung</string>
+    <string name="planner_trends_load_value">%1$s in den 7 Tagen bis %2$s</string>
+    <string name="planner_trends_load_no_data">Noch nicht genug Tage mit Herzfrequenz oder Aktivität.</string>
+    <plurals name="planner_trends_nights">
+        <item quantity="one">Durchschnitt aus %1$d Nacht</item>
+        <item quantity="other">Durchschnitt aus %1$d Nächten</item>
+    </plurals>
+    <plurals name="planner_trends_days">
+        <item quantity="one">Durchschnitt aus %1$d Tag</item>
+        <item quantity="other">Durchschnitt aus %1$d Tagen</item>
+    </plurals>
+    <string name="planner_trends_range">Zwischen %1$s und %2$s</string>
+    <string name="planner_trends_chart_description">%1$s im Zeitraum, zwischen %2$s und %3$s</string>
 </resources>

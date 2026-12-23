@@ -179,4 +179,27 @@
         <item quantity="one">%1$d day with missing or partial food data was left out.</item>
         <item quantity="other">%1$d days with missing or partial food data were left out.</item>
     </plurals>
+    <string name="health_connect_promote_trends_title">Trends beside your plan</string>
+    <string name="health_connect_promote_trends_body">Allow reading weight, lean mass, sleep, resting heart rate, heart rate, workouts, steps, distance and active calories to show how they went over your plan. A trend you do not allow is left out here; the others are still shown.</string>
+    <string name="planner_trends_title">Trends</string>
+    <string name="planner_trends_entry_body">Weight, training, sleep and resting heart rate</string>
+    <string name="planner_trends_period">%1$s – %2$s</string>
+    <string name="planner_trends_plan_started">Your plan started on %1$s.</string>
+    <string name="planner_trends_note">These are your records over time. They do not show what caused a change.</string>
+    <string name="planner_trends_not_allowed">Not allowed to read this from Health Connect.</string>
+    <string name="planner_trends_unreadable">Could not be read from Health Connect just now.</string>
+    <string name="planner_trends_no_data">Nothing recorded in this period.</string>
+    <string name="planner_trends_load">Training load</string>
+    <string name="planner_trends_load_value">%1$s in the 7 days up to %2$s</string>
+    <string name="planner_trends_load_no_data">Not enough days with heart rate or activity yet.</string>
+    <plurals name="planner_trends_nights">
+        <item quantity="one">Average of %1$d night</item>
+        <item quantity="other">Average of %1$d nights</item>
+    </plurals>
+    <plurals name="planner_trends_days">
+        <item quantity="one">Average of %1$d day</item>
+        <item quantity="other">Average of %1$d days</item>
+    </plurals>
+    <string name="planner_trends_range">Between %1$s and %2$s</string>
+    <string name="planner_trends_chart_description">%1$s over the period, between %2$s and %3$s</string>
 </resources>

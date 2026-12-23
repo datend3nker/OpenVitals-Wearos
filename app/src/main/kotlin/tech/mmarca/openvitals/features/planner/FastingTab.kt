@@ -57,6 +57,7 @@ internal fun FastingTab(
     dateTimeFormatterProvider: DateTimeFormatterProvider,
     onOpenScreening: () -> Unit,
     onOpenBodyProfile: () -> Unit,
+    onOpenTrends: () -> Unit,
 ) {
     val verdict = ui.eligibility?.fasting ?: return
     val now by produceState(Instant.now(), ui.settings.activeFast, ui.settings.fasting) {
@@ -101,6 +102,7 @@ internal fun FastingTab(
         if (ui.settings.history.isNotEmpty()) {
             item { HistoryCard(ui.settings.history, viewModel::deleteRecord, dateTimeFormatterProvider) }
         }
+        if (ui.settings.hasPlan) item { TrendsRow(onOpenTrends) }
         item { SourcesCard(FastingSources) }
     }
 }

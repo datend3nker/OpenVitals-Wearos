@@ -3,6 +3,7 @@ package tech.mmarca.openvitals.data.repository
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalTime
 import org.json.JSONArray
 import org.json.JSONException
@@ -48,6 +49,7 @@ internal fun encodePlannerSettings(settings: PlannerSettings): String = JSONObje
     settings.fastClosedAt?.let { put("fastClosedAt", it.toEpochMilli()) }
     settings.planChangedAt?.let { put("planChangedAt", it.toEpochMilli()) }
     put("watchEvents", JSONArray(settings.appliedWatchEvents))
+    settings.planStartedOn?.let { put("planStartedOn", it.toEpochDay()) }
 }.toString()
 
 /** Nothing stored, or a file that cannot be read, is a planner not yet set up. */
@@ -102,6 +104,7 @@ private fun decode(json: JSONObject): PlannerSettings {
             null
         },
         appliedWatchEvents = List(events?.length() ?: 0) { events!!.getString(it) },
+        planStartedOn = if (json.has("planStartedOn")) LocalDate.ofEpochDay(json.getLong("planStartedOn")) else null,
     )
 }
 

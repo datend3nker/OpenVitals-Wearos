@@ -75,9 +75,9 @@ class PlannerViewModel @Inject constructor(
         screening.rescreenInBackground()
     }
 
-    fun setGoal(goal: DietGoal) = planner.update { it.copy(goal = goal) }
+    fun setGoal(goal: DietGoal) = changePlan { it.copy(goal = goal) }
 
-    fun savePlan(goal: DietGoal, activity: ActivityLevel, overrides: DietOverrides) = planner.update {
+    fun savePlan(goal: DietGoal, activity: ActivityLevel, overrides: DietOverrides) = changePlan {
         it.copy(goal = goal, activity = activity, overrides = it.overrides + (goal to overrides))
     }
 
@@ -106,7 +106,7 @@ class PlannerViewModel @Inject constructor(
         return true
     }
 
-    fun clearFastingPlan() = planner.update {
+    fun clearFastingPlan() = changePlan {
         it.copy(
             fasting = it.fasting.copy(kind = FastingKind.NONE),
             activeFast = null,
@@ -130,7 +130,11 @@ class PlannerViewModel @Inject constructor(
 
     fun deleteRecord(record: FastRecord) = planner.update { it.deleteRecord(record) }
 
-    private fun updateFasting(change: (FastingSettings) -> FastingSettings) = planner.update {
+    /** A change that may start or remove the plan, so its start day follows. */
+    private fun changePlan(change: (PlannerSettings) -> PlannerSettings) =
+        planner.update { change(it).datingPlanFrom(it, LocalDate.now()) }
+
+    private fun updateFasting(change: (FastingSettings) -> FastingSettings) = changePlan {
         val fasting = change(it.fasting)
         // A plan without a daily window has nothing to time.
         val active = it.activeFast.takeIf { fasting.kind == FastingKind.WINDOW }

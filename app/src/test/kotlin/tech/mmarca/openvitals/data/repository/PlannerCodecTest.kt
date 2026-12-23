@@ -1,5 +1,6 @@
 package tech.mmarca.openvitals.data.repository
 
+import java.time.LocalDate
 import com.google.common.truth.Truth.assertThat
 import java.time.DayOfWeek
 import java.time.Duration
@@ -45,5 +46,11 @@ class PlannerCodecTest {
         assertThat(decodePlannerSettings(null)).isEqualTo(PlannerSettings())
         assertThat(decodePlannerSettings("not json")).isEqualTo(PlannerSettings())
         assertThat(decodePlannerSettings("""{"answers":{"pregnant":false}}""")).isEqualTo(PlannerSettings())
+    }
+
+    @Test
+    fun `the plan start day survives a round trip`() {
+        val settings = PlannerSettings(goal = DietGoal.MUSCLE_GAIN, planStartedOn = LocalDate.of(2026, 3, 4))
+        assertThat(decodePlannerSettings(encodePlannerSettings(settings))).isEqualTo(settings)
     }
 }
