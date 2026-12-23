@@ -29,6 +29,7 @@ import tech.mmarca.openvitals.core.presentation.UnitFormatter
 import tech.mmarca.openvitals.openwatch.WatchLiveState
 import tech.mmarca.openvitals.ui.theme.ActiveCaloriesColor
 import tech.mmarca.openvitals.ui.theme.DistanceColor
+import tech.mmarca.openvitals.ui.theme.Emphasis
 import tech.mmarca.openvitals.ui.theme.FloorsColor
 import tech.mmarca.openvitals.ui.theme.StepsColor
 import tech.mmarca.openvitals.ui.theme.VitalsColor
@@ -129,7 +130,7 @@ private fun HeartRateFigure(live: WatchLiveState, unitFormatter: UnitFormatter) 
                 modifier = Modifier
                     .padding(start = LiveGap)
                     .clip(CircleShape)
-                    .background(watchZoneColor(zone).copy(alpha = 0.16f))
+                    .background(watchZoneColor(zone).copy(alpha = Emphasis.wash))
                     .padding(horizontal = LiveGap, vertical = LiveChipV)
                     .clearAndSetSemantics { },
                 verticalAlignment = Alignment.CenterVertically,

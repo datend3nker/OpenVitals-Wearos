@@ -4,7 +4,6 @@
     <string name="cd_back">Takaisin</string>
     <string name="cd_settings">Asetukset</string>
     <string name="cd_achievements">Saavutukset</string>
-    <string name="cd_sensor_battery_status">Anturin akun tila</string>
     <string name="cd_edit_dashboard">Muokkaa yhteenvetoa</string>
     <string name="cd_finish_dashboard_editing">Viimeistele yhteenvedon muokkaus</string>
     <string name="cd_edit_saved_drinks">Muokkaa tallennettuja juomia</string>
@@ -41,7 +40,11 @@
     <string name="stress_factor_hydration">Nesteytystä tänään on %1$s L tähän mennessä.</string>
     <string name="stress_factor_nutrition_plain">Ravinto kirjataan tämän päivän kontekstiin.</string>
     <string name="stress_caveat_workout">Tälle päivälle on kirjattu tallennettuja aktiviteetteja tai aktiivisia minuutteja, joten tätä ei pidä lukea hiljaisen ja rauhallisen lepostressin tulokseksi.</string>
-    <string name="activity_recording_plan_setup_summary">%1$d askelta · noin %2$d minuuttia</string>
+    <plurals name="workout_plan_step_count">
+        <item quantity="one">%1$d vaihe</item>
+        <item quantity="other">%1$d vaihetta</item>
+    </plurals>
+    <string name="activity_recording_plan_setup_summary">%1$s · noin %2$d minuuttia</string>
     <string name="activity_entry_steps_title">Askeleet</string>
     <string name="activity_entry_steps_label">Askeleet</string>
     <string name="activity_recording_guidance_treadmill">Kanna puhelinta mukanasi. Androidin askelmittari laskee askeleet; GPS-reittejä ei tallenneta.</string>
@@ -281,7 +284,10 @@
     <string name="activity_entry_set_seconds_label">Sarjan %1$d sekunnit</string>
     <string name="activity_entry_add_set">Lisää sarja</string>
     <string name="activity_entry_set_weight_label">Paino (%1$s)</string>
-    <string name="activity_entry_plan_preview_reps">%1$d toistoa</string>
+    <plurals name="activity_entry_plan_preview_reps">
+        <item quantity="one">%1$d toisto</item>
+        <item quantity="other">%1$d toistoa</item>
+    </plurals>
     <string name="activity_entry_distance_label">Matka %1$s</string>
     <string name="activity_entry_elevation_label">Nousu %1$s</string>
     <string name="body_profile_prompt_message">Kalorien arvioita varten lisää kehoprofiiliin: %1$s.</string>
@@ -377,6 +383,7 @@
     <string name="activity_entry_recording_failed">Aktiviteettia ei voitu tallentaa: %1$s</string>
     <string name="activity_entry_write_failed">Aktiviteettimerkintää ei voitu kirjoittaa: %1$s</string>
     <string name="activity_route_open_in_map">Avaa reitti karttasovelluksessa</string>
+    <string name="activity_route_explore">Tutki reittiä</string>
     <string name="activity_route_export_gpx">Tallenna GPX</string>
     <string name="activity_route_export_kmz">Tallenna KMZ</string>
     <string name="activity_route_export_saved">Reitti tallennettu.</string>
@@ -401,6 +408,12 @@
     <string name="activity_workout_export_failed">Treenitiedostoa ei voitu tallentaa.</string>
     <string name="activity_workout_share_chooser_title">Jaa treeni sovelluksella</string>
     <string name="activity_workout_share_failed">Treenitiedostoa ei voitu jakaa.</string>
+    <string name="activity_trim_action">Rajaa alkua tai loppua</string>
+    <string name="activity_trim_body">Tallentaa tai jakaa vain valitsemasi alun ja lopun välisen osan. Itse treeni ei muutu. Askeleet, kalorit, kerrokset ja muistiinpanot jätetään pois, koska ne kuvaavat koko treeniä.</string>
+    <string name="activity_trim_start">Alku</string>
+    <string name="activity_trim_end">Loppu</string>
+    <string name="activity_trim_earlier">%1$s: %2$d s aiemmin</string>
+    <string name="activity_trim_later">%1$s: %2$d s myöhemmin</string>
     <string name="activity_splits_laps_title">Kierrokset</string>
     <string name="activity_splits_laps_body">Tallentanut laite tai sovellus, joka tallensi tämän aktiviteetin.</string>
     <string name="activity_splits_derived_title">Väliajat · joka %1$s</string>
@@ -769,10 +782,13 @@
     <string name="workout_plan_move_up">Siirrä ylös</string>
     <string name="workout_plan_move_down">Siirrä alas</string>
     <string name="workout_plan_remove">Poista</string>
-    <string name="workout_plan_summary">%1$d lohkoa · %2$d vaihetta · %3$d min</string>
+    <string name="workout_plan_summary">%1$s · %2$s · %3$d min</string>
     <string name="workout_plan_preview_seconds">%1$d s</string>
     <string name="workout_plan_goal_distance">%1$.2f km</string>
-    <string name="workout_plan_goal_steps">%1$d askelta</string>
+    <plurals name="workout_plan_goal_steps">
+        <item quantity="one">%1$d askel</item>
+        <item quantity="other">%1$d askelta</item>
+    </plurals>
     <string name="workout_plan_goal_kcal">%1$.0f kcal</string>
     <string name="workout_plan_targets_kept">Tavoitteet: %1$s</string>
     <string name="workout_plan_target_heart_rate">Syke %1$d–%2$d bpm</string>
@@ -785,7 +801,10 @@
     <string name="workout_plans_export">Vie suunnitelmat</string>
     <string name="workout_plans_import">Tuo suunnitelmat</string>
     <string name="workout_plans_exported">Suunnitelmat viety</string>
-    <string name="workout_plans_imported">%1$d suunnitelmaa tuotu</string>
+    <plurals name="workout_plans_imported">
+        <item quantity="one">%1$d suunnitelma tuotu</item>
+        <item quantity="other">%1$d suunnitelmaa tuotu</item>
+    </plurals>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
     <string name="workout_plan_goal_km_short">km</string>
@@ -795,6 +814,8 @@
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Sarjat</string>
     <string name="workout_plan_step_set_rest_label">Lepo jokaisen sarjan jälkeen</string>
+    <string name="workout_plan_keep_last_rest_title">Säilytä viimeinen lepo</string>
+    <string name="workout_plan_keep_last_rest_body">Kun aloitat suunnitelman, myös viimeisen harjoituksen jälkeinen lepo lasketaan ennen kuin suunnitelma on valmis.</string>
     <string name="workout_plan_step_weight_label">Paino (%1$s)</string>
     <string name="workout_plan_error_step_sets">Sarjoja on oltava 1–99</string>
     <string name="workout_plan_error_step_set_rest">Levon jokaisen sarjan jälkeen on oltava vähintään 0 ja enintään 24 tuntia</string>
@@ -1099,11 +1120,26 @@
     <string name="section_minerals">Kivennäisaineet</string>
     <string name="section_other_nutrients">Muut ravintoaineet</string>
     <string name="summary_daily_average">%1$s päivittäinen keskiarvo</string>
-    <string name="summary_days_in_range">%1$s päivää jaksolla</string>
-    <string name="summary_entries">%1$s merkintää</string>
-    <string name="summary_readings">%1$s lukemaa</string>
-    <string name="summary_nights">%1$s yötä</string>
-    <string name="summary_recorded_stages">%1$s tallennettua vaihetta</string>
+    <plurals name="summary_days_in_range">
+        <item quantity="one">%1$s päivä jaksolla</item>
+        <item quantity="other">%1$s päivää jaksolla</item>
+    </plurals>
+    <plurals name="summary_entries">
+        <item quantity="one">%1$s merkintä</item>
+        <item quantity="other">%1$s merkintää</item>
+    </plurals>
+    <plurals name="summary_readings">
+        <item quantity="one">%1$s lukema</item>
+        <item quantity="other">%1$s lukemaa</item>
+    </plurals>
+    <plurals name="summary_nights">
+        <item quantity="one">%1$s yö</item>
+        <item quantity="other">%1$s yötä</item>
+    </plurals>
+    <plurals name="summary_recorded_stages">
+        <item quantity="one">%1$s tallennettu vaihe</item>
+        <item quantity="other">%1$s tallennettua vaihetta</item>
+    </plurals>
     <string name="summary_average">Keskim.</string>
     <string name="summary_avg_value">Keskim. %1$s</string>
     <string name="summary_avg_value_range">Keskim. %1$s · vaihteluväli %2$s–%3$s</string>
@@ -1253,7 +1289,10 @@
     <string name="cross_metric_negative_link">Negatiivinen yhteys</string>
     <string name="cross_metric_weak_link">Heikko yhteys</string>
     <string name="cross_metric_correlation">%1$s</string>
-    <string name="cross_metric_paired_days">%1$d paritettua päivää</string>
+    <plurals name="cross_metric_paired_days">
+        <item quantity="one">%1$d paritettu päivä</item>
+        <item quantity="other">%1$d paritettua päivää</item>
+    </plurals>
     <string name="cross_sleep_hrv_title">Uni vs. HRV</string>
     <string name="cross_sleep_hrv_positive">Enemmän unta liittyy tällä jaksolla yleensä korkeampaan HRV:hen.</string>
     <string name="cross_sleep_hrv_negative">Enemmän unta liittyy tällä jaksolla yleensä matalampaan HRV:hen.</string>
@@ -1319,7 +1358,10 @@
     <string name="hydration_catalog_section_carbonated_soft_drinks">Hiilihapotetut virvoitusjuomat</string>
     <string name="hydration_catalog_section_beers">Oluet</string>
     <string name="hydration_catalog_section_other_drinks">Muut juomat</string>
-    <string name="hydration_catalog_section_count">%1$d juomaa</string>
+    <plurals name="hydration_catalog_section_count">
+        <item quantity="one">%1$d juoma</item>
+        <item quantity="other">%1$d juomaa</item>
+    </plurals>
     <string name="hydration_new_drink_action">Uusi juoma</string>
     <string name="hydration_new_drink_title">Uusi juoma</string>
     <string name="hydration_edit_drink_title">Muokkaa juomaa</string>
@@ -1482,7 +1524,10 @@
     <string name="dashboard_body_energy_subtitle">Alku %1$d  +%2$d / -%3$d</string>
     <string name="message_no_activities_period">Ei aktiviteetteja valitulla jaksolla.</string>
     <string name="planned_workout_completed">Suoritettu</string>
-    <string name="planned_workout_blocks">%1$d lohkoa</string>
+    <plurals name="planned_workout_blocks">
+        <item quantity="one">%1$d lohko</item>
+        <item quantity="other">%1$d lohkoa</item>
+    </plurals>
     <string name="message_no_step_updates">Askelpäivityksiä ei tallennettu</string>
     <string name="message_no_distance_updates">Matkapäivityksiä ei tallennettu</string>
     <string name="message_no_calories_burned">Kokonaiskaloritietoja ei tallennettu</string>
@@ -1595,44 +1640,14 @@
     <string name="settings_reminders_group_body">Lääkkeet, juomat, mindfulness, kierto ja käynnit</string>
     <string name="settings_activities_group_title">Aktiviteetit</string>
     <string name="settings_activities_group_summary">Suosikkiaktiviteetti, tallennus ja offline-kartat</string>
-    <string name="settings_sensors_group_title">Anturit &amp; laitteet</string>
-    <string name="settings_sensors_group_body">Syke-, kadenssi- ja tehoanturit</string>
-    <string name="settings_sensors_empty_title">Ei vielä antureita</string>
-    <string name="settings_sensors_empty_body">Lisää Bluetooth-sykevyö, kadenssianturi, tehomittari tai jalka-anturi käytettäväksi aktiviteetin tallennuksessa.</string>
-    <string name="settings_sensors_add_device">Lisää anturi</string>
-    <string name="settings_sensors_edit_device">Muokkaa anturia</string>
-    <string name="settings_sensors_remove_device">Poista anturi</string>
-    <string name="settings_sensors_device_name">Laitteen nimi</string>
-    <string name="settings_sensors_enabled">Käytössä</string>
-    <string name="settings_sensors_battery_percent">Akku %1$d%%</string>
-    <string name="settings_sensors_battery_unknown">Akku odottaa</string>
-    <string name="settings_sensors_scanning">Etsitään lähellä olevia antureita…</string>
-    <string name="settings_sensors_scan_stopped">Haku pysäytetty</string>
-    <string name="settings_sensors_scan_empty">Antureita ei vielä löytynyt. Varmista, että anturi on hereillä ja lähellä puhelinta.</string>
-    <string name="settings_sensors_show_all_devices">Näytä kaikki laitteet</string>
-    <string name="settings_sensors_open_bluetooth">Avaa Bluetooth-asetukset</string>
-    <string name="settings_sensors_discovering">Selvitetään anturin ominaisuuksia…</string>
-    <string name="settings_sensors_capabilities_title">Ominaisuudet</string>
-    <string name="settings_sensors_capability_heart_rate">Syke</string>
-    <string name="settings_sensors_capability_cycling_cadence">Pyöräilykadenssi</string>
-    <string name="settings_sensors_capability_cycling_power">Pyöräilyteho</string>
-    <string name="settings_sensors_capability_cycling_speed">Pyöräilynopeus</string>
-    <string name="settings_sensors_capability_running_speed_cadence">Juoksunopeus/-kadenssi</string>
-    <string name="settings_sensors_capability_conflict">%1$s on jo määritetty laitteelle %2$s</string>
-    <string name="settings_sensors_select_capability">Valitse vähintään yksi ominaisuus.</string>
-    <string name="settings_sensors_no_live_data">Tämä laite ei lähetä reaaliaikaisia tietoja. Ota kellossa sykkeen lähetys käyttöön ja hae uudelleen.</string>
-    <string name="settings_sensors_wheel_circumference">Renkaan ympärysmitta (mm)</string>
-    <string name="settings_sensors_wheel_circumference_hint">Anna kokonaisluku väliltä %1$d–%2$d.</string>
     <string name="activity_recording_sensors_title">Anturit</string>
-    <string name="activity_recording_sensors_add_in_settings">Lisää antureita Asetuksissa</string>
+    <string name="activity_recording_sensors_add_in_openwatch">Lisää antureita OpenWatchissa</string>
     <string name="activity_recording_sensors_connected">Yhdistetty</string>
     <string name="activity_recording_sensors_connecting">Yhdistetään</string>
     <string name="activity_recording_sensors_reconnecting">Yhdistetään uudelleen</string>
     <string name="activity_recording_sensors_disabled">Pois käytöstä</string>
     <string name="activity_recording_sensors_waiting_for_data">Odotetaan anturitietoja…</string>
     <string name="activity_recording_sensors_waiting_short">—</string>
-    <string name="activity_recording_sensors_no_signal_short">Ei signaalia</string>
-    <string name="activity_recording_sensors_garmin_broadcast_hint">Yhdistetty, mutta kello ei lähetä sykettä. Garminissa: Asetukset → Kellon anturit → Rannesyke → Sykkeen lähetys, ja käynnistä se kellosta. Katkaise ensin Gadgetbridge-yhteys tai käytä sen sijaan BLE-sykevyötä.</string>
     <string name="activity_recording_sensors_recorded_title">Tallennetut anturitiedot</string>
     <string name="activity_recording_live_heart_rate">Syke</string>
     <string name="activity_recording_live_cadence">Kadenssi</string>
@@ -2292,9 +2307,10 @@
     <string name="privacy_reconsent_title">Tietosuojakäytäntö päivitetty</string>
     <string name="privacy_reconsent_body">Tietosuojakäytäntömme on muuttunut. Tarkista ja hyväksy jatkaaksesi synkronointia Health Connectin kanssa.</string>
     <string name="privacy_reconsent_action">Tarkista käytäntö</string>
-    <string name="privacy_reconsent_no_browser">Mikään tämän puhelimen sovellus ei voi avata linkkiä. Käytäntö on osoitteessa %1$s</string>
     <string name="openwatch_move_title">Kellot ja vaa\'at siirtyivät OpenWatchiin</string>
     <string name="openwatch_move_body">Garmin- ja Wear OS -kellot sekä Xiaomi-vaaka synkronoituvat nyt OpenWatchin kautta, joka on saman projektin erillinen sovellus. OpenVitals pitää koontinäytön ja lukee kaiken, mitä OpenWatch kirjoittaa Health Connectiin, joten sovellus on pienempi ja avautuu nopeammin.\n\nJos haluat jatkaa kellon tai vaa\'an synkronointia, asenna OpenWatch ja yhdistä laite siellä. Mitään tallentamaasi ei katoa: se pysyy Health Connectissa.</string>
+    <string name="openwatch_sensors_move_title">Anturit siirtyivät OpenWatchiin</string>
+    <string name="openwatch_sensors_move_body">Sykevyöt, pyörän nopeus-, kadenssi- ja tehoanturit sekä juoksun jalka-anturit yhdistyvät nyt OpenWatchin kautta, joka jo yhdistää kellosi. Tänne lisäämäsi anturit poistettiin: lisää ne uudelleen OpenWatchissa, niin OpenVitalsin tallennus saa niiden lukemat kuten ennenkin.\n\nMitään tallentamaasi ei katoa: se pysyy Health Connectissa.</string>
     <string name="openwatch_move_action_get">Hae OpenWatch</string>
     <string name="openwatch_move_no_browser">Mikään tämän puhelimen sovellus ei voi avata linkkiä. OpenWatch on osoitteessa %1$s</string>
     <string name="settings_debug_logs_title">Diagnostiikkalokit</string>
@@ -2356,6 +2372,10 @@
     <string name="settings_activity_recording_keep_screen_on_body">Pidä näyttö hereillä, kun aktiviteetin tallennus on käynnissä.</string>
     <string name="settings_activity_recording_auto_idle_title">Automaattinen paikallaanolo</string>
     <string name="settings_activity_recording_auto_idle_body">Keskeytä liikkumisaika, kun pysähdyt valittua aikakatkaisua pidemmäksi ajaksi.</string>
+    <string name="settings_activity_recording_motion_pause_title">Automaattinen tauko ja jatkaminen</string>
+    <string name="settings_activity_recording_motion_pause_body">Uusille GPS-kävelyille, -juoksuille ja -pyörälenkeille. Tallennus keskeytyy asetetun odotusajan jälkeen ja jatkuu, kun liikut. Muut GPS-harjoitukset, kuten vaellus, ja intervallitavoitteen harjoitukset laskevat sen sijaan liikkumisajan.</string>
+    <string name="activity_entry_recording_motion_paused">Automaattisesti tauolla</string>
+    <string name="activity_entry_recording_stay_paused">Pysy tauolla</string>
     <string name="settings_activity_recording_idle_timeout_title">Paikallaanolon aikakatkaisu</string>
     <string name="settings_activity_recording_accuracy_title">Vaadittu GPS-tarkkuus</string>
     <string name="settings_activity_recording_route_gap_title">Uusi reittisegmentti katkon jälkeen</string>
@@ -2517,8 +2537,10 @@
     <string name="settings_apple_health_workouts_without_route_show_all">Näytä kaikki</string>
     <string name="settings_apple_health_import_analysis_result">Luettu %1$d kohdetta. Löydetty %2$d yhteensopivaa tietuetta. Ei tuettu %3$d. Epäonnistui %4$d.</string>
     <string name="settings_apple_health_import_choose_categories">Valitse, mitä kirjoitetaan Health Connectiin.</string>
-    <string name="settings_apple_health_import_category_count">%1$d tietuetta</string>
-    <string name="settings_apple_health_import_category_count_routes">%1$d tietuetta, %2$d reitillä</string>
+    <plurals name="settings_apple_health_import_category_count_routes">
+        <item quantity="one">%1$d tietue, %2$d reitillä</item>
+        <item quantity="other">%1$d tietuetta, %2$d reitillä</item>
+    </plurals>
     <string name="settings_apple_health_import_category_workouts">Treenit ja reitit</string>
     <string name="settings_apple_health_import_category_workouts_desc">Harjoitusjaksot ja niihin liitetty treenireitin geometria.</string>
     <string name="settings_apple_health_import_category_activity">Aktiivisuusmittarit</string>
@@ -2554,20 +2576,20 @@
     <string name="settings_route_import_permissions">%1$d/%2$d reitin tuontioikeutta myönnetty.</string>
     <string name="settings_route_import_grant">Myönnä reitin tuontioikeudet</string>
     <string name="settings_route_import_action">Tuo GPX/KML/KMZ/TCX-tiedosto</string>
-    <string name="settings_route_import_bulk_action">Tuo useita GPX/KML/KMZ/TCX-tiedostoja</string>
+    <string name="settings_route_import_bulk_action">Tuo harjoituksia tai ZIP-tiedosto</string>
+    <string name="route_import_zip_needs_bulk">Tämä ZIP ei sisällä täsmälleen yhtä harjoitusta. Tuo se toiminnolla %1$s kohdassa Asetukset, %2$s.</string>
     <string name="settings_route_importing">Tuodaan reittejä...</string>
     <string name="settings_route_import_progress">Tiedosto %1$d/%2$d. Tuotu %3$d, epäonnistui %4$d.</string>
     <string name="settings_route_import_result">Tuotu %1$d. Epäonnistui %2$d. Valittu %3$d.</string>
     <string name="settings_route_import_error">Reitin tuontivaroitus: %1$s</string>
-    <string name="settings_fit_import_title">FIT-tuonti</string>
-    <string name="settings_fit_import_body">Tuo FIT-aktiviteetti-, reitti- tai treenitiedostoja, tarkista havaitut tiedot ja valitse, tallennetaanko ne Health Connectiin.</string>
+    <string name="settings_fit_import_title">FIT ja harjoituskansiot</string>
+    <string name="settings_fit_import_body">Tarkista yksi FIT-tiedosto tai tuo kansion kaikki FIT-, GPX-, TCX-, KML- ja KMZ-tiedostot suoraan Health Connectiin.</string>
     <string name="settings_fit_import_action">Tuo FIT-tiedosto</string>
-    <string name="settings_fit_import_folder_action">Tuo kansiollinen FIT-tiedostoja</string>
-    <string name="settings_fit_import_folder_scanning">Etsitään FIT-tiedostoja…</string>
-    <string name="settings_fit_import_folder_empty">Kansiossa ei ole FIT-tiedostoja.</string>
-    <string name="settings_fit_import_folder_truncated">Kansio on hyvin suuri: vain ensimmäiset %1$d FIT-tiedostoa tuotiin.</string>
+    <string name="settings_fit_import_folder_action">Tuo harjoituskansio</string>
+    <string name="settings_fit_import_folder_scanning">Etsitään FIT/GPX/TCX/KML/KMZ-tiedostoja…</string>
+    <string name="settings_fit_import_folder_empty">Kansiossa ei ole FIT/GPX/TCX/KML/KMZ-tiedostoja.</string>
+    <string name="settings_fit_import_folder_truncated">Kansio on hyvin suuri: vain ensimmäiset %1$d FIT/GPX/TCX/KML/KMZ-tiedostoa tuotiin.</string>
     <string name="settings_fit_import_folder_grant">Myönnä tuontioikeudet</string>
-    <string name="settings_fit_import_error">FIT-tuontivaroitus: %1$s</string>
     <string name="settings_csv_import_title">CSV-tuonti</string>
     <string name="settings_csv_import_body">Tuo mittauksia, unta tai ravintotietoja CSV-tiedostosta — esimerkiksi älyvaa\'an painovienti, unisovelluksen historia tai taulukko, jossa on rivi jokaista ateriaa kohden. Sinä päätät, mitä kukin sarake tarkoittaa.</string>
     <string name="settings_csv_import_action">Tuo CSV-tiedosto</string>
@@ -2815,6 +2837,9 @@
     <string name="settings_offline_maps_import_background">Tuonti jatkuu taustalla, kun poistut sovelluksesta.</string>
     <string name="settings_offline_maps_import_result">Tuotu %1$s (%2$s).</string>
     <string name="settings_offline_maps_import_error">Kartan tuonti epäonnistui: %1$s</string>
+    <string name="settings_offline_maps_original_body">Valitsemasi tiedosto on yhä tässä puhelimessa. OpenVitalsilla on oma kopio, eikä se tarvitse sitä.</string>
+    <string name="settings_offline_maps_original_delete">Poista alkuperäinen tiedosto</string>
+    <string name="settings_offline_maps_original_failed">Alkuperäistä tiedostoa ei voitu poistaa.</string>
     <string name="settings_offline_maps_import_notification_channel">Offline-karttojen tuonnit</string>
     <string name="settings_offline_maps_import_notification_title">Tuodaan offline-karttaa</string>
     <string name="settings_offline_maps_import_notification_text">%1$s.</string>
@@ -3145,7 +3170,10 @@
     <string name="achievements_progress_value">%1$s / %2$s</string>
     <string name="achievements_achieved_on">Avattu %1$s</string>
     <string name="achievements_earned_once">Ansaittu</string>
-    <string name="achievements_earned_times">%1$d kertaa</string>
+    <plurals name="achievements_earned_times">
+        <item quantity="one">%1$d kerta</item>
+        <item quantity="other">%1$d kertaa</item>
+    </plurals>
     <string name="achievements_locked">Lukittu</string>
     <string name="achievements_no_data_title">Ei aktiivisuushistoriaa</string>
     <string name="achievements_no_data_body">Health Connect ei palauttanut askel- tai matkatietueita. Tarkista, että aktiivisuustietoja on ja että historian käyttöoikeus on myönnetty vanhemmille tietueille.</string>
@@ -3163,7 +3191,10 @@
     <string name="data_confidence_medium">Keskitason luotettavuus</string>
     <string name="data_confidence_low">Matala luotettavuus</string>
     <string name="data_confidence_coverage">%1$d/%2$d päivää seurattu (%3$d%%)</string>
-    <string name="data_confidence_samples">%1$d tietuetta</string>
+    <plurals name="records_count">
+        <item quantity="one">%1$d tietue</item>
+        <item quantity="other">%1$d tietuetta</item>
+    </plurals>
     <string name="data_confidence_source_unavailable">Lähdetiedot eivät ole saatavilla tälle koosteelle</string>
     <string name="data_confidence_source_single">Lähde: %1$s</string>
     <string name="data_confidence_source_mixed">Useita lähteitä: %1$s</string>
@@ -3242,9 +3273,14 @@
     <string name="body_energy_input_available">Saatavilla</string>
     <string name="body_energy_input_missing">Puuttuu</string>
     <string name="body_energy_input_optional">Ei mukana</string>
-    <string name="body_energy_input_records">%1$d tietuetta</string>
-    <string name="body_energy_input_sessions">%1$d jaksoa</string>
-    <string name="body_energy_input_workouts_value">%1$d treeniä</string>
+    <plurals name="body_energy_input_sessions">
+        <item quantity="one">%1$d jakso</item>
+        <item quantity="other">%1$d jaksoa</item>
+    </plurals>
+    <plurals name="body_energy_input_workouts_value">
+        <item quantity="one">%1$d treeni</item>
+        <item quantity="other">%1$d treeniä</item>
+    </plurals>
     <string name="body_energy_input_previous_score_value">%1$s alussa</string>
     <string name="body_energy_calibration_mode_auto">Automaattiset arviot</string>
     <string name="body_energy_calibration_mode_manual_values">Käsin asetetut arvot</string>
@@ -3409,7 +3445,10 @@
     <string name="device_sync_sent">Lähetetty</string>
     <string name="device_sync_received">Vastaanotettu</string>
     <string name="device_sync_written">Kirjoitettu</string>
-    <string name="device_sync_report_heading">Yhdistetty %1$d tietuetta</string>
+    <plurals name="device_sync_report_heading">
+        <item quantity="one">Yhdistetty %1$d tietue</item>
+        <item quantity="other">Yhdistetty %1$d tietuetta</item>
+    </plurals>
     <string name="device_sync_imported">Tuotu</string>
     <string name="device_sync_duplicates">Oli jo (ohitettu)</string>
     <string name="device_sync_report_rewrote">Olemassa olevat tietueet kirjoitettiin uudelleen.</string>
@@ -3552,7 +3591,10 @@
     <string name="cycle_estimate_basis_mucus">Laskettu limahuipustasi %1$s.</string>
     <string name="cycle_estimate_basis_confirmed">Toinen kirjattu merkki on samassa linjassa.</string>
     <string name="cycle_estimate_basis_markers_disagree">Kirjatut merkkisi ovat ristiriidassa, joten tämä väli perustuu kiertohistoriaasi.</string>
-    <string name="cycle_estimate_window_a11y">Arvioitu vaihteluväli %1$d päivää</string>
+    <plurals name="cycle_estimate_window_a11y">
+        <item quantity="one">Arvioitu vaihteluväli %1$d päivä</item>
+        <item quantity="other">Arvioitu vaihteluväli %1$d päivää</item>
+    </plurals>
     <plurals name="cycle_estimate_days_remaining">
         <item quantity="one">Noin %1$d päivän päästä</item>
         <item quantity="other">Noin %1$d päivän päästä</item>
@@ -3584,7 +3626,10 @@
     <string name="cycle_log_today">Kirjaa tämä päivä</string>
     <string name="cycle_edit_today">Muokkaa havaintoja</string>
     <string name="cycle_stats_title">Kiertosi yhdellä silmäyksellä</string>
-    <string name="cycle_stats_avg_length">Keskipituus: %1$d päivää</string>
+    <plurals name="cycle_stats_avg_length">
+        <item quantity="one">Keskipituus: %1$d päivä</item>
+        <item quantity="other">Keskipituus: %1$d päivää</item>
+    </plurals>
     <string name="cycle_stats_total">Kirjattuja kiertoja: %1$d</string>
     <string name="cycle_stats_range">Kirjatut kiertosi kestävät %1$d–%2$d päivää</string>
     <string name="cycle_setup_title">Tarkenna arviota</string>
@@ -3598,7 +3643,10 @@
     <string name="section_cycle_thermal">Lämpökäyrä</string>
     <string name="section_cycle_patterns">Oirekuviot</string>
     <string name="cycle_variability_subtitle">Kuinka pitkä kukin kierto oli verrattuna 21–35 päivän viitealueeseen.</string>
-    <string name="cycle_variability_total">Yhteensä: %1$d kiertoa</string>
+    <plurals name="cycle_variability_total">
+        <item quantity="one">Yhteensä: %1$d kierto</item>
+        <item quantity="other">Yhteensä: %1$d kiertoa</item>
+    </plurals>
     <string name="cycle_variability_median">Mediaani: %1$.1f pv</string>
     <string name="cycle_variability_mean">Keskiarvo: %1$.1f pv</string>
     <string name="cycle_variability_excluded">%1$d pois jätetty</string>
@@ -4564,4 +4612,25 @@
     <string name="workout_chart_axis_distance">Matka</string>
     <string name="workout_chart_range">%1$s: %2$s – %3$s</string>
     <string name="workout_chart_summary_item">%1$s: %2$s – %3$s</string>
+    <string name="workout_export_with_route">%1$s · Sisältää GPS-reitin</string>
+    <string name="workout_export_without_route">%1$s · Ilman GPS-reittiä</string>
+    <string name="workout_export_hide_ends">Piilota reitin alku ja loppu</string>
+    <string name="workout_export_hide_ends_body">Jättää pois kaikki pisteet, jotka ovat enintään %1$d metrin päässä reitin alusta tai lopusta. Tiedosto sisältää vain muun osan harjoituksesta.</string>
+    <string name="workout_export_choose_folder">Valitse kansio</string>
+    <string name="workout_auto_export_title">Vie uudet tallenteet</string>
+    <string name="workout_auto_export_body">Tallentaa tiedoston valitsemaasi kansioon aina, kun tallennat tällä puhelimella nauhoitetun harjoituksen. Tiedostoja ei salata.</string>
+    <string name="workout_auto_export_format">Tiedostomuoto</string>
+    <string name="workout_auto_export_folder">Kansio: %1$s</string>
+    <string name="workout_auto_export_saved">Viimeisin tallenne vietiin.</string>
+    <string name="workout_auto_export_no_route">Viimeisintä tallennetta ei viety: GPS-reittiä ei voitu lukea.</string>
+    <string name="workout_auto_export_failed">Viimeisintä tallennetta ei voitu viedä. Tarkista kansio ja vie harjoitus sen tiedoista.</string>
+    <string name="workout_auto_export_in_background">Viimeisintä tallennetta ei viety: OpenVitals oli taustalla eikä voinut lukea muiden sovellusten tietoja. Vie harjoitus sen tiedoista.</string>
+    <string name="workout_auto_export_no_permission">Viimeisintä tallennetta ei viety: OpenVitals ei saa lukea harjoituksia Health Connectista.</string>
+    <string name="workout_auto_export_not_read">Viimeisintä tallennetta ei viety: kaikkia sen tietoja ei voitu lukea Health Connectista. Vie harjoitus sen tiedoista.</string>
+    <string name="workout_auto_export_grant">OpenVitals tarvitsee luvan lukea harjoituksia Health Connectista, myös taustalla. Ilman sitä tallenne voi jäädä viemättä.</string>
+    <string name="workout_bulk_export_title">Vie harjoitustiedostoja</string>
+    <string name="workout_bulk_export_body">Valitse harjoitukset tästä näkymästä tai koko käytettävissä oleva historia. Muoto määrittää, sisältävätkö tiedostot terveystietoja, GPS-reittejä vai molempia. Valitse tallennuskansio.</string>
+    <string name="workout_bulk_export_all">Koko käytettävissä oleva harjoitushistoria</string>
+    <string name="workout_bulk_export_zip">Tallenna GPX-tiedostot ZIP-pakettiin</string>
+    <string name="workout_bulk_export_result">Tallennettu: %1$d · Ohitettu: %2$d · Epäonnistui: %3$d</string>
 </resources>

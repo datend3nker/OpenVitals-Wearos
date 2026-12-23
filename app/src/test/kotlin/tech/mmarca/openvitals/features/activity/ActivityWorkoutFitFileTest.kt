@@ -5,6 +5,7 @@ import com.google.common.truth.Truth.assertThat
 import io.mockk.coEvery
 import io.mockk.mockk
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.time.Instant
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertThrows
@@ -48,6 +49,22 @@ class ActivityWorkoutFitFileTest {
     }
 
     @Test
+    fun `a file on disk is the same, named as a single export names it, and none without the route it needs`() = runTest {
+        val target = File.createTempFile("workout", null)
+        try {
+            serve(workout(route))
+            val name = file.write("activity-1", WorkoutFileFormat.FIT_WITH_ROUTE, routeGapMeters = 200, file = target)
+            assertThat(name).isEqualTo(workout(route).workoutExportFileName(ActivityWorkoutExportFormat.FIT_WITH_ROUTE))
+            assertThat(target.readBytes()).isEqualTo(export(workout(route), ActivityWorkoutExportFormat.FIT_WITH_ROUTE))
+
+            serve(workout())
+            assertThat(file.write("activity-1", WorkoutFileFormat.KMZ, routeGapMeters = 200, file = target)).isNull()
+        } finally {
+            target.delete()
+        }
+    }
+
+    @Test
     fun `the route is in the file only when asked for`() = runTest {
         serve(workout(route))
 
@@ -65,6 +82,14 @@ class ActivityWorkoutFitFileTest {
         serve(consent)
 
         assertThat(file.bytes("activity-1", withRoute = true)).isEqualTo(export(consent, ActivityWorkoutExportFormat.FIT))
+    }
+
+    @Test
+    fun `bulk export skips a private route only for a format that includes GPS`() {
+        val hidden = workout(ExerciseRouteData(status = ExerciseRouteStatus.CONSENT_REQUIRED))
+        assertThat(WorkoutFileFormat.entries.filter { it.supports(hidden) })
+            .containsExactly(WorkoutFileFormat.FIT, WorkoutFileFormat.CSV, WorkoutFileFormat.TCX)
+        assertThat(WorkoutFileFormat.entries.all { it.supports(workout(route)) }).isTrue()
     }
 
     @Test

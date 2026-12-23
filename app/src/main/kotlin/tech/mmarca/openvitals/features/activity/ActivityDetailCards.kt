@@ -15,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -31,6 +32,9 @@ import tech.mmarca.healthcalculations.model.ExerciseRouteData
 import tech.mmarca.healthcalculations.model.ExerciseRoutePoint
 import tech.mmarca.healthcalculations.model.ExerciseRouteStatus
 import tech.mmarca.healthcalculations.model.ExerciseSegmentData
+import tech.mmarca.healthcalculations.model.SpeedSample
+import java.time.Instant
+import tech.mmarca.openvitals.ui.components.SessionPause
 import tech.mmarca.healthcalculations.model.movingDurationMs
 import tech.mmarca.healthcalculations.model.pausedDurationMs
 import tech.mmarca.openvitals.features.activity.maps.OfflineRouteMapOrPreview
@@ -110,7 +114,7 @@ internal fun WorkoutSummaryCard(
                 color = WorkoutColor,
             )
             Text(
-                text = "${formatDateTime(start, dateTimeFormatterProvider)} - ${formatDateTime(end, dateTimeFormatterProvider)}",
+                text = "${formatDateTime(start, dateTimeFormatterProvider)} – ${formatDateTime(end, dateTimeFormatterProvider)}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -322,8 +326,16 @@ internal fun RouteCard(
     unitFormatter: UnitFormatter,
     dateTimeFormatterProvider: DateTimeFormatterProvider,
     onOpenRouteInMap: (() -> Unit)? = null,
+    routeGapMeters: Int? = null,
+    sessionStart: Instant? = null,
+    sessionEnd: Instant? = null,
+    pauses: List<SessionPause> = emptyList(),
+    speedSamples: List<SpeedSample> = emptyList(),
     modifier: Modifier = Modifier,
 ) {
+    // The breaks the recorder drew, found again: a pause or a lost fix is not a straight line.
+    val points = remember(route.points) { route.points.sortedBy { it.time } }
+    val routeBreakIndexes = remember(points, routeGapMeters) { points.routeGapBreakIndexes(routeGapMeters) }
     DetailSectionCard(title = stringResource(R.string.detail_route), modifier = modifier) {
         when (route.status) {
             ExerciseRouteStatus.DATA -> {
@@ -335,12 +347,24 @@ internal fun RouteCard(
                     )
                 } else {
                     OfflineRouteMapOrPreview(
-                        points = route.points,
+                        points = points,
+                        routeBreakIndexes = routeBreakIndexes,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(260.dp),
                     )
                     Spacer(Modifier.height(12.dp))
+                    if (points.first().time < points.last().time) {
+                        ExploreRouteButton(
+                            points = points,
+                            breaks = routeBreakIndexes,
+                            start = sessionStart ?: points.first().time,
+                            end = sessionEnd ?: points.last().time,
+                            pauses = pauses,
+                            speeds = speedSamples,
+                            units = unitFormatter,
+                        )
+                    }
                     if (onOpenRouteInMap != null) {
                         OpenVitalsOutlinedButton(
                             onClick = onOpenRouteInMap,
@@ -445,9 +469,9 @@ private fun formatTimeRange(
     dateTimeFormatterProvider: DateTimeFormatterProvider,
 ): String =
     if (start.toLocalDate() == end.toLocalDate()) {
-        "${dateTimeFormatterProvider.shortTime().format(start)} - ${dateTimeFormatterProvider.shortTime().format(end)}"
+        "${dateTimeFormatterProvider.shortTime().format(start)} – ${dateTimeFormatterProvider.shortTime().format(end)}"
     } else {
-        "${formatDateTime(start, dateTimeFormatterProvider)} - ${formatDateTime(end, dateTimeFormatterProvider)}"
+        "${formatDateTime(start, dateTimeFormatterProvider)} – ${formatDateTime(end, dateTimeFormatterProvider)}"
     }
 
 @Composable

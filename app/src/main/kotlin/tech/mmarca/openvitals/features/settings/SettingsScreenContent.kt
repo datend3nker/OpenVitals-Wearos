@@ -26,7 +26,6 @@ internal fun LazyListScope.settingsScreenContent(
     when (section) {
         null -> settingsRootCards(actions, openWatchSummary)
         SettingsSection.VITALS -> {
-            item { SectionHeader(stringResource(section.titleRes)) }
             item {
                 BloodPressureGuidelineCard(
                     selected = state.bloodPressureGuideline,
@@ -46,7 +45,6 @@ internal fun LazyListScope.settingsScreenContent(
         SettingsSection.HEALTH_CONNECT -> healthConnectCards(section, state, viewModel, actions)
         SettingsSection.DEBUG_DIAGNOSTICS -> {
             if (BuildConfig.OPENVITALS_DIAGNOSTICS) {
-                item { SectionHeader(stringResource(section.titleRes)) }
                 item {
                     DebugDiagnosticsCard(
                         onSaveLogs = actions.onSaveDebugLogs,
@@ -75,7 +73,6 @@ internal fun LazyListScope.settingsScreenContent(
         SettingsSection.DISPLAY,
         SettingsSection.REMINDERS,
         SettingsSection.ACTIVITIES,
-        SettingsSection.SENSORS,
         SettingsSection.NUTRITION,
         SettingsSection.BODY_PROFILE,
         SettingsSection.RECOVERY,
@@ -134,7 +131,6 @@ private fun LazyListScope.healthConnectCards(
     viewModel: SettingsViewModel,
     actions: SettingsScreenActions,
 ) {
-    item { SectionHeader(stringResource(section.titleRes)) }
     item {
         HealthConnectSettingsCard(
             syncEnabled = state.healthConnectSyncEnabled,

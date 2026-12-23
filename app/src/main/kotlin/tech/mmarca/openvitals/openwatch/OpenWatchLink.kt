@@ -12,6 +12,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,8 +29,11 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import tech.mmarca.openlink.OpenLink
+import tech.mmarca.openlink.OpenLinkDeviceKind
 import tech.mmarca.openlink.OpenLinkEcgRecording
 import tech.mmarca.openlink.OpenLinkLiveSubscription
+import tech.mmarca.openlink.OpenLinkRecordingPhase
+import tech.mmarca.openlink.OpenLinkRecordingProgress
 import tech.mmarca.openlink.OpenLinkRecordingRequest
 import tech.mmarca.openlink.OpenLinkSampleType
 import tech.mmarca.openlink.client.OpenLinkClient
@@ -42,8 +46,8 @@ import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
 import tech.mmarca.openvitals.data.repository.contract.RunDynamicsRepository
 import tech.mmarca.openvitals.data.repository.contract.SleepWindowPreferences
 import tech.mmarca.openvitals.domain.preferences.SleepSourcePreferences
+import tech.mmarca.openvitals.domain.model.sensorCapabilitiesForExercise
 import tech.mmarca.openvitals.features.manualentry.activity.recording.ActivityRecordingController
-import tech.mmarca.openvitals.sensors.ble.BleSensorCoordinator
 
 /**
  * OpenVitals' side of OpenLink, the control channel to OpenWatch (openlink/docs/spec.md).
@@ -66,8 +70,13 @@ import tech.mmarca.openvitals.sensors.ble.BleSensorCoordinator
  *   connecting and when OpenWatch tells of any write, kept in [ObservationRepository];
  * - the ECGs a Wear OS watch recorded, with their traces, read only when a report includes them
  *   and never kept here ([ecgRecordings]);
- * - while an activity records, a session that keeps the watch streaming, and its live
- *   heart rate into the recording as a sensor (a strap the user added still wins).
+ * - while an activity records, a session that keeps the watch streaming, and the live
+ *   readings of every device OpenWatch has that the workout reads (a watch's or a strap's heart
+ *   rate, a bike's power, cadence, speed and wheel distance, a foot pod's speed and cadence)
+ *   into the recording ([OpenWatchSensors]); while the setup screen shows a workout's sensors,
+ *   the same readings with no session. A heart rate in Health Connect already (a strap's, which
+ *   OpenWatch writes; earbuds', read back) is counted and not written again
+ *   ([tech.mmarca.openlink.OpenLinkDevice.storedLiveSampleTypes]).
  *
  * Bound while the app is in the foreground or a recording runs, never otherwise, so
  * OpenWatch is not kept alive for nothing.
@@ -77,7 +86,7 @@ class OpenWatchLink @Inject constructor(
     @ApplicationContext private val context: Context,
     private val foregroundGate: AppForegroundGate,
     private val recording: ActivityRecordingController,
-    private val sensors: BleSensorCoordinator,
+    private val sensors: OpenWatchSensors,
     private val profiles: BodyProfilePreferences,
     private val sharedSettings: OpenWatchSharedSettings,
     private val elevationTiles: OpenWatchElevationTiles,
@@ -137,6 +146,11 @@ class OpenWatchLink @Inject constructor(
 
     private var started = false
     private var session: String? = null
+    private var previewSession: String? = null
+
+    /** The last progress sent for [session]: its figures go once more, as stopped, when the recording ends. */
+    @Volatile
+    private var lastProgress: OpenLinkRecordingProgress? = null
 
     @Synchronized
     fun start() {
@@ -212,6 +226,21 @@ class OpenWatchLink @Inject constructor(
                 .distinctUntilChanged()
                 .collect(::onRecordingChanged)
         }
+        scope.launch { sensors.preview.collect(::onPreviewChanged) }
+        scope.launch {
+            // Where the recording stands, once a second and at once when it pauses or resumes, for a band
+            // that shows the phone's workout; the library sends it only to a host on OpenLink version 6.
+            recording.state
+                .map { if (it.isActive) it.status else null }
+                .distinctUntilChanged()
+                .collectLatest { status ->
+                    if (status == null) return@collectLatest
+                    while (true) {
+                        sendProgress()
+                        delay(PROGRESS_MILLIS)
+                    }
+                }
+        }
         scope.launch {
             // On each connection, and on each workout OpenWatch tells of: a run's new dynamics come as one.
             merge(
@@ -230,13 +259,20 @@ class OpenWatchLink @Inject constructor(
         }
         scope.launch {
             client.liveBatches.collect { batch ->
-                val name = client.devices.value.firstOrNull { it.id == batch.deviceId }?.displayName ?: "OpenWatch"
-                batch.samples.filter { it.type == OpenLinkSampleType.HEART_RATE }.forEach { sample ->
-                    sensors.acceptExternalHeartRate(
+                val device = client.devices.value.firstOrNull { it.id == batch.deviceId }
+                val name = device?.displayName ?: "OpenWatch"
+                // In Health Connect already (a strap's, earbuds'): shown and counted, never written again.
+                val stored = device?.storedLiveSampleTypes.orEmpty()
+                val strap = device?.kind == STRAP_KIND
+                batch.samples.forEach { sample ->
+                    sensors.accept(
                         sourceId = SOURCE_PREFIX + batch.deviceId,
                         displayName = name,
-                        bpm = sample.value.toLong(),
+                        type = sample.type,
+                        value = sample.value,
                         at = Instant.ofEpochMilli(sample.atMillis),
+                        stored = sample.type in stored,
+                        strap = strap,
                     )
                 }
             }
@@ -345,11 +381,24 @@ class OpenWatchLink @Inject constructor(
 
     private data class RecordingKey(val startTime: Instant?, val exerciseType: Int?)
 
+    private fun sendProgress() {
+        val id = session ?: return
+        val state = recording.state.value.takeIf { it.isActive } ?: return
+        val progress = recordingProgress(id, state, Instant.now())
+        lastProgress = progress
+        client.setRecordingProgress(progress)
+    }
+
     private fun onRecordingChanged(key: RecordingKey?) {
         session?.let { previous ->
+            // The band ends the workout it showed with the recording's last figures, before the session ends.
+            lastProgress?.takeIf { it.sessionId == previous }?.let { last ->
+                client.setRecordingProgress(last.copy(atMillis = System.currentTimeMillis(), phase = OpenLinkRecordingPhase.STOPPED))
+            }
+            lastProgress = null
             client.unsubscribeLive(previous)
             client.stopRecording(previous)
-            sensors.clearExternalHeartRate()
+            sensors.clearSources()
             session = null
         }
         val startTime = key?.startTime ?: return
@@ -358,9 +407,27 @@ class OpenWatchLink @Inject constructor(
         client.startRecording(
             OpenLinkRecordingRequest(sessionId = id, exerciseType = key.exerciseType ?: 0, startedAtMillis = startTime.toEpochMilli()),
         )
-        client.subscribeLive(OpenLinkLiveSubscription(sessionId = id, types = setOf(OpenLinkSampleType.HEART_RATE)))
+        client.subscribeLive(OpenLinkLiveSubscription(sessionId = id, types = workoutSampleTypes(key.exerciseType ?: 0)))
         Log.i(TAG, "asked OpenWatch to stream for a recording")
     }
+
+    /**
+     * The setup screen shows the sensors of a workout of [exerciseType] (null: it shows none): the
+     * readings come with no session, so nothing records on a watch, until the recording's own.
+     */
+    @Synchronized
+    private fun onPreviewChanged(exerciseType: Int?) {
+        previewSession?.let(client::unsubscribeLive)
+        previewSession = null
+        if (exerciseType == null || session != null) return
+        val id = "openvitals-preview-" + System.currentTimeMillis()
+        previewSession = id
+        client.subscribeLive(OpenLinkLiveSubscription(sessionId = id, types = workoutSampleTypes(exerciseType)))
+    }
+
+    /** What a workout of [exerciseType] reads: a heart rate always, a bike's figures on a ride, a run's on foot. */
+    private fun workoutSampleTypes(exerciseType: Int): Set<OpenLinkSampleType> =
+        liveSampleTypes(sensorCapabilitiesForExercise(exerciseType))
 
     private fun saveStamp() {
         prefs.edit {
@@ -380,6 +447,10 @@ class OpenWatchLink @Inject constructor(
         const val KEY_PROFILE_SIGNATURE = "profile_signature"
         const val KEY_PROFILE_SYNCED_AT = "profile_synced_at"
         const val SOURCE_PREFIX = "openwatch:"
+
+        /** The kind OpenWatch gives a chest strap, a bike's sensor and a foot pod: a strap's heart rate goes first. */
+        val STRAP_KIND = OpenLinkDeviceKind("SENSOR")
+        const val PROGRESS_MILLIS = 1_000L
 
         /** The record type OpenWatch announces a workout's write with, and a run's new dynamics too. */
         const val EXERCISE_SESSION = "ExerciseSession"

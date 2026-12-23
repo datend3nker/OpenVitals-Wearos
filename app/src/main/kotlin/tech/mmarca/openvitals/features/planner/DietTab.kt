@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FitnessCenter
-import androidx.compose.material.icons.outlined.Favorite
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.MonitorWeight
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.LinearProgressIndicator
@@ -99,7 +99,7 @@ private fun GoalChooser(lossBlocked: Boolean, onSetGoal: (DietGoal) -> Unit) {
                 icon = when (goal) {
                     DietGoal.WEIGHT_LOSS -> Icons.Outlined.MonitorWeight
                     DietGoal.MUSCLE_GAIN -> Icons.Outlined.FitnessCenter
-                    DietGoal.GENERAL_HEALTH -> Icons.Outlined.Favorite
+                    DietGoal.GENERAL_HEALTH -> Icons.Outlined.FavoriteBorder
                 },
                 supporting = stringResource(if (blocked) R.string.planner_goal_not_offered else goal.bodyRes()),
                 onClick = if (blocked) null else ({ onSetGoal(goal) }),

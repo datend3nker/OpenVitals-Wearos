@@ -55,6 +55,7 @@ import tech.mmarca.healthcalculations.model.DatePeriod
 import tech.mmarca.openvitals.core.period.TimeRange
 import tech.mmarca.openvitals.core.presentation.DateTimeFormatterProvider
 import tech.mmarca.openvitals.core.presentation.DisplayValue
+import tech.mmarca.openvitals.core.presentation.MinusSign
 import tech.mmarca.openvitals.core.presentation.UnitFormatter
 import tech.mmarca.openvitals.data.repository.dashboard.DashboardDataLoader
 import tech.mmarca.openvitals.data.repository.PreferencesRepository
@@ -560,7 +561,7 @@ internal fun buildBodyEnergyMetricSnapshot(
             ),
             HomeMetricWidgetRow(
                 label = context.getString(R.string.body_energy_timeline_drained),
-                value = "-${timeline.drained}",
+                value = "$MinusSign${timeline.drained}",
             ),
         ),
     )
@@ -728,11 +729,10 @@ fun DashboardWidgetId.homeMetricTitleRes(): Int = when (this) {
 }
 
 /** CYCLE has its own concealed-by-default widget; a placed metric tile for it keeps rendering. */
-fun homeMetricWidgetCatalog(): List<DashboardWidgetId> =
-    DashboardWidgetId.entries.filterNot {
-        it == DashboardWidgetId.CARDIO_LOAD || it == DashboardWidgetId.CAFFEINE || it == DashboardWidgetId.CYCLE ||
-            it == DashboardWidgetId.MEDICAL_RECORDS || it == DashboardWidgetId.MEDICATIONS || it == DashboardWidgetId.STRESS
-    }
+fun homeMetricWidgetCatalog(): List<DashboardWidgetId> = DashboardWidgetId.entries.filterNot {
+    it == DashboardWidgetId.CARDIO_LOAD || it == DashboardWidgetId.CAFFEINE || it == DashboardWidgetId.CYCLE ||
+        it == DashboardWidgetId.MEDICAL_RECORDS || it == DashboardWidgetId.MEDICATIONS || it == DashboardWidgetId.STRESS
+}
 
 private fun String?.toDashboardWidgetIdOrNull(): DashboardWidgetId? =
     this?.let { stored -> runCatching { DashboardWidgetId.valueOf(stored) }.getOrNull() }

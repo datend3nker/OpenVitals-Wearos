@@ -4,7 +4,6 @@
     <string name="cd_back">Voltar</string>
     <string name="cd_settings">Definições</string>
     <string name="cd_achievements">Conquistas</string>
-    <string name="cd_sensor_battery_status">Estado da bateria do sensor</string>
     <string name="cd_edit_dashboard">Editar resumo</string>
     <string name="cd_finish_dashboard_editing">Concluir a edição do resumo</string>
     <string name="cd_edit_saved_drinks">Editar bebidas guardadas</string>
@@ -149,7 +148,11 @@
     <string name="activity_entry_set_rest_label">Tempo de descanso</string>
     <string name="activity_entry_add_set">Adicionar série</string>
     <string name="activity_entry_set_weight_label">Peso (%1$s)</string>
-    <string name="activity_entry_plan_preview_reps">%1$d reps</string>
+    <plurals name="activity_entry_plan_preview_reps">
+        <item quantity="one">%1$d rep</item>
+        <item quantity="many">%1$d reps</item>
+        <item quantity="other">%1$d reps</item>
+    </plurals>
     <string name="activity_entry_distance_label">Distância %1$s</string>
     <string name="activity_entry_elevation_label">Subida %1$s</string>
     <string name="body_profile_prompt_message">Para estimar as calorias, adicione ao seu perfil corporal: %1$s.</string>
@@ -240,6 +243,7 @@
     <string name="activity_entry_recording_failed">Não foi possível gravar a atividade: %1$s</string>
     <string name="activity_entry_write_failed">Não foi possível escrever o registo de atividade: %1$s</string>
     <string name="activity_route_open_in_map">Abrir rota na aplicação de mapas</string>
+    <string name="activity_route_explore">Explorar percurso</string>
     <string name="activity_route_export_gpx">Guardar GPX</string>
     <string name="activity_route_export_kmz">Guardar KMZ</string>
     <string name="activity_route_export_saved">Rota guardada.</string>
@@ -264,6 +268,12 @@
     <string name="activity_workout_export_failed">Não foi possível guardar o ficheiro do treino.</string>
     <string name="activity_workout_share_chooser_title">Partilhar treino com</string>
     <string name="activity_workout_share_failed">Não foi possível partilhar o ficheiro do treino.</string>
+    <string name="activity_trim_action">Cortar o início ou o fim</string>
+    <string name="activity_trim_body">Guarda ou partilha apenas a parte entre o início e o fim que escolher. O treino em si não muda. Os passos, as calorias, os andares e as notas ficam de fora, porque descrevem o treino completo.</string>
+    <string name="activity_trim_start">Início</string>
+    <string name="activity_trim_end">Fim</string>
+    <string name="activity_trim_earlier">%1$s: %2$d s antes</string>
+    <string name="activity_trim_later">%1$s: %2$d s depois</string>
     <string name="activity_splits_laps_title">Voltas</string>
     <string name="activity_splits_laps_body">Registadas pelo dispositivo ou aplicação que guardou esta atividade.</string>
     <string name="activity_splits_derived_title">Parciais · a cada %1$s</string>
@@ -322,7 +332,7 @@
     <string name="activity_recording_hrr_phase_complete">Recuperação concluída</string>
     <string name="activity_recording_hrr_end_effort">Terminar esforço</string>
     <string name="activity_recording_hrr_current_bpm">%1$d bpm</string>
-    <string name="activity_recording_error_proximity_sensor">Este dispositivo não disponibiliza um sensor de proximidade para contar flexões.</string>
+    <string name="activity_recording_error_proximity_sensor">Este dispositivo não disponibiliza um sensor de proximidade para contar repetições.</string>
     <string name="activity_recording_error_accelerometer">Este dispositivo não disponibiliza um acelerómetro para esta gravação.</string>
     <string name="activity_recording_error_step_detector">Este dispositivo não disponibiliza eventos do detetor de passos do Android.</string>
     <string name="activity_recording_how_it_works">Como funciona a gravação</string>
@@ -761,11 +771,31 @@
     <string name="section_minerals">Minerais</string>
     <string name="section_other_nutrients">Outros nutrientes</string>
     <string name="summary_daily_average">%1$s de média diária</string>
-    <string name="summary_days_in_range">%1$s dias no período</string>
-    <string name="summary_entries">%1$s registos</string>
-    <string name="summary_readings">%1$s leituras</string>
-    <string name="summary_nights">%1$s noites</string>
-    <string name="summary_recorded_stages">%1$s fases registadas</string>
+    <plurals name="summary_days_in_range">
+        <item quantity="one">%1$s dia no período</item>
+        <item quantity="many">%1$s dias no período</item>
+        <item quantity="other">%1$s dias no período</item>
+    </plurals>
+    <plurals name="summary_entries">
+        <item quantity="one">%1$s registo</item>
+        <item quantity="many">%1$s registos</item>
+        <item quantity="other">%1$s registos</item>
+    </plurals>
+    <plurals name="summary_readings">
+        <item quantity="one">%1$s leitura</item>
+        <item quantity="many">%1$s leituras</item>
+        <item quantity="other">%1$s leituras</item>
+    </plurals>
+    <plurals name="summary_nights">
+        <item quantity="one">%1$s noite</item>
+        <item quantity="many">%1$s noites</item>
+        <item quantity="other">%1$s noites</item>
+    </plurals>
+    <plurals name="summary_recorded_stages">
+        <item quantity="one">%1$s fase registada</item>
+        <item quantity="many">%1$s fases registadas</item>
+        <item quantity="other">%1$s fases registadas</item>
+    </plurals>
     <string name="summary_average">Méd.</string>
     <string name="summary_avg_value">Méd. %1$s</string>
     <string name="summary_avg_value_range">Méd. %1$s · intervalo %2$s-%3$s</string>
@@ -917,7 +947,11 @@
     <string name="cross_metric_negative_link">Relação negativa</string>
     <string name="cross_metric_weak_link">Relação fraca</string>
     <string name="cross_metric_correlation">%1$s</string>
-    <string name="cross_metric_paired_days">%1$d dias emparelhados</string>
+    <plurals name="cross_metric_paired_days">
+        <item quantity="one">%1$d dia emparelhado</item>
+        <item quantity="many">%1$d dias emparelhados</item>
+        <item quantity="other">%1$d dias emparelhados</item>
+    </plurals>
     <string name="cross_sleep_hrv_title">Sono vs. VFC</string>
     <string name="cross_sleep_hrv_positive">Mais sono tende a coincidir com uma VFC mais alta neste período.</string>
     <string name="cross_sleep_hrv_negative">Mais sono tende a coincidir com uma VFC mais baixa neste período.</string>
@@ -976,7 +1010,11 @@
     <string name="hydration_catalog_section_carbonated_soft_drinks">Refrigerantes com gás</string>
     <string name="hydration_catalog_section_beers">Cervejas</string>
     <string name="hydration_catalog_section_other_drinks">Outras bebidas</string>
-    <string name="hydration_catalog_section_count">%1$d bebidas</string>
+    <plurals name="hydration_catalog_section_count">
+        <item quantity="one">%1$d bebida</item>
+        <item quantity="many">%1$d bebidas</item>
+        <item quantity="other">%1$d bebidas</item>
+    </plurals>
     <string name="hydration_new_drink_action">Nova bebida</string>
     <string name="hydration_new_drink_title">Nova bebida</string>
     <string name="hydration_edit_drink_title">Editar bebida</string>
@@ -1107,7 +1145,11 @@
     <string name="dashboard_cardio_load_today_delta">+%1$d%% hoje</string>
     <string name="message_no_activities_period">Nenhuma atividade no período selecionado.</string>
     <string name="planned_workout_completed">Concluído</string>
-    <string name="planned_workout_blocks">%1$d blocos</string>
+    <plurals name="planned_workout_blocks">
+        <item quantity="one">%1$d bloco</item>
+        <item quantity="many">%1$d blocos</item>
+        <item quantity="other">%1$d blocos</item>
+    </plurals>
     <string name="message_no_step_updates">Não foram registadas atualizações de passos</string>
     <string name="message_no_distance_updates">Não foram registadas atualizações de distância</string>
     <string name="message_no_calories_burned">Não foram registados dados de calorias totais</string>
@@ -1223,44 +1265,14 @@
     <string name="settings_reminders_group_body">Medicamentos, bebidas, atenção plena, ciclo e consultas</string>
     <string name="settings_activities_group_title">Atividades</string>
     <string name="settings_activities_group_summary">Atividade favorita, gravação e mapas offline</string>
-    <string name="settings_sensors_group_title">Sensores e dispositivos</string>
-    <string name="settings_sensors_group_body">Sensores de frequência cardíaca, cadência e potência</string>
-    <string name="settings_sensors_empty_title">Ainda sem sensores</string>
-    <string name="settings_sensors_empty_body">Adicione uma banda de frequência cardíaca Bluetooth, um sensor de cadência, um medidor de potência ou um footpod para usar durante a gravação de atividades.</string>
-    <string name="settings_sensors_add_device">Adicionar sensor</string>
-    <string name="settings_sensors_edit_device">Editar sensor</string>
-    <string name="settings_sensors_remove_device">Remover sensor</string>
-    <string name="settings_sensors_device_name">Nome do dispositivo</string>
-    <string name="settings_sensors_enabled">Ativado</string>
-    <string name="settings_sensors_battery_percent">Bateria %1$d%%</string>
-    <string name="settings_sensors_battery_unknown">Bateria pendente</string>
-    <string name="settings_sensors_scanning">A procurar sensores próximos…</string>
-    <string name="settings_sensors_scan_stopped">Procura interrompida</string>
-    <string name="settings_sensors_scan_empty">Ainda não foram encontrados sensores. Confirme que o sensor está ativo e perto do telemóvel.</string>
-    <string name="settings_sensors_show_all_devices">Mostrar todos os dispositivos</string>
-    <string name="settings_sensors_open_bluetooth">Abrir definições de Bluetooth</string>
-    <string name="settings_sensors_discovering">A descobrir as capacidades do sensor…</string>
-    <string name="settings_sensors_capabilities_title">Capacidades</string>
-    <string name="settings_sensors_capability_heart_rate">Frequência cardíaca</string>
-    <string name="settings_sensors_capability_cycling_cadence">Cadência de ciclismo</string>
-    <string name="settings_sensors_capability_cycling_power">Potência de ciclismo</string>
-    <string name="settings_sensors_capability_cycling_speed">Velocidade de ciclismo</string>
-    <string name="settings_sensors_capability_running_speed_cadence">Velocidade/cadência de corrida</string>
-    <string name="settings_sensors_capability_conflict">%1$s já está atribuído a %2$s</string>
-    <string name="settings_sensors_select_capability">Selecione pelo menos uma função.</string>
-    <string name="settings_sensors_no_live_data">Este dispositivo não está a emitir dados em direto. Num relógio, ative a emissão de frequência cardíaca e procure novamente.</string>
-    <string name="settings_sensors_wheel_circumference">Perímetro da roda (mm)</string>
-    <string name="settings_sensors_wheel_circumference_hint">Introduza um número inteiro entre %1$d e %2$d.</string>
     <string name="activity_recording_sensors_title">Sensores</string>
-    <string name="activity_recording_sensors_add_in_settings">Adicione sensores nas Definições</string>
+    <string name="activity_recording_sensors_add_in_openwatch">Adicione sensores no OpenWatch</string>
     <string name="activity_recording_sensors_connected">Ligado</string>
     <string name="activity_recording_sensors_connecting">A ligar</string>
     <string name="activity_recording_sensors_reconnecting">A restabelecer ligação</string>
     <string name="activity_recording_sensors_disabled">Desativado</string>
     <string name="activity_recording_sensors_waiting_for_data">A aguardar dados do sensor…</string>
     <string name="activity_recording_sensors_waiting_short">—</string>
-    <string name="activity_recording_sensors_no_signal_short">Sem sinal</string>
-    <string name="activity_recording_sensors_garmin_broadcast_hint">Ligado, mas o relógio não está a transmitir a frequência cardíaca. Num Garmin: Definições → Sensores do relógio → Frequência cardíaca no pulso → Transmitir frequência cardíaca, e depois inicie no relógio. Desligue primeiro o Gadgetbridge ou use antes uma banda de peito BLE.</string>
     <string name="activity_recording_sensors_recorded_title">Dados de sensores gravados</string>
     <string name="activity_recording_live_heart_rate">Frequência cardíaca</string>
     <string name="activity_recording_live_cadence">Cadência</string>
@@ -1278,7 +1290,7 @@
     <string name="settings_health_connect_group_title">Health Connect</string>
     <string name="settings_health_connect_group_body">Sincronização, permissões, acesso e bloqueio da aplicação</string>
     <string name="settings_debug_diagnostics_group_title">Diagnóstico de depuração</string>
-    <string name="settings_debug_diagnostics_group_body">Guarde registos de diagnóstico anonimizados para resolução de problemas</string>
+    <string name="settings_debug_diagnostics_group_body">Guarde registos de diagnóstico para resolução de problemas</string>
     <string name="settings_health_connect_sync_title">Sincronizar com o Health Connect</string>
     <string name="settings_health_connect_sync_body">Quando ativado, o OpenVitals lê e escreve dados de saúde de acordo com as suas permissões. Quando desativado, a sincronização fica em pausa sem revogar o acesso.</string>
     <string name="settings_health_connect_manage_access">Gerir acesso</string>
@@ -1830,7 +1842,7 @@
     <string name="privacy_reconsent_title">Política de privacidade atualizada</string>
     <string name="privacy_reconsent_body">A nossa política de privacidade mudou. Reveja e aceite para continuar a sincronizar com o Health Connect.</string>
     <string name="privacy_reconsent_action">Rever política</string>
-    <string name="settings_debug_logs_title">Registos de diagnóstico anonimizados</string>
+    <string name="settings_debug_logs_title">Registos de diagnóstico</string>
     <string name="settings_debug_logs_body">Partilhe ou guarde os registos do OpenVitals como ficheiro de texto. Todas as linhas são mantidas para que os problemas do Health Connect e da sincronização possam ser seguidos; endereços de dispositivos, identificadores, localizações de ficheiros, datas e detalhes de erros são ocultados. Leia-o antes de o partilhar.</string>
     <string name="settings_debug_logs_share">Partilhar registos</string>
     <string name="settings_debug_logs_share_chooser_title">Partilhar registos de diagnóstico</string>
@@ -1891,6 +1903,10 @@
     <string name="settings_activity_recording_keep_screen_on_body">Manter o ecrã ativo enquanto uma gravação de atividade estiver em curso.</string>
     <string name="settings_activity_recording_auto_idle_title">Inatividade automática</string>
     <string name="settings_activity_recording_auto_idle_body">Pausar o tempo em movimento quando parar durante mais do que o tempo limite selecionado.</string>
+    <string name="settings_activity_recording_motion_pause_title">Pausa e retoma automáticas</string>
+    <string name="settings_activity_recording_motion_pause_body">Para novas caminhadas, corridas e voltas de bicicleta com GPS. A gravação para após o tempo de inatividade e é retomada quando se move. Os outros treinos com GPS, como o pedestrianismo, e os que têm um objetivo de intervalos contam antes o tempo em movimento.</string>
+    <string name="activity_entry_recording_motion_paused">Pausada automaticamente</string>
+    <string name="activity_entry_recording_stay_paused">Manter em pausa</string>
     <string name="settings_activity_recording_idle_timeout_title">Tempo limite de inatividade</string>
     <string name="settings_activity_recording_accuracy_title">Precisão GPS exigida</string>
     <string name="settings_activity_recording_route_gap_title">Novo segmento de rota após intervalo</string>
@@ -2057,8 +2073,11 @@
     <string name="settings_apple_health_workouts_without_route_show_all">Mostrar tudo</string>
     <string name="settings_apple_health_import_analysis_result">%1$d itens examinados. Encontrados %2$d registos compatíveis. Não suportados %3$d. Falhados %4$d.</string>
     <string name="settings_apple_health_import_choose_categories">Escolha o que escrever no Health Connect.</string>
-    <string name="settings_apple_health_import_category_count">%1$d registos</string>
-    <string name="settings_apple_health_import_category_count_routes">%1$d registos, %2$d com rotas</string>
+    <plurals name="settings_apple_health_import_category_count_routes">
+        <item quantity="one">%1$d registo, %2$d com rotas</item>
+        <item quantity="many">%1$d registos, %2$d com rotas</item>
+        <item quantity="other">%1$d registos, %2$d com rotas</item>
+    </plurals>
     <string name="settings_apple_health_import_category_workouts">Treinos e rotas</string>
     <string name="settings_apple_health_import_category_workouts_desc">Sessões de exercício e a geometria das rotas de treino associadas.</string>
     <string name="settings_apple_health_import_category_activity">Métricas de atividade</string>
@@ -2094,20 +2113,20 @@
     <string name="settings_route_import_permissions">%1$d/%2$d permissões de importação de rotas concedidas.</string>
     <string name="settings_route_import_grant">Conceder permissões de importação de rotas</string>
     <string name="settings_route_import_action">Importar ficheiro GPX/KML/KMZ/TCX</string>
-    <string name="settings_route_import_bulk_action">Importar ficheiros GPX/KML/KMZ/TCX em massa</string>
+    <string name="settings_route_import_bulk_action">Importar atividades ou ZIP em massa</string>
+    <string name="route_import_zip_needs_bulk">Este ZIP não contém exatamente uma atividade. Importe-o com %1$s, em Definições, %2$s.</string>
     <string name="settings_route_importing">A importar rotas...</string>
     <string name="settings_route_import_progress">Ficheiro %1$d/%2$d. Importados %3$d, falhados %4$d.</string>
     <string name="settings_route_import_result">Importados %1$d. Falhados %2$d. Selecionados %3$d.</string>
     <string name="settings_route_import_error">Aviso de importação de rotas: %1$s</string>
-    <string name="settings_fit_import_title">Importador de FIT</string>
-    <string name="settings_fit_import_body">Importe ficheiros FIT de atividade, percurso ou treino, reveja os detalhes detetados e escolha se quer guardá-los no Health Connect.</string>
+    <string name="settings_fit_import_title">FIT e pastas de atividades</string>
+    <string name="settings_fit_import_body">Reveja um ficheiro FIT ou importe todos os ficheiros FIT, GPX, TCX, KML e KMZ de uma pasta diretamente para o Health Connect.</string>
     <string name="settings_fit_import_action">Importar ficheiro FIT</string>
-    <string name="settings_fit_import_folder_action">Importar uma pasta de ficheiros FIT</string>
-    <string name="settings_fit_import_folder_scanning">A procurar ficheiros FIT…</string>
-    <string name="settings_fit_import_folder_empty">Essa pasta não tem ficheiros FIT.</string>
-    <string name="settings_fit_import_folder_truncated">Essa pasta é muito grande: só foram importados os primeiros %1$d ficheiros FIT.</string>
+    <string name="settings_fit_import_folder_action">Importar pasta de atividades</string>
+    <string name="settings_fit_import_folder_scanning">A procurar ficheiros FIT/GPX/TCX/KML/KMZ…</string>
+    <string name="settings_fit_import_folder_empty">Essa pasta não tem ficheiros FIT/GPX/TCX/KML/KMZ.</string>
+    <string name="settings_fit_import_folder_truncated">Essa pasta é muito grande: só foram importados os primeiros %1$d ficheiros FIT/GPX/TCX/KML/KMZ.</string>
     <string name="settings_fit_import_folder_grant">Conceder permissões de importação</string>
-    <string name="settings_fit_import_error">Aviso da importação de FIT: %1$s</string>
     <string name="settings_csv_import_title">Importador de CSV</string>
     <string name="settings_csv_import_body">Importe medições, sono ou nutrição a partir de um ficheiro CSV — por exemplo, uma exportação de peso de uma balança inteligente, o histórico de uma app de sono ou uma folha de cálculo com uma linha por refeição. Escolha o que cada coluna significa.</string>
     <string name="settings_csv_import_action">Importar um ficheiro CSV</string>
@@ -2355,6 +2374,9 @@
     <string name="settings_offline_maps_import_background">A importação continua em segundo plano enquanto sai da aplicação.</string>
     <string name="settings_offline_maps_import_result">Importado %1$s (%2$s).</string>
     <string name="settings_offline_maps_import_error">A importação do mapa falhou: %1$s</string>
+    <string name="settings_offline_maps_original_body">O ficheiro que escolheu ainda está neste telemóvel. O OpenVitals tem a sua própria cópia e não precisa dele.</string>
+    <string name="settings_offline_maps_original_delete">Eliminar o ficheiro original</string>
+    <string name="settings_offline_maps_original_failed">Não foi possível eliminar o ficheiro original.</string>
     <string name="settings_offline_maps_import_notification_channel">Importações de mapas offline</string>
     <string name="settings_offline_maps_import_notification_title">A importar mapa offline</string>
     <string name="settings_offline_maps_import_notification_text">%1$s.</string>
@@ -2686,7 +2708,11 @@
     <string name="achievements_progress_value">%1$s de %2$s</string>
     <string name="achievements_achieved_on">Desbloqueado em %1$s</string>
     <string name="achievements_earned_once">Conquistado</string>
-    <string name="achievements_earned_times">%1$d vezes</string>
+    <plurals name="achievements_earned_times">
+        <item quantity="one">%1$d vez</item>
+        <item quantity="many">%1$d vezes</item>
+        <item quantity="other">%1$d vezes</item>
+    </plurals>
     <string name="achievements_locked">Bloqueado</string>
     <string name="achievements_no_data_title">Sem histórico de atividade</string>
     <string name="achievements_no_data_body">O Health Connect não devolveu registos de passos ou distância. Verifique que existem dados de atividade e que o acesso ao histórico está concedido para registos mais antigos.</string>
@@ -2704,7 +2730,11 @@
     <string name="data_confidence_medium">Confiança média</string>
     <string name="data_confidence_low">Confiança baixa</string>
     <string name="data_confidence_coverage">%1$d de %2$d dias registados (%3$d%%)</string>
-    <string name="data_confidence_samples">%1$d registos</string>
+    <plurals name="records_count">
+        <item quantity="one">%1$d registo</item>
+        <item quantity="many">%1$d registos</item>
+        <item quantity="other">%1$d registos</item>
+    </plurals>
     <string name="data_confidence_source_unavailable">Detalhes de origem não disponíveis para este agregado</string>
     <string name="data_confidence_source_single">Origem: %1$s</string>
     <string name="data_confidence_source_mixed">Origens mistas: %1$s</string>
@@ -2735,13 +2765,13 @@
     <string name="body_energy_calibration_skip">Ignorar por agora</string>
     <string name="body_energy_calibration_saved">Calibração da Energia corporal guardada</string>
     <string name="body_energy_calibration_reset">Calibração da Energia corporal reposta para automática</string>
-    <string name="settings_derived_metrics_reset_title">Recomeçar a Energia corporal, a Recuperação e o Gasto energético</string>
-    <string name="settings_derived_metrics_reset_body">Apaga tudo o que o OpenVitals calculou por si para estas métricas — o histórico da Energia corporal e a afinação aprendida com o seu relógio, as linhas de base e a cache do gasto energético — e reconstrói-as a partir do Health Connect, como numa instalação nova. Os seus dados do Health Connect, o perfil corporal, as zonas cardíacas e os objetivos são mantidos.</string>
+    <string name="settings_derived_metrics_reset_title">Recomeçar a Energia corporal e a Recuperação</string>
+    <string name="settings_derived_metrics_reset_body">Apaga tudo o que o OpenVitals calculou por si para estas métricas — o histórico da Energia corporal, a afinação aprendida com o seu relógio e as linhas de base — e reconstrói-as a partir do Health Connect, como numa instalação nova. Os seus dados do Health Connect, o perfil corporal, as zonas cardíacas e os objetivos são mantidos.</string>
     <string name="settings_count_hydration_title">Contar a hidratação</string>
     <string name="settings_count_hydration_body">O que se bebe conta na Prontidão diária, na Energia corporal e na monitorização do stress. Desative se não regista o que bebe. Sem nada registado durante 7 dias, a hidratação deixa de contar por si só.</string>
     <string name="settings_derived_metrics_reset_action">Recomeçar</string>
     <string name="settings_derived_metrics_reset_confirm_title">Recomeçar estas métricas?</string>
-    <string name="settings_derived_metrics_reset_confirm_body">O histórico da Energia corporal, a afinação aprendida, as linhas de base e a cache do gasto energético serão eliminados e recalculados a partir do Health Connect. Nada é alterado no Health Connect. Isto não pode ser anulado.</string>
+    <string name="settings_derived_metrics_reset_confirm_body">O histórico da Energia corporal, a afinação aprendida e as linhas de base serão eliminados e recalculados a partir do Health Connect. Nada é alterado no Health Connect. Isto não pode ser anulado.</string>
     <string name="settings_derived_metrics_reset_done">Métricas repostas. A recalcular a partir do Health Connect em segundo plano.</string>
     <string name="settings_derived_metrics_reset_failed">Não foi possível repor as métricas</string>
     <string name="body_energy_not_set_up">Não configurada</string>
@@ -2783,9 +2813,16 @@
     <string name="body_energy_input_available">Disponível</string>
     <string name="body_energy_input_missing">Em falta</string>
     <string name="body_energy_input_optional">Não presente</string>
-    <string name="body_energy_input_records">%1$d registos</string>
-    <string name="body_energy_input_sessions">%1$d sessões</string>
-    <string name="body_energy_input_workouts_value">%1$d treinos</string>
+    <plurals name="body_energy_input_sessions">
+        <item quantity="one">%1$d sessão</item>
+        <item quantity="many">%1$d sessões</item>
+        <item quantity="other">%1$d sessões</item>
+    </plurals>
+    <plurals name="body_energy_input_workouts_value">
+        <item quantity="one">%1$d treino</item>
+        <item quantity="many">%1$d treinos</item>
+        <item quantity="other">%1$d treinos</item>
+    </plurals>
     <string name="body_energy_input_previous_score_value">%1$s no início</string>
     <string name="body_energy_calibration_mode_auto">Estimativas automáticas</string>
     <string name="body_energy_calibration_mode_manual_values">Valores manuais</string>
@@ -2944,7 +2981,11 @@
     <string name="device_sync_sent">Enviados</string>
     <string name="device_sync_received">Recebidos</string>
     <string name="device_sync_written">Escritos</string>
-    <string name="device_sync_report_heading">%1$d registos combinados</string>
+    <plurals name="device_sync_report_heading">
+        <item quantity="one">%1$d registo combinado</item>
+        <item quantity="many">%1$d registos combinados</item>
+        <item quantity="other">%1$d registos combinados</item>
+    </plurals>
     <string name="device_sync_imported">Importados</string>
     <string name="device_sync_duplicates">Já existiam (ignorados)</string>
     <string name="device_sync_report_rewrote">Os registos existentes foram escritos de novo.</string>
@@ -3076,7 +3117,12 @@
     <string name="activity_detail_linked_plan_body">Registado a partir de um plano de treino.</string>
     <string name="activity_detail_open_plan">Abrir plano</string>
     <string name="activity_recording_plan_setup_title">Iniciar plano: %1$s</string>
-    <string name="activity_recording_plan_setup_summary">%1$d passos · cerca de %2$d min</string>
+    <plurals name="workout_plan_step_count">
+        <item quantity="one">%1$d passo</item>
+        <item quantity="many">%1$d passos</item>
+        <item quantity="other">%1$d passos</item>
+    </plurals>
+    <string name="activity_recording_plan_setup_summary">%1$s · cerca de %2$d min</string>
     <string name="activity_recording_plan_setup_rest">descanso %1$d s</string>
     <string name="activity_recording_plan_setup_body">O telemóvel conta as repetições quando consegue; os passos cronometrados e os descansos fazem contagem decrescente e avançam sozinhos. Feito, Saltar e os botões de repetições estão sempre disponíveis.</string>
     <string name="activity_recording_plan_step_progress">Passo %1$d de %2$d</string>
@@ -3166,10 +3212,14 @@
     <string name="workout_plan_move_up">Mover para cima</string>
     <string name="workout_plan_move_down">Mover para baixo</string>
     <string name="workout_plan_remove">Remover</string>
-    <string name="workout_plan_summary">%1$d blocos · %2$d passos · %3$d min</string>
+    <string name="workout_plan_summary">%1$s · %2$s · %3$d min</string>
     <string name="workout_plan_preview_seconds">%1$d s</string>
     <string name="workout_plan_goal_distance">%1$.2f km</string>
-    <string name="workout_plan_goal_steps">%1$d passos</string>
+    <plurals name="workout_plan_goal_steps">
+        <item quantity="one">%1$d passo</item>
+        <item quantity="many">%1$d passos</item>
+        <item quantity="other">%1$d passos</item>
+    </plurals>
     <string name="workout_plan_goal_kcal">%1$.0f kcal</string>
     <string name="workout_plan_targets_kept">Metas: %1$s</string>
     <string name="workout_plan_target_heart_rate">FC %1$d–%2$d bpm</string>
@@ -3182,7 +3232,11 @@
     <string name="workout_plans_export">Exportar planos</string>
     <string name="workout_plans_import">Importar planos</string>
     <string name="workout_plans_exported">Planos exportados</string>
-    <string name="workout_plans_imported">%1$d planos importados</string>
+    <plurals name="workout_plans_imported">
+        <item quantity="one">%1$d plano importado</item>
+        <item quantity="many">%1$d planos importados</item>
+        <item quantity="other">%1$d planos importados</item>
+    </plurals>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
     <string name="workout_plan_goal_km_short">km</string>
@@ -3192,6 +3246,8 @@
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Séries</string>
     <string name="workout_plan_step_set_rest_label">Descanso após cada série</string>
+    <string name="workout_plan_keep_last_rest_title">Manter o último descanso</string>
+    <string name="workout_plan_keep_last_rest_body">Ao iniciar o plano, o descanso após o último exercício também é contado antes de o plano ficar concluído.</string>
     <string name="workout_plan_step_weight_label">Peso (%1$s)</string>
     <string name="workout_plan_error_step_sets">As séries devem estar entre 1 e 99</string>
     <string name="workout_plan_error_step_set_rest">O descanso após cada série deve ser 0 ou mais, até 24 horas</string>
@@ -3427,9 +3483,10 @@
     <string name="food_invalid">Introduza um nome, uma quantidade e pelo menos um valor de nutriente positivo.</string>
     <string name="food_invalid_amount">Essa porção é demasiado grande para guardar. Introduza uma quantidade menor.</string>
     <string name="food_write_failed">Não foi possível guardar a entrada de comida: %1$s</string>
-    <string name="privacy_reconsent_no_browser">Nenhuma app neste telemóvel consegue abrir a ligação. A política está em %1$s</string>
     <string name="openwatch_move_title">Os relógios e as balanças passaram para o OpenWatch</string>
     <string name="openwatch_move_body">Os relógios Garmin e Wear OS e a balança Xiaomi agora sincronizam através do OpenWatch, uma aplicação separada do mesmo projeto. O OpenVitals mantém o painel e lê tudo o que o OpenWatch escreve no Health Connect, por isso a aplicação é mais leve e abre mais depressa.\n\nPara continuar a sincronizar um relógio ou uma balança, instale o OpenWatch e emparelhe o dispositivo lá. Nada do que registou se perde: continua no Health Connect.</string>
+    <string name="openwatch_sensors_move_title">Os sensores passaram para o OpenWatch</string>
+    <string name="openwatch_sensors_move_body">As cintas de frequência cardíaca, os sensores de velocidade, cadência e potência da bicicleta e os sensores de pé para corrida ligam-se agora através do OpenWatch, a aplicação que já emparelha os seus relógios. Os sensores que adicionou aqui foram removidos: adicione-os de novo no OpenWatch e uma gravação no OpenVitals recebe as leituras deles como antes.\n\nNada do que registou se perde: continua no Health Connect.</string>
     <string name="openwatch_move_action_get">Obter o OpenWatch</string>
     <string name="openwatch_move_no_browser">Nenhuma aplicação neste telemóvel consegue abrir a ligação. O OpenWatch está em %1$s</string>
     <string name="app_lock_locked_title">O OpenVitals está bloqueado</string>
@@ -3578,7 +3635,11 @@
     <string name="cycle_estimate_basis_mucus">Contado a partir do teu pico de muco de %1$s.</string>
     <string name="cycle_estimate_basis_confirmed">Um segundo sinal registado concorda.</string>
     <string name="cycle_estimate_basis_markers_disagree">Os teus sinais registados não concordam, por isso este intervalo usa o teu histórico de ciclos.</string>
-    <string name="cycle_estimate_window_a11y">Intervalo estimado de %1$d dias</string>
+    <plurals name="cycle_estimate_window_a11y">
+        <item quantity="one">Intervalo estimado de %1$d dia</item>
+        <item quantity="many">Intervalo estimado de %1$d dias</item>
+        <item quantity="other">Intervalo estimado de %1$d dias</item>
+    </plurals>
     <plurals name="cycle_estimate_days_remaining">
         <item quantity="one">Daqui a cerca de %1$d dia</item>
         <item quantity="many">Daqui a cerca de %1$d dias</item>
@@ -3613,7 +3674,11 @@
     <string name="cycle_log_today">Registar hoje</string>
     <string name="cycle_edit_today">Editar observações</string>
     <string name="cycle_stats_title">Os teus ciclos num relance</string>
-    <string name="cycle_stats_avg_length">Duração média: %1$d dias</string>
+    <plurals name="cycle_stats_avg_length">
+        <item quantity="one">Duração média: %1$d dia</item>
+        <item quantity="many">Duração média: %1$d dias</item>
+        <item quantity="other">Duração média: %1$d dias</item>
+    </plurals>
     <string name="cycle_stats_total">Ciclos registados: %1$d</string>
     <string name="cycle_stats_range">Os teus ciclos registados vão de %1$d a %2$d dias</string>
     <string name="cycle_setup_title">Ajusta a estimativa</string>
@@ -3627,7 +3692,11 @@
     <string name="section_cycle_thermal">Gráfico térmico</string>
     <string name="section_cycle_patterns">Padrões de sintomas</string>
     <string name="cycle_variability_subtitle">Quanto durou cada ciclo, face à zona de referência de 21 a 35 dias.</string>
-    <string name="cycle_variability_total">Total: %1$d ciclos</string>
+    <plurals name="cycle_variability_total">
+        <item quantity="one">Total: %1$d ciclo</item>
+        <item quantity="many">Total: %1$d ciclos</item>
+        <item quantity="other">Total: %1$d ciclos</item>
+    </plurals>
     <string name="cycle_variability_median">Mediana: %1$.1f d</string>
     <string name="cycle_variability_mean">Média: %1$.1f d</string>
     <string name="cycle_variability_excluded">%1$d excluídos</string>
@@ -4605,4 +4674,25 @@
     <string name="workout_chart_axis_distance">Distância</string>
     <string name="workout_chart_range">%1$s: de %2$s a %3$s</string>
     <string name="workout_chart_summary_item">%1$s de %2$s a %3$s</string>
+    <string name="workout_export_with_route">%1$s · Com percurso GPS</string>
+    <string name="workout_export_without_route">%1$s · Sem percurso GPS</string>
+    <string name="workout_export_hide_ends">Ocultar o início e o fim do percurso</string>
+    <string name="workout_export_hide_ends_body">Omite todos os pontos a menos de %1$d m do início e do fim do percurso. O ficheiro contém apenas o resto do treino.</string>
+    <string name="workout_export_choose_folder">Escolher pasta</string>
+    <string name="workout_auto_export_title">Exportar as novas gravações</string>
+    <string name="workout_auto_export_body">Guarda um ficheiro numa pasta à sua escolha sempre que guarda um treino gravado neste telemóvel. Os ficheiros não são encriptados.</string>
+    <string name="workout_auto_export_format">Formato do ficheiro</string>
+    <string name="workout_auto_export_folder">Pasta: %1$s</string>
+    <string name="workout_auto_export_saved">A última gravação foi exportada.</string>
+    <string name="workout_auto_export_no_route">A última gravação não foi exportada: não foi possível ler nenhum percurso GPS.</string>
+    <string name="workout_auto_export_failed">Não foi possível exportar a última gravação. Verifique a pasta e exporte o treino a partir dos respetivos detalhes.</string>
+    <string name="workout_auto_export_in_background">A última gravação não foi exportada: o OpenVitals estava em segundo plano e não pôde ler os dados de outras apps. Exporte o treino a partir dos respetivos detalhes.</string>
+    <string name="workout_auto_export_no_permission">A última gravação não foi exportada: o OpenVitals não tem permissão para ler treinos do Health Connect.</string>
+    <string name="workout_auto_export_not_read">A última gravação não foi exportada: não foi possível ler todos os seus dados do Health Connect. Exporte o treino a partir dos respetivos detalhes.</string>
+    <string name="workout_auto_export_grant">O OpenVitals precisa de permissão para ler treinos do Health Connect, também em segundo plano. Sem ela, uma gravação pode não ser exportada.</string>
+    <string name="workout_bulk_export_title">Exportar arquivos de treinos</string>
+    <string name="workout_bulk_export_body">Selecione treinos desta tela ou todo o histórico disponível. O formato define se os arquivos contêm dados de saúde, trajetos GPS ou ambos. Escolha a pasta de destino.</string>
+    <string name="workout_bulk_export_all">Todo o histórico disponível de treinos</string>
+    <string name="workout_bulk_export_zip">Salvar arquivos GPX em um ZIP</string>
+    <string name="workout_bulk_export_result">Salvos: %1$d · Ignorados: %2$d · Falhas: %3$d</string>
 </resources>

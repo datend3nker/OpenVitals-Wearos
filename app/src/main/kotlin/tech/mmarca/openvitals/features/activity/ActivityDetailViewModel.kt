@@ -21,6 +21,7 @@ import tech.mmarca.openvitals.data.repository.contract.ActivityChartPreferences
 import tech.mmarca.openvitals.data.repository.contract.ActivitySplitPreferences
 import tech.mmarca.openvitals.data.repository.contract.BodyEnergyCalibrationPreferences
 import tech.mmarca.openvitals.data.repository.contract.BodyProfilePreferences
+import tech.mmarca.openvitals.data.repository.contract.RecordingPreferences
 import tech.mmarca.openvitals.data.repository.contract.ActivityRepository
 import tech.mmarca.openvitals.domain.model.PlannedExerciseData
 import tech.mmarca.openvitals.data.repository.contract.CoMapsNavigationRepository
@@ -45,6 +46,7 @@ import tech.mmarca.healthcalculations.model.ExerciseRouteStatus
 import tech.mmarca.healthcalculations.model.HeartRateSample
 import tech.mmarca.healthcalculations.model.SpeedSample
 import tech.mmarca.healthcalculations.model.withSampleBackfilledMetrics
+import tech.mmarca.openvitals.domain.preferences.ActivityRecordingPreferences
 import tech.mmarca.openvitals.domain.preferences.ActivitySplitDistance
 import tech.mmarca.openvitals.navigation.ACTIVITY_DETAIL_ID_ARG
 import javax.inject.Inject
@@ -120,6 +122,9 @@ internal data class ActivityDetailUiState(
     /** What the workout's own data says, a few plain observations. */
     val insights: List<WorkoutInsight> = emptyList(),
 
+    /** The recording setting a saved route's breaks are found by again; null, off, draws one line. */
+    val routeGapMeters: Int? = ActivityRecordingPreferences.DefaultRouteGapMeters,
+
     val error: ScreenError? = null,
 )
 
@@ -137,6 +142,7 @@ internal class ActivityDetailViewModel @Inject constructor(
     private val observationRepository: ObservationRepository? = null,
     private val vitalsRepository: VitalsRepository? = null,
     private val mirrorSync: MirrorSync? = null,
+    private val recordingPreferences: RecordingPreferences? = null,
     private val dispatchers: DispatcherProvider = DefaultDispatcherProvider,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
@@ -223,11 +229,23 @@ internal class ActivityDetailViewModel @Inject constructor(
                     repository.loadPowerSamples(workout.startTime, workout.endTime)
                 }.getOrDefault(emptyList())
             }
+            val extras = async {
+                if (markerRepository == null && coMapsNavigationRepository == null) emptyList()
+                else runCatchingCancellable { repository.workoutIds(workout.id) }.getOrNull().orEmpty()
+            }
             val markers = async {
-                runCatchingCancellable { loadMarkers(workout) }.getOrNull().orEmpty()
+                runCatchingCancellable {
+                    extraKeys(workout, extras.await()).firstNotNullOfOrNull { id ->
+                        markerRepository?.markersForActivity(id)?.takeIf { it.isNotEmpty() }
+                    }
+                }.getOrNull().orEmpty()
             }
             val coMapsSamples = async(dispatchers.io) {
-                runCatchingCancellable { loadCoMapsSamples(workout) }.getOrNull().orEmpty()
+                runCatchingCancellable {
+                    extraKeys(workout, extras.await()).firstNotNullOfOrNull { id ->
+                        coMapsNavigationRepository?.loadSamples(id)?.takeIf { it.isNotEmpty() }
+                    }
+                }.getOrNull().orEmpty()
             }
             // One read of the observed maximum serves the zones and the recovery.
             val zoneHeartRates = async {
@@ -293,6 +311,7 @@ internal class ActivityDetailViewModel @Inject constructor(
                     runDynamics = runDynamics.await(),
                     skiLifts = skiLifts.await(),
                     vo2Max = vo2Max.await(),
+                    routeGapMeters = currentRouteGapMeters(),
                 ).withSplitsCutAt(splitDistanceMeters)
             }
         }
@@ -417,23 +436,8 @@ internal class ActivityDetailViewModel @Inject constructor(
         }
     }
 
-    /** The recording marks of [workout], looked up by id and then by client id. */
-    private suspend fun loadMarkers(workout: ExerciseData): List<ActivityRecordingMarker> =
-        markerRepository?.markersForActivity(workout.id).orEmpty()
-            .ifEmpty {
-                workout.clientRecordId
-                    ?.let { markerRepository?.markersForActivity(it) }
-                    .orEmpty()
-            }
-
-    /** The saved CoMaps guidance of [workout], looked up like the markers are. */
-    private fun loadCoMapsSamples(workout: ExerciseData): List<CoMapsNavigationSnapshot> =
-        coMapsNavigationRepository?.loadSamples(workout.id).orEmpty()
-            .ifEmpty {
-                workout.clientRecordId
-                    ?.let { coMapsNavigationRepository?.loadSamples(it) }
-                    .orEmpty()
-            }
+    private fun extraKeys(workout: ExerciseData, keys: List<String>) =
+        (listOf(workout.id) + keys + listOfNotNull(workout.clientRecordId)).distinct()
 
     /** The zones' observed maximum and resting rate; nothing without a heart repository. Two aggregate reads. */
     private suspend fun loadZoneHeartRates(workout: ExerciseData): ZoneHeartRates = coroutineScope {
@@ -487,6 +491,14 @@ internal class ActivityDetailViewModel @Inject constructor(
         ActivitySplitDistance.normalize(
             splitPreferences.activitySplitDistanceMeters,
         )
+
+    /** The setting as stored, so "off" stays off; the default only where nothing stores it. */
+    private fun currentRouteGapMeters(): Int? =
+        if (recordingPreferences != null) {
+            recordingPreferences.activityRecordingPreferences().routeGapMeters
+        } else {
+            ActivityRecordingPreferences.DefaultRouteGapMeters
+        }
 
     /** Re-cuts the splits when the preference changes. A state update only. */
     private fun observeSplitDistance() {

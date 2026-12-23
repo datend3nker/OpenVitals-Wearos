@@ -12,7 +12,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,6 +39,7 @@ import tech.mmarca.openvitals.core.presentation.DateTimeFormatterProvider
 import tech.mmarca.openvitals.domain.model.FastRecord
 import tech.mmarca.openvitals.domain.model.FastingKind
 import tech.mmarca.openvitals.domain.model.FastingSettings
+import tech.mmarca.openvitals.ui.components.SwitchRow
 import tech.mmarca.openvitals.ui.components.OpenVitalsFilledButton
 import tech.mmarca.openvitals.ui.components.OpenVitalsIconButton
 import tech.mmarca.openvitals.ui.components.OpenVitalsOutlinedButton
@@ -322,26 +322,21 @@ private fun LowDayEditor(lowDays: Set<DayOfWeek>, toggle: (DayOfWeek) -> Boolean
 @Composable
 private fun ReminderSwitch(fasting: FastingSettings, onChange: (Boolean) -> Unit) {
     val permission = rememberNotificationPermissionRequest()
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(R.string.planner_reminders), style = MaterialTheme.typography.bodyLarge)
-            SecondaryText(
-                stringResource(
-                    if (fasting.kind == FastingKind.LOW_DAYS) {
-                        R.string.planner_reminders_low_days
-                    } else {
-                        R.string.planner_reminders_window
-                    },
-                ),
-            )
-        }
-        Switch(
-            checked = fasting.remindersEnabled,
-            onCheckedChange = { enabled ->
-                if (enabled) permission.request { onChange(true) } else onChange(false)
+    SwitchRow(
+        title = stringResource(R.string.planner_reminders),
+        checked = fasting.remindersEnabled,
+        onCheckedChange = { enabled ->
+            if (enabled) permission.request { onChange(true) } else onChange(false)
+        },
+        body = stringResource(
+            if (fasting.kind == FastingKind.LOW_DAYS) {
+                R.string.planner_reminders_low_days
+            } else {
+                R.string.planner_reminders_window
             },
-        )
-    }
+        ),
+        titleStyle = MaterialTheme.typography.bodyLarge,
+    )
 }
 
 @Composable

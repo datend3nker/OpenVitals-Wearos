@@ -65,7 +65,6 @@ private fun LazyListScope.recoverySettingsCards(
     onResetBodyEnergyPersonalTuning: () -> Unit,
     onResetDerivedMetrics: () -> Unit,
 ) {
-    item { SectionHeader(stringResource(SettingsSection.RECOVERY.titleRes)) }
     item {
         SleepHourStepperCard(
             title = stringResource(R.string.settings_sleep_night_start_title),

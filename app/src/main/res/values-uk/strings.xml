@@ -4,7 +4,6 @@
     <string name="cd_back">Назад</string>
     <string name="cd_settings">Налаштування</string>
     <string name="cd_achievements">Досягнення</string>
-    <string name="cd_sensor_battery_status">Стан батареї датчика</string>
     <string name="cd_edit_dashboard">Редагувати огляд</string>
     <string name="cd_finish_dashboard_editing">Завершити редагування огляду</string>
     <string name="cd_edit_saved_drinks">Редагувати збережені напої</string>
@@ -178,7 +177,13 @@
     <string name="activity_detail_linked_plan_body">Записано з тренувального плану.</string>
     <string name="activity_detail_open_plan">Відкрити план</string>
     <string name="activity_recording_plan_setup_title">Почати план: %1$s</string>
-    <string name="activity_recording_plan_setup_summary">%1$d кроків · близько %2$d хв</string>
+    <plurals name="workout_plan_step_count">
+        <item quantity="one">%1$d крок</item>
+        <item quantity="few">%1$d кроки</item>
+        <item quantity="many">%1$d кроків</item>
+        <item quantity="other">%1$d кроку</item>
+    </plurals>
+    <string name="activity_recording_plan_setup_summary">%1$s · близько %2$d хв</string>
     <string name="activity_recording_plan_setup_rest">відпочинок %1$d с</string>
     <string name="activity_recording_plan_setup_body">Повторення рахуються на телефоні, де це можливо; кроки та відпочинки з відліком часу завершуються і переходять далі самостійно. Кнопки «Готово», «Пропустити» та повторення завжди на місці.</string>
     <string name="activity_recording_plan_step_progress">Крок %1$d з %2$d</string>
@@ -248,7 +253,12 @@
     <string name="activity_entry_set_seconds_label">Секунди підходу %1$d</string>
     <string name="activity_entry_add_set">Додати підхід</string>
     <string name="activity_entry_set_weight_label">Вага (%1$s)</string>
-    <string name="activity_entry_plan_preview_reps">%1$d повторень</string>
+    <plurals name="activity_entry_plan_preview_reps">
+        <item quantity="one">%1$d повторення</item>
+        <item quantity="few">%1$d повторення</item>
+        <item quantity="many">%1$d повторень</item>
+        <item quantity="other">%1$d повторення</item>
+    </plurals>
     <string name="activity_entry_distance_label">Дистанція %1$s</string>
     <string name="activity_entry_elevation_label">Набір висоти %1$s</string>
     <string name="body_profile_prompt_message">Для оцінки калорій додайте у свій профіль тіла: %1$s.</string>
@@ -344,6 +354,7 @@
     <string name="activity_entry_recording_failed">Не вдалося записати активність: %1$s</string>
     <string name="activity_entry_write_failed">Не вдалося зберегти запис активності: %1$s</string>
     <string name="activity_route_open_in_map">Відкрити маршрут у картографічному застосунку</string>
+    <string name="activity_route_explore">Дослідити маршрут</string>
     <string name="activity_route_export_gpx">Зберегти GPX</string>
     <string name="activity_route_export_kmz">Зберегти KMZ</string>
     <string name="activity_route_export_saved">Маршрут збережено.</string>
@@ -368,6 +379,12 @@
     <string name="activity_workout_export_failed">Не вдалося зберегти файл тренування.</string>
     <string name="activity_workout_share_chooser_title">Поділитися тренуванням у</string>
     <string name="activity_workout_share_failed">Не вдалося поділитися файлом тренування.</string>
+    <string name="activity_trim_action">Обрізати початок або кінець</string>
+    <string name="activity_trim_body">Зберігає або надсилає лише частину між вибраними початком і кінцем. Саме тренування не змінюється. Кроки, калорії, поверхи та нотатки не включаються, бо стосуються всього тренування.</string>
+    <string name="activity_trim_start">Початок</string>
+    <string name="activity_trim_end">Кінець</string>
+    <string name="activity_trim_earlier">%1$s: на %2$d с раніше</string>
+    <string name="activity_trim_later">%1$s: на %2$d с пізніше</string>
     <string name="activity_splits_laps_title">Кола</string>
     <string name="activity_splits_laps_body">Записано пристроєм або застосунком, який зберіг цю активність.</string>
     <string name="activity_splits_derived_title">Розбивки · кожні %1$s</string>
@@ -752,10 +769,15 @@
     <string name="workout_plan_move_up">Перемістити вгору</string>
     <string name="workout_plan_move_down">Перемістити вниз</string>
     <string name="workout_plan_remove">Видалити</string>
-    <string name="workout_plan_summary">%1$d блоків · %2$d кроків · %3$d хв</string>
+    <string name="workout_plan_summary">%1$s · %2$s · %3$d хв</string>
     <string name="workout_plan_preview_seconds">%1$d с</string>
     <string name="workout_plan_goal_distance">%1$.2f км</string>
-    <string name="workout_plan_goal_steps">%1$d кроків</string>
+    <plurals name="workout_plan_goal_steps">
+        <item quantity="one">%1$d крок</item>
+        <item quantity="few">%1$d кроки</item>
+        <item quantity="many">%1$d кроків</item>
+        <item quantity="other">%1$d кроку</item>
+    </plurals>
     <string name="workout_plan_goal_kcal">%1$.0f ккал</string>
     <string name="workout_plan_targets_kept">Цілі: %1$s</string>
     <string name="workout_plan_target_heart_rate">Пульс %1$d-%2$d уд/хв</string>
@@ -768,7 +790,12 @@
     <string name="workout_plans_export">Експортувати плани</string>
     <string name="workout_plans_import">Імпортувати плани</string>
     <string name="workout_plans_exported">Плани експортовано</string>
-    <string name="workout_plans_imported">%1$d планів імпортовано</string>
+    <plurals name="workout_plans_imported">
+        <item quantity="one">%1$d план імпортовано</item>
+        <item quantity="few">%1$d плани імпортовано</item>
+        <item quantity="many">%1$d планів імпортовано</item>
+        <item quantity="other">%1$d плану імпортовано</item>
+    </plurals>
     <string name="workout_plan_goal_seconds_short">с</string>
     <string name="workout_plan_goal_minutes_short">хв</string>
     <string name="workout_plan_goal_km_short">км</string>
@@ -778,6 +805,8 @@
     <string name="workout_plan_preview_minutes">%1$d хв</string>
     <string name="workout_plan_step_sets_label">Підходи</string>
     <string name="workout_plan_step_set_rest_label">Відпочинок після кожного підходу</string>
+    <string name="workout_plan_keep_last_rest_title">Зберігати останній відпочинок</string>
+    <string name="workout_plan_keep_last_rest_body">Коли ви запускаєте план, відлічується й відпочинок після останньої вправи, і лише потім план виконано.</string>
     <string name="workout_plan_step_weight_label">Вага (%1$s)</string>
     <string name="workout_plan_error_step_sets">Підходів має бути від 1 до 99</string>
     <string name="workout_plan_error_step_set_rest">Відпочинок після кожного підходу має бути від 0 до 24 годин</string>
@@ -1082,11 +1111,36 @@
     <string name="section_minerals">Мінерали</string>
     <string name="section_other_nutrients">Інші поживні речовини</string>
     <string name="summary_daily_average">%1$s щоденно, у середньому</string>
-    <string name="summary_days_in_range">%1$s днів у діапазоні</string>
-    <string name="summary_entries">Записів: %1$s</string>
-    <string name="summary_readings">Вимірювань: %1$s</string>
-    <string name="summary_nights">Ночей: %1$s</string>
-    <string name="summary_recorded_stages">Записаних стадій: %1$s</string>
+    <plurals name="summary_days_in_range">
+        <item quantity="one">%1$s день у діапазоні</item>
+        <item quantity="few">%1$s дні у діапазоні</item>
+        <item quantity="many">%1$s днів у діапазоні</item>
+        <item quantity="other">%1$s дня у діапазоні</item>
+    </plurals>
+    <plurals name="summary_entries">
+        <item quantity="one">%1$s запис</item>
+        <item quantity="few">%1$s записи</item>
+        <item quantity="many">%1$s записів</item>
+        <item quantity="other">%1$s запису</item>
+    </plurals>
+    <plurals name="summary_readings">
+        <item quantity="one">%1$s вимірювання</item>
+        <item quantity="few">%1$s вимірювання</item>
+        <item quantity="many">%1$s вимірювань</item>
+        <item quantity="other">%1$s вимірювання</item>
+    </plurals>
+    <plurals name="summary_nights">
+        <item quantity="one">%1$s ніч</item>
+        <item quantity="few">%1$s ночі</item>
+        <item quantity="many">%1$s ночей</item>
+        <item quantity="other">%1$s ночі</item>
+    </plurals>
+    <plurals name="summary_recorded_stages">
+        <item quantity="one">%1$s записана стадія</item>
+        <item quantity="few">%1$s записані стадії</item>
+        <item quantity="many">%1$s записаних стадій</item>
+        <item quantity="other">%1$s записаної стадії</item>
+    </plurals>
     <string name="summary_average">Сер.</string>
     <string name="summary_avg_value">Сер. %1$s</string>
     <string name="summary_avg_value_range">Сер. %1$s · діапазон %2$s-%3$s</string>
@@ -1239,7 +1293,12 @@
     <string name="cross_metric_negative_link">Негативний звʼязок</string>
     <string name="cross_metric_weak_link">Слабкий звʼязок</string>
     <string name="cross_metric_correlation">%1$s</string>
-    <string name="cross_metric_paired_days">%1$d спарених днів</string>
+    <plurals name="cross_metric_paired_days">
+        <item quantity="one">%1$d спарений день</item>
+        <item quantity="few">%1$d спарені дні</item>
+        <item quantity="many">%1$d спарених днів</item>
+        <item quantity="other">%1$d спареного дня</item>
+    </plurals>
     <string name="cross_sleep_hrv_title">Сон і ВСР</string>
     <string name="cross_sleep_hrv_positive">У цей період більше сну зазвичай відповідає вищій ВСР.</string>
     <string name="cross_sleep_hrv_negative">У цей період більше сну зазвичай відповідає нижчій ВСР.</string>
@@ -1310,7 +1369,12 @@
     <string name="hydration_catalog_section_carbonated_soft_drinks">Газовані напої</string>
     <string name="hydration_catalog_section_beers">Пиво</string>
     <string name="hydration_catalog_section_other_drinks">Інші напої</string>
-    <string name="hydration_catalog_section_count">Напоїв: %1$d</string>
+    <plurals name="hydration_catalog_section_count">
+        <item quantity="one">%1$d напій</item>
+        <item quantity="few">%1$d напої</item>
+        <item quantity="many">%1$d напоїв</item>
+        <item quantity="other">%1$d напою</item>
+    </plurals>
     <string name="hydration_new_drink_action">Новий напій</string>
     <string name="hydration_new_drink_title">Новий напій</string>
     <string name="hydration_edit_drink_title">Редагувати напій</string>
@@ -1476,7 +1540,12 @@
     <string name="dashboard_cardio_load_today_delta">+%1$d%% сьогодні</string>
     <string name="message_no_activities_period">У вибраний період немає активностей.</string>
     <string name="planned_workout_completed">Виконано</string>
-    <string name="planned_workout_blocks">%1$d блоків</string>
+    <plurals name="planned_workout_blocks">
+        <item quantity="one">%1$d блок</item>
+        <item quantity="few">%1$d блоки</item>
+        <item quantity="many">%1$d блоків</item>
+        <item quantity="other">%1$d блоку</item>
+    </plurals>
     <string name="message_no_step_updates">Не записано оновлень кроків</string>
     <string name="message_no_distance_updates">Не записано оновлень дистанції</string>
     <string name="message_no_calories_burned">Не записано даних про загальні калорії</string>
@@ -1592,44 +1661,14 @@
     <string name="settings_reminders_group_body">Ліки, напої, усвідомленість, цикл і візити</string>
     <string name="settings_activities_group_title">Активності</string>
     <string name="settings_activities_group_summary">Улюблена активність, запис і офлайн-карти</string>
-    <string name="settings_sensors_group_title">Датчики та пристрої</string>
-    <string name="settings_sensors_group_body">Датчики пульсу, каденції та потужності</string>
-    <string name="settings_sensors_empty_title">Датчиків ще немає</string>
-    <string name="settings_sensors_empty_body">Додайте Bluetooth-ремінь пульсу, датчик каденції, датчик потужності або датчик кроку на взутті, щоб використовувати під час запису активності.</string>
-    <string name="settings_sensors_add_device">Додати датчик</string>
-    <string name="settings_sensors_edit_device">Редагувати датчик</string>
-    <string name="settings_sensors_remove_device">Прибрати датчик</string>
-    <string name="settings_sensors_device_name">Назва пристрою</string>
-    <string name="settings_sensors_enabled">Увімкнено</string>
-    <string name="settings_sensors_battery_percent">Батарея %1$d%%</string>
-    <string name="settings_sensors_battery_unknown">Батарея невідома</string>
-    <string name="settings_sensors_scanning">Пошук датчиків поблизу…</string>
-    <string name="settings_sensors_scan_stopped">Пошук зупинено</string>
-    <string name="settings_sensors_scan_empty">Датчиків ще не знайдено. Переконайтеся, що датчик активний і знаходиться близько до телефона.</string>
-    <string name="settings_sensors_show_all_devices">Показати всі пристрої</string>
-    <string name="settings_sensors_open_bluetooth">Відкрити налаштування Bluetooth</string>
-    <string name="settings_sensors_discovering">Визначення можливостей датчика…</string>
-    <string name="settings_sensors_capabilities_title">Можливості</string>
-    <string name="settings_sensors_capability_heart_rate">Пульс</string>
-    <string name="settings_sensors_capability_cycling_cadence">Каденція на велосипеді</string>
-    <string name="settings_sensors_capability_cycling_power">Потужність на велосипеді</string>
-    <string name="settings_sensors_capability_cycling_speed">Швидкість на велосипеді</string>
-    <string name="settings_sensors_capability_running_speed_cadence">Швидкість/каденція бігу</string>
-    <string name="settings_sensors_capability_conflict">%1$s уже призначено до %2$s</string>
-    <string name="settings_sensors_select_capability">Виберіть щонайменше одну можливість.</string>
-    <string name="settings_sensors_no_live_data">Цей пристрій не передає живих даних. На годиннику ввімкніть трансляцію пульсу, тоді повторіть пошук.</string>
-    <string name="settings_sensors_wheel_circumference">Довжина колеса (мм)</string>
-    <string name="settings_sensors_wheel_circumference_hint">Введіть ціле число від %1$d до %2$d.</string>
     <string name="activity_recording_sensors_title">Датчики</string>
-    <string name="activity_recording_sensors_add_in_settings">Додайте датчики в Налаштуваннях</string>
+    <string name="activity_recording_sensors_add_in_openwatch">Додайте датчики в OpenWatch</string>
     <string name="activity_recording_sensors_connected">Підключено</string>
     <string name="activity_recording_sensors_connecting">Підключення</string>
     <string name="activity_recording_sensors_reconnecting">Повторне підключення</string>
     <string name="activity_recording_sensors_disabled">Вимкнено</string>
     <string name="activity_recording_sensors_waiting_for_data">Очікування даних датчика…</string>
     <string name="activity_recording_sensors_waiting_short">-</string>
-    <string name="activity_recording_sensors_no_signal_short">Немає сигналу</string>
-    <string name="activity_recording_sensors_garmin_broadcast_hint">Підключено, але годинник не транслює пульс. На Garmin: Налаштування → Датчики годинника → Пульс запʼястя → Трансляція пульсу, тоді запустіть його на годиннику. Спочатку відключіть Gadgetbridge або використовуйте нагрудний датчик BLE.</string>
     <string name="activity_recording_sensors_recorded_title">Записані дані датчиків</string>
     <string name="activity_recording_live_heart_rate">Пульс</string>
     <string name="activity_recording_live_cadence">Каденція</string>
@@ -1677,7 +1716,7 @@
     <string name="report_save_failed_toast">Не вдалося зберегти звіт</string>
     <string name="report_error_body">Не вдалося створити звіт. Спробуйте ще раз.</string>
     <string name="report_pdf_generated_at">Створено %1$s за допомогою OpenVitals</string>
-    <string name="report_pdf_range_line">%1$s - %2$s · %3$s</string>
+    <string name="report_pdf_range_line">%1$s – %2$s · %3$s</string>
     <string name="report_pdf_stat_average">Середнє</string>
     <string name="report_pdf_stat_min">Мін</string>
     <string name="report_pdf_stat_max">Макс</string>
@@ -1695,9 +1734,9 @@
     <string name="report_pdf_notice_cancelled">Цей звіт скасовано під час створення, тому пізніші розділи можуть бути відсутніми.</string>
     <string name="report_pdf_page_of">Сторінка %1$d з %2$d</string>
     <string name="report_pdf_caption_sum">Усього %1$s · середнє за день %2$s</string>
-    <string name="report_pdf_caption_average">Середнє %1$s · діапазон %2$s - %3$s</string>
-    <string name="report_pdf_week_range">%1$s - %2$s</string>
-    <string name="report_pdf_caption_blood_pressure">Середнє %1$s · систолічний %2$s - %3$s · діастолічний %4$s - %5$s</string>
+    <string name="report_pdf_caption_average">Середнє %1$s · діапазон %2$s – %3$s</string>
+    <string name="report_pdf_week_range">%1$s – %2$s</string>
+    <string name="report_pdf_caption_blood_pressure">Середнє %1$s · систолічний %2$s – %3$s · діастолічний %4$s – %5$s</string>
     <string name="report_pdf_bp_systolic">Систолічний</string>
     <string name="report_pdf_bp_diastolic">Діастолічний</string>
     <string name="report_pdf_bp_time_of_day">Час доби</string>
@@ -2328,9 +2367,10 @@
     <string name="privacy_reconsent_title">Політику приватності оновлено</string>
     <string name="privacy_reconsent_body">Нашу політику приватності змінено. Перегляньте її й прийміть, щоб продовжити синхронізацію з Health Connect.</string>
     <string name="privacy_reconsent_action">Переглянути політику</string>
-    <string name="privacy_reconsent_no_browser">На цьому телефоні немає застосунку, який може відкрити посилання. Політика за адресою %1$s</string>
     <string name="openwatch_move_title">Годинники та ваги переїхали до OpenWatch</string>
     <string name="openwatch_move_body">Годинники Garmin і Wear OS та ваги Xiaomi тепер синхронізуються через OpenWatch, окремий застосунок із того самого проєкту. OpenVitals зберігає панель і читає все, що OpenWatch записує до Health Connect, тож застосунок менший і швидше відкривається.\n\nЩоб продовжити синхронізацію годинника чи ваг, встановіть OpenWatch і зʼєднайте пристрій там. Нічого з ваших записів не втрачається: усе залишається в Health Connect.</string>
+    <string name="openwatch_sensors_move_title">Датчики переїхали до OpenWatch</string>
+    <string name="openwatch_sensors_move_body">Нагрудні пульсометри, велосипедні датчики швидкості, каденсу й потужності та бігові датчики кроку тепер підключаються через OpenWatch — застосунок, який уже зʼєднує ваші годинники. Датчики, додані тут, вилучено: додайте їх знову в OpenWatch, і запис в OpenVitals отримуватиме їхні показники, як раніше.\n\nНічого з ваших записів не втрачається: усе залишається в Health Connect.</string>
     <string name="openwatch_move_action_get">Отримати OpenWatch</string>
     <string name="openwatch_move_no_browser">На цьому телефоні немає застосунку, який може відкрити посилання. OpenWatch за адресою %1$s</string>
     <string name="settings_debug_logs_title">Журнали діагностики</string>
@@ -2396,6 +2436,10 @@
     <string name="settings_activity_recording_keep_screen_on_body">Не гасити екран під час активного запису активності.</string>
     <string name="settings_activity_recording_auto_idle_title">Авто-пауза</string>
     <string name="settings_activity_recording_auto_idle_body">Призупиняти рух, коли ви стоїте довше за вибраний час.</string>
+    <string name="settings_activity_recording_motion_pause_title">Автоматична пауза й відновлення</string>
+    <string name="settings_activity_recording_motion_pause_body">Для нових прогулянок, пробіжок і велопоїздок із GPS. Запис призупиняється після часу без руху й відновлюється, коли ви знову рухаєтеся. Інші тренування з GPS, як-от походи, і тренування з інтервальною ціллю натомість враховують час у русі.</string>
+    <string name="activity_entry_recording_motion_paused">Автоматично призупинено</string>
+    <string name="activity_entry_recording_stay_paused">Залишити на паузі</string>
     <string name="settings_activity_recording_idle_timeout_title">Час до паузи</string>
     <string name="settings_activity_recording_accuracy_title">Необхідна точність GPS</string>
     <string name="settings_activity_recording_route_gap_title">Новий сегмент маршруту після розриву</string>
@@ -2575,8 +2619,12 @@
     <string name="settings_apple_health_workouts_without_route_show_all">Показати все</string>
     <string name="settings_apple_health_import_analysis_result">Скановано %1$d обʼєктів. Знайдено %2$d сумісних записів. Непідтримуваних %3$d. Помилок %4$d.</string>
     <string name="settings_apple_health_import_choose_categories">Виберіть, що записувати до Health Connect.</string>
-    <string name="settings_apple_health_import_category_count">%1$d записів</string>
-    <string name="settings_apple_health_import_category_count_routes">%1$d записів, %2$d з маршрутами</string>
+    <plurals name="settings_apple_health_import_category_count_routes">
+        <item quantity="one">%1$d запис, %2$d з маршрутами</item>
+        <item quantity="few">%1$d записи, %2$d з маршрутами</item>
+        <item quantity="many">%1$d записів, %2$d з маршрутами</item>
+        <item quantity="other">%1$d запису, %2$d з маршрутами</item>
+    </plurals>
     <string name="settings_apple_health_import_category_workouts">Тренування й маршрути</string>
     <string name="settings_apple_health_import_category_workouts_desc">Сесії вправ і прикріплена геометрія маршруту тренування.</string>
     <string name="settings_apple_health_import_category_activity">Показники активності</string>
@@ -2612,20 +2660,20 @@
     <string name="settings_route_import_permissions">Надано %1$d/%2$d дозволів на імпорт маршрутів.</string>
     <string name="settings_route_import_grant">Надати дозволи на імпорт маршрутів</string>
     <string name="settings_route_import_action">Імпортувати файл GPX/KML/KMZ/TCX</string>
-    <string name="settings_route_import_bulk_action">Масовий імпорт файлів GPX/KML/KMZ/TCX</string>
+    <string name="settings_route_import_bulk_action">Імпортувати тренування або ZIP разом</string>
+    <string name="route_import_zip_needs_bulk">Цей ZIP-файл містить не рівно одне тренування. Імпортуйте його через «%1$s» у Налаштуваннях, %2$s.</string>
     <string name="settings_route_importing">Імпорт маршрутів…</string>
     <string name="settings_route_import_progress">Файл %1$d/%2$d. Імпортовано %3$d, помилок %4$d.</string>
     <string name="settings_route_import_result">Імпортовано %1$d. Помилок %2$d. Вибрано %3$d.</string>
     <string name="settings_route_import_error">Застереження імпорту маршруту: %1$s</string>
-    <string name="settings_fit_import_title">Імпортер FIT</string>
-    <string name="settings_fit_import_body">Імпортуйте файли активностей, курсів або тренувань FIT, перегляньте визначені деталі й виберіть, чи зберігати їх до Health Connect.</string>
+    <string name="settings_fit_import_title">Файли FIT і теки тренувань</string>
+    <string name="settings_fit_import_body">Перегляньте один файл FIT або імпортуйте всі файли FIT, GPX, TCX, KML і KMZ з теки безпосередньо в Health Connect.</string>
     <string name="settings_fit_import_action">Імпортувати файл FIT</string>
-    <string name="settings_fit_import_folder_action">Імпортувати теку файлів FIT</string>
-    <string name="settings_fit_import_folder_scanning">Пошук файлів FIT…</string>
-    <string name="settings_fit_import_folder_empty">У цій теці немає файлів FIT.</string>
-    <string name="settings_fit_import_folder_truncated">Ця тека дуже велика: імпортовано лише перші %1$d файлів FIT.</string>
+    <string name="settings_fit_import_folder_action">Імпортувати теку тренувань</string>
+    <string name="settings_fit_import_folder_scanning">Пошук файлів FIT/GPX/TCX/KML/KMZ…</string>
+    <string name="settings_fit_import_folder_empty">У цій теці немає файлів FIT/GPX/TCX/KML/KMZ.</string>
+    <string name="settings_fit_import_folder_truncated">Ця тека дуже велика: імпортовано лише перші %1$d файлів FIT/GPX/TCX/KML/KMZ.</string>
     <string name="settings_fit_import_folder_grant">Надати дозволи на імпорт</string>
-    <string name="settings_fit_import_error">Застереження імпорту FIT: %1$s</string>
     <string name="settings_csv_import_title">Імпортер CSV</string>
     <string name="settings_csv_import_body">Імпортуйте вимірювання, сон або харчування з файлу CSV, наприклад експорт ваги зі смарт-ваг, історію сну з застосунку для сну або електронну таблицю з рядком на приймання їжі. Ви самі вирішуєте, що означає кожен стовпець.</string>
     <string name="settings_csv_import_action">Імпортувати файл CSV</string>
@@ -2873,6 +2921,9 @@
     <string name="settings_offline_maps_import_background">Імпорт продовжується у фоні, поки ви не у застосунку.</string>
     <string name="settings_offline_maps_import_result">Імпортовано %1$s (%2$s).</string>
     <string name="settings_offline_maps_import_error">Не вдалося імпортувати карту: %1$s</string>
+    <string name="settings_offline_maps_original_body">Вибраний файл досі на цьому телефоні. OpenVitals має власну копію, і він йому не потрібен.</string>
+    <string name="settings_offline_maps_original_delete">Видалити початковий файл</string>
+    <string name="settings_offline_maps_original_failed">Не вдалося видалити початковий файл.</string>
     <string name="settings_offline_maps_import_notification_channel">Імпорти офлайн-карт</string>
     <string name="settings_offline_maps_import_notification_title">Імпорт офлайн-карти</string>
     <string name="settings_offline_maps_import_notification_text">%1$s.</string>
@@ -3191,7 +3242,7 @@
     <string name="unknown_source">Невідоме джерело</string>
     <string name="achievements_legacy_title">Застарілі значки активності</string>
     <string name="achievements_progress_summary">Розблоковано %1$d з %2$d</string>
-    <string name="achievements_data_window">%1$s - %2$s · %3$s днів з даними</string>
+    <string name="achievements_data_window">%1$s – %2$s · %3$s днів з даними</string>
     <string name="achievements_tracked_days">Днів з даними</string>
     <string name="achievements_best_steps">Найкращі кроки</string>
     <string name="achievements_total_distance">Загальна дистанція</string>
@@ -3209,7 +3260,12 @@
     <string name="achievements_progress_value">%1$s з %2$s</string>
     <string name="achievements_achieved_on">Розблоковано %1$s</string>
     <string name="achievements_earned_once">Одержано</string>
-    <string name="achievements_earned_times">%1$d разів</string>
+    <plurals name="achievements_earned_times">
+        <item quantity="one">%1$d раз</item>
+        <item quantity="few">%1$d рази</item>
+        <item quantity="many">%1$d разів</item>
+        <item quantity="other">%1$d разу</item>
+    </plurals>
     <string name="achievements_locked">Заблоковано</string>
     <string name="achievements_no_data_title">Немає історії активності</string>
     <string name="achievements_no_data_body">Health Connect не повернув записів кроків чи дистанції. Переконайтеся, що дані про активність існують і що надано доступ до історії давніших записів.</string>
@@ -3227,7 +3283,12 @@
     <string name="data_confidence_medium">Середня впевненість</string>
     <string name="data_confidence_low">Низька впевненість</string>
     <string name="data_confidence_coverage">%1$d з %2$d днів з даними (%3$d%%)</string>
-    <string name="data_confidence_samples">%1$d записів</string>
+    <plurals name="records_count">
+        <item quantity="one">%1$d запис</item>
+        <item quantity="few">%1$d записи</item>
+        <item quantity="many">%1$d записів</item>
+        <item quantity="other">%1$d запису</item>
+    </plurals>
     <string name="data_confidence_source_unavailable">Деталі джерела для цієї сукупності недоступні</string>
     <string name="data_confidence_source_single">Джерело: %1$s</string>
     <string name="data_confidence_source_mixed">Змішані джерела: %1$s</string>
@@ -3306,9 +3367,18 @@
     <string name="body_energy_input_available">Доступно</string>
     <string name="body_energy_input_missing">Відсутньо</string>
     <string name="body_energy_input_optional">Немає</string>
-    <string name="body_energy_input_records">%1$d записів</string>
-    <string name="body_energy_input_sessions">%1$d сесій</string>
-    <string name="body_energy_input_workouts_value">%1$d тренувань</string>
+    <plurals name="body_energy_input_sessions">
+        <item quantity="one">%1$d сесія</item>
+        <item quantity="few">%1$d сесії</item>
+        <item quantity="many">%1$d сесій</item>
+        <item quantity="other">%1$d сесії</item>
+    </plurals>
+    <plurals name="body_energy_input_workouts_value">
+        <item quantity="one">%1$d тренування</item>
+        <item quantity="few">%1$d тренування</item>
+        <item quantity="many">%1$d тренувань</item>
+        <item quantity="other">%1$d тренування</item>
+    </plurals>
     <string name="body_energy_input_previous_score_value">Початок %1$s</string>
     <string name="body_energy_calibration_mode_auto">Автоматичні оцінки</string>
     <string name="body_energy_calibration_mode_manual_values">Ручні значення</string>
@@ -3481,7 +3551,12 @@
     <string name="device_sync_sent">Надіслано</string>
     <string name="device_sync_received">Отримано</string>
     <string name="device_sync_written">Записано</string>
-    <string name="device_sync_report_heading">Обʼєднано %1$d записів</string>
+    <plurals name="device_sync_report_heading">
+        <item quantity="one">Обʼєднано %1$d запис</item>
+        <item quantity="few">Обʼєднано %1$d записи</item>
+        <item quantity="many">Обʼєднано %1$d записів</item>
+        <item quantity="other">Обʼєднано %1$d запису</item>
+    </plurals>
     <string name="device_sync_imported">Імпортовано</string>
     <string name="device_sync_duplicates">Уже було (пропущено)</string>
     <string name="device_sync_report_rewrote">Наявні записи записано знову.</string>
@@ -3626,7 +3701,12 @@
     <string name="cycle_estimate_basis_mucus">Відлік від вашого піку слизу %1$s.</string>
     <string name="cycle_estimate_basis_confirmed">Друга записана ознака погоджується.</string>
     <string name="cycle_estimate_basis_markers_disagree">Ваші записані ознаки не збігаються, тому цей діапазон базується на історії ваших циклів.</string>
-    <string name="cycle_estimate_window_a11y">Оцінений діапазон %1$d днів</string>
+    <plurals name="cycle_estimate_window_a11y">
+        <item quantity="one">Оцінений діапазон: %1$d день</item>
+        <item quantity="few">Оцінений діапазон: %1$d дні</item>
+        <item quantity="many">Оцінений діапазон: %1$d днів</item>
+        <item quantity="other">Оцінений діапазон: %1$d дня</item>
+    </plurals>
     <plurals name="cycle_estimate_days_remaining">
         <item quantity="one">Приблизно через %1$d день</item>
         <item quantity="few">Приблизно через %1$d дні</item>
@@ -3664,7 +3744,12 @@
     <string name="cycle_log_today">Записати сьогодні</string>
     <string name="cycle_edit_today">Редагувати спостереження</string>
     <string name="cycle_stats_title">Ваші цикли одним поглядом</string>
-    <string name="cycle_stats_avg_length">Середня тривалість: %1$d днів</string>
+    <plurals name="cycle_stats_avg_length">
+        <item quantity="one">Середня тривалість: %1$d день</item>
+        <item quantity="few">Середня тривалість: %1$d дні</item>
+        <item quantity="many">Середня тривалість: %1$d днів</item>
+        <item quantity="other">Середня тривалість: %1$d дня</item>
+    </plurals>
     <string name="cycle_stats_total">Записано циклів: %1$d</string>
     <string name="cycle_stats_range">Ваші записані цикли від %1$d до %2$d днів</string>
     <string name="cycle_setup_title">Налаштуйте оцінку</string>
@@ -3678,7 +3763,12 @@
     <string name="section_cycle_thermal">Температурна діаграма</string>
     <string name="section_cycle_patterns">Закономірності симптомів</string>
     <string name="cycle_variability_subtitle">Тривалість кожного циклу проти еталонної зони 21-35 днів.</string>
-    <string name="cycle_variability_total">Усього: %1$d циклів</string>
+    <plurals name="cycle_variability_total">
+        <item quantity="one">Усього: %1$d цикл</item>
+        <item quantity="few">Усього: %1$d цикли</item>
+        <item quantity="many">Усього: %1$d циклів</item>
+        <item quantity="other">Усього: %1$d циклу</item>
+    </plurals>
     <string name="cycle_variability_median">Медіана: %1$.1f д</string>
     <string name="cycle_variability_mean">Середнє: %1$.1f д</string>
     <string name="cycle_variability_excluded">Виключено: %1$d</string>
@@ -3892,7 +3982,7 @@
     <string name="widget_cycle_no_cycle">Немає поточного циклу</string>
     <string name="widget_cycle_estimate_needs_history">Оцінка недоступна: запишіть ще один початок місячних.</string>
     <string name="widget_cycle_estimate_out_of_range">Немає оціненого діапазону за записаними циклами.</string>
-    <string name="widget_cycle_estimate_range">Оцінено: %1$s - %2$s</string>
+    <string name="widget_cycle_estimate_range">Оцінено: %1$s – %2$s</string>
     <string name="widget_cycle_estimate_in_progress">Оцінений діапазон у процесі.</string>
     <string name="widget_cycle_today_recorded">Спостереження записано сьогодні</string>
     <string name="widget_cycle_today_empty">Сьогодні нічого не записано</string>
@@ -4659,4 +4749,25 @@
     <string name="workout_chart_axis_distance">Відстань</string>
     <string name="workout_chart_range">%1$s: від %2$s до %3$s</string>
     <string name="workout_chart_summary_item">%1$s від %2$s до %3$s</string>
+    <string name="workout_export_with_route">%1$s · З маршрутом GPS</string>
+    <string name="workout_export_without_route">%1$s · Без маршруту GPS</string>
+    <string name="workout_export_hide_ends">Приховати початок і кінець маршруту</string>
+    <string name="workout_export_hide_ends_body">Вилучає всі точки в радіусі %1$d м від початку й кінця маршруту. Файл містить лише решту тренування.</string>
+    <string name="workout_export_choose_folder">Вибрати папку</string>
+    <string name="workout_auto_export_title">Експортувати нові записи</string>
+    <string name="workout_auto_export_body">Зберігає файл у вибрану папку щоразу, коли ви зберігаєте тренування, записане на цьому телефоні. Файли не шифруються.</string>
+    <string name="workout_auto_export_format">Формат файлу</string>
+    <string name="workout_auto_export_folder">Папка: %1$s</string>
+    <string name="workout_auto_export_saved">Останній запис експортовано.</string>
+    <string name="workout_auto_export_no_route">Останній запис не експортовано: не вдалося прочитати маршрут GPS.</string>
+    <string name="workout_auto_export_failed">Не вдалося експортувати останній запис. Перевірте папку й експортуйте тренування з його подробиць.</string>
+    <string name="workout_auto_export_in_background">Останній запис не експортовано: застосунок OpenVitals був у фоновому режимі й не міг прочитати дані інших застосунків. Експортуйте тренування з його подробиць.</string>
+    <string name="workout_auto_export_no_permission">Останній запис не експортовано: OpenVitals не має дозволу читати тренування з Health Connect.</string>
+    <string name="workout_auto_export_not_read">Останній запис не експортовано: не вдалося прочитати всі його дані з Health Connect. Експортуйте тренування з його подробиць.</string>
+    <string name="workout_auto_export_grant">OpenVitals потрібен дозвіл читати тренування з Health Connect, зокрема у фоновому режимі. Без нього запис може не експортуватися.</string>
+    <string name="workout_bulk_export_title">Експортувати файли тренувань</string>
+    <string name="workout_bulk_export_body">Виберіть тренування з цього списку або всю доступну історію. Формат визначає, чи файли містять дані про здоров’я, маршрути GPS чи обидва типи даних. Виберіть папку для збереження.</string>
+    <string name="workout_bulk_export_all">Уся доступна історія тренувань</string>
+    <string name="workout_bulk_export_zip">Зберегти файли GPX у ZIP</string>
+    <string name="workout_bulk_export_result">Збережено: %1$d · Пропущено: %2$d · Помилок: %3$d</string>
 </resources>
