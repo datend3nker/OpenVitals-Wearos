@@ -186,6 +186,7 @@ private fun contextualPermissionCopy(feature: HealthConnectFeature): Pair<Int, I
     HealthConnectFeature.READINESS -> R.string.health_connect_promote_readiness_title to R.string.health_connect_promote_readiness_body
     HealthConnectFeature.BODY_ENERGY -> R.string.health_connect_promote_readiness_title to R.string.health_connect_promote_readiness_body
     HealthConnectFeature.PLANNER -> R.string.health_connect_promote_planner_title to R.string.health_connect_promote_planner_body
+    HealthConnectFeature.PLANNER_TRENDS -> R.string.health_connect_promote_trends_title to R.string.health_connect_promote_trends_body
     HealthConnectFeature.DASHBOARD,
     HealthConnectFeature.MANUAL_ENTRY,
     HealthConnectFeature.DATA_IMPORT,

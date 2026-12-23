@@ -43,6 +43,7 @@ internal fun DietTab(
     onOpenPlan: () -> Unit,
     onOpenScreening: () -> Unit,
     onOpenBodyProfile: () -> Unit,
+    onOpenTrends: () -> Unit,
 ) {
     val eligibility = ui.eligibility ?: return
     val goal = ui.settings.goal
@@ -79,6 +80,7 @@ internal fun DietTab(
             }
         }
         item { WeightCard(ui, unitFormatter, dateTimeFormatterProvider) }
+        if (ui.settings.hasPlan) item { TrendsRow(onOpenTrends) }
         if (!targetsBlocked) {
             item { ExpenditureCard(ui, unitFormatter) }
         }
@@ -264,17 +266,13 @@ private fun WeightCard(
             ),
         )
         val change = remember(ui.weights) { weeklyWeightChangeKg(ui.weights, latest.date) }
-        SecondaryText(
-            when {
-                change == null -> stringResource(R.string.planner_weight_no_trend)
-                abs(change) < SteadyKgPerWeek -> stringResource(R.string.planner_weight_steady)
-                change < 0 -> stringResource(R.string.planner_weight_falling, unitFormatter.bodyMass(-change, 2).text)
-                else -> stringResource(R.string.planner_weight_rising, unitFormatter.bodyMass(change, 2).text)
-            },
-        )
+        SecondaryText(weightChangeText(change, unitFormatter))
         if (ui.weights.size >= 2) {
-            WeightSparkline(
-                weights = ui.weights,
+            DatedSparkline(
+                points = ui.weights.map { it.date to it.weightKg },
+                from = ui.weights.first().date,
+                to = latest.date,
+                minRange = MinRangeKg,
                 description = stringResource(
                     R.string.planner_weight_chart_description,
                     unitFormatter.bodyMass(ui.weights.first().weightKg).text,

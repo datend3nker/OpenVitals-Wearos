@@ -41,6 +41,7 @@ fun PlannerScreen(
     onOpenScreening: () -> Unit,
     onOpenPlan: () -> Unit,
     onOpenBodyProfile: () -> Unit,
+    onOpenTrends: () -> Unit,
 ) {
     val ui by viewModel.uiState.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
@@ -99,6 +100,7 @@ fun PlannerScreen(
                     onOpenPlan = onOpenPlan,
                     onOpenScreening = onOpenScreening,
                     onOpenBodyProfile = onOpenBodyProfile,
+                    onOpenTrends = onOpenTrends,
                 )
             }
         } else {
@@ -108,6 +110,7 @@ fun PlannerScreen(
                 dateTimeFormatterProvider = dateTimeFormatterProvider,
                 onOpenScreening = onOpenScreening,
                 onOpenBodyProfile = onOpenBodyProfile,
+                onOpenTrends = onOpenTrends,
             )
         }
     }

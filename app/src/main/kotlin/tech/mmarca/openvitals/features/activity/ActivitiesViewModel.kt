@@ -5,9 +5,7 @@ import tech.mmarca.openvitals.navigation.selectedDayOrNull
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import tech.mmarca.healthcalculations.insights.CardioLoadTimeWindow
 import tech.mmarca.healthcalculations.insights.MetricDailyGoalKey
-import tech.mmarca.healthcalculations.insights.calculateCardioLoad
 import tech.mmarca.openvitals.core.presentation.ScreenError
 import tech.mmarca.openvitals.core.presentation.toScreenError
 import tech.mmarca.openvitals.core.performance.DefaultDispatcherProvider
@@ -406,16 +404,16 @@ private fun activityOverviewDays(
             energyBurnedSource = dayNutrition?.caloriesBurnedSource ?: CaloriesBurnedSource.NO_DATA,
             workouts = dayWorkouts,
             hrvRmssdMs = hrvByDate[date]?.rmssdMs,
-            cardioLoadScore = calculateCardioLoad(
+            cardioLoadScore = dailyCardioLoad(
+                date = date,
+                zone = zone,
                 steps = daySteps,
                 samples = heartRateSamplesByDate[date].orEmpty(),
+                dayWorkouts = dayWorkouts,
                 restingHeartRate = restingHeartRateByDate[date]?.bpm,
                 baselineRestingHeartRate = baselineRestingHeartRate,
                 observedMaxHeartRate = observedMaxHeartRate,
-                activityWindows = dayWorkouts.toCardioLoadTimeWindows(date, zone),
-                ageYears = profile.ageYears(date),
-                explicitMaxHeartRate = profile.maxHeartRateBpm?.toLong(),
-                sex = profile.sex,
+                profile = profile,
             ),
         )
     }.toList()
@@ -468,23 +466,4 @@ internal fun activityDisplayPeriod(
         today = today,
         weekPeriodMode = activityWeekMode.toWeekPeriodMode(),
     )
-}
-
-private fun List<ExerciseData>.overlapping(date: LocalDate, zone: ZoneId): List<ExerciseData> {
-    val dayStart = date.atStartOfDay(zone).toInstant()
-    val dayEnd = date.plusDays(1).atStartOfDay(zone).toInstant()
-    return filter { workout ->
-        workout.endTime.isAfter(dayStart) && workout.startTime.isBefore(dayEnd)
-    }.sortedByDescending { it.startTime }
-}
-
-private fun List<ExerciseData>.toCardioLoadTimeWindows(date: LocalDate, zone: ZoneId): List<CardioLoadTimeWindow> {
-    val dayStart = date.atStartOfDay(zone).toInstant()
-    val dayEnd = date.plusDays(1).atStartOfDay(zone).toInstant()
-    return mapNotNull { workout ->
-        CardioLoadTimeWindow(
-            start = maxOf(workout.startTime, dayStart),
-            end = minOf(workout.endTime, dayEnd),
-        ).takeIf { it.durationMinutes > 0.0 }
-    }
 }

@@ -3,6 +3,7 @@ package tech.mmarca.openvitals.domain.model
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalTime
 import tech.mmarca.healthcalculations.insights.ActivityLevel
 import tech.mmarca.healthcalculations.insights.DietGoal
@@ -43,8 +44,20 @@ data class PlannerSettings(
     val planChangedAt: Instant? = null,
     /** The ids of the watch's actions already applied, newest last, at most [MaxWatchEvents]. */
     val appliedWatchEvents: List<String> = emptyList(),
+    /** The day the current plan began; null without a plan, or for one older than this field. */
+    val planStartedOn: LocalDate? = null,
 ) {
     fun overridesFor(goal: DietGoal): DietOverrides = overrides[goal] ?: DietOverrides()
+
+    /** A diet goal or a fasting plan is set. */
+    val hasPlan: Boolean get() = goal != null || fasting.kind != FastingKind.NONE
+
+    /** These settings, changed from [before] on [today]: a first plan starts today, no plan has no start. */
+    fun datingPlanFrom(before: PlannerSettings, today: LocalDate): PlannerSettings = when {
+        !hasPlan -> copy(planStartedOn = null)
+        !before.hasPlan -> copy(planStartedOn = today)
+        else -> this
+    }
 
     companion object {
         const val MaxHistory = 200
