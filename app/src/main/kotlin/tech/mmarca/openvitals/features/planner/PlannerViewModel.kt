@@ -121,8 +121,7 @@ class PlannerViewModel @Inject constructor(
 
     fun startFast(start: Instant = Instant.now()) {
         if (uiState.value.eligibility == null || uiState.value.fastingBlocked) return
-        if (!planner.settings.value.fastingAllowed) return
-        planner.update { it.startFast(start) }
+        planner.update { if (!it.fastingAllowed) it else it.startFast(start) }
     }
 
     fun endFast() = planner.update { it.endFast(Instant.now()) }

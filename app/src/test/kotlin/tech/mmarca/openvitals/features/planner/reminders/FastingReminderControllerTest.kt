@@ -30,6 +30,10 @@ class FastingReminderControllerTest {
         override fun update(transform: (PlannerSettings) -> PlannerSettings) {
             stored.value = transform(stored.value)
         }
+        override fun updateDurably(transform: (PlannerSettings) -> PlannerSettings): Boolean {
+            update(transform)
+            return true
+        }
     }
     private val controller = FastingReminderController(context, preferences, notifications, alarms)
 

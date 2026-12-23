@@ -30,6 +30,10 @@ class FastingScreeningTest {
         override fun update(transform: (PlannerSettings) -> PlannerSettings) {
             stored.value = transform(stored.value)
         }
+        override fun updateDurably(transform: (PlannerSettings) -> PlannerSettings): Boolean {
+            update(transform)
+            return true
+        }
     }
     private val profiles = mockk<BodyProfilePreferences>()
     private val body = mockk<BodyRepository>()

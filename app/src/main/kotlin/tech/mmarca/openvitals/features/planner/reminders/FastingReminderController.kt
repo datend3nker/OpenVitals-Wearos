@@ -29,6 +29,8 @@ class FastingReminderController @Inject constructor(
     private val alarms: FastingReminderAlarmManager,
 ) : FastingReminderSettings {
 
+    // Screening, the planner and the watch re-plan from different threads.
+    @Synchronized
     override fun applyStoredConfig() = schedule(Instant.now())
 
     /** The alarm for [kind] at [at] rang. */

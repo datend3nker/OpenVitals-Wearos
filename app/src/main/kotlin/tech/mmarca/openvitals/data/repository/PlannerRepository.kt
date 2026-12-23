@@ -32,11 +32,19 @@ class PlannerRepository @Inject constructor(
         synchronized(this) {
             val next = transform(state.value)
             if (next == state.value) return
-            // Written through: a watch's action is acknowledged, and forgotten there, once this returns.
-            prefs.edit(commit = true) { putString(KeySettings, encodePlannerSettings(next)) }
+            prefs.edit { putString(KeySettings, encodePlannerSettings(next)) }
             state.value = next
         }
     }
+
+    override fun updateDurably(transform: (PlannerSettings) -> PlannerSettings): Boolean =
+        synchronized(this) {
+            val next = transform(state.value)
+            // Written even when unchanged: an earlier write may still be on its way to disk.
+            val written = prefs.edit().putString(KeySettings, encodePlannerSettings(next)).commit()
+            if (written) state.value = next
+            written
+        }
 
     private companion object {
         const val PrefsFile = "planner"

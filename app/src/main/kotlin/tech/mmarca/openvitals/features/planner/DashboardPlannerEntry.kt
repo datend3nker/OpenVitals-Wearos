@@ -70,9 +70,10 @@ private fun plannerSummary(
         settings.fastingAllowed && settings.fasting.kind == FastingKind.WINDOW
     }
     return when {
-        active != null && settings.fastingAllowed && now >= active.goalAt ->
+        // A running fast is shown even while a value screening needs is unknown.
+        active != null && now >= active.goalAt ->
             stringResource(R.string.fasting_notification_goal_title)
-        active != null && settings.fastingAllowed -> stringResource(
+        active != null -> stringResource(
             R.string.planner_summary_fasting,
             formatter.shortTime().format(active.goalAt.atZone(zone)),
         )

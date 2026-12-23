@@ -315,7 +315,8 @@ class ActivityRepositoryImpl @Inject constructor(
                 includePower = false,
                 includeStepsCadence = false,
                 includeCyclingCadence = false,
-            )
+                // No active-calorie record reads as zero; the energy check must see it as unknown.
+            )?.let { it.copy(activeCaloriesKcal = it.activeCaloriesKcal?.takeIf { kcal -> kcal > 0.0 }) }
         }
     }
 

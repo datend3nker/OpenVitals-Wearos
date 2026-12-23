@@ -1,6 +1,7 @@
 package tech.mmarca.openvitals.features.planner
 
 import com.google.common.truth.Truth.assertThat
+import io.mockk.mockk
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -77,9 +78,10 @@ class FastingWatchTest {
     fun `nothing goes to the watch when screened out, stopped or without a window`() {
         val lowDays = settings.copy(fasting = FastingSettings(kind = FastingKind.LOW_DAYS))
 
-        listOf(settings.copy(fastingAllowed = false), settings.copy(watchStopped = true), lowDays).forEach {
-            assertThat(it.watchPlan(at(2, 20), zone)).isEqualTo(OpenLinkFastingPlan.EMPTY)
-        }
+        val plans = listOf(settings.copy(fastingAllowed = false), settings.copy(watchStopped = true), lowDays)
+            .map { it.watchPlan(at(2, 20), zone) }
+
+        assertThat(plans).containsExactlyElementsIn(List(3) { OpenLinkFastingPlan.EMPTY })
     }
 
     @Test
@@ -126,6 +128,25 @@ class FastingWatchTest {
     }
 
     @Test
+    fun `a start from before a discard does not come back`() {
+        val discarded = settings.startFast(at(2, 19)).discardFast(at(2, 20), zone)
+
+        val after = discarded.applyWatchEvent(event(OpenLinkFastingAction.START, at(2, 19, 5)), at(2, 21), zone)
+
+        assertThat(after.activeFast).isNull()
+    }
+
+    @Test
+    fun `a stop from before the running fast leaves it on the watch`() {
+        val running = settings.startFast(at(2, 20))
+
+        val after = running.applyWatchEvent(event(OpenLinkFastingAction.STOP, at(2, 19)), at(2, 21), zone)
+
+        assertThat(after.activeFast).isEqualTo(running.activeFast)
+        assertThat(after.watchStopped).isFalse()
+    }
+
+    @Test
     fun `an event is kept and acknowledged before the plan it changed is sent`() = runTest {
         val stored = MutableStateFlow(settings)
         val preferences = object : PlannerPreferences {
@@ -133,15 +154,19 @@ class FastingWatchTest {
             override fun update(transform: (PlannerSettings) -> PlannerSettings) {
                 stored.value = transform(stored.value)
             }
+            override fun updateDurably(transform: (PlannerSettings) -> PlannerSettings): Boolean {
+                update(transform)
+                return true
+            }
         }
         val log = mutableListOf<String>()
         val events = flow {
             kotlinx.coroutines.delay(1)
-            emit(event(OpenLinkFastingAction.STOP, Instant.now()))
+            emit(event(OpenLinkFastingAction.STOP, at(2, 20)))
         }
 
         val job = launch {
-            OpenWatchSharedFasting(preferences).run(
+            OpenWatchSharedFasting(preferences, mockk(relaxed = true)).run(
                 events = events,
                 foreground = flowOf(true),
                 send = { log += if (it.isEmpty) "empty" else "plan" },
@@ -152,6 +177,6 @@ class FastingWatchTest {
         runCurrent()
         job.cancel()
 
-        assertThat(log).containsExactly("plan", "ack true", "empty").inOrder()
+        assertThat(log).containsExactly("plan", "ack true", "empty", "empty").inOrder()
     }
 }

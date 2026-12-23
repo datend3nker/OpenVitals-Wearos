@@ -28,12 +28,12 @@ fun PlannerSettings.endFast(end: Instant, zone: ZoneId = ZoneId.systemDefault())
     // Under a minute is a mis-tap, not a fast.
     if (Duration.between(active.start, end) < Duration.ofMinutes(1)) return discardFast(end, zone)
     val record = FastRecord(active.start, end, active.target)
-    return copy(activeFast = null).withRecord(record).skippingWindowAt(end, zone)
+    return copy(activeFast = null, fastClosedAt = end).withRecord(record).skippingWindowAt(end, zone)
 }
 
 /** Drops the running fast without a record. */
 fun PlannerSettings.discardFast(at: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): PlannerSettings =
-    if (activeFast == null) this else copy(activeFast = null).skippingWindowAt(at, zone)
+    if (activeFast == null) this else copy(activeFast = null, fastClosedAt = at).skippingWindowAt(at, zone)
 
 internal fun PlannerSettings.withRecord(record: FastRecord): PlannerSettings =
     copy(history = (listOf(record) + history).take(PlannerSettings.MaxHistory))

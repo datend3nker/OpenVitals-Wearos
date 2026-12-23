@@ -10,4 +10,7 @@ interface PlannerPreferences {
 
     /** Stores what [transform] makes of the current settings, one caller at a time. */
     fun update(transform: (PlannerSettings) -> PlannerSettings)
+
+    /** [update], written to disk before it returns. False when the write failed. */
+    fun updateDurably(transform: (PlannerSettings) -> PlannerSettings): Boolean
 }

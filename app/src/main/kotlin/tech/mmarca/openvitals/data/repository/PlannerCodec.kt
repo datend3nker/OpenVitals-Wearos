@@ -45,6 +45,7 @@ internal fun encodePlannerSettings(settings: PlannerSettings): String = JSONObje
     put("fastingAllowed", settings.fastingAllowed)
     put("watchStopped", settings.watchStopped)
     settings.skipWindowsBefore?.let { put("skipWindowsBefore", it.toEpochMilli()) }
+    settings.fastClosedAt?.let { put("fastClosedAt", it.toEpochMilli()) }
     put("watchEvents", JSONArray(settings.appliedWatchEvents))
 }.toString()
 
@@ -86,6 +87,11 @@ private fun decode(json: JSONObject): PlannerSettings {
         watchStopped = json.optBoolean("watchStopped"),
         skipWindowsBefore = if (json.has("skipWindowsBefore")) {
             Instant.ofEpochMilli(json.getLong("skipWindowsBefore"))
+        } else {
+            null
+        },
+        fastClosedAt = if (json.has("fastClosedAt")) {
+            Instant.ofEpochMilli(json.getLong("fastClosedAt"))
         } else {
             null
         },

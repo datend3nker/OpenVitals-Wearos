@@ -31,7 +31,9 @@ fun PlannerSettings.applyWatchEvent(
         OpenLinkFastingAction.START -> startedOnWatch(at, now)
         OpenLinkFastingAction.BREAK -> brokenOnWatch(at, zone)
         // Off until a new plan: whatever ran is ended, and nothing is sent back.
-        OpenLinkFastingAction.STOP -> brokenOnWatch(at, zone).copy(watchStopped = true)
+        // A stop older than the running fast was for an earlier one.
+        OpenLinkFastingAction.STOP ->
+            if (activeFast?.start?.isAfter(at) == true) this else brokenOnWatch(at, zone).copy(watchStopped = true)
     }
     return applied.copy(
         appliedWatchEvents = (appliedWatchEvents + event.id).takeLast(PlannerSettings.MaxWatchEvents),
@@ -41,7 +43,7 @@ fun PlannerSettings.applyWatchEvent(
 private fun PlannerSettings.startedOnWatch(at: Instant, now: Instant): PlannerSettings {
     // Screening holds for the watch's button too.
     if (!fastingAllowed || Duration.between(at, now) > MaxStartAge) return this
-    if (history.any { it.end > at }) return this
+    if (fastClosedAt?.isAfter(at) == true || history.any { it.end > at }) return this
     return startFast(at)
 }
 

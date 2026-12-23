@@ -25,7 +25,11 @@ import tech.mmarca.openvitals.features.planner.reminders.FastingReminderSettings
 import tech.mmarca.openvitals.healthconnect.withStrictHealthConnectReads
 
 /** Block reasons that may only mean a value is not known right now. */
-private val UnknownValueReasons = setOf(ScreeningReason.BODY_SIZE_UNKNOWN, ScreeningReason.ABOVE_STUDIED_AGE)
+private val UnknownValueReasons = setOf(
+    ScreeningReason.AGE_UNKNOWN,
+    ScreeningReason.BODY_SIZE_UNKNOWN,
+    ScreeningReason.ABOVE_STUDIED_AGE,
+)
 
 /**
  * What a screening verdict does to the stored permission. A failed profile read never grants it,
