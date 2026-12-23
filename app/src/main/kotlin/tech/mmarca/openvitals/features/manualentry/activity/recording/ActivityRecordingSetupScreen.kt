@@ -182,9 +182,7 @@ internal fun ActivityRecordingSetupScreen(
                     typeKey = selectedType.id,
                 )
             }
-            if (watchMode) {
-                WatchWorkoutPlanField(text = watchPlanText, invalid = watchPlan == WatchWorkoutPlan.Parsed.Invalid, onTextChange = { watchPlanText = it })
-            }
+            if (watchMode) WatchGoalFields(watchDevice!!, selectedType.exerciseType, unitFormatter, watchPlanText, watchPlan == WatchWorkoutPlan.Parsed.Invalid) { watchPlanText = it }
             if (!watchMode) RecordingGuidancePanel(
                 activityType = selectedType,
                 sensorReadiness = sensorReadiness,

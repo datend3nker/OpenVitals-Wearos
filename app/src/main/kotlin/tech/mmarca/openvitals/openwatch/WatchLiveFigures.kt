@@ -10,6 +10,7 @@ import tech.mmarca.openlink.OpenLinkRecordingFeature
 import tech.mmarca.openlink.OpenLinkRecordingMode
 import tech.mmarca.openlink.OpenLinkRecordingPhase
 import tech.mmarca.openlink.OpenLinkRecordingRequest
+import tech.mmarca.openlink.OpenLinkShadow
 import tech.mmarca.openlink.OpenLinkUnits
 import tech.mmarca.openvitals.domain.preferences.UnitSystem
 
@@ -55,6 +56,7 @@ internal fun watchRecordingRequest(
     held: WatchWorkoutState,
     goal: String?,
     profile: WatchRecordingProfile,
+    shadow: OpenLinkShadow? = null,
 ): OpenLinkRecordingRequest = OpenLinkRecordingRequest(
     sessionId = held.sessionId,
     exerciseType = held.exerciseType,
@@ -65,6 +67,7 @@ internal fun watchRecordingRequest(
     maxHeartRateBpm = profile.maxHeartRateBpm,
     zoneBounds = profile.zoneBounds,
     units = profile.units,
+    shadow = shadow,
 )
 
 /** The zone colour's index, 1 to 5. */
@@ -86,6 +89,9 @@ internal data class WatchLiveState(
     val stepRemainingSeconds: Int? = null,
     val lapCount: Int? = null,
     val paused: Boolean = false,
+    /** A shadow training: seconds and metres ahead of the shadow (negative: behind); null without one. */
+    val shadowLeadSeconds: Int? = null,
+    val shadowLeadMeters: Int? = null,
     /** True once any figure came; false: show "waiting for the watch". */
     val hasFigures: Boolean = false,
     /** The watch offered LAP: a lap button (the next step while a plan runs). */
@@ -121,6 +127,8 @@ internal fun watchLiveState(
         stepNumber = metrics.stepIndex?.plus(1),
         stepRemainingSeconds = metrics.stepRemainingSeconds,
         lapCount = metrics.lapCount,
+        shadowLeadSeconds = metrics.shadowLeadSeconds,
+        shadowLeadMeters = metrics.shadowLeadMeters,
         hasFigures = true,
     )
 }

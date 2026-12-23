@@ -121,6 +121,9 @@ any part of this can be switched off.
   description of the rhythm, are read from OpenWatch only while you build a report that
   includes them, and only into that report's PDF. OpenVitals keeps none of them, and needs
   OpenWatch's separate ECG permission for it.
+- If you have a watch record a workout against an earlier one, that workout's route, its times
+  and distances, its heart rate and, for a run, its estimated power go through OpenWatch to the
+  watch for that one workout. OpenWatch and the watch hold them in memory only.
 - While you record an activity, OpenVitals asks OpenWatch to keep the watch streaming and
   receives its heart rate, which is recorded with the activity like a heart rate strap's.
   The stream stops when the recording ends.
