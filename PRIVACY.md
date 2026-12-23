@@ -106,6 +106,9 @@ any part of this can be switched off.
 - If you allow it in OpenWatch (`sleep`), the last 14 nights as the sleep screen shows them (minutes
   asleep, awake, per stage and in bed, and when you went to bed and got up, after your choice of sleep
   source) go to OpenWatch, which shows the same night on your Wear OS watch.
+- If you allow it in OpenWatch (`fasting`), the fasting times of your plan and their reminders
+  go to OpenWatch, which shows them on your Wear OS watch, and a fast you start, end or stop
+  there comes back. No food, weight or other health figure goes with them.
 - OpenVitals shows the watch OpenWatch syncs on its dashboard (name, battery, last sync)
   and can ask OpenWatch to sync it.
 - Your runs' dynamics, which OpenWatch works out from a Wear OS watch's motion sensors
@@ -160,6 +163,7 @@ Health Connect remains the source of truth for the health data it has a record t
 - The notes you write on a night or a sleep session, each with the time the session started. Health Connect lets an app change only the records it wrote, so a note on sleep another app recorded cannot go into that record, and OpenVitals keeps every note itself. A note stays until you delete it or clear the app's data.
 - The medications you track: each medication with the name, form, strength, colour, dates, note and nutrients you gave it, how much of it you have left when you count it, every version of its schedule, each dose you marked as taken or skipped, and which reminders were shown. Health Connect has no record type for these. On Android 14 and newer, where Health Connect offers medical records, a medication you track is also written there as a medication record. The medications, their schedules and doses move to another phone only through Sync with another phone, when medications are selected on both phones; which reminders were shown stays on this phone. Deleting a medication deletes its doses, and its medical record when OpenVitals wrote one. The nutrition records its doses wrote stay in Health Connect, as nutrition you took.
 - Files: a recording in progress or not yet saved, a staged Apple Health export, offline map packs and elevation tiles you imported, medical documents you chose to keep, the last sync report, the last Apple Health import report, and the last crash report.
+- The diet and fasting planner: your answers to its health questions, the goal and numbers you set, the fasting plan, and the history of your fasts. Health Connect has no record type for these. Apart from the fasting times you allow to go to OpenWatch (see above), OpenVitals sends them nowhere, and it keeps them out of cloud backup; Android's transfer to a new phone copies them with the rest of the app.
 
 If reminders are enabled, Android may restore the local reminder schedule after a device restart. OpenVitals uses the notification permission for reminders, active recording notifications and sync notifications.
 

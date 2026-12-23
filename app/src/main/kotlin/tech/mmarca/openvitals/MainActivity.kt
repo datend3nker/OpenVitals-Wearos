@@ -233,6 +233,8 @@ internal fun isSupportedOpenVitalsRoute(route: String): Boolean {
     if (route == Screen.ActivityEntry.createRoute(mode = Screen.ActivityEntryMode.RECORD)) return true
     if (route == Screen.HydrationEntry.route) return true
     if (route == Screen.FoodEntry.route) return true
+    // A fasting reminder opens the planner.
+    if (route == Screen.Planner.route) return true
     // A medication reminder opens the day's doses.
     if (route == Screen.Medications.route) return true
     // The cycle widget asks what to log today; a dated route would go stale after midnight.

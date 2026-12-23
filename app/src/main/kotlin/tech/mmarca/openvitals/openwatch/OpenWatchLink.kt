@@ -57,6 +57,8 @@ import tech.mmarca.openvitals.sensors.ble.BleSensorCoordinator
  * - the last 14 nights as the sleep screen shows them, to OpenWatch only, for its watch ([OpenWatchSharedSleep]);
  * - the elevation tiles imported here, to OpenWatch only, while altitude correction is on
  *   ([OpenWatchElevationTiles]);
+ * - the fasting plan as fixed times, to OpenWatch for its watch, and the starts and breaks made there back
+ *   ([OpenWatchSharedFasting]);
  * - the paired watches for the dashboard tile, and "sync now";
  * - the runs' dynamics a watch worked out, read on connecting and when OpenWatch tells of a
  *   workout's write, kept in [RunDynamicsRepository];
@@ -83,6 +85,7 @@ class OpenWatchLink @Inject constructor(
     private val observations: ObservationRepository,
     private val sharedPlans: OpenWatchSharedPlans,
     private val sharedSleep: OpenWatchSharedSleep,
+    private val sharedFasting: OpenWatchSharedFasting,
     private val sleepSources: SleepSourcePreferences,
     private val sleepWindow: SleepWindowPreferences,
 ) {
@@ -185,6 +188,15 @@ class OpenWatchLink @Inject constructor(
                     Log.i(TAG, "shared ${nights.nights.size} sleep night(s)")
                 }
             }
+        }
+        // The fasting timer on the watch: the plan there, its start, break and stop back.
+        scope.launch {
+            sharedFasting.run(
+                events = client.fastingEvents,
+                foreground = foregroundGate.foregroundFlow,
+                send = client::setFastingPlan,
+                acknowledge = client::ackFastingEvent,
+            )
         }
         // Every tile is named; the library hands over the files OpenWatch says it lacks.
         scope.launch { elevationTiles.offers.collect { client.setElevationTiles(it, elevationTiles::open) } }

@@ -4,6 +4,12 @@ import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord
+import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
+import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
+import androidx.health.connect.client.records.WeightRecord
+import androidx.health.connect.client.records.HeightRecord
+import androidx.health.connect.client.records.BodyFatRecord
+import androidx.health.connect.client.records.LeanBodyMassRecord
 import androidx.health.connect.client.records.NutritionRecord
 import androidx.health.connect.client.records.RespiratoryRateRecord
 import androidx.health.connect.client.records.RestingHeartRateRecord
@@ -33,6 +39,7 @@ enum class HealthConnectFeature {
     MEDICAL_RECORDS,
     MEDICAL_RECORDS_BROWSE,
     MEDICAL_IMPORT,
+    PLANNER,
     ;
 
     fun requiredReadPermissions(manager: HealthConnectManager): Set<String> = when (this) {
@@ -73,6 +80,17 @@ enum class HealthConnectFeature {
         MEDICAL_RECORDS_BROWSE -> emptySet()
         // The wizard asks for write itself, before it reads anything, like the CSV import.
         MEDICAL_IMPORT -> emptySet()
+        // Food and body weight, and the training the energy check subtracts.
+        PLANNER -> setOf(
+            HealthPermission.getReadPermission(NutritionRecord::class),
+            HealthPermission.getReadPermission(ExerciseSessionRecord::class),
+            HealthPermission.getReadPermission(ActiveCaloriesBurnedRecord::class),
+            HealthPermission.getReadPermission(TotalCaloriesBurnedRecord::class),
+            HealthPermission.getReadPermission(WeightRecord::class),
+            HealthPermission.getReadPermission(HeightRecord::class),
+            HealthPermission.getReadPermission(BodyFatRecord::class),
+            HealthPermission.getReadPermission(LeanBodyMassRecord::class),
+        )
     }
 
     fun missingReadPermissions(

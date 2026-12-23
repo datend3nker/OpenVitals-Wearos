@@ -9,6 +9,8 @@ import tech.mmarca.openvitals.features.hydration.reminders.HydrationReminderCont
 import tech.mmarca.openvitals.features.medical.reminders.VisitReminderController
 import tech.mmarca.openvitals.features.medications.reminders.MedicationReminderController
 import tech.mmarca.openvitals.features.mindfulness.reminders.MindfulnessReminderController
+import tech.mmarca.openvitals.features.planner.FastingScreeningKeeper
+import tech.mmarca.openvitals.features.planner.reminders.FastingReminderController
 
 /**
  * Re-plans every reminder schedule each time the app comes to the
@@ -23,6 +25,8 @@ class ReminderRestoreBootstrap @Inject constructor(
     private val cycleReminderController: CycleReminderController,
     private val medicationReminderController: MedicationReminderController,
     private val visitReminderController: VisitReminderController,
+    private val fastingReminderController: FastingReminderController,
+    private val fastingScreeningKeeper: FastingScreeningKeeper,
 ) : DefaultLifecycleObserver {
 
     override fun onStart(owner: LifecycleOwner) {
@@ -30,6 +34,8 @@ class ReminderRestoreBootstrap @Inject constructor(
         runCatching { mindfulnessReminderController.restoreSchedule() }
         runCatching { cycleReminderController.restoreSchedule() }
         runCatching { medicationReminderController.restoreSchedule() }
+        runCatching { fastingReminderController.applyStoredConfig() }
+        runCatching { fastingScreeningKeeper.onForeground() }
         // The app is in front, so the reminders may check that their visits are still planned.
         runCatching { visitReminderController.restoreSchedule(checkVisits = true) }
     }

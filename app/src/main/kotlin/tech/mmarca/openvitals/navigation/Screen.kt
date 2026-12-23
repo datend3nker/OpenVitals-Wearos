@@ -257,6 +257,9 @@ sealed class Screen(
     data object SettingsHealthConnect : Screen("settings/health_connect", R.string.settings_health_connect_group_title)
     data object SettingsPermissions : Screen("settings/permissions", R.string.settings_health_connect_group_title)
     data object SettingsDebugDiagnostics : Screen("settings/debug_diagnostics", R.string.settings_debug_diagnostics_group_title)
+    data object Planner : Screen("planner", R.string.screen_planner)
+    data object PlannerScreening : Screen("planner/screening", R.string.planner_questions_title)
+    data object PlannerPlan : Screen("planner/plan", R.string.planner_plan_screen_title)
     data object MedicalRecords : Screen("medical_records", R.string.medical_records_title)
 
     /** The screen titles itself with the category's name. */
@@ -387,6 +390,9 @@ sealed class Screen(
                 SettingsHealthConnect,
                 SettingsPermissions,
                 SettingsDebugDiagnostics,
+                Planner,
+                PlannerScreening,
+                PlannerPlan,
                 MedicalRecords,
                 MedicalRecordCategory,
                 MedicalRecordDetail,
