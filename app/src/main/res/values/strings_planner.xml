@@ -180,7 +180,7 @@
         <item quantity="other">%1$d days with missing or partial food data were left out.</item>
     </plurals>
     <string name="health_connect_promote_trends_title">Trends beside your plan</string>
-    <string name="health_connect_promote_trends_body">Allow reading weight, lean mass, sleep, resting heart rate, heart rate, workouts and steps to show how they went over your plan. Anything you leave out is only missing from this screen.</string>
+    <string name="health_connect_promote_trends_body">Allow reading weight, lean mass, sleep, resting heart rate, heart rate, workouts, steps, distance and active calories to show how they went over your plan. A trend you do not allow is left out here; the others are still shown.</string>
     <string name="planner_trends_title">Trends</string>
     <string name="planner_trends_entry_body">Weight, training, sleep and resting heart rate</string>
     <string name="planner_trends_period">%1$s – %2$s</string>

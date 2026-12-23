@@ -119,7 +119,8 @@ class HealthConnectPlannerTrendsSource @Inject constructor(
         // Each night as the sleep screen counts it.
         val sleepDurations = async {
             read(granted, HealthPermission.getReadPermission(SleepSessionRecord::class)) {
-                val sessions = sleep.loadSleepSessions(period.start, period.end)
+                // A night can have a part that ended before midnight, the day before the period.
+                val sessions = sleep.loadSleepSessions(period.start.minusDays(1), period.end)
                 (0..ChronoUnit.DAYS.between(period.start, period.end)).mapNotNull { offset ->
                     val date = period.start.plusDays(offset)
                     dailySleepSummary(sessions, date, sleepWindow.sleepWindow, zone)

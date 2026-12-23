@@ -269,7 +269,7 @@ private fun WeightCard(
         SecondaryText(weightChangeText(change, unitFormatter))
         if (ui.weights.size >= 2) {
             DatedSparkline(
-                points = ui.weights.map { it.date to it.weightKg },
+                points = remember(ui.weights) { ui.weights.map { it.date to it.weightKg } },
                 from = ui.weights.first().date,
                 to = latest.date,
                 minRange = MinRangeKg,

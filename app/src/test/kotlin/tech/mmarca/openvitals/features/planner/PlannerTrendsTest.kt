@@ -7,7 +7,6 @@ import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.WeightRecord
 import io.mockk.coEvery
 import io.mockk.coVerify
-import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -17,16 +16,13 @@ import tech.mmarca.healthcalculations.insights.DietGoal
 import tech.mmarca.healthcalculations.model.DailyRestingHR
 import tech.mmarca.healthcalculations.model.DatePeriod
 import tech.mmarca.healthcalculations.model.SleepData
-import tech.mmarca.healthcalculations.preferences.SleepWindow
-import tech.mmarca.healthcalculations.preferences.BodyProfile
 import tech.mmarca.openvitals.core.performance.DefaultDispatcherProvider
 import tech.mmarca.openvitals.data.repository.contract.ActivityRepository
-import tech.mmarca.openvitals.data.repository.contract.BodyProfilePreferences
 import tech.mmarca.openvitals.data.repository.contract.BodyRepository
+import tech.mmarca.openvitals.data.repository.contract.FakePreferences
 import tech.mmarca.openvitals.data.repository.contract.HealthRepository
 import tech.mmarca.openvitals.data.repository.contract.HeartRepository
 import tech.mmarca.openvitals.data.repository.contract.SleepRepository
-import tech.mmarca.openvitals.data.repository.contract.SleepWindowPreferences
 import tech.mmarca.openvitals.domain.model.PlannerSettings
 import tech.mmarca.openvitals.domain.model.WeightEntry
 import java.time.Duration
@@ -38,7 +34,7 @@ class PlannerTrendsTest {
     private val today = LocalDate.of(2026, 6, 30)
 
     @Test
-    fun thePeriodFollowsThePlanStartWithinItsBounds() {
+    fun `the period follows the plan start within its bounds`() {
         fun start(planStartedOn: LocalDate?) = trendPeriod(planStartedOn, today).start
         assertEquals(today.minusDays(89), start(null))
         assertEquals(today.minusDays(40), start(today.minusDays(40)))
@@ -47,7 +43,7 @@ class PlannerTrendsTest {
     }
 
     @Test
-    fun aPlanIsDatedWhenItBeginsAndForgottenWhenItEnds() {
+    fun `a plan is dated when it begins and forgotten when it ends`() {
         val none = PlannerSettings()
         val started = none.copy(goal = DietGoal.MUSCLE_GAIN).datingPlanFrom(none, today)
         assertEquals(today, started.planStartedOn)
@@ -60,7 +56,7 @@ class PlannerTrendsTest {
     }
 
     @Test
-    fun aRefusedReadAFailedReadAndAnEmptyOneStayApart() = runTest {
+    fun `a refused read, a failed read and an empty one stay apart`() = runTest {
         val period = DatePeriod(today.minusDays(27), today)
         val health = mockk<HealthRepository>()
         coEvery { health.grantedPermissions() } returns setOf(
@@ -75,13 +71,10 @@ class PlannerTrendsTest {
         val heart = mockk<HeartRepository>()
         coEvery { heart.loadDailyRestingHR(any(), any()) } returns emptyList<DailyRestingHR>()
         val activity = mockk<ActivityRepository>()
-        val bodyProfile = mockk<BodyProfilePreferences>()
-        every { bodyProfile.bodyProfile() } returns BodyProfile()
-        val window = mockk<SleepWindowPreferences>()
-        every { window.sleepWindow } returns SleepWindow.Default
+        val preferences = FakePreferences()
 
         val trends = HealthConnectPlannerTrendsSource(
-            health, body, sleep, heart, activity, bodyProfile, window, DefaultDispatcherProvider,
+            health, body, sleep, heart, activity, preferences, preferences, DefaultDispatcherProvider,
         ).load(period)
 
         assertEquals(TrendReading.Unreadable, trends.weight)
@@ -94,7 +87,7 @@ class PlannerTrendsTest {
     }
 
     @Test
-    fun daysWithoutHeartRateOrActivityHaveNoTrainingLoad() = runTest {
+    fun `days without heart rate or activity have no training load`() = runTest {
         val period = DatePeriod(today.minusDays(27), today)
         val health = mockk<HealthRepository>()
         coEvery { health.grantedPermissions() } returns setOf(HealthPermission.getReadPermission(HeartRateRecord::class))
@@ -104,18 +97,17 @@ class PlannerTrendsTest {
         val activity = mockk<ActivityRepository>()
         coEvery { activity.loadDailySteps(any(), any()) } returns emptyList()
         coEvery { activity.loadWorkouts(any(), any()) } returns emptyList()
-        val bodyProfile = mockk<BodyProfilePreferences>()
-        every { bodyProfile.bodyProfile() } returns BodyProfile()
+        val preferences = FakePreferences()
 
         val source = HealthConnectPlannerTrendsSource(
-            health, mockk(), mockk(), heart, activity, bodyProfile, mockk(), DefaultDispatcherProvider,
+            health, mockk(), mockk(), heart, activity, preferences, preferences, DefaultDispatcherProvider,
         )
 
         assertEquals(TrendReading.Days(emptyList()), source.loadTrainingLoad(period))
     }
 
     @Test
-    fun theWeightTrendReachesBackBeforeAShortPeriod() = runTest {
+    fun `the weight trend reaches back before a short period`() = runTest {
         val period = DatePeriod(today.minusDays(27), today)
         val health = mockk<HealthRepository>()
         coEvery { health.grantedPermissions() } returns setOf(HealthPermission.getReadPermission(WeightRecord::class))

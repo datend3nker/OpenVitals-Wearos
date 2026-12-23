@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -152,7 +153,7 @@ fun PlannerTrendsScreen(
                     period = period,
                     minRange = MinRangeSleepMillis,
                     format = sleep,
-                    headline = { points -> sleep(points.map { it.value }.average()) },
+                    headline = { points -> sleep(remember(points) { points.map { it.value }.average() }) },
                     detail = { points ->
                         listOf(pluralStringResource(R.plurals.planner_trends_nights, points.size, points.size))
                     },
@@ -167,7 +168,7 @@ fun PlannerTrendsScreen(
                     period = period,
                     minRange = MinRangeBpm,
                     format = bpm,
-                    headline = { points -> bpm(points.map { it.value }.average()) },
+                    headline = { points -> bpm(remember(points) { points.map { it.value }.average() }) },
                     detail = { points ->
                         listOf(pluralStringResource(R.plurals.planner_trends_days, points.size, points.size))
                     },
@@ -221,10 +222,12 @@ private fun TrendCard(
             detail(points).forEach { SecondaryText(it) }
             // One value is no line.
             if (points.size >= 2) {
-                val low = format(points.minOf { it.value })
-                val high = format(points.maxOf { it.value })
+                val dated = remember(points) { points.map { it.date to it.value } }
+                val bounds = remember(points) { points.minOf { it.value } to points.maxOf { it.value } }
+                val low = format(bounds.first)
+                val high = format(bounds.second)
                 DatedSparkline(
-                    points = points.map { it.date to it.value },
+                    points = dated,
                     from = period.start,
                     to = period.end,
                     minRange = minRange,

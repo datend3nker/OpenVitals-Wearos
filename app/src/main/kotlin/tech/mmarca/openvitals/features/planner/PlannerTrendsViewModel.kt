@@ -9,7 +9,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import tech.mmarca.openvitals.data.mirror.sync.MirrorSync
 import tech.mmarca.openvitals.data.repository.contract.PlannerPreferences
 
 /** [trends] is null while the first load runs. */
@@ -22,12 +25,18 @@ data class PlannerTrendsUiState(
 class PlannerTrendsViewModel @Inject constructor(
     private val planner: PlannerPreferences,
     private val source: PlannerTrendsSource,
+    mirrorSync: MirrorSync? = null,
 ) : ViewModel() {
 
     private val state = MutableStateFlow(PlannerTrendsUiState(planStartedOn = planner.settings.value.planStartedOn))
     val uiState: StateFlow<PlannerTrendsUiState> = state.asStateFlow()
 
     private var loading: Job? = null
+
+    init {
+        // Records that reached the local copy after the screen read it: read again.
+        mirrorSync?.dataChanged?.onEach { refresh() }?.launchIn(viewModelScope)
+    }
 
     /** Called each time the screen comes to the front, so a new grant or a new day shows. */
     fun refresh(today: LocalDate = LocalDate.now()) {

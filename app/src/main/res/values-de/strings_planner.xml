@@ -180,7 +180,7 @@
         <item quantity="other">%1$d Tage mit fehlenden oder unvollständigen Essensdaten blieben außen vor.</item>
     </plurals>
     <string name="health_connect_promote_trends_title">Verläufe zu deinem Plan</string>
-    <string name="health_connect_promote_trends_body">Erlaube das Lesen von Gewicht, fettfreier Masse, Schlaf, Ruheherzfrequenz, Herzfrequenz, Trainings und Schritten, um ihren Verlauf während deines Plans zu zeigen. Was du auslässt, fehlt nur auf dieser Seite.</string>
+    <string name="health_connect_promote_trends_body">Erlaube das Lesen von Gewicht, fettfreier Masse, Schlaf, Ruheherzfrequenz, Herzfrequenz, Trainings, Schritten, Strecke und aktiven Kalorien, um ihren Verlauf während deines Plans zu zeigen. Was du nicht erlaubst, fehlt hier; die anderen Verläufe werden trotzdem gezeigt.</string>
     <string name="planner_trends_title">Verläufe</string>
     <string name="planner_trends_entry_body">Gewicht, Training, Schlaf und Ruheherzfrequenz</string>
     <string name="planner_trends_period">%1$s – %2$s</string>
