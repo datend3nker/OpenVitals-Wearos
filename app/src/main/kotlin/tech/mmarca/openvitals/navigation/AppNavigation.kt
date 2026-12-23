@@ -72,6 +72,7 @@ import tech.mmarca.openvitals.features.sleep.SleepDetailScreen
 import tech.mmarca.openvitals.features.sleep.SleepDetailViewModel
 import tech.mmarca.openvitals.features.sleep.SleepScreen
 import tech.mmarca.openvitals.features.sleep.SleepViewModel
+import tech.mmarca.openvitals.features.planner.DashboardPlannerEntry
 import tech.mmarca.openvitals.ui.components.MetricAction
 import tech.mmarca.openvitals.ui.components.OpenVitalsAdaptiveScaffold
 import tech.mmarca.openvitals.ui.components.OpenVitalsNavigationDestination
@@ -232,6 +233,7 @@ fun AppNavigation(
                 // singleTop only for argument-less destinations: a parameterized
                 // route would reuse the top entry's ViewModel with old arguments.
                 launchSingleTop = externalNavigationRoute == Screen.Dashboard.route ||
+                    externalNavigationRoute == Screen.Planner.route ||
                     externalNavigationRoute == Screen.HydrationEntry.route ||
                     externalNavigationRoute == Screen.ActivityEntry.createRoute()
             }
@@ -353,6 +355,8 @@ fun AppNavigation(
                 )
             }
 
+            plannerRoutes(navController, unitFormatter, dateTimeFormatterProvider)
+
             composable(Screen.Dashboard.route) {
                 val dashboardViewModel = hiltViewModel<DashboardViewModel>()
                 DashboardScreen(
@@ -386,6 +390,13 @@ fun AppNavigation(
                         navController.navigate(Screen.SettingsSensors.route) {
                             launchSingleTop = true
                         }
+                    },
+                    plannerEntry = { modifier ->
+                        DashboardPlannerEntry(
+                            dateTimeFormatterProvider = dateTimeFormatterProvider,
+                            onOpen = { navController.navigate(Screen.Planner.route) },
+                            modifier = modifier,
+                        )
                     },
                 )
             }

@@ -37,7 +37,11 @@ import tech.mmarca.openvitals.data.repository.contract.HeartThresholdPreferences
 import tech.mmarca.openvitals.data.repository.contract.HydrationGoalPreferences
 import tech.mmarca.openvitals.data.repository.contract.MindfulnessTimerPreferences
 import tech.mmarca.openvitals.data.repository.contract.NutritionDisplayPreferences
+import tech.mmarca.openvitals.data.repository.PlannerRepository
 import tech.mmarca.openvitals.data.repository.contract.PeriodPreferences
+import tech.mmarca.openvitals.data.repository.contract.PlannerPreferences
+import tech.mmarca.openvitals.features.planner.HealthConnectPlannerDataSource
+import tech.mmarca.openvitals.features.planner.PlannerDataSource
 import tech.mmarca.openvitals.data.repository.contract.ScreenshotPreferences
 import tech.mmarca.openvitals.data.repository.contract.SessionDistancePreferences
 import tech.mmarca.openvitals.data.repository.contract.SleepNeedPreferences
@@ -59,6 +63,12 @@ abstract class PreferencesModule {
 
     @Binds
     abstract fun bindDailyGoalPreferences(impl: PreferencesRepository): DailyGoalPreferences
+
+    @Binds
+    abstract fun bindPlannerPreferences(impl: PlannerRepository): PlannerPreferences
+
+    @Binds
+    abstract fun bindPlannerDataSource(impl: HealthConnectPlannerDataSource): PlannerDataSource
 
     @Binds
     abstract fun bindBodyProfilePreferences(impl: PreferencesRepository): BodyProfilePreferences

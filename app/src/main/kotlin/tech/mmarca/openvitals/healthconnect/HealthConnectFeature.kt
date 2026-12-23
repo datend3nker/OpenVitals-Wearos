@@ -33,6 +33,7 @@ enum class HealthConnectFeature {
     MEDICAL_RECORDS,
     MEDICAL_RECORDS_BROWSE,
     MEDICAL_IMPORT,
+    PLANNER,
     ;
 
     fun requiredReadPermissions(manager: HealthConnectManager): Set<String> = when (this) {
@@ -73,6 +74,8 @@ enum class HealthConnectFeature {
         MEDICAL_RECORDS_BROWSE -> emptySet()
         // The wizard asks for write itself, before it reads anything, like the CSV import.
         MEDICAL_IMPORT -> emptySet()
+        // Food, and what the body weighs: the two the diet planner works from.
+        PLANNER -> setOf(HealthPermission.getReadPermission(NutritionRecord::class)) + manager.bodyPermissions
     }
 
     fun missingReadPermissions(

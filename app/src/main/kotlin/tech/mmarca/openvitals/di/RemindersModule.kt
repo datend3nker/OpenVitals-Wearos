@@ -7,6 +7,8 @@ import dagger.hilt.components.SingletonComponent
 import tech.mmarca.openvitals.features.cycle.reminders.CycleReminderController
 import tech.mmarca.openvitals.features.cycle.reminders.CycleReminderSettings
 import tech.mmarca.openvitals.features.hydration.reminders.HydrationReminderController
+import tech.mmarca.openvitals.features.planner.reminders.FastingReminderController
+import tech.mmarca.openvitals.features.planner.reminders.FastingReminderSettings
 import tech.mmarca.openvitals.features.hydration.reminders.HydrationReminderSettings
 import tech.mmarca.openvitals.features.medications.reminders.MedicationReminderController
 import tech.mmarca.openvitals.features.medications.reminders.MedicationReminderSettings
@@ -25,6 +27,9 @@ abstract class RemindersModule {
     abstract fun bindMindfulnessReminderSettings(
         impl: MindfulnessReminderController,
     ): MindfulnessReminderSettings
+
+    @Binds
+    abstract fun bindFastingReminderSettings(impl: FastingReminderController): FastingReminderSettings
 
     @Binds
     abstract fun bindCycleReminderSettings(impl: CycleReminderController): CycleReminderSettings
