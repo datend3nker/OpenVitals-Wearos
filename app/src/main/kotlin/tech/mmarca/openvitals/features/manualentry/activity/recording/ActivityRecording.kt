@@ -17,7 +17,6 @@ import android.annotation.SuppressLint
 import android.Manifest
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
@@ -32,11 +31,9 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.core.content.ContextCompat
-import androidx.core.content.edit
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.compose.runtime.Immutable
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.io.File
 import java.nio.charset.StandardCharsets
 import java.time.Duration
 import java.time.Instant
@@ -67,7 +64,6 @@ import tech.mmarca.openvitals.data.repository.contract.CoMapsNavigationRepositor
 import tech.mmarca.openvitals.domain.model.CoMapsNavigationSnapshot
 import tech.mmarca.openvitals.domain.model.CoMapsNavigationState
 import tech.mmarca.openvitals.domain.model.CoMapsRoutePolyline
-import tech.mmarca.openvitals.domain.model.sensorCapabilitiesForExercise
 import tech.mmarca.healthcalculations.model.ActivityPauseInterval
 import tech.mmarca.healthcalculations.model.ActivityRecordingLap
 import tech.mmarca.openvitals.domain.model.ActivityRecordingMarker
@@ -78,9 +74,10 @@ import tech.mmarca.openvitals.domain.model.BleRecordingMetrics
 import tech.mmarca.openvitals.domain.model.BleRecordingSampleBuffer
 import tech.mmarca.openvitals.domain.preferences.ActivityRecordingDashboardLayout
 import tech.mmarca.openvitals.domain.preferences.ActivityRecordingPreferences
+import tech.mmarca.openvitals.domain.preferences.AutoIdleMode
 import tech.mmarca.openvitals.domain.model.PlannedExerciseData
 import tech.mmarca.openvitals.features.workoutplans.toPlanRunSteps
-import tech.mmarca.openvitals.sensors.ble.BleSensorCoordinator
+import tech.mmarca.openvitals.openwatch.OpenWatchSensors
 import tech.mmarca.healthcalculations.insights.activityRecordingRouteDistanceMeters
 
 enum class ActivityRecordingStatus {
@@ -145,6 +142,9 @@ data class ActivityRecordingState(
     val startTime: Instant? = null,
     val endTime: Instant? = null,
     val pausedStartedAt: Instant? = null,
+    /** Auto-pause and resume, chosen when this recording started. */
+    val motionPauseEnabled: Boolean = false,
+    val pauseReason: ActivityRecordingPauseReason? = null,
     val totalPausedMillis: Long = 0L,
     val pauseIntervals: List<ActivityPauseInterval> = emptyList(),
     val points: List<ExerciseRoutePoint> = emptyList(),
@@ -186,7 +186,7 @@ data class ActivityRecordingState(
     val goalReachedAt: Instant? = null,
     val planTitle: String? = null,
     val planSteps: List<ActivityPlanRunStep> = emptyList(),
-    /** Index of the step in progress; == planSteps.size once every step is done. */
+    /** Index of the step in progress, or of the next one during a rest; == planSteps.size once every step is done. */
     val planStepIndex: Int = 0,
     val lastAccuracyMeters: Double? = null,
     val lastLocationTime: Instant? = null,
@@ -197,7 +197,6 @@ data class ActivityRecordingState(
     val currentPowerWatts: Double? = null,
     val currentSensorSpeedMetersPerSecond: Double? = null,
     val currentRunningCadenceRpm: Long? = null,
-    val bleHeartRateNoSignal: Boolean = false,
     val bleDeviceStatuses: List<BleDeviceConnectionStatus> = emptyList(),
     val dashboardLayout: ActivityRecordingDashboardLayout = ActivityRecordingDashboardLayout(),
     val hrrPhase: ActivityRecordingHrrPhase = ActivityRecordingHrrPhase.NONE,
@@ -292,7 +291,7 @@ data class ActivityRecordingSnapshot(
 class ActivityRecordingController @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val preferencesRepository: PreferencesRepository,
-    private val bleSensorCoordinator: BleSensorCoordinator,
+    private val sensors: OpenWatchSensors,
     private val coMapsNavigationRepository: CoMapsNavigationRepository,
     private val coMapsGuidanceFeed: CoMapsGuidanceFeed,
     private val recordingStore: ActivityRecordingStore = ActivityRecordingStore(context),
@@ -317,8 +316,11 @@ class ActivityRecordingController @Inject constructor(
     }
     private val _state = MutableStateFlow(recordingStore.restore())
     private var recordingGeneration = 0L
+    private val motionPause = ActivityRecordingMotionPause()
     /** The wheel sensor's last total and the recording it was read in. */
     private var wheelReading: Pair<Long, Double>? = null
+    /** An automatic pause's fixes and the wheel reading at each, so a resume can bank the movement it waited to confirm. */
+    private val motionPauseFixes = ArrayDeque<Pair<Location, Pair<Long, Double>?>>()
     private var restCompletionJob: Job? = null
     private var planStepJob: Job? = null
     val state: StateFlow<ActivityRecordingState> = _state.asStateFlow()
@@ -347,7 +349,7 @@ class ActivityRecordingController @Inject constructor(
     init {
         scheduleRestCompletion(_state.value)
         schedulePlanStepCompletion(_state.value)
-        bleSensorCoordinator.metrics
+        sensors.metrics
             .onEach { metrics -> acceptBleMetrics(metrics) }
             .launchIn(stateScope)
         state
@@ -376,9 +378,6 @@ class ActivityRecordingController @Inject constructor(
     fun setCoMapsPrestartWatch(active: Boolean) {
         coMapsPrestartWatchRequested.value = active
     }
-
-    /** Whether a recording start should ask for the Bluetooth grant. */
-    fun hasSavedBleSensors(): Boolean = bleSensorCoordinator.hasSavedSensors()
 
     fun startRecording(activityType: ActivityEntryType, initialFix: Location?): Boolean =
         startRecording(activityType, initialFix, repetitionRestSeconds = 0L)
@@ -447,7 +446,7 @@ class ActivityRecordingController @Inject constructor(
             ),
             replaceRoutePoints = true,
         )
-        previewBleConnections(activityType.exerciseType)
+        previewSensors(activityType.exerciseType)
     }
 
     fun updateDashboardLayout(layout: ActivityRecordingDashboardLayout) {
@@ -502,6 +501,7 @@ class ActivityRecordingController @Inject constructor(
         cancelTimers()
         recordingStore.clear()
         recordingGeneration += 1
+        resetMotionEvidence()
         updateAndPersist(
             ActivityRecordingState(
                 status = ActivityRecordingStatus.RECORDING,
@@ -512,6 +512,8 @@ class ActivityRecordingController @Inject constructor(
                 gpsStatus = ActivityGpsStatus.FIX,
                 keepScreenOnDuringRecording = recordingPreferences.keepScreenOnDuringRecording,
                 autoIdleEnabled = recordingPreferences.autoIdleEnabled,
+                motionPauseEnabled = recordingPreferences.autoIdleMode == AutoIdleMode.PAUSE_RECORDING &&
+                    supportsRecordingMotionPause(activityType.exerciseType),
                 autoIdleTimeoutMillis = recordingPreferences.autoIdleTimeoutSeconds * 1_000L,
                 lastMovementAt = now,
                 lastAccuracyMeters = initialFixQuality.accuracyMeters,
@@ -521,8 +523,8 @@ class ActivityRecordingController @Inject constructor(
             replaceRoutePoints = true,
         )
         acceptLocation(Location(lockedFix).apply { time = now.toEpochMilli() })
-        bleSensorCoordinator.startRecording(sensorCapabilitiesForExercise(activityType.exerciseType))
-        acceptBleMetrics(bleSensorCoordinator.metrics.value)
+        sensors.startRecording()
+        acceptBleMetrics(sensors.metrics.value)
         ContextCompat.startForegroundService(
             context,
             ActivityRecordingService.intent(context, ActivityRecordingService.ActionStart),
@@ -590,8 +592,8 @@ class ActivityRecordingController @Inject constructor(
             ),
             replaceRoutePoints = true,
         )
-        bleSensorCoordinator.startRecording(sensorCapabilitiesForExercise(activityType.exerciseType))
-        acceptBleMetrics(bleSensorCoordinator.metrics.value)
+        sensors.startRecording()
+        acceptBleMetrics(sensors.metrics.value)
         ContextCompat.startForegroundService(
             context,
             ActivityRecordingService.intent(context, ActivityRecordingService.ActionStart),
@@ -628,8 +630,8 @@ class ActivityRecordingController @Inject constructor(
             ),
             replaceRoutePoints = true,
         )
-        bleSensorCoordinator.startRecording(sensorCapabilitiesForExercise(activityType.exerciseType))
-        acceptBleMetrics(bleSensorCoordinator.metrics.value)
+        sensors.startRecording()
+        acceptBleMetrics(sensors.metrics.value)
         ContextCompat.startForegroundService(
             context,
             ActivityRecordingService.intent(context, ActivityRecordingService.ActionStart),
@@ -831,8 +833,8 @@ class ActivityRecordingController @Inject constructor(
         }
     }
 
-    private fun cuePlanComplete() {
-        playRestTimerBellIfEnabled()
+    private fun cuePlanComplete(withBell: Boolean) {
+        if (withBell) playRestTimerBellIfEnabled()
         vibrate(PlanStepCueVibrationMillis)
         if (preferencesRepository.activityRecordingPreferences().voiceAnnouncementsEnabled) {
             speakCue(context.getString(R.string.activity_recording_plan_cue_complete))
@@ -860,16 +862,16 @@ class ActivityRecordingController @Inject constructor(
         }
     }
 
-    /** Connects the sensors the workout of [exerciseType] reads, so the setup card can show them. */
-    fun previewBleConnections(exerciseType: Int) {
+    /** Asks OpenWatch for the sensors the workout of [exerciseType] reads, so the setup card can show them. */
+    fun previewSensors(exerciseType: Int) {
         if (_state.value.isActive) return
-        bleSensorCoordinator.refreshConnections(sensorCapabilitiesForExercise(exerciseType))
-        acceptBleMetrics(bleSensorCoordinator.metrics.value)
+        sensors.startPreview(exerciseType)
+        acceptBleMetrics(sensors.metrics.value)
     }
 
-    fun stopBlePreview() {
+    fun stopSensorPreview() {
         if (_state.value.isActive) return
-        bleSensorCoordinator.disconnectAll()
+        sensors.stopPreview()
     }
 
     fun acceptBleMetrics(metrics: BleRecordingMetrics) {
@@ -889,41 +891,26 @@ class ActivityRecordingController @Inject constructor(
         updateAndPersist(next, throttlePersist = true)
     }
 
-    fun pauseRecording() {
+    /** Also Stay paused: an automatic pause becomes the user's own and waits for Resume. */
+    fun pauseRecording() = pauseRecording(ActivityRecordingPauseReason.MANUAL, Instant.now())
+
+    private fun pauseRecording(reason: ActivityRecordingPauseReason, now: Instant) {
         val current = _state.value
-        if (current.status != ActivityRecordingStatus.RECORDING) return
-        updateAndPersist(
-            current.copy(
-                status = ActivityRecordingStatus.PAUSED,
-                pausedStartedAt = Instant.now(),
-                errorMessage = null,
-            )
-        )
+        val next = current.pausedFor(reason, now)
+        if (next == current) return
+        resetMotionEvidence()
+        updateAndPersist(next)
     }
 
-    fun resumeRecording() {
+    /** A tap always resumes, with or without GPS. Only an automatic resume needs a fix. */
+    fun resumeRecording() = resumeRecordingAt(Instant.now())
+
+    private fun resumeRecordingAt(at: Instant) {
         val current = _state.value
-        if (current.status != ActivityRecordingStatus.PAUSED) return
-        val now = Instant.now()
-        val pausedMillis = current.pausedStartedAt
-            ?.let { Duration.between(it, now).toMillis().coerceAtLeast(0L) }
-            ?: 0L
-        val closedPause = current.pausedStartedAt?.toPauseInterval(now)
-        updateAndPersist(
-            current.copy(
-                status = ActivityRecordingStatus.RECORDING,
-                pausedStartedAt = null,
-                totalPausedMillis = current.totalPausedMillis + pausedMillis,
-                pauseIntervals = current.pauseIntervals + listOfNotNull(closedPause),
-                // A paused plank stops counting down.
-                currentSetStartedAt = if (current.isPlanRun) {
-                    current.currentSetStartedAt?.plusMillis(pausedMillis)
-                } else {
-                    current.currentSetStartedAt
-                },
-                errorMessage = null,
-            )
-        )
+        val next = current.resumedAt(at)
+        if (next == current) return
+        resetMotionEvidence()
+        updateAndPersist(next)
     }
 
     fun addManualLap() {
@@ -998,7 +985,7 @@ class ActivityRecordingController @Inject constructor(
     }
 
     fun discardRecording() {
-        bleSensorCoordinator.stopRecording()
+        sensors.stopRecording()
         clearRecording()
         stopRecordingService()
     }
@@ -1008,7 +995,7 @@ class ActivityRecordingController @Inject constructor(
         if (!current.isActive) return null
         val start = current.startTime ?: return null
         val end = Instant.now().takeIf { it.isAfter(start) } ?: start.plusSeconds(1)
-        val bleSamples = bleSensorCoordinator.stopRecording()
+        val bleSamples = sensors.stopRecording()
         // Taken before clearing: going inactive resets the recorder.
         val coMapsSamples = coMapsWatch.samples()
         val snapshot = current.toSnapshot(end, bleSamples, coMapsSamples) ?: return null
@@ -1063,8 +1050,15 @@ class ActivityRecordingController @Inject constructor(
     }
 
     fun acceptLocation(location: Location) {
-        val generation = recordingGeneration
+        val current = _state.value
+        if (current.canObserveRecordingMotion && !observeMotion(current, location)) return
         updateGpsStatus(location)
+        bankLocation(location)
+    }
+
+    /** Converts and banks a fix off the main thread. The GPS status is the caller's to update. */
+    private fun bankLocation(location: Location, startsSegment: Boolean = false) {
+        val generation = recordingGeneration
         locationProcessingScope.launch {
             // The altitude conversion can block, so it stays off the main thread. The state
             // change does not.
@@ -1075,15 +1069,56 @@ class ActivityRecordingController @Inject constructor(
                     location = converted,
                     generation = generation,
                     recordingPreferences = recordingPreferences,
+                    startsSegment = startsSegment,
                 )
             }
         }
+    }
+
+    /** Feeds a fix to auto-pause. Returns whether the caller still banks it: not during an automatic pause, nor at its start or end. */
+    private fun observeMotion(current: ActivityRecordingState, location: Location): Boolean {
+        val now = Instant.now()
+        val requiredAccuracy = preferencesRepository.activityRecordingPreferences().requiredGpsAccuracyMeters.toDouble()
+        val quality = location.activityGpsFixQuality(current.startTime, now, requiredAccuracy)
+        val fix = location.recordingMotionFix(
+            quality, now, SystemClock.elapsedRealtime(), current.motionFixAfter(), current.isMotionPaused,
+        )
+        if (current.isMotionPaused) {
+            motionPauseFixes.addLast(location to wheelReading)
+            if (motionPauseFixes.size > MaxMotionResumeFixes) motionPauseFixes.removeFirst()
+        }
+        when (val transition = motionPause.observe(fix, current.isMotionPaused, current.autoIdleTimeoutMillis)) {
+            RecordingMotionTransition.Pause -> pauseRecording(ActivityRecordingPauseReason.MOTION, now)
+            is RecordingMotionTransition.Resume -> resumeFromMotion(transition.sinceElapsedMillis, now)
+            null -> return !current.isMotionPaused
+        }
+        return false
+    }
+
+    /** Resumes at the first fix that moved, which opens a new leg, and banks the fixes since. */
+    private fun resumeFromMotion(sinceElapsedMillis: Long, now: Instant) {
+        val pausedAt = _state.value.pausedStartedAt ?: now
+        val movedFixes = motionPauseFixes.filter { (fix, _) -> fix.elapsedRealtimeNanos / 1_000_000L >= sinceElapsedMillis }
+        // Back to the wheel's total when the movement began: the next reading then counts the turns since.
+        movedFixes.firstNotNullOfOrNull { (_, wheel) -> wheel }?.let { wheelReading = it }
+        val moved = movedFixes.map { (fix, _) -> fix }
+        val first = moved.firstOrNull()
+        // On the GPS clock, kept inside the pause in case the phone clock disagrees.
+        resumeRecordingAt(first?.let { minOf(maxOf(Instant.ofEpochMilli(it.time), pausedAt), now) } ?: now)
+        moved.lastOrNull()?.let(::updateGpsStatus)
+        moved.forEach { bankLocation(it, startsSegment = it === first) }
+    }
+
+    private fun resetMotionEvidence() {
+        motionPause.reset()
+        motionPauseFixes.clear()
     }
 
     private fun acceptConvertedLocation(
         location: Location,
         generation: Long,
         recordingPreferences: ActivityRecordingPreferences,
+        startsSegment: Boolean,
     ) {
         if (generation != recordingGeneration) return
         val current = _state.value
@@ -1115,6 +1150,7 @@ class ActivityRecordingController @Inject constructor(
             point = point,
             accuracyMeters = accuracy,
             recordingPreferences = recordingPreferences,
+            startsSegment = startsSegment,
         )
         if (next.points.size <= current.points.size) {
             // Dropped, or shown live but not banked: nothing new to append.
@@ -1124,8 +1160,9 @@ class ActivityRecordingController @Inject constructor(
         updateAndPersist(
             next,
             routePointToAppend = point,
-            // The route grows every fix, so the full metadata re-serialize is throttled.
-            throttlePersist = true,
+            // The route grows every fix, so the full metadata re-serialize is throttled. A new
+            // leg is written at once, or a restore would join it to the one before the stop.
+            throttlePersist = !startsSegment,
         )
     }
 
@@ -1247,22 +1284,6 @@ class ActivityRecordingController @Inject constructor(
         val completedCount = sets.sumOf { it.repetitions }
         val next = state.planSteps.getOrNull(nextIndex)
         when {
-            next == null -> {
-                // The last step has nothing to rest for.
-                updateAndPersist(
-                    state.copy(
-                        status = ActivityRecordingStatus.RECORDING,
-                        repetitionSets = sets.withLastRestSeconds(0L),
-                        repetitionCount = completedCount,
-                        currentSetRepetitionCount = 0L,
-                        currentSetStartedAt = null,
-                        restStartedAt = null,
-                        planStepIndex = state.planSteps.size,
-                        errorMessage = null,
-                    ),
-                )
-                cuePlanComplete()
-            }
             restAfter > 0L -> {
                 updateAndPersist(
                     state.copy(
@@ -1279,6 +1300,23 @@ class ActivityRecordingController @Inject constructor(
                     ),
                 )
                 cuePlanRest(restAfter, next, withBell = true)
+            }
+            next == null -> {
+                // Without a rest of its own to keep, the last step has nothing to rest for.
+                val keepsLastRest = state.planSteps.last().restSeconds > 0L
+                updateAndPersist(
+                    state.copy(
+                        status = ActivityRecordingStatus.RECORDING,
+                        repetitionSets = if (keepsLastRest) sets else sets.withLastRestSeconds(0L),
+                        repetitionCount = completedCount,
+                        currentSetRepetitionCount = 0L,
+                        currentSetStartedAt = null,
+                        restStartedAt = null,
+                        planStepIndex = state.planSteps.size,
+                        errorMessage = null,
+                    ),
+                )
+                cuePlanComplete(withBell = true)
             }
             else -> {
                 updateAndPersist(
@@ -1355,12 +1393,14 @@ class ActivityRecordingController @Inject constructor(
     }
 
     fun reportGpsDisabled() {
+        resetMotionEvidence()
         val current = _state.value
         if (!current.isActive || current.recordingKind != ActivityRecordingKind.GPS_ROUTE) return
         updateAndPersist(current.copy(gpsStatus = ActivityGpsStatus.DISABLED))
     }
 
     fun reportGpsLost() {
+        resetMotionEvidence()
         val current = _state.value
         if (current.status != ActivityRecordingStatus.RECORDING || current.recordingKind != ActivityRecordingKind.GPS_ROUTE) return
         updateAndPersist(current.copy(gpsStatus = ActivityGpsStatus.LOST))
@@ -1445,7 +1485,7 @@ class ActivityRecordingController @Inject constructor(
     }
 
     /** The heart rate the sensors recorded so far, for a live estimate made the way the saved workout's is. */
-    fun recordedHeartRateSamples(): List<BleHeartRateSample> = bleSensorCoordinator.currentSampleBuffer().heartRateSamples
+    fun recordedHeartRateSamples(): List<BleHeartRateSample> = sensors.currentSampleBuffer().heartRateSamples
 
     private var lastMetadataPersistMillis = 0L
 
@@ -1552,18 +1592,23 @@ class ActivityRecordingController @Inject constructor(
         val actualRestMillis = state.openRestMillis(now)
         val updatedSets = state.repetitionSets.withLastRestSeconds((actualRestMillis / 1_000L).coerceAtLeast(0L))
         val nextStep = state.currentPlanStep
+        // The rest after the last step: the plan ends with it.
+        val completesPlan = state.isPlanRun && nextStep == null
         val nextState = state.copy(
             status = ActivityRecordingStatus.RECORDING,
             repetitionSets = updatedSets,
             accumulatedRestMillis = state.accumulatedRestMillis + actualRestMillis,
             restStartedAt = null,
-            currentSetStartedAt = now,
+            currentSetStartedAt = now.takeUnless { completesPlan },
             // The next step's own rest.
             repetitionRestSeconds = nextStep?.restSeconds ?: state.repetitionRestSeconds,
             errorMessage = null,
         )
         updateAndPersist(nextState)
-        if (nextStep != null) cuePlanStep(nextStep, withBell = cueBell)
+        when {
+            nextStep != null -> cuePlanStep(nextStep, withBell = cueBell)
+            completesPlan -> cuePlanComplete(withBell = cueBell)
+        }
     }
 
     /** A timed step ends by itself. The deadline is checked against the state it was scheduled for. */
@@ -1593,8 +1638,9 @@ class ActivityRecordingController @Inject constructor(
 
     @SuppressLint("NewApi")
     private fun Location.withMslAltitude(): Location {
+        // Nothing to convert before Android 14, so nothing to copy.
+        val converter = altitudeConverter ?: return this
         val converted = Location(this)
-        val converter = altitudeConverter ?: return converted
         if (!converted.hasAltitude()) return converted
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             runCatching {
@@ -1634,108 +1680,6 @@ class ActivityRecordingController @Inject constructor(
     }
 }
 
-@Singleton
-class ActivityRecordingStore @Inject constructor(
-    @ApplicationContext context: Context,
-) {
-    private val preferences: SharedPreferences =
-        context.getSharedPreferences(RecordingPreferencesName, Context.MODE_PRIVATE)
-    private val routePointsFile = File(context.filesDir, RecordingRoutePointsFileName)
-    private val finishedSamplesFile = File(context.filesDir, FinishedRecordingSamplesFileName)
-
-    /** The live recording to resume. A finished one is not live: see [restoreFinished]. */
-    fun restore(): ActivityRecordingState =
-        if (preferences.contains(KeyFinishedAt)) ActivityRecordingState() else restoreState()
-
-    /**
-     * Keeps a finished recording until its entry is saved or discarded. Finish used to wipe
-     * the store, and the workout then lived in memory alone. A process killed before Save,
-     * on the way to the Health Connect permission screen for one, took the route, the laps
-     * and the heart rate with it.
-     */
-    fun storeFinished(state: ActivityRecordingState, finishedAt: Instant, bleSamples: BleRecordingSampleBuffer) {
-        preferences.storeRecordingMetadata(state)
-        replaceRoutePoints(state.points)
-        if (bleSamples.isEmpty()) finishedSamplesFile.delete() else finishedSamplesFile.writeText(bleSamples.encodeSamples())
-        // Last, so the flag never marks a half-written set.
-        preferences.edit { putLong(KeyFinishedAt, finishedAt.toEpochMilli()) }
-    }
-
-    /** The recording [storeFinished] kept, or null. */
-    fun restoreFinished(): FinishedRecording? {
-        if (!preferences.contains(KeyFinishedAt)) return null
-        val samples = finishedSamplesFile.takeIf { it.exists() }?.readText().orEmpty().decodeSamples()
-        return FinishedRecording(
-            state = restoreState(),
-            finishedAt = Instant.ofEpochMilli(preferences.getLong(KeyFinishedAt, 0L)),
-            bleSamples = samples,
-        )
-    }
-
-    /** Drops a finished recording. A live one is left alone. */
-    fun clearFinished() {
-        if (preferences.contains(KeyFinishedAt)) clear()
-    }
-
-    private fun restoreState(): ActivityRecordingState {
-        val restored = preferences.restoreRecordingState()
-        val filePoints = routePointsFile
-            .takeIf { it.exists() }
-            ?.readText()
-            .orEmpty()
-            .decodeRoutePoints()
-        return if (filePoints.isNotEmpty()) {
-            restored.copy(points = filePoints)
-        } else {
-            restored
-        }
-    }
-
-    fun storeMetadata(state: ActivityRecordingState) {
-        if (state.status == ActivityRecordingStatus.IDLE) {
-            clear()
-        } else {
-            // A new recording replaces a finished one that was never saved.
-            if (preferences.contains(KeyFinishedAt)) {
-                preferences.edit { remove(KeyFinishedAt) }
-                finishedSamplesFile.delete()
-            }
-            preferences.storeRecordingMetadata(state)
-        }
-    }
-
-    fun replaceRoutePoints(points: List<ExerciseRoutePoint>) {
-        if (points.isEmpty()) {
-            routePointsFile.delete()
-        } else {
-            routePointsFile.writeText(points.encodeRoutePoints())
-        }
-        preferences.edit {
-            putString(KeyPoints, points.encodeRoutePoints())
-        }
-    }
-
-    fun appendRoutePoint(point: ExerciseRoutePoint) {
-        routePointsFile.parentFile?.mkdirs()
-        routePointsFile.appendText(point.encodeRoutePoint() + "\n")
-    }
-
-    fun clear() {
-        preferences.edit {
-            clear()
-        }
-        routePointsFile.delete()
-        finishedSamplesFile.delete()
-    }
-}
-
-/** What [ActivityRecordingStore.storeFinished] kept: the last live state, when it ended, and its samples. */
-class FinishedRecording(
-    val state: ActivityRecordingState,
-    val finishedAt: Instant,
-    val bleSamples: BleRecordingSampleBuffer,
-)
-
 internal fun ActivityEntryType.recordingKind(): ActivityRecordingKind =
     when {
         supportsGpsRoute -> ActivityRecordingKind.GPS_ROUTE
@@ -1769,6 +1713,8 @@ internal const val CountdownBeepMillis = 120
 internal const val CountdownBeepVolume = 70
 internal const val HrrCueVibrationMillis = 400L
 internal const val MetadataPersistThrottleMillis = 2_000L
+// A resume confirms movement over 3 s of fixes; at 1 Hz, with room for a phone that sends more.
+internal const val MaxMotionResumeFixes = 16
 internal const val MissingInt = Int.MIN_VALUE
 internal const val MissingLong = Long.MIN_VALUE
 internal const val MissingFloat = -1f
@@ -1779,6 +1725,8 @@ internal const val KeyExerciseType = "exercise_type"
 internal const val KeyStartTime = "start_time"
 internal const val KeyEndTime = "end_time"
 internal const val KeyPausedStartedAt = "paused_started_at"
+internal const val KeyMotionPauseEnabled = "motion_pause_enabled"
+internal const val KeyPauseReason = "pause_reason"
 internal const val KeyTotalPausedMillis = "total_paused_millis"
 internal const val KeyPauseIntervals = "pause_intervals"
 internal const val KeyPoints = "points"

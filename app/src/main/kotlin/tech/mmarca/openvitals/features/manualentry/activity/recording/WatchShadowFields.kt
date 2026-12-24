@@ -40,38 +40,41 @@ import tech.mmarca.openvitals.openwatch.ShadowTargetUnit
 import tech.mmarca.openvitals.openwatch.offers
 import tech.mmarca.openvitals.ui.components.OpenVitalsOutlinedButton
 
+/** The shadow choice for a workout of [exerciseType] on [device]; null where the watch cannot run against one. */
+@Composable
+internal fun watchShadowSetup(device: OpenLinkDevice?, exerciseType: Int): ShadowSetupState? {
+    if (device == null || !device.offers(OpenLinkRecordingFeature.SHADOW)) return null
+    val state by hiltViewModel<WatchWorkoutViewModel>().shadow.collectAsStateWithLifecycle()
+    return state.takeIf { it.exerciseType == exerciseType } ?: ShadowSetupState(exerciseType = exerciseType)
+}
+
+/** Whether a shadow is chosen or being read: it takes the typed plan's place. */
+internal val ShadowSetupState?.chosen: Boolean
+    get() = this != null && (selected != null || loading)
+
 /**
- * What a workout on the watch aims at: an earlier workout to run against, where the watch can, else or without one a
- * typed plan.
+ * What a workout on the watch aims at: an earlier workout to run against, where the watch can ([shadow]), else or
+ * without one a typed plan.
  */
 @Composable
 internal fun WatchGoalFields(
-    device: OpenLinkDevice,
-    exerciseType: Int,
+    shadow: ShadowSetupState?,
     unitFormatter: UnitFormatter,
     planText: String,
     planInvalid: Boolean,
     onPlanChange: (String) -> Unit,
 ) {
-    var chosen = false
-    if (device.offers(OpenLinkRecordingFeature.SHADOW)) {
+    if (shadow != null) {
         val viewModel = hiltViewModel<WatchWorkoutViewModel>()
-        val state by viewModel.shadow.collectAsStateWithLifecycle()
-        val own = state.takeIf { it.exerciseType == exerciseType }
-        chosen = own?.selected != null
         ShadowFields(
-            state = own ?: ShadowSetupState(exerciseType = exerciseType),
+            state = shadow,
             unitFormatter = unitFormatter,
-            onOpen = { viewModel.loadShadowCandidates(exerciseType) },
-            onSelect = { id ->
-                // The shadow takes the plan's place, and a half-typed plan must not hold Start back.
-                if (id != null) onPlanChange("")
-                viewModel.selectShadow(id)
-            },
+            onOpen = { viewModel.loadShadowCandidates(shadow.exerciseType) },
+            onSelect = viewModel::selectShadow,
             onTarget = viewModel::setShadowTarget,
         )
     }
-    if (!chosen) WatchWorkoutPlanField(text = planText, invalid = planInvalid, onTextChange = onPlanChange)
+    if (!shadow.chosen) WatchWorkoutPlanField(text = planText, invalid = planInvalid, onTextChange = onPlanChange)
 }
 
 @Composable
@@ -105,6 +108,7 @@ private fun ShadowFields(
                 },
             )
         }
+        if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (state.unusable) {
             Text(stringResource(R.string.shadow_unusable), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
         }
@@ -156,7 +160,7 @@ private fun ShadowDialog(state: ShadowSetupState, unitFormatter: UnitFormatter, 
                 if (candidates == null) {
                     LinearProgressIndicator(Modifier.fillMaxWidth())
                 } else {
-                    if (candidates.isEmpty()) Text(stringResource(R.string.shadow_none))
+                    if (candidates.isEmpty() && !state.routesWithheld) Text(stringResource(R.string.shadow_none))
                     if (state.routesWithheld) Text(stringResource(R.string.shadow_routes_withheld), style = MaterialTheme.typography.bodySmall)
                     LazyColumn(Modifier.heightIn(max = 360.dp)) {
                         items(candidates, key = { it.id }) { ShadowChoice(it, unitFormatter) { onSelect(it.id) } }

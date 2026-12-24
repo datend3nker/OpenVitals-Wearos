@@ -3,6 +3,7 @@ package tech.mmarca.openvitals.features.activity
 import kotlinx.coroutines.flow.MutableSharedFlow
 import tech.mmarca.healthcalculations.model.ExerciseRouteData
 import tech.mmarca.healthcalculations.model.ExerciseRouteStatus
+import tech.mmarca.openvitals.domain.preferences.ActivityRecordingPreferences
 import tech.mmarca.openvitals.data.mirror.sync.MirrorSync
 import tech.mmarca.openvitals.navigation.ACTIVITY_DETAIL_ID_ARG
 import tech.mmarca.openvitals.data.repository.contract.FakePreferences
@@ -10,6 +11,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.health.connect.client.records.ExerciseSegment
 import tech.mmarca.openvitals.core.presentation.ScreenError
 import tech.mmarca.openvitals.data.repository.ActivityMarkerRepository
+import tech.mmarca.openvitals.data.repository.contract.CoMapsNavigationRepository
+import tech.mmarca.openvitals.domain.model.ActivityRecordingMarker
+import tech.mmarca.openvitals.domain.model.CoMapsNavigationSnapshot
 import tech.mmarca.openvitals.data.repository.contract.ActivityRepository
 import tech.mmarca.openvitals.data.repository.contract.HeartRepository
 import tech.mmarca.openvitals.data.repository.contract.VitalsRepository
@@ -60,6 +64,19 @@ class ActivityDetailViewModelTest {
         assertEquals(workout, vm.uiState.value.workout)
         assertNull(vm.uiState.value.error)
         coVerify(exactly = 1) { repo.loadWorkout("activity-1") }
+    }
+
+    @Test fun `a saved route breaks by the recording's gap setting, and off stays off`() = runTest {
+        val repo = mockk<ActivityRepository>()
+        coEvery { repo.loadWorkout("activity-1") } returns workout(id = "activity-1")
+        stubMetricSamples(repo)
+        val preferences = FakePreferences()
+
+        preferences.setActivityRecordingPreferences(ActivityRecordingPreferences(routeGapMeters = 500))
+        assertEquals(500, activityDetailViewModel(repo, "activity-1", preferences = preferences).uiState.value.routeGapMeters)
+
+        preferences.setActivityRecordingPreferences(ActivityRecordingPreferences(routeGapMeters = null))
+        assertNull(activityDetailViewModel(repo, "activity-1", preferences = preferences).uiState.value.routeGapMeters)
     }
 
     @Test fun `a route that was held back is shown once the copy has it`() = runTest {
@@ -437,6 +454,26 @@ class ActivityDetailViewModelTest {
         assertNull(state.error)
     }
 
+    @Test fun `after push and edit the local ID still finds markers and guidance`() = runTest {
+        val repo = mockk<ActivityRepository>()
+        coEvery { repo.loadWorkout("provider") } returns workout("provider", isOwnEntry = true)
+        coEvery { repo.workoutIds("provider") } returns listOf("provider", "local")
+        stubMetricSamples(repo)
+        val marker = mockk<ActivityRecordingMarker>()
+        val guidance = mockk<CoMapsNavigationSnapshot>()
+        val markers = mockk<ActivityMarkerRepository>()
+        val navigation = mockk<CoMapsNavigationRepository>()
+        every { markers.markersForActivity("provider") } returns emptyList()
+        every { markers.markersForActivity("local") } returns listOf(marker)
+        every { navigation.loadSamples("provider") } returns emptyList()
+        every { navigation.loadSamples("local") } returns listOf(guidance)
+
+        val state = activityDetailViewModel(repo, "provider", markerRepository = markers, navigation = navigation).uiState.value
+
+        assertEquals(listOf(marker), state.markers)
+        assertEquals(listOf(guidance), state.coMapsSamples)
+    }
+
     @Test fun `a failing marker read costs the marks, not the screen`() = runTest {
         // Kotlin folds the session metrics into loadWorkout, so the marker read is the degrading read.
         val workout = workout(id = "activity-1")
@@ -525,6 +562,7 @@ class ActivityDetailViewModelTest {
         activityId: String,
         heartRepository: HeartRepository? = null,
         markerRepository: ActivityMarkerRepository? = null,
+        navigation: CoMapsNavigationRepository? = null,
         vitalsRepository: VitalsRepository? = null,
         mirrorSync: MirrorSync? = null,
         preferences: FakePreferences = FakePreferences(),
@@ -532,12 +570,14 @@ class ActivityDetailViewModelTest {
         repository = repo,
         heartRepository = heartRepository,
         markerRepository = markerRepository,
+        coMapsNavigationRepository = navigation,
         vitalsRepository = vitalsRepository,
         mirrorSync = mirrorSync,
         bodyProfilePreferences = preferences,
         calibrationPreferences = preferences,
         splitPreferences = preferences,
         chartPreferences = preferences,
+        recordingPreferences = preferences,
         dispatchers = mainDispatcherRule.dispatcherProvider,
         savedStateHandle = SavedStateHandle(mapOf(ACTIVITY_DETAIL_ID_ARG to activityId)),
     )

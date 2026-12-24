@@ -1,6 +1,12 @@
 package tech.mmarca.openvitals.data.repository
 
+import android.content.Context
 import androidx.health.connect.client.permission.HealthPermission
+import tech.mmarca.openvitals.data.mirror.db.MirrorRecordDao
+import tech.mmarca.openvitals.data.mirror.db.MirrorRecordKey
+import tech.mmarca.openvitals.data.mirror.codec.MirrorRecordType
+import tech.mmarca.openvitals.domain.model.ActivityRecordingMarker
+import tech.mmarca.openvitals.util.FakeSharedPreferences
 import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.BasalMetabolicRateRecord
 import androidx.health.connect.client.records.DistanceRecord
@@ -10,8 +16,12 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.verify
+import androidx.health.connect.client.records.ExerciseSessionRecord
+import tech.mmarca.openvitals.data.repository.contract.CoMapsNavigationRepository
 import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -50,6 +60,25 @@ class ActivityRepositoryTest {
                 includeFloors = false,
                 includeActiveCalories = false,
                 includeElevation = false,
+            )
+        }
+    }
+
+    @Test
+    fun `export all respects the same history grant as the activity list`() = runTest {
+        val today = LocalDate.now()
+        val zone = ZoneId.systemDefault()
+        val manager = hc(
+            granted = setOf(HealthPermission.getReadPermission(ExerciseSessionRecord::class)),
+            additionalDataAccessPermissions = setOf(historyPermission),
+        )
+        coEvery { manager.readExerciseSessions(any(), any()) } returns emptyList()
+
+        assertEquals(emptyList<String>(), ActivityRepositoryImpl(manager).loadWorkoutExportIds())
+        coVerify(exactly = 1) {
+            manager.readExerciseSessions(
+                today.minusDays(29).atStartOfDay(zone).toInstant(),
+                today.plusDays(1).atStartOfDay(zone).toInstant(),
             )
         }
     }
@@ -271,6 +300,55 @@ class ActivityRepositoryTest {
             )
         }
         coVerify(exactly = 3) { hc.readDailyNutrition(any(), any(), any(), any(), any()) }
+    }
+
+    @Test
+    fun `deleting a recording clears the local, provider and client keys for both kinds of extras`() = runTest {
+        val hc = hc(setOf(HealthPermission.getWritePermission(ExerciseSessionRecord::class)))
+        val ids = listOf("provider", "local", "client")
+        coEvery { hc.workoutIds("provider") } returns ids
+        coEvery { hc.deleteActivityEntry("provider") } returns Unit
+        val markers = mockk<ActivityMarkerRepository>(relaxUnitFun = true)
+        val guidance = mockk<CoMapsNavigationRepository>(relaxUnitFun = true)
+
+        ActivityRepositoryImpl(hc, markerRepository = markers, coMapsNavigationRepository = guidance)
+            .deleteActivityEntry("provider")
+
+        ids.forEach { key ->
+            verify(exactly = 1) { markers.deleteMarkersForActivity(key) }
+            verify(exactly = 1) { guidance.deleteSamples(key) }
+        }
+    }
+
+    @Test
+    fun `a rebuild keeps markers and guidance and an empty edit removes old marker keys`() = runTest {
+        val context = mockk<Context>()
+        val markers = FakeSharedPreferences()
+        val guidance = FakeSharedPreferences()
+        every { context.getSharedPreferences(ActivityMarkerRepository.PreferencesName, any()) } returns markers
+        every { context.getSharedPreferences(CoMapsNavigationRepositoryImpl.PreferencesName, any()) } returns guidance
+        val repo = ActivityMarkerRepository(context)
+        val sample = ActivityRecordingMarker("mark", Instant.EPOCH, 0.0, 0.0, null, "Sample")
+        repo.setMarkersForActivity("local", listOf(sample))
+        val prefix = CoMapsNavigationRepositoryImpl.KeyPrefix
+        guidance.edit().putString(prefix + "local", "directions").apply()
+        val records = mockk<MirrorRecordDao>()
+        val row = mockk<MirrorRecordKey>()
+        every { row.type } returns MirrorRecordType.ExerciseSession.code
+        every { row.localId } returns "local"
+        every { row.hcId } returns "provider"
+        coEvery { records.keyByAnyId("local") } returns row
+
+        context.preserveWorkoutExtras(records)
+        assertEquals(listOf(sample), repo.markersForActivity("provider"))
+        assertEquals(emptyList<ActivityRecordingMarker>(), repo.markersForActivity("local"))
+        assertEquals("directions", guidance.getString(prefix + "provider", null))
+        assertEquals(false, guidance.contains(prefix + "local"))
+
+        repo.setMarkersForActivity("local", listOf(sample))
+        repo.setMarkersForActivity("provider", emptyList(), listOf("local"))
+        assertEquals(emptyList<ActivityRecordingMarker>(), repo.markersForActivity("provider"))
+        assertEquals(emptyList<ActivityRecordingMarker>(), repo.markersForActivity("local"))
     }
 
     private fun hc(

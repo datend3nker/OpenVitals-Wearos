@@ -4,7 +4,6 @@
     <string name="cd_back">Tagasi</string>
     <string name="cd_settings">Seaded</string>
     <string name="cd_achievements">Saavutused</string>
-    <string name="cd_sensor_battery_status">Anduri aku olek</string>
     <string name="cd_edit_dashboard">Muuda kokkuvõtet</string>
     <string name="cd_finish_dashboard_editing">Lõpeta kokkuvõtte muutmine</string>
     <string name="cd_edit_saved_drinks">Muuda salvestatud jooke</string>
@@ -149,7 +148,10 @@
     <string name="activity_entry_set_rest_label">Puhkeaeg</string>
     <string name="activity_entry_add_set">Lisa seeria</string>
     <string name="activity_entry_set_weight_label">Raskus (%1$s)</string>
-    <string name="activity_entry_plan_preview_reps">%1$d kordust</string>
+    <plurals name="activity_entry_plan_preview_reps">
+        <item quantity="one">%1$d kordus</item>
+        <item quantity="other">%1$d kordust</item>
+    </plurals>
     <string name="activity_entry_distance_label">Vahemaa %1$s</string>
     <string name="activity_entry_elevation_label">Tõus %1$s</string>
     <string name="body_profile_prompt_message">Kalorihinnangute jaoks lisa kehaprofiili: %1$s.</string>
@@ -240,6 +242,7 @@
     <string name="activity_entry_recording_failed">Treeningut ei õnnestunud salvestada: %1$s</string>
     <string name="activity_entry_write_failed">Treeningu kirjet ei õnnestunud kirjutada: %1$s</string>
     <string name="activity_route_open_in_map">Ava marsruut kaardirakenduses</string>
+    <string name="activity_route_explore">Uuri marsruuti</string>
     <string name="activity_route_export_gpx">Salvesta GPX</string>
     <string name="activity_route_export_kmz">Salvesta KMZ</string>
     <string name="activity_route_export_saved">Marsruut salvestatud.</string>
@@ -269,7 +272,7 @@
     <string name="activity_recording_error_waiting_for_gps">Enne alustamist oota täpset GPS-signaali.</string>
     <string name="activity_recording_error_provider">Lülita marsruudi salvestamiseks GPS sisse.</string>
     <string name="activity_recording_error_unsupported_type">Seda treeningu liiki ei saa reaalajas salvestada.</string>
-    <string name="activity_recording_error_proximity_sensor">Sellel seadmel ei ole kätesurvete lugemiseks lähedusandurit.</string>
+    <string name="activity_recording_error_proximity_sensor">Sellel seadmel ei ole korduste lugemiseks lähedusandurit.</string>
     <string name="activity_recording_error_accelerometer">Sellel seadmel ei ole selle salvestuse jaoks kiirendusandurit.</string>
     <string name="activity_recording_error_step_detector">Sellel seadmel ei ole Androidi sammuloenduri sündmusi.</string>
     <string name="activity_recording_how_it_works">Kuidas salvestamine toimib</string>
@@ -675,11 +678,26 @@
     <string name="section_minerals">Mineraalid</string>
     <string name="section_other_nutrients">Muud toitained</string>
     <string name="summary_daily_average">%1$s keskmine päevas</string>
-    <string name="summary_days_in_range">%1$s päeva vahemikus</string>
-    <string name="summary_entries">%1$s kirjet</string>
-    <string name="summary_readings">%1$s näitu</string>
-    <string name="summary_nights">%1$s ööd</string>
-    <string name="summary_recorded_stages">%1$s salvestatud faasi</string>
+    <plurals name="summary_days_in_range">
+        <item quantity="one">%1$s päev vahemikus</item>
+        <item quantity="other">%1$s päeva vahemikus</item>
+    </plurals>
+    <plurals name="summary_entries">
+        <item quantity="one">%1$s kirje</item>
+        <item quantity="other">%1$s kirjet</item>
+    </plurals>
+    <plurals name="summary_readings">
+        <item quantity="one">%1$s näit</item>
+        <item quantity="other">%1$s näitu</item>
+    </plurals>
+    <plurals name="summary_nights">
+        <item quantity="one">%1$s öö</item>
+        <item quantity="other">%1$s ööd</item>
+    </plurals>
+    <plurals name="summary_recorded_stages">
+        <item quantity="one">%1$s salvestatud faas</item>
+        <item quantity="other">%1$s salvestatud faasi</item>
+    </plurals>
     <string name="summary_average">Keskm</string>
     <string name="summary_avg_value">Keskm %1$s</string>
     <string name="summary_avg_value_range">Keskm %1$s · vahemik %2$s-%3$s</string>
@@ -831,7 +849,10 @@
     <string name="cross_metric_negative_link">Negatiivne seos</string>
     <string name="cross_metric_weak_link">Nõrk seos</string>
     <string name="cross_metric_correlation">%1$s</string>
-    <string name="cross_metric_paired_days">%1$d paaritud päeva</string>
+    <plurals name="cross_metric_paired_days">
+        <item quantity="one">%1$d paaritud päev</item>
+        <item quantity="other">%1$d paaritud päeva</item>
+    </plurals>
     <string name="cross_sleep_hrv_title">Uni vs HRV</string>
     <string name="cross_sleep_hrv_positive">Rohkem und kaldub selles perioodis kaasnema kõrgema HRV-ga.</string>
     <string name="cross_sleep_hrv_negative">Rohkem und kaldub selles perioodis kaasnema madalama HRV-ga.</string>
@@ -887,7 +908,10 @@
     <string name="hydration_catalog_section_carbonated_soft_drinks">Karboniseeritud karastusjoogid</string>
     <string name="hydration_catalog_section_beers">Õlled</string>
     <string name="hydration_catalog_section_other_drinks">Muud joogid</string>
-    <string name="hydration_catalog_section_count">%1$d jooki</string>
+    <plurals name="hydration_catalog_section_count">
+        <item quantity="one">%1$d jook</item>
+        <item quantity="other">%1$d jooki</item>
+    </plurals>
     <string name="hydration_new_drink_action">Uus jook</string>
     <string name="hydration_new_drink_title">Uus jook</string>
     <string name="hydration_edit_drink_title">Muuda jooki</string>
@@ -1016,7 +1040,10 @@
     <string name="dashboard_cardio_load_today_delta">+%1$d%% täna</string>
     <string name="message_no_activities_period">Valitud perioodil treeninguid ei ole.</string>
     <string name="planned_workout_completed">Lõpetatud</string>
-    <string name="planned_workout_blocks">%1$d plokki</string>
+    <plurals name="planned_workout_blocks">
+        <item quantity="one">%1$d plokk</item>
+        <item quantity="other">%1$d plokki</item>
+    </plurals>
     <string name="message_no_step_updates">Sammude uuendusi ei salvestatud</string>
     <string name="message_no_distance_updates">Vahemaa uuendusi ei salvestatud</string>
     <string name="message_no_calories_burned">Kogukalorite andmeid ei salvestatud</string>
@@ -1091,44 +1118,14 @@
     <string name="settings_open_health_permissions">Ava Health Connecti load</string>
     <string name="settings_display_group_title">Kuva</string>
     <string name="settings_activities_group_title">Treeningud</string>
-    <string name="settings_sensors_group_title">Andurid ja seadmed</string>
-    <string name="settings_sensors_group_body">Pulsi-, sagedus- ja võimsusandurid</string>
-    <string name="settings_sensors_empty_title">Andureid veel pole</string>
-    <string name="settings_sensors_empty_body">Lisa Bluetoothi pulsivöö, sagedusandur, võimsusmõõtja või jalaandur treeningu salvestamiseks.</string>
-    <string name="settings_sensors_add_device">Lisa andur</string>
-    <string name="settings_sensors_edit_device">Muuda andurit</string>
-    <string name="settings_sensors_remove_device">Eemalda andur</string>
-    <string name="settings_sensors_device_name">Seadme nimi</string>
-    <string name="settings_sensors_enabled">Lubatud</string>
-    <string name="settings_sensors_battery_percent">Aku %1$d%%</string>
-    <string name="settings_sensors_battery_unknown">Aku ootel</string>
-    <string name="settings_sensors_scanning">Otsin läheduses olevaid andureid…</string>
-    <string name="settings_sensors_scan_stopped">Otsing peatatud</string>
-    <string name="settings_sensors_scan_empty">Andureid ei leitud. Veendu, et su andur on aktiivne ja telefoni lähedal.</string>
-    <string name="settings_sensors_show_all_devices">Näita kõiki seadmeid</string>
-    <string name="settings_sensors_open_bluetooth">Ava Bluetoothi seaded</string>
-    <string name="settings_sensors_discovering">Anduri võimekuste tuvastamine…</string>
-    <string name="settings_sensors_capabilities_title">Võimekused</string>
-    <string name="settings_sensors_capability_heart_rate">Pulss</string>
-    <string name="settings_sensors_capability_cycling_cadence">Rattasõidu sagedus</string>
-    <string name="settings_sensors_capability_cycling_power">Rattasõidu võimsus</string>
-    <string name="settings_sensors_capability_cycling_speed">Rattasõidu kiirus</string>
-    <string name="settings_sensors_capability_running_speed_cadence">Jooksu kiirus/sagedus</string>
-    <string name="settings_sensors_capability_conflict">%1$s on juba määratud seadmele %2$s</string>
-    <string name="settings_sensors_select_capability">Vali vähemalt üks võimekus.</string>
-    <string name="settings_sensors_no_live_data">See seade ei edasta ühtegi reaalajas näitu. Kellas lülita sisse pulsi edastamine ja otsi uuesti.</string>
-    <string name="settings_sensors_wheel_circumference">Ratta ümbermõõt (mm)</string>
-    <string name="settings_sensors_wheel_circumference_hint">Sisesta täisarv vahemikus %1$d kuni %2$d.</string>
     <string name="activity_recording_sensors_title">Andurid</string>
-    <string name="activity_recording_sensors_add_in_settings">Lisa andureid seadetes</string>
+    <string name="activity_recording_sensors_add_in_openwatch">Lisa andureid OpenWatchis</string>
     <string name="activity_recording_sensors_connected">Ühendatud</string>
     <string name="activity_recording_sensors_connecting">Ühendumine</string>
     <string name="activity_recording_sensors_reconnecting">Taasühendumine</string>
     <string name="activity_recording_sensors_disabled">Keelatud</string>
     <string name="activity_recording_sensors_waiting_for_data">Ootan anduriandmeid…</string>
     <string name="activity_recording_sensors_waiting_short">—</string>
-    <string name="activity_recording_sensors_no_signal_short">Signaal puudub</string>
-    <string name="activity_recording_sensors_garmin_broadcast_hint">Ühendatud, kuid kell ei edasta pulssi. Garminil: Seaded → Randmeandurid → Randme pulss → Edasta pulssi, seejärel käivita see kellal. Ühenda enne Gadgetbridge lahti või kasuta hoopis BLE rinnavööd.</string>
     <string name="activity_recording_sensors_recorded_title">Salvestatud anduriandmed</string>
     <string name="activity_recording_live_heart_rate">Pulss</string>
     <string name="activity_recording_live_cadence">Sagedus</string>
@@ -1142,7 +1139,7 @@
     <string name="settings_health_connect_group_title">Health Connect</string>
     <string name="settings_health_connect_group_body">Sünkroonimine, load, juurdepääs ja rakenduse lukk</string>
     <string name="settings_debug_diagnostics_group_title">Silumisdiagnostika</string>
-    <string name="settings_debug_diagnostics_group_body">Salvesta tõrkeotsinguks anonümiseeritud diagnostikalogid</string>
+    <string name="settings_debug_diagnostics_group_body">Salvesta tõrkeotsinguks diagnostikalogid</string>
     <string name="settings_health_connect_sync_title">Sünkrooni Health Connectiga</string>
     <string name="settings_health_connect_sync_body">Kui sees, loeb ja kirjutab OpenVitals terviseandmeid vastavalt sinu lubadele. Kui väljas, sünkroonimine peatub ilma juurdepääsu tühistamata.</string>
     <string name="settings_health_connect_manage_access">Halda juurdepääsu</string>
@@ -1678,7 +1675,7 @@
     <string name="privacy_reconsent_title">Privaatsuspoliitika on uuendatud</string>
     <string name="privacy_reconsent_body">Meie privaatsuspoliitika on muutunud. Vaata üle ja nõustu, et jätkata Health Connectiga sünkroonimist.</string>
     <string name="privacy_reconsent_action">Vaata poliitika üle</string>
-    <string name="settings_debug_logs_title">Anonümiseeritud diagnostikalogid</string>
+    <string name="settings_debug_logs_title">Diagnostikalogid</string>
     <string name="settings_debug_logs_body">Jaga või salvesta OpenVitalsi logid tekstifailina. Iga rida jääb alles, et Health Connecti ja sünkroonimise probleeme saaks jälgida; seadmete aadressid, identifikaatorid, failide asukohad, kuupäevad ja vigade üksikasjad on varjatud. Loe see enne jagamist läbi.</string>
     <string name="settings_debug_logs_share">Jaga logisid</string>
     <string name="settings_debug_logs_share_chooser_title">Jaga diagnostikalogisid</string>
@@ -1691,7 +1688,7 @@
     <string name="settings_app_lock_body">Nõua OpenVitalsi avamiseks seadme lukust vabastamist.</string>
     <string name="settings_block_screenshots_title">Blokeeri ekraanipildid</string>
     <string name="settings_block_screenshots_body">OpenVitals ei ilmu ekraanipiltidele ega ekraanisalvestistele. Eelvaadet ei näita ka hiljutiste rakenduste loend.</string>
-    <string name="onboarding_core_required">Alustamiseks on vaja treeningu, une ja pulsi juurdepääsu. Rohkem andmetüüpe saad hiljem lisada seadetest.</string>
+    <string name="onboarding_core_required">Et sulle üldse midagi näidata, on vaja treeningu ja une andmeid. Ülejäänu on valikuline \u2014 saad need lisada kohe või hiljem seadetest.</string>
     <string name="settings_language_title">Keel</string>
     <string name="settings_language_body">Vali rakenduse keel või järgi süsteemi seadistust.</string>
     <string name="settings_language_system">Süsteem</string>
@@ -1726,6 +1723,10 @@
     <string name="settings_activity_recording_keep_screen_on_body">Hoia ekraan ärkvel, kui treeningu salvestamine on aktiivne.</string>
     <string name="settings_activity_recording_auto_idle_title">Automaatne passiivsus</string>
     <string name="settings_activity_recording_auto_idle_body">Peata liikumisaeg, kui peatud kauemaks kui valitud ajapiirang.</string>
+    <string name="settings_activity_recording_motion_pause_title">Automaatne peatamine ja jätkamine</string>
+    <string name="settings_activity_recording_motion_pause_body">Uutele GPS-iga jalutuskäikudele, jooksudele ja rattasõitudele. Pärast jõudeaja täitumist peatab salvestuse ja liikumisel jätkab seda. Teised GPS-treeningud, näiteks matkamine, ja intervallieesmärgiga treeningud arvestavad selle asemel liikumisaega.</string>
+    <string name="activity_entry_recording_motion_paused">Automaatselt peatatud</string>
+    <string name="activity_entry_recording_stay_paused">Jää pausile</string>
     <string name="settings_activity_recording_idle_timeout_title">Passiivsuse ajapiirang</string>
     <string name="settings_activity_recording_accuracy_title">Nõutav GPS-täpsus</string>
     <string name="settings_activity_recording_route_gap_title">Uus marsruudilõik pärast katkestust</string>
@@ -1799,8 +1800,10 @@
     <string name="settings_apple_health_import_result">Imporditud %1$d. Duplikaate %2$d. Valimata %3$d. Toetamata %4$d. Vahele jäetud %5$d. Ebaõnnestus %6$d.</string>
     <string name="settings_apple_health_import_analysis_result">Skaneeritud %1$d elementi. Leiti %2$d ühilduvat kirjet. Toetamata %3$d. Ebaõnnestus %4$d.</string>
     <string name="settings_apple_health_import_choose_categories">Vali, mis kirjutatakse Health Connectisse.</string>
-    <string name="settings_apple_health_import_category_count">%1$d kirjet</string>
-    <string name="settings_apple_health_import_category_count_routes">%1$d kirjet, %2$d koos marsruudiga</string>
+    <plurals name="settings_apple_health_import_category_count_routes">
+        <item quantity="one">%1$d kirje, %2$d koos marsruudiga</item>
+        <item quantity="other">%1$d kirjet, %2$d koos marsruudiga</item>
+    </plurals>
     <string name="settings_apple_health_import_category_workouts">Treeningud ja marsruudid</string>
     <string name="settings_apple_health_import_category_workouts_desc">Treeningsessioonid ja lisatud treeningu marsruudi geomeetria.</string>
     <string name="settings_apple_health_import_category_activity">Treeninguandmed</string>
@@ -1831,25 +1834,25 @@
     <string name="settings_apple_health_import_error">Import ebaõnnestus: %1$s</string>
     <string name="settings_apple_health_import_error_truncated">See on vea algus. Ülejäänu saamiseks vali „Kopeeri viga“ või „Laadi alla täielik raport“.</string>
     <string name="settings_apple_health_import_permission_denied">Ligipääs valitud failile kadus, mistõttu importimist ei saanud jätkata. Vali sama Apple Health\'i eksport uuesti, et jätkata täpselt sealt, kus pooleli jäi.</string>
-    <string name="settings_route_import_title">GPX/KML/KMZ-importija</string>
-    <string name="settings_route_import_body">Impordi GPX-, KML- või KMZ-marsruudifaile. Vaata üks fail enne salvestamist üle või impordi mitu faili otse Health Connectisse.</string>
+    <string name="settings_route_import_title">GPX/KML/KMZ/TCX-importija</string>
+    <string name="settings_route_import_body">Impordi GPX-, KML-, KMZ- või TCX-treeningufaile. TCX sisaldab ka siseruumides tehtud treeninguid, millel pole GPS-i. Vaata üks fail enne salvestamist üle või impordi mitu faili otse Health Connectisse.</string>
     <string name="settings_route_import_permissions">%1$d/%2$d marsruudiimpordi õigust antud.</string>
     <string name="settings_route_import_grant">Anna marsruudiimpordi õigused</string>
-    <string name="settings_route_import_action">Impordi GPX/KML/KMZ-fail</string>
-    <string name="settings_route_import_bulk_action">Impordi GPX/KML/KMZ-failid hulgana</string>
+    <string name="settings_route_import_action">Impordi GPX/KML/KMZ/TCX-fail</string>
+    <string name="settings_route_import_bulk_action">Impordi tegevused või ZIP hulgana</string>
+    <string name="route_import_zip_needs_bulk">See ZIP ei sisalda täpselt üht tegevust. Impordi see valikuga %1$s jaotises Seaded, %2$s.</string>
     <string name="settings_route_importing">Marsruute imporditakse...</string>
     <string name="settings_route_import_progress">Fail %1$d/%2$d. Imporditud %3$d, ebaõnnestunud %4$d.</string>
     <string name="settings_route_import_result">Imporditud %1$d. Ebaõnnestunud %2$d. Valitud %3$d.</string>
     <string name="settings_route_import_error">Marsruudiimpordi hoiatus: %1$s</string>
-    <string name="settings_fit_import_title">FIT-importija</string>
-    <string name="settings_fit_import_body">Impordi FIT treeningu-, marsruudi- või harjutusfaile, vaata tuvastatud üksikasjad üle ja vali, kas salvestada need Health Connectisse.</string>
+    <string name="settings_fit_import_title">FIT ja tegevuste kaustad</string>
+    <string name="settings_fit_import_body">Vaata üle üks FIT-fail või impordi kausta kõik FIT-, GPX-, TCX-, KML- ja KMZ-failid otse Health Connecti.</string>
     <string name="settings_fit_import_action">Impordi FIT-fail</string>
-    <string name="settings_fit_import_folder_action">Impordi FIT-failide kaust</string>
-    <string name="settings_fit_import_folder_scanning">Otsin FIT-faile…</string>
-    <string name="settings_fit_import_folder_empty">Selles kaustas pole FIT-faile.</string>
-    <string name="settings_fit_import_folder_truncated">See kaust on väga suur: imporditi ainult esimesed %1$d FIT-faili.</string>
+    <string name="settings_fit_import_folder_action">Impordi tegevuste kaust</string>
+    <string name="settings_fit_import_folder_scanning">Otsin FIT/GPX/TCX/KML/KMZ-faile…</string>
+    <string name="settings_fit_import_folder_empty">Selles kaustas pole FIT/GPX/TCX/KML/KMZ-faile.</string>
+    <string name="settings_fit_import_folder_truncated">See kaust on väga suur: imporditi ainult esimesed %1$d FIT/GPX/TCX/KML/KMZ-faili.</string>
     <string name="settings_fit_import_folder_grant">Anna impordi load</string>
-    <string name="settings_fit_import_error">FIT-impordi hoiatus: %1$s</string>
     <string name="settings_offline_maps_title">Võrguühenduseta kaardid</string>
     <string name="settings_offline_maps_body">Impordi PMTiles või Mapsforge .map/.maps paketid täielikult võrguühenduseta treeningukaartide jaoks. Toetatud on Protomapsiga ühilduvad PMTiles-i põhikaardid ja Mapsforge kaardid.</string>
     <string name="settings_offline_maps_empty">Võrguühenduseta kaarte pole veel imporditud.</string>
@@ -1878,6 +1881,9 @@
     <string name="settings_offline_maps_import_background">Import jätkub taustal, kui lahkud rakendusest.</string>
     <string name="settings_offline_maps_import_result">Imporditud %1$s (%2$s).</string>
     <string name="settings_offline_maps_import_error">Kaardi import ebaõnnestus: %1$s</string>
+    <string name="settings_offline_maps_original_body">Valitud fail on endiselt selles telefonis. OpenVitalsil on oma koopia ja ta ei vaja seda.</string>
+    <string name="settings_offline_maps_original_delete">Kustuta algne fail</string>
+    <string name="settings_offline_maps_original_failed">Algset faili ei saanud kustutada.</string>
     <string name="settings_offline_maps_import_notification_channel">Võrguühenduseta kaartide impordid</string>
     <string name="settings_offline_maps_import_notification_title">Võrguühenduseta kaardi importimine</string>
     <string name="settings_offline_maps_import_notification_text">%1$s.</string>
@@ -2193,7 +2199,10 @@
     <string name="achievements_progress_value">%1$s %2$s-st</string>
     <string name="achievements_achieved_on">Avatud %1$s</string>
     <string name="achievements_earned_once">Teenitud</string>
-    <string name="achievements_earned_times">%1$d korda</string>
+    <plurals name="achievements_earned_times">
+        <item quantity="one">%1$d kord</item>
+        <item quantity="other">%1$d korda</item>
+    </plurals>
     <string name="achievements_locked">Lukustatud</string>
     <string name="achievements_no_data_title">Treeningu ajalugu puudub</string>
     <string name="achievements_no_data_body">Health Connectist ei tulnud tagasi ühtegi sammu- ega vahemaakirjet. Kontrolli, et treeninguandmed on olemas ja vanemate kirjete jaoks on ajaloo juurdepääs antud.</string>
@@ -2205,7 +2214,10 @@
     <string name="data_confidence_medium">Keskmine usaldusväärsus</string>
     <string name="data_confidence_low">Madal usaldusväärsus</string>
     <string name="data_confidence_coverage">%1$d päeva %2$d-st jälgitud (%3$d%%)</string>
-    <string name="data_confidence_samples">%1$d kirjet</string>
+    <plurals name="records_count">
+        <item quantity="one">%1$d kirje</item>
+        <item quantity="other">%1$d kirjet</item>
+    </plurals>
     <string name="data_confidence_source_unavailable">Selle koondandme jaoks allika üksikasjad ei ole saadaval</string>
     <string name="data_confidence_source_single">Allikas: %1$s</string>
     <string name="data_confidence_source_mixed">Segatud allikad: %1$s</string>
@@ -2220,7 +2232,7 @@
     <string name="data_confidence_warning_manual">Sel perioodil sisalduvad käsitsi kirjed.</string>
     <string name="data_confidence_warning_calculated">See väärtus on tuletatud, mitte otseselt mõõdetud.</string>
     <string name="data_confidence_warning_no_sources">See koondandmestik ei näita allikapõhiseid üksikasju.</string>
-    <string name="body_energy_calibration_title">Paranda kehaenergia hinnanguid</string>
+    <string name="body_energy_calibration_title">Lülita kehaenergia sisse</string>
     <string name="body_energy_calibration_body">OpenVitals hindab kulu pulsi intensiivsuse põhjal aja jooksul. Sinu puhkeoleku ja maksimaalne pulss mõõdetakse sinu enda andmetest, seega pole nende jaoks midagi sisestada.</string>
     <string name="body_energy_calibration_optional_body">Käsitsi seatud pulsitsoonid on valikulised. Ilma nendeta arvutatakse tsoonid sünniaasta ja viimase nelja nädala raskeima pingutuse põhjal — seetõttu ongi sünniaastat vaja.</string>
     <string name="body_energy_calibration_birth_year">Sünniaasta</string>
@@ -2236,13 +2248,13 @@
     <string name="body_energy_calibration_skip">Jäta praegu vahele</string>
     <string name="body_energy_calibration_saved">Kehaenergia kalibreerimine salvestatud</string>
     <string name="body_energy_calibration_reset">Kehaenergia kalibreerimine lähtestatud automaatseks</string>
-    <string name="settings_derived_metrics_reset_title">Alusta kehaenergia, taastumise ja energiakuluga otsast</string>
-    <string name="settings_derived_metrics_reset_body">Kustutab kõik, mille OpenVitals on nende näitajate jaoks ise välja arvutanud — kehaenergia ajaloo ja kellalt õpitud häälestuse, lähtetasemed ja energiakulu vahemälu — ning koostab need Health Connecti põhjal uuesti, nagu värske paigalduse korral. Sinu Health Connecti andmed, kehaprofiil, pulsitsoonid ja eesmärgid jäävad alles.</string>
+    <string name="settings_derived_metrics_reset_title">Alusta kehaenergia ja taastumisega otsast</string>
+    <string name="settings_derived_metrics_reset_body">Kustutab kõik, mille OpenVitals on nende näitajate jaoks ise välja arvutanud — kehaenergia ajaloo, kellalt õpitud häälestuse ja lähtetasemed — ning koostab need Health Connecti põhjal uuesti, nagu värske paigalduse korral. Sinu Health Connecti andmed, kehaprofiil, pulsitsoonid ja eesmärgid jäävad alles.</string>
     <string name="settings_count_hydration_title">Arvesta vedelikutarbimist</string>
     <string name="settings_count_hydration_body">See, mida jood, läheb arvesse igapäevases valmisolekus, kehaenergias ja stressi jälgimises. Lülita see välja, kui sa ei märgi üles, mida jood. Kui 7 päeva jooksul pole midagi märgitud, jääb vedelikutarbimine ise arvestamata.</string>
     <string name="settings_derived_metrics_reset_action">Alusta otsast</string>
     <string name="settings_derived_metrics_reset_confirm_title">Kas alustada nende näitajatega otsast?</string>
-    <string name="settings_derived_metrics_reset_confirm_body">Kehaenergia ajalugu, õpitud häälestus, lähtetasemed ja energiakulu vahemälu kustutatakse ning arvutatakse Health Connecti põhjal uuesti. Health Connectis ei muudeta midagi. Seda ei saa tagasi võtta.</string>
+    <string name="settings_derived_metrics_reset_confirm_body">Kehaenergia ajalugu, õpitud häälestus ja lähtetasemed kustutatakse ning arvutatakse Health Connecti põhjal uuesti. Health Connectis ei muudeta midagi. Seda ei saa tagasi võtta.</string>
     <string name="settings_derived_metrics_reset_done">Näitajad lähtestatud. Arvutan need taustal Health Connecti põhjal uuesti.</string>
     <string name="settings_derived_metrics_reset_failed">Näitajaid ei õnnestunud lähtestada</string>
     <string name="body_energy_not_set_up">Pole seadistatud</string>
@@ -2269,7 +2281,7 @@
     <string name="body_energy_reason_elevated_hr_detail">Ärkveloleku pulss üle puhkeoleku taseme lisas stressitühjenemist.</string>
     <string name="body_energy_reason_recovery_debt_detail">Hiljutine raskem pingutus hoidis pärast väikest tühjenemist aktiivsena.</string>
     <string name="body_energy_reason_no_data_detail">Health Connect ei andnud selle lõigu jaoks piisavalt signaali.</string>
-    <string name="body_energy_reason_steady_detail">Hinnang püsis enamasti stabiilsena.</string>
+    <string name="body_energy_reason_steady_detail">Põhiainevahetus kulutas energiat ühtlaselt ja mõõdukalt.</string>
     <string name="body_energy_inputs_title">Kasutatud sisendid</string>
     <string name="body_energy_inputs_summary">Algoritm v%1$d, %2$d-minutilised lõigud</string>
     <string name="body_energy_input_heart_rate">Pulsinäidud</string>
@@ -2284,9 +2296,14 @@
     <string name="body_energy_input_available">Saadaval</string>
     <string name="body_energy_input_missing">Puudub</string>
     <string name="body_energy_input_optional">Ei ole olemas</string>
-    <string name="body_energy_input_records">%1$d kirjet</string>
-    <string name="body_energy_input_sessions">%1$d sessiooni</string>
-    <string name="body_energy_input_workouts_value">%1$d treeningut</string>
+    <plurals name="body_energy_input_sessions">
+        <item quantity="one">%1$d sessioon</item>
+        <item quantity="other">%1$d sessiooni</item>
+    </plurals>
+    <plurals name="body_energy_input_workouts_value">
+        <item quantity="one">%1$d treening</item>
+        <item quantity="other">%1$d treeningut</item>
+    </plurals>
     <string name="body_energy_input_previous_score_value">%1$s algus</string>
     <string name="body_energy_calibration_mode_auto">Automaatsed hinnangud</string>
     <string name="body_energy_calibration_mode_manual_values">Käsitsi väärtused</string>
@@ -2416,6 +2433,12 @@
     <string name="activity_workout_export_failed">Treeningufaili ei õnnestunud salvestada.</string>
     <string name="activity_workout_share_chooser_title">Jaga treeningut rakendusega</string>
     <string name="activity_workout_share_failed">Treeningufaili ei õnnestunud jagada.</string>
+    <string name="activity_trim_action">Kärbi algust või lõppu</string>
+    <string name="activity_trim_body">Salvestab või jagab ainult valitud alguse ja lõpu vahelise osa. Treening ise ei muutu. Sammud, kalorid, korrused ja märkmed jäetakse välja, sest need kirjeldavad kogu treeningut.</string>
+    <string name="activity_trim_start">Algus</string>
+    <string name="activity_trim_end">Lõpp</string>
+    <string name="activity_trim_earlier">%1$s: %2$d s varem</string>
+    <string name="activity_trim_later">%1$s: %2$d s hiljem</string>
     <string name="activity_splits_laps_title">Ringid</string>
     <string name="activity_splits_laps_body">Pärinevad seadmest või rakendusest, mis selle treeningu salvestas.</string>
     <string name="activity_splits_derived_title">Lõigud · iga %1$s järel</string>
@@ -2923,7 +2946,10 @@
     <string name="device_sync_sent">Saadetud</string>
     <string name="device_sync_received">Vastu võetud</string>
     <string name="device_sync_written">Kirjutatud</string>
-    <string name="device_sync_report_heading">Liidetud %1$d kirjet</string>
+    <plurals name="device_sync_report_heading">
+        <item quantity="one">Liidetud %1$d kirje</item>
+        <item quantity="other">Liidetud %1$d kirjet</item>
+    </plurals>
     <string name="device_sync_imported">Imporditud</string>
     <string name="device_sync_duplicates">Juba olemas (vahele jäetud)</string>
     <string name="device_sync_report_rewrote">Olemasolevad kirjed kirjutati uuesti.</string>
@@ -3055,7 +3081,11 @@
     <string name="activity_detail_linked_plan_body">Logitud treeningplaanist.</string>
     <string name="activity_detail_open_plan">Ava plaan</string>
     <string name="activity_recording_plan_setup_title">Alusta plaani: %1$s</string>
-    <string name="activity_recording_plan_setup_summary">%1$d sammu · umbes %2$d min</string>
+    <plurals name="workout_plan_step_count">
+        <item quantity="one">%1$d samm</item>
+        <item quantity="other">%1$d sammu</item>
+    </plurals>
+    <string name="activity_recording_plan_setup_summary">%1$s · umbes %2$d min</string>
     <string name="activity_recording_plan_setup_rest">puhkus %1$d s</string>
     <string name="activity_recording_plan_setup_body">Telefon loeb kordusi seal, kus saab; ajastatud sammud ja puhkused loevad aega maha ja liiguvad ise edasi. Valmis, Jäta vahele ja korduste nupud on alati olemas.</string>
     <string name="activity_recording_plan_step_progress">Samm %1$d / %2$d</string>
@@ -3142,10 +3172,13 @@
     <string name="workout_plan_move_up">Liiguta üles</string>
     <string name="workout_plan_move_down">Liiguta alla</string>
     <string name="workout_plan_remove">Eemalda</string>
-    <string name="workout_plan_summary">%1$d plokki · %2$d sammu · %3$d min</string>
+    <string name="workout_plan_summary">%1$s · %2$s · %3$d min</string>
     <string name="workout_plan_preview_seconds">%1$d s</string>
     <string name="workout_plan_goal_distance">%1$.2f km</string>
-    <string name="workout_plan_goal_steps">%1$d sammu</string>
+    <plurals name="workout_plan_goal_steps">
+        <item quantity="one">%1$d samm</item>
+        <item quantity="other">%1$d sammu</item>
+    </plurals>
     <string name="workout_plan_goal_kcal">%1$.0f kcal</string>
     <string name="workout_plan_targets_kept">Sihid: %1$s</string>
     <string name="workout_plan_target_heart_rate">SLS %1$d–%2$d bpm</string>
@@ -3158,7 +3191,10 @@
     <string name="workout_plans_export">Ekspordi plaanid</string>
     <string name="workout_plans_import">Impordi plaanid</string>
     <string name="workout_plans_exported">Plaanid eksporditud</string>
-    <string name="workout_plans_imported">%1$d plaani imporditud</string>
+    <plurals name="workout_plans_imported">
+        <item quantity="one">%1$d plaan imporditud</item>
+        <item quantity="other">%1$d plaani imporditud</item>
+    </plurals>
     <string name="workout_plan_goal_seconds_short">s</string>
     <string name="workout_plan_goal_minutes_short">min</string>
     <string name="workout_plan_goal_km_short">km</string>
@@ -3168,6 +3204,8 @@
     <string name="workout_plan_preview_minutes">%1$d min</string>
     <string name="workout_plan_step_sets_label">Seeriad</string>
     <string name="workout_plan_step_set_rest_label">Puhkus pärast iga seeriat</string>
+    <string name="workout_plan_keep_last_rest_title">Säilita viimane puhkus</string>
+    <string name="workout_plan_keep_last_rest_body">Kui alustad plaani, loetakse maha ka puhkus pärast viimast harjutust, enne kui plaan on tehtud.</string>
     <string name="workout_plan_step_weight_label">Raskus (%1$s)</string>
     <string name="workout_plan_error_step_sets">Seeriaid peab olema 1 kuni 99</string>
     <string name="workout_plan_error_step_set_rest">Puhkus pärast iga seeriat peab olema 0 või rohkem, kuni 24 tundi</string>
@@ -3402,9 +3440,10 @@
     <string name="food_invalid">Sisesta nimi, kogus ja vähemalt üks positiivne toitainekogus.</string>
     <string name="food_invalid_amount">See portsjon on salvestamiseks liiga suur. Sisesta väiksem kogus.</string>
     <string name="food_write_failed">Toidukirjet ei õnnestunud salvestada: %1$s</string>
-    <string name="privacy_reconsent_no_browser">Ükski rakendus selles telefonis ei saa linki avada. Poliitika asub aadressil %1$s</string>
     <string name="openwatch_move_title">Kellad ja kaalud kolisid OpenWatchi</string>
     <string name="openwatch_move_body">Garmini ja Wear OS-i kellad ning Xiaomi kaal sünkroonivad nüüd OpenWatchi kaudu, mis on sama projekti eraldi rakendus. OpenVitals jääb töölauaks ja loeb kõike, mida OpenWatch Health Connecti kirjutab, nii et rakendus on väiksem ja avaneb kiiremini.\n\nKella või kaalu sünkroonimise jätkamiseks paigalda OpenWatch ja seo seade seal. Midagi salvestatust ei lähe kaduma: see jääb Health Connecti.</string>
+    <string name="openwatch_sensors_move_title">Andurid kolisid OpenWatchi</string>
+    <string name="openwatch_sensors_move_body">Pulsivööd, ratta kiiruse-, kadentsi- ja võimsusandurid ning jooksu jalaandurid ühenduvad nüüd OpenWatchi kaudu, rakendusega, mis juba seob su kellad. Siin lisatud andurid eemaldati: lisa need OpenWatchis uuesti ja OpenVitalsi salvestus võtab nende näidud nagu varem.\n\nMidagi salvestatust ei lähe kaduma: see jääb Health Connecti.</string>
     <string name="openwatch_move_action_get">Hangi OpenWatch</string>
     <string name="openwatch_move_no_browser">Ükski selle telefoni rakendus ei saa linki avada. OpenWatch asub aadressil %1$s</string>
     <string name="app_lock_locked_title">OpenVitals on lukus</string>
@@ -3552,7 +3591,10 @@
     <string name="cycle_estimate_basis_mucus">Arvestatud sinu limatipust %1$s.</string>
     <string name="cycle_estimate_basis_confirmed">Teine salvestatud tunnus on sellega kooskõlas.</string>
     <string name="cycle_estimate_basis_markers_disagree">Sinu salvestatud tunnused on vastuolus, seega kasutab see vahemik sinu tsüklite ajalugu.</string>
-    <string name="cycle_estimate_window_a11y">Hinnanguline vahemik %1$d päeva</string>
+    <plurals name="cycle_estimate_window_a11y">
+        <item quantity="one">Hinnanguline vahemik %1$d päev</item>
+        <item quantity="other">Hinnanguline vahemik %1$d päeva</item>
+    </plurals>
     <plurals name="cycle_estimate_days_remaining">
         <item quantity="one">Umbes %1$d päeva pärast</item>
         <item quantity="other">Umbes %1$d päeva pärast</item>
@@ -3584,7 +3626,10 @@
     <string name="cycle_log_today">Pane tänane kirja</string>
     <string name="cycle_edit_today">Muuda tähelepanekuid</string>
     <string name="cycle_stats_title">Sinu tsüklid lühidalt</string>
-    <string name="cycle_stats_avg_length">Keskmine pikkus: %1$d päeva</string>
+    <plurals name="cycle_stats_avg_length">
+        <item quantity="one">Keskmine pikkus: %1$d päev</item>
+        <item quantity="other">Keskmine pikkus: %1$d päeva</item>
+    </plurals>
     <string name="cycle_stats_total">Salvestatud tsükleid: %1$d</string>
     <string name="cycle_stats_range">Sinu salvestatud tsüklid kestavad %1$d kuni %2$d päeva</string>
     <string name="cycle_setup_title">Täpsusta hinnangut</string>
@@ -3598,7 +3643,10 @@
     <string name="section_cycle_thermal">Temperatuurigraafik</string>
     <string name="section_cycle_patterns">Sümptomite mustrid</string>
     <string name="cycle_variability_subtitle">Kui kaua iga tsükkel kestis, võrreldes 21–35 päeva võrdlusvahemikuga.</string>
-    <string name="cycle_variability_total">Kokku: %1$d tsüklit</string>
+    <plurals name="cycle_variability_total">
+        <item quantity="one">Kokku: %1$d tsükkel</item>
+        <item quantity="other">Kokku: %1$d tsüklit</item>
+    </plurals>
     <string name="cycle_variability_median">Mediaan: %1$.1f p</string>
     <string name="cycle_variability_mean">Keskmine: %1$.1f p</string>
     <string name="cycle_variability_excluded">%1$d välja jäetud</string>
@@ -4564,4 +4612,37 @@
     <string name="workout_chart_axis_distance">Distants</string>
     <string name="workout_chart_range">%1$s: %2$s kuni %3$s</string>
     <string name="workout_chart_summary_item">%1$s vahemikus %2$s kuni %3$s</string>
+    <string name="workout_export_with_route">%1$s · GPS-marsruudiga</string>
+    <string name="workout_export_without_route">%1$s · GPS-marsruudita</string>
+    <string name="workout_export_hide_ends">Peida marsruudi algus ja lõpp</string>
+    <string name="workout_export_hide_ends_body">Jätab välja kõik punktid kuni %1$d m kaugusel marsruudi algusest ja lõpust. Fail sisaldab ainult ülejäänud treeningut.</string>
+    <string name="workout_export_choose_folder">Vali kaust</string>
+    <string name="workout_auto_export_title">Ekspordi uued salvestused</string>
+    <string name="workout_auto_export_body">Salvestab valitud kausta faili iga kord, kui salvestad selles telefonis lindistatud treeningu. Failid ei ole krüptitud.</string>
+    <string name="workout_auto_export_format">Failivorming</string>
+    <string name="workout_auto_export_folder">Kaust: %1$s</string>
+    <string name="workout_auto_export_saved">Viimane salvestus eksporditi.</string>
+    <string name="workout_auto_export_no_route">Viimast salvestust ei eksporditud: GPS-marsruuti ei saanud lugeda.</string>
+    <string name="workout_auto_export_failed">Viimast salvestust ei saanud eksportida. Kontrolli kausta ja ekspordi treening selle üksikasjadest.</string>
+    <string name="workout_auto_export_in_background">Viimast salvestust ei eksporditud: OpenVitals oli taustal ega saanud lugeda teiste rakenduste andmeid. Ekspordi treening selle üksikasjadest.</string>
+    <string name="workout_auto_export_no_permission">Viimast salvestust ei eksporditud: OpenVitals ei tohi Health Connectist treeninguid lugeda.</string>
+    <string name="workout_auto_export_not_read">Viimast salvestust ei eksporditud: kõiki selle andmeid ei saanud Health Connectist lugeda. Ekspordi treening selle üksikasjadest.</string>
+    <string name="workout_auto_export_grant">OpenVitals vajab luba lugeda Health Connectist treeninguid, ka taustal. Ilma selleta võib salvestus eksportimata jääda.</string>
+    <string name="workout_bulk_export_title">Ekspordi treeningufailid</string>
+    <string name="workout_bulk_export_body">Vali treeningud sellest vaatest või kogu saadaval olev ajalugu. Vorming määrab, kas failid sisaldavad terviseandmeid, GPS-radu või mõlemat. Vali salvestuskaust.</string>
+    <string name="workout_bulk_export_all">Kogu saadaval olev treeninguajalugu</string>
+    <string name="workout_bulk_export_zip">Salvesta GPX-failid ZIP-i</string>
+    <string name="workout_bulk_export_result">Salvestatud: %1$d · Vahele jäetud: %2$d · Nurjus: %3$d</string>
+    <string name="shadow_pick">Jookse varasema treeningu vastu</string>
+    <string name="shadow_title">Varjutreening</string>
+    <string name="shadow_chosen">Vastu: %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">Ilma varjuta</string>
+    <string name="shadow_none">Viimasest aastast pole selle spordiala varasemat treeningut kasutatava marsruudiga.</string>
+    <string name="shadow_routes_withheld">Mõnel treeningul on marsruut, mida see rakendus veel lugeda ei tohi. Luba Health Connectis juurdepääs kõigile marsruutidele.</string>
+    <string name="shadow_unusable">Selle treeningu marsruuti ei saa kasutada.</string>
+    <string name="shadow_unit_percent">% kiiremini</string>
+    <string name="shadow_unit_seconds_per_km">s/km kiiremini</string>
+    <string name="shadow_target_label">Eesmärk: kui palju kiiremini (tühi: sama tempo)</string>
+    <string name="shadow_live_ahead">Oled varjust %1$s ees</string>
+    <string name="shadow_live_behind">Oled varjust %1$s maas</string>
 </resources>

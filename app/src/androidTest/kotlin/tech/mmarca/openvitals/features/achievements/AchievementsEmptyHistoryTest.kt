@@ -89,6 +89,7 @@ class AchievementsEmptyHistoryTest {
 
         override suspend fun loadWorkoutsWithEnergy(start: LocalDate, end: LocalDate) =
             error("unused")
+        override suspend fun loadWorkoutExportIds() = error("unused")
 
         override suspend fun loadWorkout(id: String) = error("unused")
 

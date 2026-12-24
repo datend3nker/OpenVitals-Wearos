@@ -80,6 +80,23 @@ class ActivityEntryWriteTest {
     }
 
     @Test
+    fun `a recording retry replaces its metrics without sweeping their new IDs`() = onTheTestClock {
+        val client = client()
+        val reader = reader(client)
+        val request = request(
+            T10_00, T11_00, distanceMeters = 5_000.0, steps = 6_000, heartRate = listOf(T10_40 to 150L),
+        ).copy(recordingSessionClientId = "openvitals_activity_0_retry")
+        reader.writeActivityEntry(request)
+        val id = client.sessionIdAt(T10_00)
+        reader.updateActivityEntry(id, request.copy(title = "Morning run"))
+
+        assertThat(client.all(ExerciseSessionRecord::class).single().title).isEqualTo("Morning run")
+        assertThat(client.all(DistanceRecord::class).single().distance.inMeters).isEqualTo(5_000.0)
+        assertThat(client.all(StepsRecord::class).single().count).isEqualTo(6_000L)
+        assertThat(client.all(HeartRateRecord::class).single().samples.single().beatsPerMinute).isEqualTo(150L)
+    }
+
+    @Test
     fun `editing a workout keeps the metrics of one that starts inside its window`() = onTheTestClock {
         val client = client()
         val reader = reader(client)
@@ -89,6 +106,21 @@ class ActivityEntryWriteTest {
         reader.updateActivityEntry(client.sessionIdAt(T10_00), request(T10_00, T10_31, distanceMeters = 5_500.0))
 
         assertThat(client.all(DistanceRecord::class).map { it.distance.inMeters }).containsExactly(5_500.0, 3_000.0)
+        assertThat(client.all(HeartRateRecord::class)).hasSize(1)
+    }
+
+    @Test
+    fun `heart rate in Health Connect already is not written again`() = onTheTestClock {
+        val client = client()
+        val reader = reader(client)
+
+        // Earbuds' readings that LibrePods wrote, streamed by OpenWatch, beside a watch's.
+        reader.writeActivityEntry(
+            request(T10_00, T11_00, heartRate = listOf(T10_10 to 140L), storedHeartRate = listOf(T10_40 to 150L)),
+        )
+        assertThat(client.all(HeartRateRecord::class).single().samples.map { it.beatsPerMinute }).containsExactly(140L)
+
+        reader.writeActivityEntry(request(T11_00, T11_30, storedHeartRate = listOf(T11_10 to 150L)))
         assertThat(client.all(HeartRateRecord::class)).hasSize(1)
     }
 
@@ -549,6 +581,7 @@ class ActivityEntryWriteTest {
         distanceMeters: Double? = null,
         steps: Long? = null,
         heartRate: List<Pair<Instant, Long>> = emptyList(),
+        storedHeartRate: List<Pair<Instant, Long>> = emptyList(),
         title: String? = null,
         floors: Double? = null,
         pushes: Long? = null,
@@ -565,7 +598,10 @@ class ActivityEntryWriteTest {
         floorsClimbed = floors,
         wheelchairPushes = pushes,
         bleSamples = BleRecordingSampleBuffer(
-            heartRateSamples = heartRate.map { (time, bpm) -> BleHeartRateSample(time, bpm) },
+            heartRateSamples = (
+                heartRate.map { (time, bpm) -> BleHeartRateSample(time, bpm) } +
+                    storedHeartRate.map { (time, bpm) -> BleHeartRateSample(time, bpm, stored = true) }
+                ).sortedBy { it.time },
             speedSamples = speed.map { (time, metersPerSecond) -> BleSpeedSample(time, metersPerSecond, isRunning = true) },
         ),
     )
@@ -616,5 +652,7 @@ class ActivityEntryWriteTest {
         val T10_31: Instant = Instant.parse("2026-03-10T10:31:00Z")
         val T10_40: Instant = Instant.parse("2026-03-10T10:40:00Z")
         val T11_00: Instant = Instant.parse("2026-03-10T11:00:00Z")
+        val T11_10: Instant = Instant.parse("2026-03-10T11:10:00Z")
+        val T11_30: Instant = Instant.parse("2026-03-10T11:30:00Z")
     }
 }

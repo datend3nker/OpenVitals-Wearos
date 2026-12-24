@@ -4,24 +4,55 @@
 > **Audience:** Users and contributors.
 > **Implementation:** `features/manualentry/activity`, `features/manualentry/activity/recording`, `features/activity`.
 > **Navigation:** `Screen.ActivityEntry`, `Screen.ActivityEntryEdit`, `ManualEntryWidgetId.ACTIVITY`.
-> **Related:** [Feature map](feature-map.md), [Activity and training plans](activity-training-plans.md), [Bluetooth LE sensors](ble-sensors.md), [GPX/KML/KMZ/TCX route import](route-file-import.md).
+> **Related:** [Feature map](feature-map.md), [Activity and training plans](activity-training-plans.md), [Sensors through OpenWatch](ble-sensors.md), [GPX/KML/KMZ/TCX route import](route-file-import.md).
 
 OpenVitals can record activities locally, review the result, and then save the activity to Health Connect.
 
 ## GPS Activity
 
-GPS recording is for route-backed activities such as walking, running, or cycling. The recording flow can track location points, distance, elevation, moving time, pauses, and route preview data. When the activity is finished, the user reviews the draft before saving it to Health Connect.
+GPS recording is for route-backed activities such as walking, running, or cycling. The recording flow can track location points, distance, elevation, moving time, pauses, and route preview data. When the activity is finished, the user reviews the draft before saving it to Health Connect. The finished recording is kept until it is saved or discarded, and its save sets the workout's id aside before it writes. A save cut short (the app closed, the markers not stored) and tried again writes the same workout and records, not a second set. Once the workout is in, a retry updates it, and Discard drops only what was not stored yet. A workout deleted in the meantime is not written again. A review left open on one screen while the recording was discarded on another still saves it: the form holds all of it, and Save was tapped last. Leaving the form during a save does not stop it: opening the form again waits for that save.
 
 The recording flow supports:
 
 - Start, pause, resume, finish, and discard.
-- A persistent recording notification.
+- A persistent recording notification. When Android hides sensitive lock-screen
+  content, it shows only the app name and Recording or Paused. With all content
+  visible, the notification keeps its workout details and controls.
 - A configurable recording dashboard.
 - Focus mode for a cleaner in-recording view.
 - A high-contrast outdoor mode for better readability in bright conditions.
 - Keep-screen-on support when enabled.
 - Offline route maps when map packs have been imported.
 - Post-activity speed, cadence and power charts when compatible samples are available.
+
+### Auto-idle
+
+In **Settings > Activities > Activity recording**, choose **Auto-idle**:
+
+- **Off** keeps counting time while you stand still.
+- **Moving time** excludes time after the idle timeout without pausing the
+  recording. This is the default. Existing settings keep their behavior.
+- **Auto-pause and resume** pauses new GPS walks, runs and rides after the
+  idle timeout. It keeps GPS on to detect movement. Other GPS workouts, such
+  as hikes, count moving time instead. So does a workout with an interval
+  goal, whose easy parts run on while you stand. The setting says so.
+
+Moving time is still counted while auto-pause is on, so a phone that never
+reports a reliable speed records as with **Moving time**. A pause needs GPS
+speed plus its reported error at or under 0.5 m/s for the idle timeout. A
+resume needs speed minus its error at or over 0.5 m/s for 3 seconds. Weak
+GPS, missing speed accuracy or a gap in fixes clears the evidence.
+
+An automatic resume starts at the first fix that showed the movement. That
+fix opens a new route segment, so the stop adds no distance. The fixes taken
+while the resume was being confirmed stay on the route, and a wheel sensor's
+distance counts from the same fix. Steps count again only once the resume is
+confirmed, since GPS is the only phone sensor left on during the pause.
+
+Tap **Stay paused** to wait for a manual resume. **Resume** always works,
+with or without GPS or a location grant. Manual pauses record as they do
+with the other choices. Idle and resume voice cues use the existing voice
+setting.
 
 ### What A GPS Activity Stores
 
@@ -32,6 +63,14 @@ Besides the session and its route, a GPS activity stores what other apps chart a
 
 Health Sync builds the activity it sends to Intervals.icu from these. With one distance record for the whole session and no speed, it put the whole distance in the first minute, so Intervals.icu showed a speed spike, then zero, and about one minute of moving time ([#444](https://github.com/Hale-MTU/OpenVitals/issues/444)). Activities saved before the fix keep the old records.
 
+### Exporting Each Recording
+
+**Settings > Activities > Export new recordings** writes a file each time a workout recorded on this phone is saved. It is off until a folder is picked; turning it off gives the folder access back and leaves the files where they are. The formats are those of the export in Activities, and `WorkoutAutoExportWorker` writes the file the same way, from the saved workout, through `ActivityWorkoutFitFile.write`. It does so right after the save: what a watch or another app syncs later is not in the file, and is in one exported from Activities then. Workouts typed in, imported, edited or recorded on a watch are not exported.
+
+The worker can run after the app was left. In the background Health Connect gives other apps' data only with the background-read grant, and says nothing when it leaves it out, so the worker checks `readsOtherAppsDataNow()` before it reads and `readOtherAppsDataUntilNow()` after, and writes no file without it. The totals it read are then asked again by the next screen that shows the workout. It also gives Health Connect the workout's own records first, since the totals are asked there, and writes no file while some still wait. The card asks for the grants that are missing.
+
+A format with the route skips a recording that has none. A failed export is not tried again: the card shows what came of the last one (no route, no permission, in the background, not read, or not written to the folder), and the workout can be exported from its details. The setting stays on this phone, out of the backup and of a transfer, since the folder access does.
+
 ## Repetition Activity
 
 Repetition-oriented flows support activities such as strength training, push-ups, pull-ups, rope skipping, treadmill steps, and similar workouts where counts, sets, or repetition stats matter more than a GPS route.
@@ -40,11 +79,11 @@ Depending on the activity and available sensors, OpenVitals can show repetition 
 
 ## Sensor Support
 
-OpenVitals has experimental Bluetooth LE support for paired heart-rate, cycling cadence, cycling power, and footpod devices during recording. Bluetooth and notification permissions are requested only where Android requires them.
+A recording takes the heart rate, cycling cadence, power, speed and foot pod readings of the devices paired in OpenWatch ([Sensors through OpenWatch](ble-sensors.md)); OpenVitals connects to no sensor itself and asks for no Bluetooth grant for them. The notification permission is requested only where Android requires it. Start asks for the notification permission before a recording on the phone begins, from the setup screen (the dashboard's Start opens it directly) and from the recording screen: the recording runs as a foreground service, which shows its notification. Allow continues the start. When Android no longer shows its prompt, the app's notification settings open instead. After a refusal the recorder stays idle and offers a Notification settings button; coming back from there keeps the setup as it was and leaves starting to the user.
 
 ## Recording Without GPS
 
-A GPS-capable activity such as a run or a ride can be recorded with GPS switched off from the setup screen. No location permission is requested and no fix is waited for. The session becomes a timed recording with duration and heart rate.
+A GPS-capable activity such as a run or a ride can be recorded with GPS switched off from the setup screen. No location permission is requested and no fix is waited for. The session becomes a timed recording with duration and heart rate. When the activity counts steps and the physical activity permission is still missing, Start asks for it and the recording starts at the grant, still without GPS, unless a heart rate recovery test is set to come first.
 
 The barometer and the step detector keep running, because neither needs a position, so elevation gain and steps are still recorded. Distance can be typed into the form when saving. What is lost is only what genuinely comes from location: the map, automatic distance, pace, and splits.
 
@@ -62,7 +101,7 @@ The saved workout's notes end with the goal in the watch's words, "Goal 30 min, 
 
 ## Guided Heart-Rate Recovery Test
 
-With a connected Bluetooth LE heart-rate sensor, a timed recording can run as a guided heart-rate recovery test:
+With a heart rate streaming from OpenWatch, a timed recording can run as a guided heart-rate recovery test:
 
 1. Warm up, for a configurable time that defaults to three minutes.
 2. Go hard, until an optional target heart rate is reached or the effort is ended by hand.
@@ -90,9 +129,11 @@ Recording starts from the activity **start hub** (`ActivityStartHub`, the first 
 
 ## Guided Plan Run
 
-A repetition recording can carry a workout plan (`ActivityRecordingState.planSteps` / `planStepIndex`, built by `WorkoutPlanStepMapping.toPlanRunSteps`). Each step is an exercise with a reps or seconds goal and a rest after it; rep steps complete when the count reaches the goal (sensor or ±), timed steps on a deadline job, rests through the existing rest timer with the step's own rest seconds. Sensors are re-registered per step for the exercise being counted, and steps nothing can sense are manual. The notification carries the step and a Done / Skip rest action. Entry: `Screen.ActivityEntry.createRoute(mode = record, planId = …)`. See [Activity and training plans](activity-training-plans.md).
+A repetition recording can carry a workout plan (`ActivityRecordingState.planSteps` / `planStepIndex`, built by `WorkoutPlanStepMapping.toPlanRunSteps`). Each step is an exercise with a reps or seconds goal and a rest after it; rep steps complete when the count reaches the goal (sensor or ±), timed steps on a deadline job, rests through the existing rest timer with the step's own rest seconds. The last step has a rest only when the plan keeps it: the cursor is then past the last step while the recording rests, and the plan is complete (`isPlanComplete`) once that rest is over. Sensors are re-registered per step for the exercise being counted, and steps nothing can sense are manual. The notification carries the step and a Done / Skip rest action. Entry: `Screen.ActivityEntry.createRoute(mode = record, planId = …)`. See [Activity and training plans](activity-training-plans.md).
 
 ## Recording on the watch (OpenLink `RECORD`)
+
+While an activity records on the phone, OpenVitals asks OpenWatch for the live readings of its devices that the workout reads (a `STREAM` session; see [Sensors through OpenWatch](ble-sensors.md)) and, where OpenWatch speaks OpenLink version 6, tells it once a second and on a pause where the recording stands (`openwatch/OpenWatchRecordingProgress`): the moving time, the distance, the speed now, on average and at most, the ascent and descent (the barometer's where the phone has one), and the calories where a calorie goal works them out. OpenWatch shows them on a Huawei band that displays a phone's workout, with the band's heart rate, steps and cadence; the band's own copy of the workout stays out of Health Connect. The band's cadence comes back over the same live subscription (`CADENCE`) and is the recording's running cadence while no foot pod gave one first (`OpenWatchSensors`), recorded as steps cadence; the band's steps reach Health Connect through OpenWatch's sync, so the recording takes none. The last figures go once more as stopped before the session ends.
 
 When OpenWatch reports a connected watch that can record the chosen exercise type (`OpenLinkDevice.supportsRecording` and `exerciseTypes`), the start screen offers *Record on <watch>*. With it on, Start does not use `ActivityRecordingController`: `OpenWatchRecordedWorkout` sends an `OpenLinkRecordingRequest` in `RECORD` mode, the watch records, and OpenWatch writes the workout to Health Connect. OpenVitals writes nothing for it: one recorder, one session.
 

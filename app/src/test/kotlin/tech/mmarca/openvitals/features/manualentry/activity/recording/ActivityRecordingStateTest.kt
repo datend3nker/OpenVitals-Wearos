@@ -38,10 +38,46 @@ class ActivityRecordingStateTest {
             totalIdleMillis = 20_000L,
         )
 
+        // 50 s to the pause, less the earlier 5 s pause and 20 s idle: the pause the recording is in
+        // is not counted again, as the elapsed time already stops at it.
         assertEquals(
-            Duration.ofSeconds(15),
+            Duration.ofSeconds(25),
             state.movingDuration(start.plusSeconds(60)),
         )
+    }
+
+    @Test fun `the moving time stands still through a pause, and a recording finished while paused leaves the pause out`() {
+        val start = Instant.parse("2026-01-01T10:00:00Z")
+        val paused = ActivityRecordingState(
+            status = ActivityRecordingStatus.PAUSED,
+            startTime = start,
+            pausedStartedAt = start.plusSeconds(60),
+        )
+
+        assertEquals(Duration.ofSeconds(60), paused.movingDuration(start.plusSeconds(61)))
+        assertEquals(Duration.ofSeconds(60), paused.movingDuration(start.plusSeconds(600)))
+        assertEquals(Duration.ofSeconds(60), paused.copy(endTime = start.plusSeconds(90)).movingDuration(start.plusSeconds(600)))
+    }
+
+    @Test fun `motion pause freezes moving time and changing it to manual keeps one interval`() {
+        val start = Instant.parse("2026-01-01T10:00:00Z")
+        val recording = ActivityRecordingState(
+            status = ActivityRecordingStatus.RECORDING,
+            startTime = start,
+            motionPauseEnabled = true,
+            autoIdleEnabled = false,
+        )
+        val motion = recording.pausedFor(ActivityRecordingPauseReason.MOTION, start.plusSeconds(20))
+        val manual = motion.pausedFor(ActivityRecordingPauseReason.MANUAL, start.plusSeconds(40))
+        val resumed = manual.resumedAt(start.plusSeconds(60))
+
+        assertEquals(Duration.ofSeconds(20), motion.movingDuration(start.plusSeconds(30)))
+        assertEquals(Duration.ofSeconds(20), manual.movingDuration(start.plusSeconds(55)))
+        assertEquals(Duration.ofSeconds(20), resumed.movingDuration(start.plusSeconds(60)))
+        assertEquals(Duration.ofSeconds(25), resumed.movingDuration(start.plusSeconds(65)))
+        assertEquals(start.plusSeconds(20), resumed.pauseIntervals.single().startTime)
+        assertEquals(start.plusSeconds(60), resumed.pauseIntervals.single().endTime)
+        assertNull(resumed.pauseReason)
     }
 
     @Test fun `repetition movingDuration excludes recorded and open rest time`() {

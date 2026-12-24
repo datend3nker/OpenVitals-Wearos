@@ -10,8 +10,6 @@ import tech.mmarca.openvitals.features.manualentry.hydration.*
 import tech.mmarca.openvitals.features.manualentry.mindfulness.*
 import tech.mmarca.openvitals.features.manualentry.vitals.*
 
-
-
 import android.content.Context
 import android.location.Location
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -37,6 +35,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import tech.mmarca.openvitals.core.performance.runCatchingCancellable
 import tech.mmarca.openvitals.core.presentation.ScreenError
 import tech.mmarca.openvitals.core.presentation.onScreenError
 import tech.mmarca.openvitals.core.presentation.toScreenError
@@ -96,6 +95,7 @@ class ActivityEntryViewModel(
     private val launchPlanId: String? = null,
     private val launchActivityTypeId: String? = null,
     private val appContext: Context? = null,
+    private val finishedRecordingStore: ActivityRecordingStore? = null,
 ) : ViewModel() {
 
     @Inject
@@ -106,6 +106,7 @@ class ActivityEntryViewModel(
         elevationCorrector: RouteElevationCorrector,
         activityRecorder: ActivityRecordingController,
         recordingDraftStore: ActivityRecordingDraftStore,
+        finishedRecordingStore: ActivityRecordingStore,
         recordingPreferences: RecordingPreferences,
         unitPreferences: UnitPreferences,
         markerRepository: ActivityMarkerRepository,
@@ -121,6 +122,7 @@ class ActivityEntryViewModel(
         elevationCorrector = elevationCorrector,
         activityRecorder = activityRecorder,
         recordingDraftStore = recordingDraftStore,
+        finishedRecordingStore = finishedRecordingStore,
         recordingPreferences = recordingPreferences,
         unitPreferences = unitPreferences,
         markerRepository = markerRepository,
@@ -145,8 +147,6 @@ class ActivityEntryViewModel(
 
     // The Uri stays out of the UI state: the state is compared and copied on every change.
     private var routeImportAwaitingAnswer: Pair<Uri, ActivityEntryUnits>? = null
-    /** Read when a recording starts, so a sensor added meanwhile counts. */
-    val hasSavedBleSensors: Boolean get() = activityRecorder?.hasSavedBleSensors() == true
 
     val recordingState: StateFlow<ActivityRecordingState> =
         activityRecorder?.state ?: fallbackRecordingState.asStateFlow()
@@ -184,7 +184,23 @@ class ActivityEntryViewModel(
             }
             ?.launchIn(viewModelScope)
         restoreFinishedRecording()
+        resumePendingSave()
         applyLaunchIntent()
+    }
+
+    private fun resumePendingSave(finishExtras: Boolean = false) {
+        val draft = _uiState.value
+        val store = finishedRecordingStore ?: return
+        if (!draft.isRecordingDraft || draft.isSavingEntry || (!draft.needsSavedWorkout && !store.saveMutex.isLocked)) return
+        _uiState.value = draft.copy(isSavingEntry = true)
+        viewModelScope.launch {
+            _uiState.value = repository.resumeRecordingSave(draft, store, unitPreferences.recordingUnits(), clock, recordingDraftStore,
+                if (!finishExtras) null else { id, oldIds ->
+                    markerRepository?.setMarkersForActivity(id, draft.recordedMarkers, oldIds)
+                    if (draft.recordedCoMapsSamples.isNotEmpty()) coMapsNavigationRepository?.saveSamples(id, draft.recordedCoMapsSamples)
+                })
+            if (!_uiState.value.needsSavedWorkout && _uiState.value.isRecordingDraft) refreshPermission()
+        }
     }
 
     /** Applies the navigation arguments' intent. Fresh entries only; an edit or a draft wins. */
@@ -241,7 +257,7 @@ class ActivityEntryViewModel(
     fun showStartHub() {
         if (_uiState.value.isEditMode) return
         clearRecordingDraft()
-        activityRecorder?.stopBlePreview()
+        activityRecorder?.stopSensorPreview()
         activityRecorder?.clearPreparedRecording()
         _uiState.value = emptyForm().copy(mode = ActivityEntryMode.START_HUB)
         refreshPermission()
@@ -353,7 +369,7 @@ class ActivityEntryViewModel(
         )
         refreshPermission()
         activityRecorder?.clearPreparedRecording()
-        activityRecorder?.previewBleConnections(activityType.exerciseType)
+        activityRecorder?.previewSensors(activityType.exerciseType)
     }
 
     /** Setup's Start for a guided plan. */
@@ -473,32 +489,28 @@ class ActivityEntryViewModel(
     }
 
     private fun initialState(recordingDraft: ActivityEntryUiState?): ActivityEntryUiState {
-        if (editActivityId == null && recordingDraft?.isRecordingDraft == true) {
+        if (editActivityId == null && recordingDraft?.isRecordingDraft == true && isCurrentDraft(recordingDraft)) {
             return recordingDraft.copy(
                 writePermissions = repository.activityWritePermissions(),
-                canWrite = false,
-                isCheckingPermission = true,
-                isSavingEntry = false,
-                isImportingRoute = false,
-                entryError = null,
-                detailError = null,
-                validationErrors = emptySet(),
-                editRecordId = null,
-                saveCompleted = false,
+                canWrite = false, isCheckingPermission = true, isSavingEntry = false, isImportingRoute = false,
+                entryError = null, detailError = null, validationErrors = emptySet(), saveCompleted = false,
             )
         }
-
         return initialActivityEntryState(clock, repository, preferredActivityType()).copy(
             mode = if (editActivityId == null) ActivityEntryMode.START_HUB else ActivityEntryMode.MANUAL,
             editRecordId = editActivityId,
         )
     }
 
+    private fun isCurrentDraft(state: ActivityEntryUiState) = finishedRecordingStore == null ||
+        (state.recordingFinishedAt != null && state.recordingFinishedAt == finishedRecordingStore.pendingFinish)
+
     override fun onCleared() {
-        recordingDraftStore?.store(_uiState.value)
+        if (isCurrentDraft(_uiState.value)) recordingDraftStore?.store(_uiState.value)
     }
 
     fun refreshPermission() {
+        _uiState.value = _uiState.value.withNotificationGrant(appContext?.let(::hasActivityRecordingNotificationPermission) == true)
         val permissions = currentRequiredPermissions()
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
@@ -553,7 +565,7 @@ class ActivityEntryViewModel(
         refreshPermission()
         // The setup card shows the sensors this workout reads, so a new type reconnects.
         if (_uiState.value.mode == ActivityEntryMode.RECORDING) {
-            activityRecorder?.previewBleConnections(type.exerciseType)
+            activityRecorder?.previewSensors(type.exerciseType)
         }
     }
 
@@ -945,7 +957,7 @@ class ActivityEntryViewModel(
         )
         refreshPermission()
         activityRecorder?.clearPreparedRecording()
-        activityRecorder?.previewBleConnections(_uiState.value.selectedActivityType.exerciseType)
+        activityRecorder?.previewSensors(_uiState.value.selectedActivityType.exerciseType)
     }
 
     fun openRecordingDashboard(repetitionRestSeconds: Long = 0L) {
@@ -1171,7 +1183,7 @@ class ActivityEntryViewModel(
 
     fun discardGpsRecording() {
         activityRecorder?.discardRecording()
-        activityRecorder?.stopBlePreview()
+        activityRecorder?.stopSensorPreview()
         clearRecordingDraft()
         showStartHub()
     }
@@ -1208,15 +1220,13 @@ class ActivityEntryViewModel(
      */
     private fun restoreFinishedRecording() {
         if (editActivityId != null || _uiState.value.isRecordingDraft) return
+        if (finishedRecordingStore != null && finishedRecordingStore.pendingFinish == null) return
         val snapshot = activityRecorder?.finishedRecording() ?: return
-        val unitSystem = unitPreferences?.unitSystem ?: UnitSystem.METRIC
-        applyFinishedRecording(
-            snapshot,
-            ActivityEntryUnits(
-                distance = unitPreferences?.unitOverride(UnitQuantity.DISTANCE) ?: unitSystem,
-                elevation = unitPreferences?.unitOverride(UnitQuantity.ELEVATION) ?: unitSystem,
-            ),
-        )
+        applyFinishedRecording(snapshot, unitPreferences.recordingUnits())
+        if (finishedRecordingStore?.confirmedSave() != null) {
+            _uiState.value = _uiState.value.copy(needsSavedWorkout = true)
+            recordingDraftStore?.store(_uiState.value)
+        }
     }
 
     private fun applyFinishedRecording(snapshot: ActivityRecordingSnapshot, units: ActivityEntryUnits) {
@@ -1251,6 +1261,7 @@ class ActivityEntryViewModel(
         } else {
             applyRecordingWithoutRoute(snapshot, units)
         }
+        _uiState.value = _uiState.value.copy(recordingFinishedAt = finishedRecordingStore?.pendingFinish)
         recordingDraftStore?.store(_uiState.value)
     }
 
@@ -1286,12 +1297,11 @@ class ActivityEntryViewModel(
                 ).copy(
                     linkedPlan = linkedPlan,
                     sessionHeartRateSamples = heartRateSamples,
-                    recordedMarkers = markerRepository?.markersForActivity(recordId).orEmpty()
-                        .ifEmpty {
-                            workout.clientRecordId
-                                ?.let { markerRepository?.markersForActivity(it) }
-                                .orEmpty()
-                        },
+                    editClientRecordId = workout.clientRecordId,
+                    recordedMarkers = markerRepository?.let { markers ->
+                        (repository.workoutIds(recordId) + listOfNotNull(workout.clientRecordId))
+                            .firstNotNullOfOrNull { markers.markersForActivity(it).takeIf { list -> list.isNotEmpty() } }
+                    }.orEmpty(),
                 )
             }.onFailure { error ->
                 _uiState.value = _uiState.value.copy(
@@ -1313,8 +1323,8 @@ class ActivityEntryViewModel(
             return
         }
 
-        // The button is off too. This is the guard that counts.
-        if (!_uiState.value.canSaveEdit) return
+        if (_uiState.value.needsSavedWorkout) return resumePendingSave(finishExtras = true)
+        if (!_uiState.value.canSaveEdit || _uiState.value.isSavingEntry) return
 
         val validationErrors = validateActivityEntry(_uiState.value, units)
         if (validationErrors.isNotEmpty()) {
@@ -1335,22 +1345,24 @@ class ActivityEntryViewModel(
             )
             return
         }
-        val editRecordId = _uiState.value.editRecordId
+        val form = _uiState.value
+        val editRecordId = form.editRecordId
         val wasRecordingDraft = _uiState.value.isRecordingDraft
+        val finishedAt = _uiState.value.recordingFinishedAt
         val markersToSave = _uiState.value.recordedMarkers
         val coMapsSamplesToSave = _uiState.value.recordedCoMapsSamples
             .takeIf { _uiState.value.selectedActivityType.supportsGpsRoute }
             .orEmpty()
         val requestPermissions = repository.activityWritePermissions(request)
 
+        _uiState.value = _uiState.value.copy(
+            isSavingEntry = true,
+            entryError = null,
+            detailError = null,
+            validationErrors = emptySet(),
+            writePermissions = requestPermissions,
+        )
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(
-                isSavingEntry = true,
-                entryError = null,
-                detailError = null,
-                validationErrors = emptySet(),
-                writePermissions = requestPermissions,
-            )
             val hasPermission = repository.hasActivityWritePermission(request)
             if (!hasPermission) {
                 _uiState.value = _uiState.value.copy(
@@ -1363,20 +1375,19 @@ class ActivityEntryViewModel(
                 return@launch
             }
 
-            runCatching {
-                if (editRecordId == null) {
-                    repository.writeActivityEntry(request)
-                } else {
-                    repository.updateActivityEntry(editRecordId, request)
-                    editRecordId
+            val checkpoint = finishedRecordingStore?.takeIf { wasRecordingDraft }
+            runCatchingCancellable {
+                repository.saveWorkoutEntry(request, editRecordId, checkpoint, finishedAt, recordingDraftStore, form.editClientRecordId) { id, oldIds ->
+                    markerRepository?.setMarkersForActivity(id, markersToSave, oldIds)
+                    if (coMapsSamplesToSave.isNotEmpty()) coMapsNavigationRepository?.saveSamples(id, coMapsSamplesToSave)
                 }
-            }.onSuccess { savedActivityId ->
-                markerRepository?.setMarkersForActivity(savedActivityId, markersToSave)
-                if (coMapsSamplesToSave.isNotEmpty()) {
-                    coMapsNavigationRepository?.saveSamples(savedActivityId, coMapsSamplesToSave)
+            }.onSuccess { saved ->
+                if (!saved) {
+                    _uiState.value = emptyForm().copy(mode = ActivityEntryMode.START_HUB, detailError = ScreenError.NotFound)
+                    return@onSuccess
                 }
-                clearRecordingDraft()
                 if (wasRecordingDraft) {
+                    if (checkpoint == null) clearRecordingDraft()
                     rememberLastActivityType(request.exerciseType)
                 }
                 if (editRecordId == null) {
@@ -1393,12 +1404,14 @@ class ActivityEntryViewModel(
                     )
                 }
             }.onFailure { error ->
-                _uiState.value = _uiState.value.copy(
+                val failed = _uiState.value.copy(
                     isSavingEntry = false,
                     entryError = ActivityEntryError.WRITE_FAILED,
                     detailError = error.toScreenError(),
                     validationErrors = emptySet(),
                 )
+                if (wasRecordingDraft && isCurrentDraft(failed)) recordingDraftStore?.store(failed)
+                _uiState.value = failed
             }
         }
     }
@@ -1547,8 +1560,7 @@ class ActivityEntryViewModel(
         )
     }
 
-    private fun currentRequiredPermissions(): Set<String> =
-        repository.activityWritePermissions()
+    private fun currentRequiredPermissions(): Set<String> = repository.activityWritePermissions()
 
     private fun preferredActivityType(
         requireGpsRoute: Boolean = false,
@@ -1567,9 +1579,7 @@ class ActivityEntryViewModel(
             ?: activityTypes.first()
     }
 
-    private fun rememberLastActivityType(exerciseType: Int) {
-        recordingPreferences?.lastActivityExerciseType = exerciseType
-    }
+    private fun rememberLastActivityType(exerciseType: Int) { recordingPreferences?.lastActivityExerciseType = exerciseType }
 }
 
 private fun ActivityRecordingLap.toExerciseLapData(): ExerciseLapData =

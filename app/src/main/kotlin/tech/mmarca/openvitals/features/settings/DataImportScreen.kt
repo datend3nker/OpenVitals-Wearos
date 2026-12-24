@@ -34,7 +34,6 @@ import tech.mmarca.openvitals.features.manualentry.activity.routeimport.FitImpor
 import tech.mmarca.openvitals.features.manualentry.activity.routeimport.RouteImportMimeTypes
 import tech.mmarca.openvitals.ui.components.ConfirmLeaveWhileImporting
 import tech.mmarca.openvitals.ui.components.OpenVitalsListRow
-import tech.mmarca.openvitals.ui.components.SectionHeader
 import tech.mmarca.openvitals.ui.theme.LayoutMetrics
 
 /**
@@ -66,7 +65,7 @@ fun DataImportScreen(
     val copyFailed = stringResource(R.string.report_copy_failed)
 
     // A bulk import that is still running must not be walked away from by accident.
-    ConfirmLeaveWhileImporting(importing = state.isImportingRouteFiles || state.isScanningFitFolder)
+    ConfirmLeaveWhileImporting(importing = state.isImportingRouteFiles || state.isScanningWorkoutFolder)
 
     fun copyImportText(text: String, message: String) {
         coroutineScope.launch {
@@ -100,12 +99,12 @@ fun DataImportScreen(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri -> uri?.let(onImportFitFileSelected) }
 
-    // A folder: `OpenDocumentTree` grants the whole tree, walked for FIT files.
-    val fitFolderPicker = rememberLauncherForActivityResult(
+    // A folder: `OpenDocumentTree` grants the whole tree, walked for workout files.
+    val workoutFolderPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocumentTree(),
     ) { treeUri ->
         // Null is the user backing out.
-        treeUri?.let(viewModel::importFitFolder)
+        treeUri?.let(viewModel::importWorkoutFolder)
     }
 
     val routeFilePicker = rememberLauncherForActivityResult(
@@ -149,9 +148,9 @@ fun DataImportScreen(
         onCopyError = { errorText -> copyImportText(errorText, errorCopied) },
         onSaveReport = { reportSaver.launch("openvitals-apple-health-import-report.txt") },
         onPickRouteFile = { routeFilePicker.launch(RouteImportMimeTypes) },
-        onPickRouteFiles = { routeFilesPicker.launch(RouteImportMimeTypes) },
+        onPickRouteFiles = { routeFilesPicker.launch(RouteImportMimeTypes + FitImportMimeTypes) },
         onPickFitFile = { fitFilePicker.launch(FitImportMimeTypes) },
-        onPickFitFolder = { fitFolderPicker.launch(null) },
+        onPickWorkoutFolder = { workoutFolderPicker.launch(null) },
         onOpenCsvImport = onOpenCsvImport,
         onOpenReportExport = onOpenReportExport,
         onOpenMedicalImport = { onOpenMedicalImport(null) },
@@ -178,7 +177,7 @@ data class DataImportActions(
     val onPickRouteFile: () -> Unit,
     val onPickRouteFiles: () -> Unit,
     val onPickFitFile: () -> Unit,
-    val onPickFitFolder: () -> Unit,
+    val onPickWorkoutFolder: () -> Unit,
     val onOpenCsvImport: () -> Unit,
     val onOpenReportExport: () -> Unit,
     val onOpenMedicalImport: () -> Unit = {},
@@ -190,7 +189,6 @@ private fun LazyListScope.dataImportCards(
     state: DataImportUiState,
     actions: DataImportActions,
 ) {
-    item { SectionHeader(stringResource(SettingsSection.DATA_IMPORT.titleRes)) }
     item {
         AppleHealthImportCard(
             availability = state.availability,
@@ -254,19 +252,19 @@ private fun LazyListScope.dataImportCards(
             availability = state.availability,
             importPermissions = state.routeImportWritePermissions,
             grantedPermissions = state.grantedPermissions,
-            isScanning = state.isScanningFitFolder,
-            folderHadNoFitFiles = state.fitFolderHadNoFitFiles,
-            truncatedAt = state.fitFolderTruncatedAt,
-            scanError = state.fitFolderScanError,
+            isScanning = state.isScanningWorkoutFolder,
+            folderHadNoWorkouts = state.workoutFolderEmpty,
+            truncatedAt = state.workoutFolderTruncatedAt,
+            scanError = state.workoutFolderScanError,
             isImporting = state.isImportingRouteFiles,
-            progress = state.routeImportProgress.takeIf { state.routeImportSource == RouteBulkImportSource.FIT_FOLDER },
-            result = state.routeImportResult.takeIf { state.routeImportSource == RouteBulkImportSource.FIT_FOLDER },
-            error = state.routeImportError.takeIf { state.routeImportSource == RouteBulkImportSource.FIT_FOLDER },
+            progress = state.routeImportProgress.takeIf { state.routeImportSource == RouteBulkImportSource.WORKOUT_FOLDER },
+            result = state.routeImportResult.takeIf { state.routeImportSource == RouteBulkImportSource.WORKOUT_FOLDER },
+            error = state.routeImportError.takeIf { state.routeImportSource == RouteBulkImportSource.WORKOUT_FOLDER },
             onGrantPermissions = {
                 actions.onGrantRouteImportPermissions()
             },
             onImport = actions.onPickFitFile,
-            onImportFolder = actions.onPickFitFolder,
+            onImportFolder = actions.onPickWorkoutFolder,
             modifier = Modifier.padding(horizontal = LayoutMetrics.screenGutter),
         )
     }

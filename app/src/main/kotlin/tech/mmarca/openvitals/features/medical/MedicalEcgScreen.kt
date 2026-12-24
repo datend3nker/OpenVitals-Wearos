@@ -33,6 +33,7 @@ import tech.mmarca.openvitals.ui.components.EmptyState
 import tech.mmarca.openvitals.ui.components.FullScreenLoading
 import tech.mmarca.openvitals.ui.components.OpenVitalsCard
 import tech.mmarca.openvitals.ui.components.ScreenErrorContent
+import tech.mmarca.openvitals.ui.theme.Emphasis
 import tech.mmarca.openvitals.ui.theme.HeartColor
 import tech.mmarca.openvitals.ui.theme.LayoutMetrics
 import tech.mmarca.openvitals.ui.theme.Spacing
@@ -86,8 +87,8 @@ private fun EcgCard(recording: ReportEcgRecording) {
 private fun EcgStrip(recording: ReportEcgRecording) {
     val seconds = recording.microvolts.size.toFloat() / recording.sampleRateHz
     val widthMm = (seconds * MM_PER_SECOND).toInt().coerceAtLeast(1)
-    val fine = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
-    val strong = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.8f)
+    val fine = MaterialTheme.colorScheme.outlineVariant.copy(alpha = Emphasis.disabled)
+    val strong = MaterialTheme.colorScheme.outlineVariant.copy(alpha = Emphasis.strong)
     Canvas(
         modifier = Modifier
             .width(Millimetre * widthMm)

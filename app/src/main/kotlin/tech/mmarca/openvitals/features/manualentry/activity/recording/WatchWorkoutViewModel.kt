@@ -7,6 +7,7 @@ import java.time.LocalDate
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -54,6 +55,8 @@ internal data class ShadowSetupState(
     val selected: OpenLinkShadow? = null,
     val unit: ShadowTargetUnit = ShadowTargetUnit.PERCENT,
     val amount: String = "",
+    /** The picked workout is still being read; a start waits for it. */
+    val loading: Boolean = false,
     /** The workout picked last has no route a shadow can use. */
     val unusable: Boolean = false,
 )
@@ -69,9 +72,15 @@ class WatchWorkoutViewModel @Inject constructor(
     private val _shadow = MutableStateFlow(ShadowSetupState())
     internal val shadow: StateFlow<ShadowSetupState> = _shadow.asStateFlow()
 
+    /** Reads the picked workout; a new pick or another sport cancels it, so the latest choice stands. */
+    private var building: Job? = null
+
     /** The earlier workouts of [exerciseType] to choose from, the newest first; another sport drops the choice. */
     fun loadShadowCandidates(exerciseType: Int, today: LocalDate = LocalDate.now()) {
-        if (_shadow.value.exerciseType != exerciseType) _shadow.value = ShadowSetupState(exerciseType = exerciseType)
+        if (_shadow.value.exerciseType != exerciseType) {
+            building?.cancel()
+            _shadow.value = ShadowSetupState(exerciseType = exerciseType)
+        }
         viewModelScope.launch {
             val found = runCatchingCancellable { activities.loadWorkouts(today.minusDays(SHADOW_DAYS), today) }.getOrDefault(emptyList())
                 .filter { it.exerciseType == exerciseType }
@@ -88,21 +97,30 @@ class WatchWorkoutViewModel @Inject constructor(
 
     /** Takes the workout [id] as the shadow; null runs without one. */
     fun selectShadow(id: String?) {
-        _shadow.update { it.copy(selected = null, unusable = false) }
+        building?.cancel()
+        _shadow.update { it.copy(selected = null, loading = id != null, unusable = false) }
         if (id == null) return
-        viewModelScope.launch {
+        building = viewModelScope.launch {
             val built = runCatchingCancellable {
                 activities.loadWorkout(id)?.let { full ->
                     val beats = runCatchingCancellable { heart.loadHeartRateSamples(full.startTime, full.endTime) }.getOrDefault(emptyList())
-                    shadowOf(full, beats, bodyProfile.bodyProfile().weightKg)
+                    // Only the readings of whoever recorded the workout are taken to be its heart rate.
+                    shadowOf(full, beats.filter { it.source == full.source }, bodyProfile.bodyProfile().weightKg)
                 }
             }.getOrNull()
-            _shadow.update { it.copy(selected = built, unusable = built == null) }
+            _shadow.update { it.copy(selected = built, loading = false, unusable = built == null) }
         }
     }
 
     internal fun setShadowTarget(unit: ShadowTargetUnit, amount: String) {
-        _shadow.update { it.copy(unit = unit, amount = amount.filter(Char::isDigit).take(3)) }
+        val digits = amount.filter(Char::isDigit).take(3)
+        // What the field shows is what is sent: a percentage ends at the contract's maximum.
+        val shown = if (unit == ShadowTargetUnit.PERCENT && (digits.toIntOrNull() ?: 0) > OpenLinkShadow.MAX_IMPROVEMENT_PERCENT) {
+            OpenLinkShadow.MAX_IMPROVEMENT_PERCENT.toString()
+        } else {
+            digits
+        }
+        _shadow.update { it.copy(unit = unit, amount = shown) }
     }
 
     val state: StateFlow<WatchWorkoutState?> = workout.state

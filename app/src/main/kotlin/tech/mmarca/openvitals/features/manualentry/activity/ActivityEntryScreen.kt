@@ -39,9 +39,6 @@ import tech.mmarca.openvitals.domain.preferences.AppThemeMode
 import tech.mmarca.openvitals.domain.preferences.isDarkTheme
 import tech.mmarca.openvitals.features.manualentry.activity.recording.*
 import tech.mmarca.openvitals.features.manualentry.rememberManualEntryWritePermissionRequester
-import tech.mmarca.openvitals.sensors.ble.hasBluetoothConnectPermission
-import tech.mmarca.openvitals.sensors.ble.hasBluetoothScanPermission
-import tech.mmarca.openvitals.sensors.ble.recordingRuntimePermissionsToRequest
 import tech.mmarca.openvitals.ui.components.AppBarAction
 import tech.mmarca.openvitals.ui.components.DeclareAppBar
 import tech.mmarca.openvitals.ui.components.OpenVitalsTextButton
@@ -109,24 +106,24 @@ fun ActivityEntryScreen(
             viewModel.reportLocationPermissionNeeded()
         }
     }
+    var startWithoutGps by rememberSaveable { mutableStateOf(false) }
     val requestActivityRecognitionPermission = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
         if (granted || ActivityRecordingController.hasActivityRecognitionPermission(context)) {
-            viewModel.openRecordingDashboard()
+            if (startWithoutGps) viewModel.startGpsRecording(withoutGps = true) else viewModel.openRecordingDashboard()
         } else {
             viewModel.reportActivityRecognitionPermissionNeeded()
         }
     }
     fun continueSourceActionAfterWritePermission(action: ActivityEntrySourceAction) {
-        val missing = if (action.needsRecordingPermissions) {
-            recordingRuntimePermissionsToRequest(
-                sdkInt = Build.VERSION.SDK_INT,
-                hasNotificationPermission = hasActivityRecordingNotificationPermission(context),
-                hasBluetoothConnectPermission = hasBluetoothConnectPermission(context),
-                hasBluetoothScanPermission = hasBluetoothScanPermission(context),
-                hasSavedBleSensors = viewModel.hasSavedBleSensors,
-            )
+        // A recording needs its notification; its sensors come through OpenWatch, with no grant here.
+        val missing = if (
+            action.needsRecordingPermissions &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            !hasActivityRecordingNotificationPermission(context)
+        ) {
+            listOf(Manifest.permission.POST_NOTIFICATIONS)
         } else {
             emptyList()
         }
@@ -306,7 +303,8 @@ fun ActivityEntryScreen(
             onRequestGpsLocationPermissions = {
                 requestGpsLocationPermissions.launch(activityRecordingLocationPermissions())
             },
-            onRequestActivityRecognitionPermission = {
+            onRequestActivityRecognitionPermission = { withoutGps ->
+                startWithoutGps = withoutGps
                 requestActivityRecognitionPermission.launch(Manifest.permission.ACTIVITY_RECOGNITION)
             },
             onRequestWritePermissions = {

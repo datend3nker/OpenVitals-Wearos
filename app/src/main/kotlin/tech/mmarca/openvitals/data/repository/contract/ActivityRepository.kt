@@ -49,8 +49,12 @@ interface ActivityRepository {
 
     /** The workouts with the calories recorded during each; null without the permissions for both. */
     suspend fun loadWorkoutsWithEnergy(start: LocalDate, end: LocalDate): List<ExerciseData>?
+    suspend fun loadWorkoutExportIds(): List<String>
 
     suspend fun loadWorkout(id: String): ExerciseData?
+
+    /** Current ID and any earlier keys for extras. Empty only for a known deletion. */
+    suspend fun workoutIds(id: String, clientId: String? = null): List<String> = listOf(id)
 
     /**
      * [loadWorkout] for the edit form: steps, distance, elevation and calories hold only what
