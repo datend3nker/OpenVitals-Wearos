@@ -3,21 +3,32 @@ package tech.mmarca.openvitals.features.manualentry.activity.recording
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import kotlin.math.roundToInt
+import tech.mmarca.openlink.OpenLinkDevice
+import tech.mmarca.openlink.OpenLinkRecordingFeature
 import tech.mmarca.openlink.OpenLinkRecordingPhase
 import tech.mmarca.openlink.OpenLinkRecordingState
 import tech.mmarca.openlink.OpenLinkWorkoutSummary
@@ -25,6 +36,7 @@ import tech.mmarca.openvitals.R
 import tech.mmarca.openvitals.core.presentation.UnitFormatter
 import tech.mmarca.openvitals.openwatch.WatchLiveState
 import tech.mmarca.openvitals.openwatch.WatchWorkoutState
+import tech.mmarca.openvitals.openwatch.offers
 import tech.mmarca.openvitals.ui.components.OpenVitalsButton
 import tech.mmarca.openvitals.ui.components.OpenVitalsCard
 import tech.mmarca.openvitals.ui.components.OpenVitalsOutlinedButton
@@ -43,6 +55,20 @@ internal fun RecordOnWatchSwitch(
         body = stringResource(R.string.watch_workout_switch_body),
         checked = checked,
         onCheckedChange = onCheckedChange,
+        modifier = modifier,
+    )
+}
+
+/** The phone's GPS for the watch's workout, offered where the watch takes it (OpenWatch's `PHONE_GPS`). */
+@Composable
+internal fun WatchPhoneGpsSwitch(device: OpenLinkDevice, chosen: Boolean, onChosen: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+    if (!device.offers(OpenLinkRecordingFeature.PHONE_GPS)) return
+    var checked by rememberSaveable { mutableStateOf(chosen) }
+    SwitchRow(
+        title = stringResource(R.string.watch_workout_phone_gps_title),
+        body = stringResource(R.string.watch_workout_phone_gps_body),
+        checked = checked,
+        onCheckedChange = { checked = it; onChosen(it) },
         modifier = modifier,
     )
 }
@@ -125,7 +151,7 @@ internal fun WatchWorkoutScreen(
                     Text(stringResource(R.string.action_finish))
                 }
             }
-            state.summary?.let { WatchWorkoutSummary(it) }
+            state.summary?.let { WatchWorkoutSummary(it, unitFormatter) }
             if (state.phase.isOver) {
                 OpenVitalsButton(onClick = onDone, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.watch_workout_done))
@@ -136,7 +162,7 @@ internal fun WatchWorkoutScreen(
 }
 
 @Composable
-private fun WatchWorkoutSummary(summary: OpenLinkWorkoutSummary) {
+private fun WatchWorkoutSummary(summary: OpenLinkWorkoutSummary, unitFormatter: UnitFormatter) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(text = stringResource(R.string.watch_workout_summary_title), style = MaterialTheme.typography.titleSmall)
         summary.zoneSeconds.forEachIndexed { index, seconds ->
@@ -152,6 +178,26 @@ private fun WatchWorkoutSummary(summary: OpenLinkWorkoutSummary) {
         }
         summary.heartRateRecovery1MinBpm?.let { Text(stringResource(R.string.watch_workout_hrr_1, it)) }
         summary.heartRateRecovery2MinBpm?.let { Text(stringResource(R.string.watch_workout_hrr_2, it)) }
+        if (summary.phoneSegments.isNotEmpty()) {
+            Text(
+                text = stringResource(R.string.watch_workout_phone_segments_title),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            val time = remember { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withZone(ZoneId.systemDefault()) }
+            summary.phoneSegments.forEach { segment ->
+                val span = stringResource(
+                    R.string.watch_workout_phone_segment,
+                    time.format(Instant.ofEpochMilli(segment.startMillis)),
+                    time.format(Instant.ofEpochMilli(segment.endMillis)),
+                )
+                val figures = listOfNotNull(
+                    segment.distanceMeters?.let { unitFormatter.distance(it.toDouble()).text },
+                    segment.ascentMeters?.takeIf { it > 0 }?.let { stringResource(R.string.watch_workout_phone_ascent, unitFormatter.elevation(it.toDouble()).text) },
+                )
+                Text(text = (listOf(span) + figures).joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
     }
 }
 

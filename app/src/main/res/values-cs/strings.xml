@@ -4783,4 +4783,9 @@
     <string name="shadow_target_label">Cíl: o kolik rychleji (prázdné: stejné tempo)</string>
     <string name="shadow_live_ahead">Před stínem máte náskok %1$s</string>
     <string name="shadow_live_behind">Za stínem zaostáváte o %1$s</string>
+    <string name="watch_workout_phone_gps_title">Použít GPS tohoto telefonu</string>
+    <string name="watch_workout_phone_gps_body">Hodinky nechají vlastní GPS vypnuté a šetří baterii, dokud jim tento telefon, který máte u sebe, posílá polohy. Když polohy přestanou chodit, použijí znovu vlastní GPS. V OpenWatch je potřeba zapnout také „GPS telefonu pro tréninky na hodinkách“.</string>
+    <string name="watch_workout_phone_segments_title">Zaznamenáno telefonem</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s, hodinky mimo dosah</string>
+    <string name="watch_workout_phone_ascent">stoupání %1$s</string>
 </resources>

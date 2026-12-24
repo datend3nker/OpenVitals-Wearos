@@ -161,6 +161,10 @@ class WatchWorkoutViewModel @Inject constructor(
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), WatchLiveState())
 
+    var phoneGps: Boolean
+        get() = workout.phoneGps
+        set(value) { workout.phoneGps = value }
+
     fun deviceFor(devices: List<OpenLinkDevice>, exerciseType: Int): OpenLinkDevice? = recordingDeviceFor(devices, exerciseType)
 
     /** A chosen shadow of this sport goes with the start, and takes the place of a plan's goal. */

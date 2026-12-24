@@ -568,4 +568,9 @@
     <string name="shadow_target_label">الهدف: كم أسرع (فارغ: الوتيرة نفسها)</string>
     <string name="shadow_live_ahead">أنت متقدم على الظل بمقدار %1$s</string>
     <string name="shadow_live_behind">أنت متأخر عن الظل بمقدار %1$s</string>
+    <string name="watch_workout_phone_gps_title">استخدام GPS هذا الهاتف</string>
+    <string name="watch_workout_phone_gps_body">توقف الساعة نظام GPS الخاص بها وتوفّر البطارية ما دام هذا الهاتف الذي تحمله يزوّدها بالمواقع. وتعود إلى GPS الخاص بها عند توقف المواقع. يتطلب أيضًا «GPS الهاتف لتمارين الساعة» في OpenWatch.</string>
+    <string name="watch_workout_phone_segments_title">سجّلها الهاتف</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s، الساعة خارج النطاق</string>
+    <string name="watch_workout_phone_ascent">صعود %1$s</string>
 </resources>

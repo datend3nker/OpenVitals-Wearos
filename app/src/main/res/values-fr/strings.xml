@@ -4713,4 +4713,9 @@
     <string name="shadow_target_label">Objectif : combien plus vite (vide : même allure)</string>
     <string name="shadow_live_ahead">Vous avez %1$s d’avance sur le fantôme</string>
     <string name="shadow_live_behind">Vous avez %1$s de retard sur le fantôme</string>
+    <string name="watch_workout_phone_gps_title">Utiliser le GPS de ce téléphone</string>
+    <string name="watch_workout_phone_gps_body">La montre laisse son propre GPS éteint et économise sa batterie tant que ce téléphone, que vous portez sur vous, lui fournit les positions. Elle reprend son GPS quand elles cessent. Nécessite aussi « GPS du téléphone pour les entraînements sur la montre » dans OpenWatch.</string>
+    <string name="watch_workout_phone_segments_title">Enregistré par le téléphone</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s, montre hors de portée</string>
+    <string name="watch_workout_phone_ascent">%1$s de montée</string>
 </resources>

@@ -94,6 +94,8 @@ internal fun ActivityRecordingSetupScreen(
     onRequestWritePermission: () -> Unit,
     watchDevice: OpenLinkDevice? = null,
     onStartOnWatch: (String, String?) -> Unit = { _, _ -> },
+    phoneGps: Boolean = false,
+    onPhoneGpsChange: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val selectedType = state.selectedActivityType
@@ -175,6 +177,7 @@ internal fun ActivityRecordingSetupScreen(
 
             if (watchDevice != null && state.guidedPlan == null) {
                 RecordOnWatchSwitch(watchDevice.displayName, onWatch, onCheckedChange = { onWatch = it })
+                if (watchMode && selectedType.supportsGpsRoute) WatchPhoneGpsSwitch(watchDevice, phoneGps, onPhoneGpsChange)
             }
             if (!watchMode && !hrrTest && guidedPlan == null) {
                 RecordingGoalChips(

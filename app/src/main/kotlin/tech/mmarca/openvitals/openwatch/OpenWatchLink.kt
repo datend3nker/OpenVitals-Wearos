@@ -1,7 +1,11 @@
 package tech.mmarca.openvitals.openwatch
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.ServiceConnection
+import android.os.Build
+import android.os.IBinder
 import android.util.Log
 import androidx.core.content.edit
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -15,9 +19,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -104,6 +108,39 @@ class OpenWatchLink @Inject constructor(
 
     /** The release build of OpenWatch if installed, else its debug build. */
     val hostPackage: String = HostPackages.firstOrNull { isInstalled(it) } ?: HostPackages.first()
+
+    /** The extra binding of [lendLocation]; null while none is held. */
+    private var locationBinding: ServiceConnection? = null
+    private var locationSession: String? = null
+
+    /**
+     * For a watch workout on the phone's GPS: lets OpenWatch start its location service while this app is in front, by a
+     * second binding that passes this app's foreground capabilities on (Android 10 and later; before that none is
+     * needed). Only for a host the link already talks to. The loan is [sessionId]'s, and ends with [endLocationLoan].
+     */
+    @Synchronized
+    fun lendLocation(sessionId: String) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || devices.value.isEmpty()) return
+        locationSession = sessionId
+        if (locationBinding != null) return
+        val connection = object : ServiceConnection {
+            override fun onServiceConnected(name: ComponentName?, service: IBinder?) = Unit
+            override fun onServiceDisconnected(name: ComponentName?) = Unit
+        }
+        val bound = runCatching {
+            context.bindService(Intent(OpenLink.ACTION_HOST).setPackage(hostPackage), connection, Context.BIND_AUTO_CREATE or Context.BIND_INCLUDE_CAPABILITIES)
+        }.getOrDefault(false)
+        if (bound) locationBinding = connection else runCatching { context.unbindService(connection) }
+    }
+
+    @Synchronized
+    fun endLocationLoan(sessionId: String) {
+        // A later workout's loan is not an earlier one's to end.
+        if (locationSession != sessionId) return
+        locationSession = null
+        locationBinding?.let { runCatching { context.unbindService(it) } }
+        locationBinding = null
+    }
 
     private val client = OpenLinkClient(
         context = context,

@@ -4784,4 +4784,9 @@
     <string name="shadow_target_label">Цель: насколько быстрее (пусто: тот же темп)</string>
     <string name="shadow_live_ahead">Вы опережаете тень на %1$s</string>
     <string name="shadow_live_behind">Вы отстаёте от тени на %1$s</string>
+    <string name="watch_workout_phone_gps_title">Использовать GPS этого телефона</string>
+    <string name="watch_workout_phone_gps_body">Часы не включают свой GPS и экономят заряд, пока этот телефон, который вы носите с собой, передаёт им координаты. Когда координаты перестают поступать, часы снова используют свой GPS. Также нужна настройка «GPS телефона для тренировок на часах» в OpenWatch.</string>
+    <string name="watch_workout_phone_segments_title">Записано телефоном</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s, часы вне зоны связи</string>
+    <string name="watch_workout_phone_ascent">подъём %1$s</string>
 </resources>

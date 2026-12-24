@@ -4642,4 +4642,9 @@
     <string name="shadow_target_label">Doel: hoeveel sneller (leeg: zelfde tempo)</string>
     <string name="shadow_live_ahead">Je ligt %1$s voor op de schaduw</string>
     <string name="shadow_live_behind">Je ligt %1$s achter op de schaduw</string>
+    <string name="watch_workout_phone_gps_title">GPS van deze telefoon gebruiken</string>
+    <string name="watch_workout_phone_gps_body">Het horloge laat zijn eigen GPS uit en bespaart batterij zolang deze telefoon, die je bij je draagt, de posities doorgeeft. Komen die niet meer binnen, dan gebruikt het weer zijn eigen GPS. Hiervoor moet ook ‘Telefoon-GPS voor horlogetrainingen’ in OpenWatch aanstaan.</string>
+    <string name="watch_workout_phone_segments_title">Vastgelegd door de telefoon</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s, horloge buiten bereik</string>
+    <string name="watch_workout_phone_ascent">%1$s gestegen</string>
 </resources>

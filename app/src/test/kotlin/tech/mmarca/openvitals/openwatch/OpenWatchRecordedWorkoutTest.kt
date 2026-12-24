@@ -4,6 +4,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Test
+import androidx.health.connect.client.records.ExerciseSessionRecord
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import tech.mmarca.openlink.OpenLinkRecordingFeature
 import tech.mmarca.openlink.OpenLinkConnection
 import tech.mmarca.openlink.OpenLinkDevice
 import tech.mmarca.openlink.OpenLinkDeviceKind
@@ -14,6 +18,18 @@ import tech.mmarca.openlink.OpenLinkWorkoutSummary
 import tech.mmarca.openvitals.features.manualentry.activity.recording.watchWorkoutPhaseText
 
 class OpenWatchRecordedWorkoutTest {
+
+    @Test
+    fun `the phone's gps is asked for only where the watch takes it and the sport has a route`() {
+        val running = ExerciseSessionRecord.EXERCISE_TYPE_RUNNING
+        val offering = watch().copy(recordingFeatures = setOf(OpenLinkRecordingFeature.PHONE_GPS))
+
+        assertTrue(usesPhoneGps(true, offering, running))
+        assertFalse(usesPhoneGps(false, offering, running))
+        assertFalse(usesPhoneGps(true, watch(), running))
+        assertFalse(usesPhoneGps(true, null, running))
+        assertFalse(usesPhoneGps(true, offering, ExerciseSessionRecord.EXERCISE_TYPE_RUNNING_TREADMILL))
+    }
 
     private val running = 56
 

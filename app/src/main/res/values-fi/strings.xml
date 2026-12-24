@@ -4645,4 +4645,9 @@
     <string name="shadow_target_label">Tavoite: kuinka paljon nopeammin (tyhjä: sama vauhti)</string>
     <string name="shadow_live_ahead">Olet %1$s varjoa edellä</string>
     <string name="shadow_live_behind">Olet %1$s varjoa jäljessä</string>
+    <string name="watch_workout_phone_gps_title">Käytä tämän puhelimen GPS:ää</string>
+    <string name="watch_workout_phone_gps_body">Kello pitää oman GPS:nsä pois päältä ja säästää akkua, kun tämä mukanasi oleva puhelin antaa sille sijainnit. Kun sijainteja ei enää tule, kello käyttää taas omaa GPS:ää. Vaatii myös OpenWatchin asetuksen ”Puhelimen GPS kellon harjoituksiin”.</string>
+    <string name="watch_workout_phone_segments_title">Puhelimen tallentama</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s, kello ei tavoitettavissa</string>
+    <string name="watch_workout_phone_ascent">nousua %1$s</string>
 </resources>

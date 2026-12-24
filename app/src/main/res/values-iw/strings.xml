@@ -543,4 +543,9 @@
     <string name="shadow_target_label">יעד: בכמה מהר יותר (ריק: אותו קצב)</string>
     <string name="shadow_live_ahead">אתם מקדימים את הצל ב-%1$s</string>
     <string name="shadow_live_behind">אתם מפגרים אחרי הצל ב-%1$s</string>
+    <string name="watch_workout_phone_gps_title">שימוש ב‑GPS של הטלפון הזה</string>
+    <string name="watch_workout_phone_gps_body">השעון משאיר את ה‑GPS שלו כבוי וחוסך בסוללה כל עוד הטלפון הזה, שנמצא איתך, מספק לו את המיקומים. כשהם מפסיקים להגיע, הוא חוזר להשתמש ב‑GPS שלו. נדרשת גם ההגדרה „GPS של הטלפון לאימונים בשעון” ב‑OpenWatch.</string>
+    <string name="watch_workout_phone_segments_title">נרשם על ידי הטלפון</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s, השעון מחוץ לטווח</string>
+    <string name="watch_workout_phone_ascent">עלייה של %1$s</string>
 </resources>
