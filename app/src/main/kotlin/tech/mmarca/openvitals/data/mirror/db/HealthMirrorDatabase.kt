@@ -52,7 +52,7 @@ abstract class HealthMirrorDatabase : RoomDatabase() {
     abstract fun heartRateDao(): MirrorHeartRateDao
 
     companion object {
-        const val VERSION = 3
+        const val VERSION = 4
 
         /** The file name. `data_extraction_rules.xml` keeps it out of a phone transfer by this name. */
         const val FILE_NAME = "health_mirror.db"
@@ -89,8 +89,20 @@ abstract class HealthMirrorDatabase : RoomDatabase() {
                 "MIN(`min`), MAX(`max`) FROM `mirror_heart_rate_minutes` GROUP BY 1, `origin_package`",
         )
 
+        /**
+         * The same tables. Versions 2 and 3 left the days of the first copy step out of the heart
+         * rate minutes, with nothing waiting there to be built, so all of them are built again.
+         */
+        val MIGRATION_3_4: Migration = StatementsMigration(
+            3,
+            4,
+            "DELETE FROM `mirror_heart_rate_dirty`",
+            "INSERT INTO `mirror_heart_rate_dirty` (`from_millis`, `to_millis`) " +
+                "VALUES (${Long.MIN_VALUE}, ${Long.MAX_VALUE})",
+        )
+
         /** Every migration, in order; the database builder takes them all. */
-        val ALL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
+        val ALL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
     }
 }
 

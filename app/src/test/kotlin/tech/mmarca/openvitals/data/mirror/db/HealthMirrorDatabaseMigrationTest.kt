@@ -107,4 +107,18 @@ class HealthMirrorDatabaseMigrationTest {
             database.close()
         }
     }
+
+    @Test
+    fun `version 3 builds its heart rate minutes again for all of time`() = runBlocking {
+        createAt(3)
+
+        val database = open()
+        try {
+            val waiting = database.heartRateDao().latestDirty()
+            assertThat(waiting?.fromMillis).isEqualTo(Long.MIN_VALUE)
+            assertThat(waiting?.toMillis).isEqualTo(Long.MAX_VALUE)
+        } finally {
+            database.close()
+        }
+    }
 }

@@ -42,7 +42,7 @@ OpenVitals only accesses the categories you choose to grant in Health Connect.
 Outside Health Connect, and only for the features you use, OpenVitals may also access:
 
 - Your location, while you record an activity with GPS. See "Activity Recording".
-- Bluetooth, to reach a heart rate strap or bike sensor, or a second phone.
+- Bluetooth, to reach a second phone.
 - Files you pick: an Apple Health export, a CSV file, a route or workout file, an offline map pack, an elevation tile, a medical records file.
 - The camera, only while you scan the QR code of a health card. See "Medical Records".
 
@@ -84,7 +84,7 @@ OpenVitals can delete only the medical records it wrote. Records from other apps
 
 ## Activity Recording
 
-While you record an activity, OpenVitals uses location to build the route, and motion sensors and Bluetooth sensors you added to measure steps, heart rate, power, speed and cadence. A notification shows that a recording is running. The recording is kept in the app's private storage until you save it to Health Connect or discard it. If you switch on the CoMaps integration, OpenVitals reads turn guidance from the CoMaps app on your phone to show it during the recording and, if you choose, keeps it with the activity on the device.
+While you record an activity, OpenVitals uses location to build the route, motion sensors to count steps, and the heart rate, power, speed and cadence of the devices you paired in OpenWatch (see "OpenWatch On The Same Phone"). A notification shows that a recording is running. The recording is kept in the app's private storage until you save it to Health Connect or discard it. If you switch on the CoMaps integration, OpenVitals reads turn guidance from the CoMaps app on your phone to show it during the recording and, if you choose, keeps it with the activity on the device.
 
 ## OpenWatch On The Same Phone
 
@@ -125,9 +125,19 @@ any part of this can be switched off.
   description of the rhythm, are read from OpenWatch only while you build a report that
   includes them, and only into that report's PDF. OpenVitals keeps none of them, and needs
   OpenWatch's separate ECG permission for it.
+- If you have a watch record a workout against an earlier one, that workout's route, its times
+  and distances, its heart rate and, for a run, its estimated power go through OpenWatch to the
+  watch for that one workout. OpenWatch and the watch hold them in memory only.
 - While you record an activity, OpenVitals asks OpenWatch to keep the watch streaming and
-  receives its heart rate, which is recorded with the activity like a heart rate strap's.
-  The stream stops when the recording ends.
+  receives the readings the workout uses from the devices paired there: the heart rate of a
+  watch, a band or a heart rate strap, a bike's power, cadence, speed and wheel distance, and a
+  foot pod's or a Huawei band's speed and cadence. They are recorded with the activity; a
+  strap's heart rate, which OpenWatch writes to Health Connect itself, is not written again.
+  The stream stops when the recording ends. While the recording's setup screen is open, the
+  same readings come so it can show what is connected; none of them is kept.
+  It also tells OpenWatch, about once a second, where the recording stands: the time, the
+  distance, the speed, the climb and, with a calorie goal, the calories, so a Huawei band that
+  can display a phone's workout shows it. OpenWatch keeps none of it.
 
 ## Phone-To-Phone Sync
 
@@ -137,7 +147,7 @@ Sync copies Health Connect records from one phone to another over a paired Bluet
 
 An Apple Health export you pick is copied into the app's private storage and analysed there before you choose what to import. The copy is removed after a successful import, when the analysis fails, or when you pick another export. A copy you never came back to is removed when the app next starts, once it is a day old.
 
-Exports (routes, workouts, reports, CSV files) and import reports are created on the device and leave it only if you save or share them. An import report holds counts, record types, units and reasons, and the importer's log with its error text masked. It holds no record's value or time, no names, no file names and no file locations. The workouts an Apple Health import brought in without their route are listed on the import card and kept in the app's private storage, never in the report.
+Exports (routes, workouts, reports, CSV files) and import reports are created on the device and leave it only if you save or share them. If you turn on the export of new recordings in Settings, each workout you record on this phone is also saved as a file in the folder you picked for it, until you turn it off. The file is not encrypted, and holds your locations if you picked a format with the GPS route. An import report holds counts, record types, units and reasons, and the importer's log with its error text masked. It holds no record's value or time, no names, no file names and no file locations. The workouts an Apple Health import brought in without their route are listed on the import card and kept in the app's private storage, never in the report.
 
 ## Data Sharing
 
@@ -171,7 +181,12 @@ Health Connect remains the source of truth for the health data it has a record t
 
 If reminders are enabled, Android may restore the local reminder schedule after a device restart. OpenVitals uses the notification permission for reminders, active recording notifications and sync notifications.
 
-OpenVitals opts out of Android's cloud backup. When you move to a new phone, Android can copy the app's data across; the crash report and the import and sync reports stay behind. The shipping app manifest removes inherited Android network permissions, including `INTERNET`.
+OpenVitals opts out of Android's cloud backup. When you move to a new phone,
+Android can copy the app's data across. Recordings in progress and drafts
+you haven't saved stay on the original phone, along with crash, import and
+sync reports and the local copy of Health Connect.
+The shipping app manifest removes inherited Android network permissions,
+including `INTERNET`.
 
 ## Diagnostics
 

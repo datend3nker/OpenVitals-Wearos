@@ -2,36 +2,33 @@ package tech.mmarca.openvitals.features.manualentry.activity.recording
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import tech.mmarca.openvitals.openwatch.offers
-import tech.mmarca.openlink.OpenLinkRecordingFeature
-import tech.mmarca.openlink.OpenLinkDevice
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import kotlin.math.roundToInt
+import tech.mmarca.openlink.OpenLinkDevice
+import tech.mmarca.openlink.OpenLinkRecordingFeature
 import tech.mmarca.openlink.OpenLinkRecordingPhase
 import tech.mmarca.openlink.OpenLinkRecordingState
 import tech.mmarca.openlink.OpenLinkWorkoutSummary
@@ -39,9 +36,11 @@ import tech.mmarca.openvitals.R
 import tech.mmarca.openvitals.core.presentation.UnitFormatter
 import tech.mmarca.openvitals.openwatch.WatchLiveState
 import tech.mmarca.openvitals.openwatch.WatchWorkoutState
+import tech.mmarca.openvitals.openwatch.offers
 import tech.mmarca.openvitals.ui.components.OpenVitalsButton
 import tech.mmarca.openvitals.ui.components.OpenVitalsCard
 import tech.mmarca.openvitals.ui.components.OpenVitalsOutlinedButton
+import tech.mmarca.openvitals.ui.components.SwitchRow
 
 /** "Record on the watch" on the start screen, offered where a connected watch can record the chosen type. */
 @Composable
@@ -51,20 +50,13 @@ internal fun RecordOnWatchSwitch(
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.watch_workout_switch_title, deviceName),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            Text(
-                text = stringResource(R.string.watch_workout_switch_body),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
-    }
+    SwitchRow(
+        title = stringResource(R.string.watch_workout_switch_title, deviceName),
+        body = stringResource(R.string.watch_workout_switch_body),
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        modifier = modifier,
+    )
 }
 
 /** The phone's GPS for the watch's workout, offered where the watch takes it (OpenWatch's `PHONE_GPS`). */
@@ -72,17 +64,13 @@ internal fun RecordOnWatchSwitch(
 internal fun WatchPhoneGpsSwitch(device: OpenLinkDevice, chosen: Boolean, onChosen: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     if (!device.offers(OpenLinkRecordingFeature.PHONE_GPS)) return
     var checked by rememberSaveable { mutableStateOf(chosen) }
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(text = stringResource(R.string.watch_workout_phone_gps_title), style = MaterialTheme.typography.bodyMedium)
-            Text(
-                text = stringResource(R.string.watch_workout_phone_gps_body),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Switch(checked = checked, onCheckedChange = { checked = it; onChosen(it) })
-    }
+    SwitchRow(
+        title = stringResource(R.string.watch_workout_phone_gps_title),
+        body = stringResource(R.string.watch_workout_phone_gps_body),
+        checked = checked,
+        onCheckedChange = { checked = it; onChosen(it) },
+        modifier = modifier,
+    )
 }
 
 /** An optional plan for the watch to follow ([WatchWorkoutPlan]): typed as text, with its error under it. */

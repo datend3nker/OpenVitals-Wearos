@@ -20,6 +20,7 @@ import tech.mmarca.openlink.OpenLinkDevice
 import tech.mmarca.openlink.OpenLinkLiveMetrics
 import tech.mmarca.openlink.OpenLinkRecordingPhase
 import tech.mmarca.openlink.OpenLinkRecordingState
+import tech.mmarca.openlink.OpenLinkShadow
 import tech.mmarca.openlink.OpenLinkWorkoutSummary
 import tech.mmarca.openvitals.data.repository.contract.BodyProfilePreferences
 import tech.mmarca.openvitals.data.repository.contract.UnitPreferences
@@ -102,10 +103,17 @@ class OpenWatchRecordedWorkout @Inject constructor(
 
     /**
      * Asks the watch [deviceId] to record [exerciseType] now, with [goal], an OpenLink goal such as a plan
-     * ([WatchWorkoutPlan]); a watch that cannot follow it records without. A repeated start after a restart
+     * ([WatchWorkoutPlan]); a watch that cannot follow it records without, as it does without [shadow], an
+     * earlier workout to run against. A repeated start after a restart
      * of the app names the session only: the watch holds the goal.
      */
-    fun start(deviceId: String, exerciseType: Int, goal: String? = null, nowMillis: Long = System.currentTimeMillis()) {
+    fun start(
+        deviceId: String,
+        exerciseType: Int,
+        goal: String? = null,
+        shadow: OpenLinkShadow? = null,
+        nowMillis: Long = System.currentTimeMillis(),
+    ) {
         if (_state.value?.phase?.isOver == false) return
         val held = WatchWorkoutState(
             sessionId = SESSION_PREFIX + nowMillis,
@@ -119,7 +127,7 @@ class OpenWatchRecordedWorkout @Inject constructor(
         _state.value = held
         persist(held)
         if (phoneGps) link.lendLocation()
-        send(held, goal)
+        send(held, goal, shadow)
     }
 
     fun pause() = _state.value?.let { link.pauseRecording(it.sessionId) }
@@ -166,8 +174,8 @@ class OpenWatchRecordedWorkout @Inject constructor(
         send(held)
     }
 
-    private fun send(held: WatchWorkoutState, goal: String? = null) = link.startRecording(
-        watchRecordingRequest(held, goal, watchRecordingProfile(bodyProfile.bodyProfile(), unitPreferences.unitSystem), phoneGps),
+    private fun send(held: WatchWorkoutState, goal: String? = null, shadow: OpenLinkShadow? = null) = link.startRecording(
+        watchRecordingRequest(held, goal, watchRecordingProfile(bodyProfile.bodyProfile(), unitPreferences.unitSystem), shadow, phoneGps),
     )
 
     private fun persist(held: WatchWorkoutState) = prefs.edit {

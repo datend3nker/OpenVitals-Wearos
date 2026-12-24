@@ -152,7 +152,6 @@ class ActivityRecordingService : Service() {
         when (intent?.action) {
             ActionPause -> controller.pauseRecording()
             ActionResume -> controller.resumeRecording()
-            ActionDiscard -> controller.discardRecording()
             ActionCompletePlanStep -> controller.completeCurrentPlanStep()
             ActionSkipPlanRest -> controller.startNextRepetitionSet()
             ActionStop -> {
@@ -239,7 +238,8 @@ class ActivityRecordingService : Service() {
     private fun observeRecordingState() {
         controller.state
             .onEach { state ->
-                if (state.status.needsCpuAwake()) holdWakeLock() else releaseWakeLock()
+                // An automatic pause keeps reading GPS to see the movement that resumes it.
+                if (state.status.needsCpuAwake() || state.isMotionPaused) holdWakeLock() else releaseWakeLock()
                 if (!state.isActive) {
                     goalTickerJob?.cancel()
                     goalTickerJob = null
@@ -259,6 +259,7 @@ class ActivityRecordingService : Service() {
                     status = state.status,
                     kind = state.recordingKind,
                     activityType = activityEntryTypeById(state.activityTypeId),
+                    motionPaused = state.isMotionPaused,
                 )
                 if (plan.location) startLocationUpdates() else stopLocationUpdates()
                 if (plan.pressure) startPressureUpdates() else stopPressureUpdates()
@@ -354,7 +355,6 @@ class ActivityRecordingService : Service() {
         recordingForegroundServiceType(
             kind = recordingKind,
             countsSteps = activityEntryTypeById(activityTypeId)?.supportsStepCounting == true,
-            hasBleDevices = bleDeviceStatuses.isNotEmpty(),
             sdkInt = Build.VERSION.SDK_INT,
         )
 
@@ -491,8 +491,7 @@ class ActivityRecordingService : Service() {
         )
 
         val contentText = notificationText(state)
-        val builder = NotificationCompat.Builder(this, ChannelId)
-            .setSmallIcon(R.drawable.ic_stat_activity_recording)
+        val builder = recordingNotificationBuilder(state.status)
             .setContentTitle(getString(R.string.activity_recording_notification_title))
             .setContentText(contentText)
             .setStyle(NotificationCompat.BigTextStyle().bigText(contentText))
@@ -532,11 +531,8 @@ class ActivityRecordingService : Service() {
                 )
             }
         }
-        builder.addAction(
-            R.drawable.ic_stat_activity_recording,
-            getString(R.string.action_discard),
-            servicePendingIntent(ActionDiscard, RequestDiscard),
-        )
+        // No Discard here: an action runs from the lock screen without an unlock and past the
+        // app lock, and one tap lost the whole workout. Finish, then Discard on the draft, does it.
         return builder.build().apply {
             flags = flags or Notification.FLAG_ONGOING_EVENT or Notification.FLAG_NO_CLEAR
         }
@@ -548,11 +544,14 @@ class ActivityRecordingService : Service() {
         val step = state.currentPlanStep
         return when {
             state.isPlanComplete -> getString(R.string.activity_recording_notification_plan_complete, totalTime)
-            state.status == ActivityRecordingStatus.RESTING -> getString(
-                R.string.activity_recording_notification_plan_resting,
-                formatNotificationElapsed(state.restRemainingDuration(now)),
-                step?.displayLabel(this).orEmpty(),
-            )
+            state.status == ActivityRecordingStatus.RESTING -> {
+                val remaining = formatNotificationElapsed(state.restRemainingDuration(now))
+                if (step != null) {
+                    getString(R.string.activity_recording_notification_plan_resting, remaining, step.displayLabel(this))
+                } else {
+                    getString(R.string.activity_entry_recording_rest_remaining, remaining)
+                }
+            }
             state.status == ActivityRecordingStatus.RECORDING && step != null ->
                 if (step.goalKind == ActivityPlanGoalKind.SECONDS) {
                     getString(
@@ -643,7 +642,7 @@ class ActivityRecordingService : Service() {
                 totalTime,
                 movingTime,
                 distance,
-                getString(R.string.activity_entry_recording_paused),
+                gpsStatus,
             )
             ActivityRecordingStatus.RESTING -> getString(R.string.activity_recording_notification_title)
             ActivityRecordingStatus.IDLE -> getString(R.string.activity_recording_notification_title)
@@ -660,7 +659,7 @@ class ActivityRecordingService : Service() {
 
     private fun createNotificationChannel() {
         val channel = NotificationChannel(
-            ChannelId,
+            RecordingChannelId,
             getString(R.string.activity_recording_notification_channel),
             NotificationManager.IMPORTANCE_LOW,
         )
@@ -674,7 +673,6 @@ class ActivityRecordingService : Service() {
         const val ActionStart = "tech.mmarca.openvitals.action.START_ACTIVITY_RECORDING"
         const val ActionPause = "tech.mmarca.openvitals.action.PAUSE_ACTIVITY_RECORDING"
         const val ActionResume = "tech.mmarca.openvitals.action.RESUME_ACTIVITY_RECORDING"
-        const val ActionDiscard = "tech.mmarca.openvitals.action.DISCARD_ACTIVITY_RECORDING"
         const val ActionStop = "tech.mmarca.openvitals.action.STOP_ACTIVITY_RECORDING"
         const val ActionCompletePlanStep = "tech.mmarca.openvitals.action.COMPLETE_PLAN_STEP"
         const val ActionSkipPlanRest = "tech.mmarca.openvitals.action.SKIP_PLAN_REST"
@@ -698,6 +696,7 @@ private fun formatNotificationElapsed(duration: Duration): String {
 
 private fun ActivityRecordingState.gpsStatusLabelRes(now: Instant): Int =
     when {
+        isMotionPaused -> R.string.activity_entry_recording_motion_paused
         status == ActivityRecordingStatus.PAUSED -> R.string.activity_entry_recording_paused
         isAutoIdle(now) -> R.string.activity_entry_recording_idle
         gpsStatus == ActivityGpsStatus.FIX -> R.string.activity_entry_recording_gps_fix
@@ -728,7 +727,6 @@ private fun Context.recordingSensorUnavailableMessage(sensor: ActivityRecordingS
         ActivityRecordingSensor.NONE -> getString(R.string.activity_recording_error_unsupported_type)
     }
 
-private const val ChannelId = "activity_recording"
 private const val NotificationId = 4027
 private const val LocationSamplingIntervalMillis = 1_000L
 private const val LocationSamplingDistanceMeters = 0f
@@ -736,7 +734,6 @@ private const val GpsLostTimeoutMillis = 30_000L
 private const val RequestOpenApp = 10
 private const val RequestPause = 11
 private const val RequestResume = 12
-private const val RequestDiscard = 13
 private const val RequestCompletePlanStep = 14
 private const val RequestSkipPlanRest = 15
 private const val NotificationTickMillis = 1_000L

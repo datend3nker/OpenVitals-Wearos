@@ -10,8 +10,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.animation.AnimatedVisibility
@@ -131,14 +131,14 @@ private fun List<Int>.step(index: Int, by: Int, field: RecordingGoalField): List
 private fun GoalStepper(label: String?, value: String, onLess: () -> Unit, onMore: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         FilledTonalIconButton(onClick = onLess) {
-            Icon(Icons.Default.Remove, contentDescription = stringResource(R.string.recording_goal_less))
+            Icon(Icons.Outlined.Remove, contentDescription = stringResource(R.string.recording_goal_less))
         }
         Column(modifier = Modifier.weight(1f).padding(horizontal = Spacing.sm)) {
             if (label != null) Text(label, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             Text(value, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         }
         FilledTonalIconButton(onClick = onMore) {
-            Icon(Icons.Default.Add, contentDescription = stringResource(R.string.recording_goal_more))
+            Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.recording_goal_more))
         }
     }
 }
