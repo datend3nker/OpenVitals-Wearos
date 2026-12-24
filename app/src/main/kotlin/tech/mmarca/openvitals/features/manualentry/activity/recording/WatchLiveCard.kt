@@ -75,7 +75,8 @@ internal fun WatchLiveCard(live: WatchLiveState, unitFormatter: UnitFormatter, m
             }
         }
         live.shadowLeadSeconds?.let { seconds ->
-            val ahead = seconds >= 0
+            // Level on time, the metres say which side.
+            val ahead = seconds > 0 || (seconds == 0 && (live.shadowLeadMeters ?: 0) >= 0)
             val meters = live.shadowLeadMeters?.let { unitFormatter.distance(abs(it).toDouble()).text }
             Text(
                 text = listOfNotNull(

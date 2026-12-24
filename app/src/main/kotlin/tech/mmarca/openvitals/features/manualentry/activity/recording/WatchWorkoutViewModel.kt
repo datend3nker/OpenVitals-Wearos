@@ -30,6 +30,8 @@ import tech.mmarca.healthcalculations.model.withRouteDistance
 import tech.mmarca.openlink.OpenLinkRecordingFeature
 import tech.mmarca.openlink.OpenLinkRecordingPhase
 import tech.mmarca.openlink.OpenLinkShadow
+import kotlinx.coroutines.withContext
+import tech.mmarca.openvitals.core.performance.DispatcherProvider
 import tech.mmarca.openvitals.core.performance.runCatchingCancellable
 import tech.mmarca.openvitals.data.repository.contract.ActivityRepository
 import tech.mmarca.openvitals.data.repository.contract.BodyProfilePreferences
@@ -68,6 +70,7 @@ class WatchWorkoutViewModel @Inject constructor(
     private val activities: ActivityRepository,
     private val heart: HeartRepository,
     private val bodyProfile: BodyProfilePreferences,
+    private val dispatchers: DispatcherProvider,
 ) : ViewModel() {
     private val _shadow = MutableStateFlow(ShadowSetupState())
     internal val shadow: StateFlow<ShadowSetupState> = _shadow.asStateFlow()
@@ -105,7 +108,9 @@ class WatchWorkoutViewModel @Inject constructor(
                 activities.loadWorkout(id)?.let { full ->
                     val beats = runCatchingCancellable { heart.loadHeartRateSamples(full.startTime, full.endTime) }.getOrDefault(emptyList())
                     // Only the readings of whoever recorded the workout are taken to be its heart rate.
-                    shadowOf(full, beats.filter { it.source == full.source }, bodyProfile.bodyProfile().weightKg)
+                    val weightKg = bodyProfile.bodyProfile().weightKg
+                    // A long route takes a while to work through: not on the main thread.
+                    withContext(dispatchers.default) { shadowOf(full, beats.filter { it.source == full.source }, weightKg) }
                 }
             }.getOrNull()
             _shadow.update { it.copy(selected = built, loading = false, unusable = built == null) }
