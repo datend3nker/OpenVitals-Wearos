@@ -4716,4 +4716,9 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="shadow_target_label">Obxectivo: canto máis rápido (baleiro: mesmo ritmo)</string>
     <string name="shadow_live_ahead">Vas %1$s por diante da sombra</string>
     <string name="shadow_live_behind">Vas %1$s por detrás da sombra</string>
+    <string name="watch_workout_phone_gps_title">Usar o GPS deste teléfono</string>
+    <string name="watch_workout_phone_gps_body">O reloxo deixa o seu GPS apagado e aforra batería mentres este teléfono, que levas contigo, lle envía as posicións. Volve usar o seu GPS cando deixan de chegar. Tamén require «GPS do teléfono para adestramentos no reloxo» en OpenWatch.</string>
+    <string name="watch_workout_phone_segments_title">Rexistrado polo teléfono</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s, reloxo fóra de alcance</string>
+    <string name="watch_workout_phone_ascent">%1$s de ascenso</string>
 </resources>

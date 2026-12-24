@@ -4707,4 +4707,9 @@
     <string name="shadow_target_label">Objetivo: quanto mais rápido (vazio: mesmo ritmo)</string>
     <string name="shadow_live_ahead">Está %1$s à frente da sombra</string>
     <string name="shadow_live_behind">Está %1$s atrás da sombra</string>
+    <string name="watch_workout_phone_gps_title">Usar o GPS deste telemóvel</string>
+    <string name="watch_workout_phone_gps_body">O relógio deixa o próprio GPS desligado e poupa bateria enquanto este telemóvel, que leva consigo, lhe fornece as posições. Volta a usar o próprio GPS quando deixam de chegar. Também requer «GPS do telemóvel para treinos no relógio» no OpenWatch.</string>
+    <string name="watch_workout_phone_segments_title">Registado pelo telemóvel</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s, relógio fora de alcance</string>
+    <string name="watch_workout_phone_ascent">%1$s de subida</string>
 </resources>

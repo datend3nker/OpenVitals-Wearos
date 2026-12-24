@@ -4645,4 +4645,9 @@
     <string name="shadow_target_label">Eesmärk: kui palju kiiremini (tühi: sama tempo)</string>
     <string name="shadow_live_ahead">Oled varjust %1$s ees</string>
     <string name="shadow_live_behind">Oled varjust %1$s maas</string>
+    <string name="watch_workout_phone_gps_title">Kasuta selle telefoni GPS-i</string>
+    <string name="watch_workout_phone_gps_body">Kell hoiab oma GPS-i väljas ja säästab akut, kuni see kaasas kantav telefon annab talle asukohti. Kui need katkevad, kasutab kell taas oma GPS-i. Vaja on ka OpenWatchi seadet „Telefoni GPS kella treeninguteks“.</string>
+    <string name="watch_workout_phone_segments_title">Salvestatud telefoniga</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s, kell levist väljas</string>
+    <string name="watch_workout_phone_ascent">tõus %1$s</string>
 </resources>

@@ -4610,4 +4610,9 @@
     <string name="shadow_target_label">目标：快多少（留空：相同配速）</string>
     <string name="shadow_live_ahead">你领先影子 %1$s</string>
     <string name="shadow_live_behind">你落后影子 %1$s</string>
+    <string name="watch_workout_phone_gps_title">使用本手机的 GPS</string>
+    <string name="watch_workout_phone_gps_body">当您随身携带的这部手机向手表提供位置时，手表会关闭自身的 GPS 以节省电量。位置中断后，手表会重新使用自身的 GPS。还需在 OpenWatch 中开启“手表训练使用手机 GPS”。</string>
+    <string name="watch_workout_phone_segments_title">由手机记录</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s，手表超出范围</string>
+    <string name="watch_workout_phone_ascent">爬升 %1$s</string>
 </resources>

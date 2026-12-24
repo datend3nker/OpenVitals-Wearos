@@ -3881,4 +3881,9 @@
     <string name="shadow_target_label">Στόχος: πόσο πιο γρήγορα (κενό: ίδιος ρυθμός)</string>
     <string name="shadow_live_ahead">Προηγείστε της σκιάς κατά %1$s</string>
     <string name="shadow_live_behind">Υστερείτε της σκιάς κατά %1$s</string>
+    <string name="watch_workout_phone_gps_title">Χρήση του GPS αυτού του τηλεφώνου</string>
+    <string name="watch_workout_phone_gps_body">Το ρολόι αφήνει το δικό του GPS κλειστό και εξοικονομεί μπαταρία όσο αυτό το τηλέφωνο, που έχετε μαζί σας, του δίνει τις θέσεις. Όταν σταματήσουν, χρησιμοποιεί ξανά το δικό του GPS. Χρειάζεται και το «GPS τηλεφώνου για προπονήσεις ρολογιού» στο OpenWatch.</string>
+    <string name="watch_workout_phone_segments_title">Καταγράφηκε από το τηλέφωνο</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s, ρολόι εκτός εμβέλειας</string>
+    <string name="watch_workout_phone_ascent">ανάβαση %1$s</string>
 </resources>

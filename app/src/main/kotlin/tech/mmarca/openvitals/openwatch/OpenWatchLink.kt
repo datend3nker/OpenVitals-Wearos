@@ -111,15 +111,18 @@ class OpenWatchLink @Inject constructor(
 
     /** The extra binding of [lendLocation]; null while none is held. */
     private var locationBinding: ServiceConnection? = null
+    private var locationSession: String? = null
 
     /**
      * For a watch workout on the phone's GPS: lets OpenWatch start its location service while this app is in front, by a
      * second binding that passes this app's foreground capabilities on (Android 10 and later; before that none is
-     * needed). Only for a host the link already talks to. Ends with [endLocationLoan].
+     * needed). Only for a host the link already talks to. The loan is [sessionId]'s, and ends with [endLocationLoan].
      */
     @Synchronized
-    fun lendLocation() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || locationBinding != null || devices.value.isEmpty()) return
+    fun lendLocation(sessionId: String) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || devices.value.isEmpty()) return
+        locationSession = sessionId
+        if (locationBinding != null) return
         val connection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName?, service: IBinder?) = Unit
             override fun onServiceDisconnected(name: ComponentName?) = Unit
@@ -131,7 +134,10 @@ class OpenWatchLink @Inject constructor(
     }
 
     @Synchronized
-    fun endLocationLoan() {
+    fun endLocationLoan(sessionId: String) {
+        // A later workout's loan is not an earlier one's to end.
+        if (locationSession != sessionId) return
+        locationSession = null
         locationBinding?.let { runCatching { context.unbindService(it) } }
         locationBinding = null
     }

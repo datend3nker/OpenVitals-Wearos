@@ -4677,4 +4677,9 @@
     <string name="shadow_target_label">目標：どれだけ速くするか（空欄：同じペース）</string>
     <string name="shadow_live_ahead">シャドーより%1$sリード</string>
     <string name="shadow_live_behind">シャドーより%1$s遅れ</string>
+    <string name="watch_workout_phone_gps_title">このスマートフォンのGPSを使う</string>
+    <string name="watch_workout_phone_gps_body">携帯しているこのスマートフォンが位置を送る間、ウォッチは自身のGPSをオフにして電池を節約します。位置が届かなくなると、自身のGPSに戻ります。OpenWatchの「ウォッチのトレーニングにスマートフォンのGPSを使う」も必要です。</string>
+    <string name="watch_workout_phone_segments_title">スマートフォンで記録</string>
+    <string name="watch_workout_phone_segment">%1$s～%2$s、ウォッチは圏外</string>
+    <string name="watch_workout_phone_ascent">上り %1$s</string>
 </resources>

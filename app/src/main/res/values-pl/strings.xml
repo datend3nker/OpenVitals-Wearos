@@ -4783,4 +4783,9 @@
     <string name="shadow_target_label">Cel: o ile szybciej (puste: to samo tempo)</string>
     <string name="shadow_live_ahead">Wyprzedzasz cień o %1$s</string>
     <string name="shadow_live_behind">Tracisz do cienia %1$s</string>
+    <string name="watch_workout_phone_gps_title">Używaj GPS tego telefonu</string>
+    <string name="watch_workout_phone_gps_body">Zegarek nie włącza własnego GPS i oszczędza baterię, dopóki ten telefon, który masz przy sobie, przekazuje mu pozycje. Gdy przestają docierać, znów używa własnego GPS. Wymaga też opcji „GPS telefonu dla treningów na zegarku” w OpenWatch.</string>
+    <string name="watch_workout_phone_segments_title">Zarejestrowane przez telefon</string>
+    <string name="watch_workout_phone_segment">%1$s–%2$s, zegarek poza zasięgiem</string>
+    <string name="watch_workout_phone_ascent">podejście %1$s</string>
 </resources>

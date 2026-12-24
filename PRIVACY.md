@@ -1,6 +1,6 @@
 # OpenVitals Privacy Policy
 
-Last updated: December 16, 2026
+Last updated: December 24, 2026
 
 OpenVitals is a local-first Android app for viewing health and fitness data from Health Connect.
 
@@ -112,8 +112,10 @@ any part of this can be switched off.
 - OpenVitals shows the watch OpenWatch syncs on its dashboard (name, battery, last sync)
   and can ask OpenWatch to sync it.
 - For a workout your watch records, you can let this phone give the watch its GPS (off by
-  default). OpenVitals only asks OpenWatch for that; OpenWatch reads the position and sends it
-  to your watch. A finished workout may list the stretches OpenWatch recorded on the phone while
+  default; your choice is kept for later workouts until you change it). OpenVitals asks
+  OpenWatch for that and, on Android 10 and later, holds a second connection to OpenWatch during
+  the workout that lets it start its location service while OpenVitals is in front. OpenWatch
+  reads the position and sends it to your watch. A finished workout may list the stretches OpenWatch recorded on the phone while
   the watch was out of reach (times, distance, ascent); no positions reach OpenVitals for them.
 - Your runs' dynamics, which OpenWatch works out from a Wear OS watch's motion sensors
   (cadence, step-time variation, estimated ground contact and flight time, the impact at the

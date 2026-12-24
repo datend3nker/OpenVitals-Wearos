@@ -13,17 +13,20 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import tech.mmarca.openlink.OpenLinkConnection
 import tech.mmarca.openlink.OpenLinkDevice
 import tech.mmarca.openlink.OpenLinkLiveMetrics
+import tech.mmarca.openlink.OpenLinkRecordingFeature
 import tech.mmarca.openlink.OpenLinkRecordingPhase
 import tech.mmarca.openlink.OpenLinkRecordingState
 import tech.mmarca.openlink.OpenLinkShadow
 import tech.mmarca.openlink.OpenLinkWorkoutSummary
 import tech.mmarca.openvitals.data.repository.contract.BodyProfilePreferences
 import tech.mmarca.openvitals.data.repository.contract.UnitPreferences
+import tech.mmarca.openvitals.features.manualentry.activity.DefaultActivityEntryTypes
 
 /**
  * A workout a watch records for OpenVitals ([OpenLinkRecordingMode.RECORD]), as OpenWatch last
@@ -50,6 +53,14 @@ internal fun recordingDeviceFor(devices: List<OpenLinkDevice>, exerciseType: Int
     devices.firstOrNull {
         it.supportsRecording && it.connection == OpenLinkConnection.CONNECTED && exerciseType in it.exerciseTypes
     }
+
+/**
+ * Whether this start asks for the phone's GPS: the user chose it, [device] offers it and the sport has a route. The
+ * stored choice stays when it does not, for a later workout.
+ */
+internal fun usesPhoneGps(chosen: Boolean, device: OpenLinkDevice?, exerciseType: Int): Boolean =
+    chosen && device.offers(OpenLinkRecordingFeature.PHONE_GPS) &&
+        DefaultActivityEntryTypes.any { it.exerciseType == exerciseType && it.supportsGpsRoute }
 
 /**
  * What a report from OpenWatch makes of the workout held; the same state when it is for another
@@ -125,9 +136,10 @@ class OpenWatchRecordedWorkout @Inject constructor(
             summary = null,
         )
         _state.value = held
-        persist(held)
-        if (phoneGps) link.lendLocation()
-        send(held, goal, shadow)
+        val usesPhoneGps = usesPhoneGps(phoneGps, devices.value.firstOrNull { it.id == deviceId }, exerciseType)
+        persist(held, usesPhoneGps)
+        if (usesPhoneGps) link.lendLocation(held.sessionId)
+        send(held, goal, shadow, usesPhoneGps)
     }
 
     fun pause() = _state.value?.let { link.pauseRecording(it.sessionId) }
@@ -135,7 +147,11 @@ class OpenWatchRecordedWorkout @Inject constructor(
     fun resume() = _state.value?.let { link.resumeRecording(it.sessionId) }
 
     /** The stop is a request: the workout ends when OpenWatch reports it `STOPPED`, with its summary. */
-    fun stop() = _state.value?.let { link.stopRecording(it.sessionId) }
+    fun stop() = _state.value?.let {
+        link.stopRecording(it.sessionId)
+        // The positions are no longer needed, and a last report may never come.
+        link.endLocationLoan(it.sessionId)
+    }
 
     /** The user is done with an ended workout: its card goes away. */
     fun dismiss() {
@@ -151,7 +167,7 @@ class OpenWatchRecordedWorkout @Inject constructor(
         _state.value = next
         if (next.phase.isOver) {
             clearPersisted()
-            link.endLocationLoan()
+            link.endLocationLoan(held.sessionId)
         }
     }
 
@@ -171,14 +187,23 @@ class OpenWatchRecordedWorkout @Inject constructor(
             summary = null,
         )
         _state.value = held
-        send(held)
+        val usesPhoneGps = prefs.getBoolean(KEY_SESSION_PHONE_GPS, false)
+        send(held, phoneGps = usesPhoneGps)
+        if (!usesPhoneGps) return
+        scope.launch {
+            // The loan needs a host the link talks to, and went with the old process.
+            devices.first { it.isNotEmpty() }
+            val now = _state.value
+            if (now?.sessionId == session && !now.phase.isOver) link.lendLocation(session)
+        }
     }
 
-    private fun send(held: WatchWorkoutState, goal: String? = null, shadow: OpenLinkShadow? = null) = link.startRecording(
+    private fun send(held: WatchWorkoutState, goal: String? = null, shadow: OpenLinkShadow? = null, phoneGps: Boolean = false) = link.startRecording(
         watchRecordingRequest(held, goal, watchRecordingProfile(bodyProfile.bodyProfile(), unitPreferences.unitSystem), shadow, phoneGps),
     )
 
-    private fun persist(held: WatchWorkoutState) = prefs.edit {
+    private fun persist(held: WatchWorkoutState, usesPhoneGps: Boolean) = prefs.edit {
+        putBoolean(KEY_SESSION_PHONE_GPS, usesPhoneGps)
         putString(KEY_SESSION, held.sessionId)
         putString(KEY_DEVICE, held.deviceId)
         putInt(KEY_TYPE, held.exerciseType)
@@ -187,6 +212,7 @@ class OpenWatchRecordedWorkout @Inject constructor(
 
     private fun clearPersisted() = prefs.edit {
         remove(KEY_SESSION)
+        remove(KEY_SESSION_PHONE_GPS)
         remove(KEY_DEVICE)
         remove(KEY_TYPE)
         remove(KEY_STARTED_AT)
@@ -197,6 +223,7 @@ class OpenWatchRecordedWorkout @Inject constructor(
         const val SESSION_PREFIX = "openvitals-watch-"
         const val KEY_SESSION = "watch_workout_session"
         const val KEY_PHONE_GPS = "watch_workout_phone_gps"
+        const val KEY_SESSION_PHONE_GPS = "watch_workout_session_phone_gps"
         const val KEY_DEVICE = "watch_workout_device"
         const val KEY_TYPE = "watch_workout_type"
         const val KEY_STARTED_AT = "watch_workout_started_at"
