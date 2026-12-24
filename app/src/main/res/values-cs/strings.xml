@@ -4771,4 +4771,16 @@
     <string name="workout_bulk_export_all">Celá dostupná historie tréninků</string>
     <string name="workout_bulk_export_zip">Uložit soubory GPX do ZIP</string>
     <string name="workout_bulk_export_result">Uloženo: %1$d · Přeskočeno: %2$d · Selhalo: %3$d</string>
+    <string name="shadow_pick">Běžet proti dřívějšímu tréninku</string>
+    <string name="shadow_title">Trénink se stínem</string>
+    <string name="shadow_chosen">Proti %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">Bez stínu</string>
+    <string name="shadow_none">Za poslední rok není žádný dřívější trénink tohoto sportu s použitelnou trasou.</string>
+    <string name="shadow_routes_withheld">Některé tréninky mají trasu, kterou tato aplikace zatím nesmí číst. Povolte v Health Connect přístup ke všem trasám.</string>
+    <string name="shadow_unusable">Trasu tohoto tréninku nelze použít.</string>
+    <string name="shadow_unit_percent">% rychleji</string>
+    <string name="shadow_unit_seconds_per_km">s/km rychleji</string>
+    <string name="shadow_target_label">Cíl: o kolik rychleji (prázdné: stejné tempo)</string>
+    <string name="shadow_live_ahead">Před stínem máte náskok %1$s</string>
+    <string name="shadow_live_behind">Za stínem zaostáváte o %1$s</string>
 </resources>

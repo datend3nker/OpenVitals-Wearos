@@ -3869,4 +3869,16 @@
     <string name="workout_bulk_export_all">Όλο το διαθέσιμο ιστορικό προπονήσεων</string>
     <string name="workout_bulk_export_zip">Αποθήκευση αρχείων GPX σε ZIP</string>
     <string name="workout_bulk_export_result">Αποθηκεύτηκαν: %1$d · Παραλείφθηκαν: %2$d · Απέτυχαν: %3$d</string>
+    <string name="shadow_pick">Τρέξιμο με αντίπαλο μια προηγούμενη προπόνηση</string>
+    <string name="shadow_title">Προπόνηση με σκιά</string>
+    <string name="shadow_chosen">Έναντι %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">Χωρίς σκιά</string>
+    <string name="shadow_none">Τον τελευταίο χρόνο δεν υπάρχει προηγούμενη προπόνηση αυτού του αθλήματος με αξιοποιήσιμη διαδρομή.</string>
+    <string name="shadow_routes_withheld">Ορισμένες προπονήσεις έχουν διαδρομή που η εφαρμογή δεν επιτρέπεται ακόμη να διαβάσει. Επιτρέψτε την πρόσβαση σε όλες τις διαδρομές στο Health Connect.</string>
+    <string name="shadow_unusable">Η διαδρομή αυτής της προπόνησης δεν μπορεί να χρησιμοποιηθεί.</string>
+    <string name="shadow_unit_percent">% πιο γρήγορα</string>
+    <string name="shadow_unit_seconds_per_km">δ/χλμ πιο γρήγορα</string>
+    <string name="shadow_target_label">Στόχος: πόσο πιο γρήγορα (κενό: ίδιος ρυθμός)</string>
+    <string name="shadow_live_ahead">Προηγείστε της σκιάς κατά %1$s</string>
+    <string name="shadow_live_behind">Υστερείτε της σκιάς κατά %1$s</string>
 </resources>

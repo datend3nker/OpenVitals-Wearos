@@ -100,7 +100,8 @@ internal fun ActivityRecordingSetupScreen(
     var onWatch by rememberSaveable(selectedType.id) { mutableStateOf(false) }
     val watchMode = onWatch && watchDevice != null && state.guidedPlan == null
     var watchPlanText by rememberSaveable { mutableStateOf("") }
-    val watchPlan = if (watchMode) WatchWorkoutPlan.parse(watchPlanText) else WatchWorkoutPlan.Parsed.Empty
+    val watchShadow = watchShadowSetup(watchDevice.takeIf { watchMode }, selectedType.exerciseType)
+    val watchPlan = if (watchMode && !watchShadow.chosen) WatchWorkoutPlan.parse(watchPlanText) else WatchWorkoutPlan.Parsed.Empty
     var restSecondsText by rememberSaveable(selectedType.id) { mutableStateOf("") }
     var withoutGps by rememberSaveable(selectedType.id) { mutableStateOf(false) }
     var hrrTest by rememberSaveable(selectedType.id) { mutableStateOf(false) }
@@ -183,9 +184,7 @@ internal fun ActivityRecordingSetupScreen(
                     typeKey = selectedType.id,
                 )
             }
-            if (watchMode) {
-                WatchWorkoutPlanField(text = watchPlanText, invalid = watchPlan == WatchWorkoutPlan.Parsed.Invalid, onTextChange = { watchPlanText = it })
-            }
+            if (watchMode) WatchGoalFields(watchShadow, unitFormatter, watchPlanText, watchPlan == WatchWorkoutPlan.Parsed.Invalid) { watchPlanText = it }
             if (!watchMode) RecordingGuidancePanel(
                 activityType = selectedType,
                 sensorReadiness = sensorReadiness,
@@ -311,7 +310,7 @@ internal fun ActivityRecordingSetupScreen(
                         }
                     }
                 },
-                enabled = if (guidedPlan != null || watchMode) baseEnabled && watchPlan != WatchWorkoutPlan.Parsed.Invalid else enabled,
+                enabled = if (guidedPlan != null || watchMode) baseEnabled && watchPlan != WatchWorkoutPlan.Parsed.Invalid && watchShadow?.loading != true else enabled,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(

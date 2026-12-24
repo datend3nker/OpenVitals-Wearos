@@ -4772,4 +4772,16 @@
     <string name="workout_bulk_export_all">Вся доступная история тренировок</string>
     <string name="workout_bulk_export_zip">Сохранить файлы GPX в ZIP</string>
     <string name="workout_bulk_export_result">Сохранено: %1$d · Пропущено: %2$d · Ошибок: %3$d</string>
+    <string name="shadow_pick">Бежать против прошлой тренировки</string>
+    <string name="shadow_title">Тренировка с тенью</string>
+    <string name="shadow_chosen">Против: %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">Без тени</string>
+    <string name="shadow_none">За последний год нет прошлых тренировок этого вида спорта с пригодным маршрутом.</string>
+    <string name="shadow_routes_withheld">У некоторых тренировок есть маршрут, который приложению пока нельзя читать. Разрешите доступ ко всем маршрутам в Health Connect.</string>
+    <string name="shadow_unusable">Маршрут этой тренировки использовать нельзя.</string>
+    <string name="shadow_unit_percent">% быстрее</string>
+    <string name="shadow_unit_seconds_per_km">с/км быстрее</string>
+    <string name="shadow_target_label">Цель: насколько быстрее (пусто: тот же темп)</string>
+    <string name="shadow_live_ahead">Вы опережаете тень на %1$s</string>
+    <string name="shadow_live_behind">Вы отстаёте от тени на %1$s</string>
 </resources>

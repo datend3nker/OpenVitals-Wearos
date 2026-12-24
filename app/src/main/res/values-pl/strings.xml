@@ -4771,4 +4771,16 @@
     <string name="workout_bulk_export_all">Cała dostępna historia treningów</string>
     <string name="workout_bulk_export_zip">Zapisz pliki GPX w ZIP</string>
     <string name="workout_bulk_export_result">Zapisano: %1$d · Pominięto: %2$d · Niepowodzenia: %3$d</string>
+    <string name="shadow_pick">Biegnij przeciwko wcześniejszemu treningowi</string>
+    <string name="shadow_title">Trening z cieniem</string>
+    <string name="shadow_chosen">Przeciwko %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">Bez cienia</string>
+    <string name="shadow_none">W ostatnim roku nie ma wcześniejszego treningu tego sportu z trasą nadającą się do użycia.</string>
+    <string name="shadow_routes_withheld">Niektóre treningi mają trasę, której ta aplikacja nie może jeszcze odczytać. Zezwól w Health Connect na dostęp do wszystkich tras.</string>
+    <string name="shadow_unusable">Trasy tego treningu nie można użyć.</string>
+    <string name="shadow_unit_percent">% szybciej</string>
+    <string name="shadow_unit_seconds_per_km">s/km szybciej</string>
+    <string name="shadow_target_label">Cel: o ile szybciej (puste: to samo tempo)</string>
+    <string name="shadow_live_ahead">Wyprzedzasz cień o %1$s</string>
+    <string name="shadow_live_behind">Tracisz do cienia %1$s</string>
 </resources>

@@ -531,4 +531,16 @@
     <string name="activity_entry_recording_stay_paused">להישאר בהשהיה</string>
     <string name="workout_plan_keep_last_rest_title">שמירת המנוחה האחרונה</string>
     <string name="workout_plan_keep_last_rest_body">כשמתחילים את התוכנית, גם המנוחה שאחרי התרגיל האחרון נספרת לאחור לפני שהתוכנית מסתיימת.</string>
+    <string name="shadow_pick">ריצה מול אימון קודם</string>
+    <string name="shadow_title">אימון צל</string>
+    <string name="shadow_chosen">מול %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">בלי צל</string>
+    <string name="shadow_none">בשנה האחרונה אין אימון קודם בענף הזה עם מסלול שניתן להשתמש בו.</string>
+    <string name="shadow_routes_withheld">לחלק מהאימונים יש מסלול שהאפליקציה עדיין לא רשאית לקרוא. אפשרו גישה לכל המסלולים ב-Health Connect.</string>
+    <string name="shadow_unusable">אי אפשר להשתמש במסלול של האימון הזה.</string>
+    <string name="shadow_unit_percent">% מהר יותר</string>
+    <string name="shadow_unit_seconds_per_km">שנ׳/ק״מ מהר יותר</string>
+    <string name="shadow_target_label">יעד: בכמה מהר יותר (ריק: אותו קצב)</string>
+    <string name="shadow_live_ahead">אתם מקדימים את הצל ב-%1$s</string>
+    <string name="shadow_live_behind">אתם מפגרים אחרי הצל ב-%1$s</string>
 </resources>

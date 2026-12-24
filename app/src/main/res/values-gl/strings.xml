@@ -4704,4 +4704,16 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="workout_bulk_export_all">Todo o historial de adestramentos dispoñible</string>
     <string name="workout_bulk_export_zip">Gardar os GPX nun ZIP</string>
     <string name="workout_bulk_export_result">Gardados: %1$d · Omitidos: %2$d · Fallidos: %3$d</string>
+    <string name="shadow_pick">Correr contra un adestramento anterior</string>
+    <string name="shadow_title">Adestramento con sombra</string>
+    <string name="shadow_chosen">Contra %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">Sen sombra</string>
+    <string name="shadow_none">No último ano non hai ningún adestramento anterior deste deporte cunha ruta utilizable.</string>
+    <string name="shadow_routes_withheld">Algúns adestramentos teñen unha ruta que esta aplicación aínda non pode ler. Permite o acceso a todas as rutas en Health Connect.</string>
+    <string name="shadow_unusable">A ruta deste adestramento non se pode usar.</string>
+    <string name="shadow_unit_percent">% máis rápido</string>
+    <string name="shadow_unit_seconds_per_km">s/km máis rápido</string>
+    <string name="shadow_target_label">Obxectivo: canto máis rápido (baleiro: mesmo ritmo)</string>
+    <string name="shadow_live_ahead">Vas %1$s por diante da sombra</string>
+    <string name="shadow_live_behind">Vas %1$s por detrás da sombra</string>
 </resources>

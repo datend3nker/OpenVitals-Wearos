@@ -4630,4 +4630,16 @@
     <string name="workout_bulk_export_all">Alle beschikbare trainingen</string>
     <string name="workout_bulk_export_zip">GPX-bestanden opslaan als ZIP</string>
     <string name="workout_bulk_export_result">Opgeslagen: %1$d · Overgeslagen: %2$d · Mislukt: %3$d</string>
+    <string name="shadow_pick">Lopen tegen een eerdere training</string>
+    <string name="shadow_title">Schaduwtraining</string>
+    <string name="shadow_chosen">Tegen %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">Zonder schaduw</string>
+    <string name="shadow_none">In het afgelopen jaar is er geen eerdere training van deze sport met een bruikbare route.</string>
+    <string name="shadow_routes_withheld">Sommige trainingen hebben een route die deze app nog niet mag lezen. Sta in Health Connect toegang tot alle routes toe.</string>
+    <string name="shadow_unusable">De route van deze training kan niet worden gebruikt.</string>
+    <string name="shadow_unit_percent">% sneller</string>
+    <string name="shadow_unit_seconds_per_km">s/km sneller</string>
+    <string name="shadow_target_label">Doel: hoeveel sneller (leeg: zelfde tempo)</string>
+    <string name="shadow_live_ahead">Je ligt %1$s voor op de schaduw</string>
+    <string name="shadow_live_behind">Je ligt %1$s achter op de schaduw</string>
 </resources>

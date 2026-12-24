@@ -4633,4 +4633,16 @@
     <string name="workout_bulk_export_all">Kogu saadaval olev treeninguajalugu</string>
     <string name="workout_bulk_export_zip">Salvesta GPX-failid ZIP-i</string>
     <string name="workout_bulk_export_result">Salvestatud: %1$d · Vahele jäetud: %2$d · Nurjus: %3$d</string>
+    <string name="shadow_pick">Jookse varasema treeningu vastu</string>
+    <string name="shadow_title">Varjutreening</string>
+    <string name="shadow_chosen">Vastu: %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">Ilma varjuta</string>
+    <string name="shadow_none">Viimasest aastast pole selle spordiala varasemat treeningut kasutatava marsruudiga.</string>
+    <string name="shadow_routes_withheld">Mõnel treeningul on marsruut, mida see rakendus veel lugeda ei tohi. Luba Health Connectis juurdepääs kõigile marsruutidele.</string>
+    <string name="shadow_unusable">Selle treeningu marsruuti ei saa kasutada.</string>
+    <string name="shadow_unit_percent">% kiiremini</string>
+    <string name="shadow_unit_seconds_per_km">s/km kiiremini</string>
+    <string name="shadow_target_label">Eesmärk: kui palju kiiremini (tühi: sama tempo)</string>
+    <string name="shadow_live_ahead">Oled varjust %1$s ees</string>
+    <string name="shadow_live_behind">Oled varjust %1$s maas</string>
 </resources>

@@ -4598,4 +4598,16 @@
     <string name="workout_bulk_export_all">全部可用锻炼历史记录</string>
     <string name="workout_bulk_export_zip">将 GPX 文件保存到 ZIP</string>
     <string name="workout_bulk_export_result">已保存：%1$d · 已跳过：%2$d · 失败：%3$d</string>
+    <string name="shadow_pick">与以往的训练比赛</string>
+    <string name="shadow_title">影子训练</string>
+    <string name="shadow_chosen">对比 %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">不使用影子</string>
+    <string name="shadow_none">过去一年中没有带可用路线的同类运动训练。</string>
+    <string name="shadow_routes_withheld">部分训练的路线此应用尚无权读取。请在 Health Connect 中允许访问所有路线。</string>
+    <string name="shadow_unusable">无法使用此训练的路线。</string>
+    <string name="shadow_unit_percent">% 更快</string>
+    <string name="shadow_unit_seconds_per_km">秒/公里 更快</string>
+    <string name="shadow_target_label">目标：快多少（留空：相同配速）</string>
+    <string name="shadow_live_ahead">你领先影子 %1$s</string>
+    <string name="shadow_live_behind">你落后影子 %1$s</string>
 </resources>

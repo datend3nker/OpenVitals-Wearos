@@ -4698,4 +4698,16 @@
     <string name="workout_bulk_export_all">Tutto lo storico disponibile</string>
     <string name="workout_bulk_export_zip">Salva i GPX in uno ZIP</string>
     <string name="workout_bulk_export_result">Salvati: %1$d · Ignorati: %2$d · Non riusciti: %3$d</string>
+    <string name="shadow_pick">Corri contro un allenamento precedente</string>
+    <string name="shadow_title">Allenamento ombra</string>
+    <string name="shadow_chosen">Contro %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">Senza ombra</string>
+    <string name="shadow_none">Nell’ultimo anno non c’è un allenamento precedente di questo sport con un percorso utilizzabile.</string>
+    <string name="shadow_routes_withheld">Alcuni allenamenti hanno un percorso che questa app non può ancora leggere. Consenti l’accesso a tutti i percorsi in Health Connect.</string>
+    <string name="shadow_unusable">Il percorso di questo allenamento non si può usare.</string>
+    <string name="shadow_unit_percent">% più veloce</string>
+    <string name="shadow_unit_seconds_per_km">s/km più veloce</string>
+    <string name="shadow_target_label">Obiettivo: quanto più veloce (vuoto: stesso ritmo)</string>
+    <string name="shadow_live_ahead">Sei in vantaggio di %1$s sull’ombra</string>
+    <string name="shadow_live_behind">Sei in ritardo di %1$s sull’ombra</string>
 </resources>

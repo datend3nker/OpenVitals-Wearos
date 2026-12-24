@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import java.util.Locale
+import kotlin.math.abs
 import tech.mmarca.openvitals.R
 import tech.mmarca.openvitals.core.presentation.UnitFormatter
 import tech.mmarca.openvitals.openwatch.WatchLiveState
@@ -72,6 +73,19 @@ internal fun WatchLiveCard(live: WatchLiveState, unitFormatter: UnitFormatter, m
                 row.forEach { figure -> LiveFigure(figure, Modifier.weight(1f)) }
                 if (row.size == 1) Box(Modifier.weight(1f))
             }
+        }
+        live.shadowLeadSeconds?.let { seconds ->
+            // Level on time, the metres say which side.
+            val ahead = seconds > 0 || (seconds == 0 && (live.shadowLeadMeters ?: 0) >= 0)
+            val meters = live.shadowLeadMeters?.let { unitFormatter.distance(abs(it).toDouble()).text }
+            Text(
+                text = listOfNotNull(
+                    stringResource(if (ahead) R.string.shadow_live_ahead else R.string.shadow_live_behind, clock(abs(seconds))),
+                    meters,
+                ).joinToString(" · "),
+                style = MaterialTheme.typography.titleMedium,
+                color = if (ahead) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+            )
         }
         live.stepNumber?.let { step ->
             val left = live.stepRemainingSeconds?.let { stringResource(R.string.watch_live_step_left, clock(it)) }

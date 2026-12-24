@@ -4665,4 +4665,16 @@
     <string name="workout_bulk_export_all">利用可能なワークアウト履歴すべて</string>
     <string name="workout_bulk_export_zip">GPX ファイルを ZIP に保存</string>
     <string name="workout_bulk_export_result">保存: %1$d · スキップ: %2$d · 失敗: %3$d</string>
+    <string name="shadow_pick">過去のワークアウトと競う</string>
+    <string name="shadow_title">シャドートレーニング</string>
+    <string name="shadow_chosen">対戦相手 %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">シャドーなし</string>
+    <string name="shadow_none">過去1年間に、使えるルートを持つこのスポーツのワークアウトはありません。</string>
+    <string name="shadow_routes_withheld">このアプリがまだ読み取れないルートを持つワークアウトがあります。Health Connectですべてのルートへのアクセスを許可してください。</string>
+    <string name="shadow_unusable">このワークアウトのルートは使えません。</string>
+    <string name="shadow_unit_percent">% 速く</string>
+    <string name="shadow_unit_seconds_per_km">秒/km 速く</string>
+    <string name="shadow_target_label">目標：どれだけ速くするか（空欄：同じペース）</string>
+    <string name="shadow_live_ahead">シャドーより%1$sリード</string>
+    <string name="shadow_live_behind">シャドーより%1$s遅れ</string>
 </resources>

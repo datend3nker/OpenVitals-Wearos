@@ -4633,4 +4633,16 @@
     <string name="workout_bulk_export_all">Koko käytettävissä oleva harjoitushistoria</string>
     <string name="workout_bulk_export_zip">Tallenna GPX-tiedostot ZIP-pakettiin</string>
     <string name="workout_bulk_export_result">Tallennettu: %1$d · Ohitettu: %2$d · Epäonnistui: %3$d</string>
+    <string name="shadow_pick">Juokse aiempaa harjoitusta vastaan</string>
+    <string name="shadow_title">Varjoharjoitus</string>
+    <string name="shadow_chosen">Vastassa %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">Ilman varjoa</string>
+    <string name="shadow_none">Viimeisen vuoden ajalta ei ole tämän lajin aiempaa harjoitusta, jossa olisi käyttökelpoinen reitti.</string>
+    <string name="shadow_routes_withheld">Joillakin harjoituksilla on reitti, jota tämä sovellus ei vielä saa lukea. Salli Health Connectissa pääsy kaikkiin reitteihin.</string>
+    <string name="shadow_unusable">Tämän harjoituksen reittiä ei voi käyttää.</string>
+    <string name="shadow_unit_percent">% nopeammin</string>
+    <string name="shadow_unit_seconds_per_km">s/km nopeammin</string>
+    <string name="shadow_target_label">Tavoite: kuinka paljon nopeammin (tyhjä: sama vauhti)</string>
+    <string name="shadow_live_ahead">Olet %1$s varjoa edellä</string>
+    <string name="shadow_live_behind">Olet %1$s varjoa jäljessä</string>
 </resources>

@@ -4701,4 +4701,16 @@
     <string name="workout_bulk_export_all">Tout l’historique de séances disponible</string>
     <string name="workout_bulk_export_zip">Enregistrer les GPX dans un ZIP</string>
     <string name="workout_bulk_export_result">Enregistrés : %1$d · Ignorés : %2$d · Échecs : %3$d</string>
+    <string name="shadow_pick">Courir contre une séance précédente</string>
+    <string name="shadow_title">Entraînement fantôme</string>
+    <string name="shadow_chosen">Contre %1$s · %2$s · %3$s</string>
+    <string name="shadow_without">Sans fantôme</string>
+    <string name="shadow_none">Aucune séance précédente de ce sport avec un itinéraire utilisable sur l’année écoulée.</string>
+    <string name="shadow_routes_withheld">Certaines séances ont un itinéraire que cette application ne peut pas encore lire. Autorisez l’accès à tous les itinéraires dans Health Connect.</string>
+    <string name="shadow_unusable">L’itinéraire de cette séance ne peut pas être utilisé.</string>
+    <string name="shadow_unit_percent">% plus vite</string>
+    <string name="shadow_unit_seconds_per_km">s/km plus vite</string>
+    <string name="shadow_target_label">Objectif : combien plus vite (vide : même allure)</string>
+    <string name="shadow_live_ahead">Vous avez %1$s d’avance sur le fantôme</string>
+    <string name="shadow_live_behind">Vous avez %1$s de retard sur le fantôme</string>
 </resources>
