@@ -21,6 +21,7 @@ import tech.mmarca.openvitals.core.presentation.DisplayValue
 import tech.mmarca.openvitals.domain.model.FastingKind
 import tech.mmarca.openvitals.domain.model.PlannerSettings
 import tech.mmarca.openvitals.domain.preferences.DashboardWidgetSize
+import tech.mmarca.openvitals.features.planner.clockText
 import tech.mmarca.openvitals.features.planner.titleRes
 
 private const val TickMillis = 30_000L
@@ -92,7 +93,7 @@ private fun plannerHeadline(
         // A running fast is shown even while a value screening needs is unknown.
         active != null && now >= active.goalAt ->
             "" to stringResource(R.string.fasting_notification_goal_title)
-        active != null -> formatters.shortTime().format(active.goalAt.atZone(zone)).let {
+        active != null -> clockText(active.goalAt, now, formatters).let {
             it to stringResource(R.string.planner_fast_until)
         }
         window != null -> {
@@ -114,15 +115,14 @@ private fun plannerLines(
 ): List<DashboardTileLine> {
     val tint = MaterialTheme.colorScheme.onSurfaceVariant
     val time = formatters.shortTime()
-    val zone = ZoneId.systemDefault()
     return listOfNotNull(
         settings.goal?.let { DashboardTileLine(Icons.Outlined.Flag, tint, null, stringResource(it.titleRes())) },
         settings.shownWindow()?.let {
             val times = time.format(settings.fasting.eatingStart) + "–" + time.format(settings.fasting.eatingEnd)
             DashboardTileLine(Icons.Outlined.Schedule, tint, null, stringResource(R.string.planner_eating_window) + " " + times)
         },
-        settings.activeFast?.takeIf { now < it.goalAt }?.let {
-            val since = time.format(it.start.atZone(zone))
+        settings.activeFast?.let {
+            val since = clockText(it.start, now, formatters)
             DashboardTileLine(Icons.Outlined.Timer, tint, null, stringResource(R.string.planner_fast_since, since))
         },
     )

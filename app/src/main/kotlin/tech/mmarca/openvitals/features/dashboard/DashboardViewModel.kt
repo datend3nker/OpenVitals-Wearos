@@ -376,13 +376,14 @@ class DashboardViewModel @Inject constructor(
         val showOpenVitalsCalculatedCalories = prefs.showOpenVitalsCalculatedCalories
         val dailyGoals = prefs.dashboardDailyGoals()
         permissionPromptDismissedForLoad = false
-        val current = _uiState.value
         val availability = repository.availability()
         val granted = if (availability == HealthConnectAvailability.AVAILABLE) {
             repository.grantedPermissions()
         } else {
             emptySet()
         }
+        // Read after the suspending calls, so a tile that changed meanwhile is not put back.
+        val current = _uiState.value
         _uiState.value = current.copy(
             selectedDate = clampedDate,
             isRefreshing = true,
@@ -650,12 +651,16 @@ class DashboardViewModel @Inject constructor(
         rebuildDisplay()
     }
 
+    private var displayRebuild: kotlinx.coroutines.Job? = null
+
     private fun rebuildDisplay() {
         val current = _uiState.value
         val data = current.data ?: return
-        viewModelScope.launch {
+        // Only the latest rebuild may publish, and only for the day it was built from.
+        displayRebuild?.cancel()
+        displayRebuild = viewModelScope.launch {
             val display = buildDisplay(data, current.dailyGoals, current.loadingWidgets)
-            _uiState.update { it.copy(display = display) }
+            _uiState.update { if (it.data === data) it.copy(display = display) else it }
         }
     }
 

@@ -109,7 +109,7 @@ internal fun FastingTab(
 
 /** A clock time, with the weekday in front when it is not today. */
 @Composable
-private fun clockText(at: Instant, now: Instant, formatter: DateTimeFormatterProvider): String {
+internal fun clockText(at: Instant, now: Instant, formatter: DateTimeFormatterProvider): String {
     val zone = ZoneId.systemDefault()
     val locale = LocalLocale.current.platformLocale
     val local = at.atZone(zone)
