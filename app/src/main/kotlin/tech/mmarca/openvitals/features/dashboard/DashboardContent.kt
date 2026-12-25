@@ -115,7 +115,6 @@ internal fun DashboardContent(
     onResizeWidget: (DashboardWidgetId, DashboardWidgetSize) -> Unit = { _, _ -> },
     /** The size sheet opened for a tile: time to read what its chart sizes draw. */
     onPreviewWidgetSizes: (DashboardWidgetId) -> Unit = {},
-    plannerEntry: @Composable (Modifier) -> Unit = {},
 ) {
     val zone = ZoneId.systemDefault()
     val specWidgetIds = remember(dashboardWidgets, isEditingDashboard) {
@@ -265,19 +264,6 @@ internal fun DashboardContent(
                 }
 
                 // The sensor-status card is absent: the top-bar battery action is the entry point.
-
-                if (!isEditingDashboard) {
-                    item(key = "planner") {
-                        plannerEntry(
-                            Modifier.padding(
-                                start = DashboardScreenPadding,
-                                end = DashboardScreenPadding,
-                                top = Spacing.md,
-                                bottom = Spacing.sm,
-                            ),
-                        )
-                    }
-                }
 
                 dashboardActivitiesToday(
                     // The old day's workouts must not sit under the new day's date.

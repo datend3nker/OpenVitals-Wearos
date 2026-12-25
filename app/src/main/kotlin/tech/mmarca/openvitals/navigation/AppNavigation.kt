@@ -72,7 +72,6 @@ import tech.mmarca.openvitals.features.sleep.SleepDetailScreen
 import tech.mmarca.openvitals.features.sleep.SleepDetailViewModel
 import tech.mmarca.openvitals.features.sleep.SleepScreen
 import tech.mmarca.openvitals.features.sleep.SleepViewModel
-import tech.mmarca.openvitals.features.planner.DashboardPlannerEntry
 import tech.mmarca.openvitals.ui.components.MetricAction
 import tech.mmarca.openvitals.ui.components.OpenVitalsAdaptiveScaffold
 import tech.mmarca.openvitals.ui.components.OpenVitalsNavigationDestination
@@ -384,13 +383,6 @@ fun AppNavigation(
                     onStartActivity = {
                         navController.navigate(
                             Screen.ActivityEntry.createRoute(mode = Screen.ActivityEntryMode.RECORD),
-                        )
-                    },
-                    plannerEntry = { modifier ->
-                        DashboardPlannerEntry(
-                            dateTimeFormatterProvider = dateTimeFormatterProvider,
-                            onOpen = { navController.navigate(Screen.Planner.route) },
-                            modifier = modifier,
                         )
                     },
                 )
@@ -875,5 +867,6 @@ private fun metricTitleRes(metricId: DashboardWidgetId): Int =
         DashboardWidgetId.MEDICAL_RECORDS -> R.string.medical_records_title
         DashboardWidgetId.OPENWATCH -> R.string.metric_watch
         DashboardWidgetId.MEDICATIONS -> R.string.medications_title
+        DashboardWidgetId.PLANNER -> R.string.screen_planner
     }
 

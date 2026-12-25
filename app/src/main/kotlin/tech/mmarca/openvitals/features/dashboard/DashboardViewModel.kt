@@ -78,6 +78,7 @@ class DashboardViewModel @Inject constructor(
     private val writeEpoch: tech.mmarca.openvitals.core.performance.HealthDataWriteEpoch? = null,
     private val widgetSizePrefs: DashboardWidgetSizePreferences? = null,
     private val medications: tech.mmarca.openvitals.data.repository.contract.MedicationRepository? = null,
+    private val planner: tech.mmarca.openvitals.data.repository.contract.PlannerPreferences? = null,
 ) : ViewModel() {
 
     val minimumOnboardingPermissions get() = repository.minimumOnboardingPermissions
@@ -134,6 +135,7 @@ class DashboardViewModel @Inject constructor(
     init {
         observeOpenWatch()
         observeMedications()
+        observePlanner()
         observeBodyEnergyRebuild()
         observeRateLimit()
         observeMirror()
@@ -205,6 +207,19 @@ class DashboardViewModel @Inject constructor(
             link.tile.collect { tile ->
                 if (tile != _uiState.value.openWatch) {
                     _uiState.update { it.copy(openWatch = tile) }
+                    rebuildDisplay()
+                }
+            }
+        }
+    }
+
+    /** The planner tile follows the stored plan. */
+    private fun observePlanner() {
+        val preferences = planner ?: return
+        viewModelScope.launch {
+            preferences.settings.collect { settings ->
+                if (settings != _uiState.value.planner) {
+                    _uiState.update { it.copy(planner = settings) }
                     rebuildDisplay()
                 }
             }
@@ -748,6 +763,7 @@ class DashboardViewModel @Inject constructor(
             medicalRecordsAvailable = medicalRecords?.isAvailable() == true,
             openWatch = _uiState.value.openWatch,
             medications = _uiState.value.medications,
+            planner = _uiState.value.planner,
             countHydration = prefs.hydrationCountsInReadiness,
         )
             // A reload marks every tile loading. Without the last answers, the sort would reshuffle.

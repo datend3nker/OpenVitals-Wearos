@@ -202,4 +202,6 @@
     </plurals>
     <string name="planner_trends_range">Between %1$s and %2$s</string>
     <string name="planner_trends_chart_description">%1$s over the period, between %2$s and %3$s</string>
+    <string name="planner_fast_until">Fasting until</string>
+    <string name="planner_fast_since">Fasting since %1$s</string>
 </resources>

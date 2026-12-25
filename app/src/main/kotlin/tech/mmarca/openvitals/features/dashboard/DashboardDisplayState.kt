@@ -34,6 +34,8 @@ data class DashboardWidgetDisplayModel(
     val openWatch: tech.mmarca.openvitals.openwatch.OpenWatchTileDisplay? = null,
     /** Today's doses and the next one, for [DashboardWidgetId.MEDICATIONS]. */
     val medications: tech.mmarca.openvitals.features.medications.MedicationsTileDisplay? = null,
+    /** The stored plan, for [DashboardWidgetId.PLANNER]; the tile reads it against the clock. */
+    val planner: tech.mmarca.openvitals.domain.model.PlannerSettings? = null,
     val measurementSubtitle: String? = null,
     /** Consumed-today figure shown under the active-caffeine headline. */
     val caffeineConsumedTodayMg: Long? = null,
@@ -167,6 +169,7 @@ internal fun DashboardWidgetDisplayModel.showsNoDataMessage(): Boolean = when {
     id == DashboardWidgetId.MEDICAL_RECORDS -> false
     id == DashboardWidgetId.OPENWATCH -> openWatch == null
     id == DashboardWidgetId.MEDICATIONS -> medications == null
+    id == DashboardWidgetId.PLANNER -> false
     id == DashboardWidgetId.STRESS -> stress == null
     id == DashboardWidgetId.WEEKLY_CARDIO_LOAD || id == DashboardWidgetId.CARDIO_LOAD ->
         weeklyCardioLoad == null
