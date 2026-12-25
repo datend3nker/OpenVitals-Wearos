@@ -78,6 +78,7 @@ class DashboardViewModel @Inject constructor(
     private val writeEpoch: tech.mmarca.openvitals.core.performance.HealthDataWriteEpoch? = null,
     private val widgetSizePrefs: DashboardWidgetSizePreferences? = null,
     private val medications: tech.mmarca.openvitals.data.repository.contract.MedicationRepository? = null,
+    private val planner: tech.mmarca.openvitals.data.repository.contract.PlannerPreferences? = null,
 ) : ViewModel() {
 
     val minimumOnboardingPermissions get() = repository.minimumOnboardingPermissions
@@ -134,6 +135,7 @@ class DashboardViewModel @Inject constructor(
     init {
         observeOpenWatch()
         observeMedications()
+        observePlanner()
         observeBodyEnergyRebuild()
         observeRateLimit()
         observeMirror()
@@ -205,6 +207,19 @@ class DashboardViewModel @Inject constructor(
             link.tile.collect { tile ->
                 if (tile != _uiState.value.openWatch) {
                     _uiState.update { it.copy(openWatch = tile) }
+                    rebuildDisplay()
+                }
+            }
+        }
+    }
+
+    /** The planner tile follows the stored plan. */
+    private fun observePlanner() {
+        val preferences = planner ?: return
+        viewModelScope.launch {
+            preferences.settings.collect { settings ->
+                if (settings != _uiState.value.planner) {
+                    _uiState.update { it.copy(planner = settings) }
                     rebuildDisplay()
                 }
             }
@@ -361,13 +376,14 @@ class DashboardViewModel @Inject constructor(
         val showOpenVitalsCalculatedCalories = prefs.showOpenVitalsCalculatedCalories
         val dailyGoals = prefs.dashboardDailyGoals()
         permissionPromptDismissedForLoad = false
-        val current = _uiState.value
         val availability = repository.availability()
         val granted = if (availability == HealthConnectAvailability.AVAILABLE) {
             repository.grantedPermissions()
         } else {
             emptySet()
         }
+        // Read after the suspending calls, so a tile that changed meanwhile is not put back.
+        val current = _uiState.value
         _uiState.value = current.copy(
             selectedDate = clampedDate,
             isRefreshing = true,
@@ -635,12 +651,16 @@ class DashboardViewModel @Inject constructor(
         rebuildDisplay()
     }
 
+    private var displayRebuild: kotlinx.coroutines.Job? = null
+
     private fun rebuildDisplay() {
         val current = _uiState.value
         val data = current.data ?: return
-        viewModelScope.launch {
+        // Only the latest rebuild may publish, and only for the day it was built from.
+        displayRebuild?.cancel()
+        displayRebuild = viewModelScope.launch {
             val display = buildDisplay(data, current.dailyGoals, current.loadingWidgets)
-            _uiState.update { it.copy(display = display) }
+            _uiState.update { if (it.data === data) it.copy(display = display) else it }
         }
     }
 
@@ -748,6 +768,7 @@ class DashboardViewModel @Inject constructor(
             medicalRecordsAvailable = medicalRecords?.isAvailable() == true,
             openWatch = _uiState.value.openWatch,
             medications = _uiState.value.medications,
+            planner = _uiState.value.planner,
             countHydration = prefs.hydrationCountsInReadiness,
         )
             // A reload marks every tile loading. Without the last answers, the sort would reshuffle.

@@ -47,6 +47,9 @@ enum class DashboardWidgetId {
     /** The way into medical records. Static: it reads nothing. */
     MEDICAL_RECORDS,
 
+    /** The app's own diet and fasting planner. */
+    PLANNER,
+
     /** The watch OpenWatch syncs, through OpenLink. Device state, not a metric. */
     OPENWATCH,
 
@@ -102,6 +105,7 @@ val DefaultDashboardWidgetIds: List<DashboardWidgetId> = listOf(
     DashboardWidgetId.MINDFULNESS,
     DashboardWidgetId.CYCLE,
     DashboardWidgetId.MEDICATIONS,
+    DashboardWidgetId.PLANNER,
     DashboardWidgetId.MEDICAL_RECORDS,
 )
 
@@ -113,7 +117,7 @@ fun customizableDashboardWidgetIds(widgetIds: List<DashboardWidgetId>): List<Das
  * alongside read as new. Nothing is added here later.
  */
 private val WidgetIdsKnownBeforeTracking: Set<String> =
-    (DashboardWidgetId.entries - DashboardWidgetId.MEDICAL_RECORDS - DashboardWidgetId.OPENWATCH - DashboardWidgetId.MEDICATIONS - DashboardWidgetId.STRESS)
+    (DashboardWidgetId.entries - DashboardWidgetId.MEDICAL_RECORDS - DashboardWidgetId.OPENWATCH - DashboardWidgetId.MEDICATIONS - DashboardWidgetId.STRESS - DashboardWidgetId.PLANNER)
         .mapTo(mutableSetOf()) { it.name } + "WATCH"
 
 /**
@@ -233,8 +237,8 @@ fun DashboardWidgetId.toDashboardMetricOrNull(): DashboardMetric? = when (this) 
     DashboardWidgetId.CARDIO_LOAD -> DashboardMetric.WEEKLY_CARDIO_LOAD
     DashboardWidgetId.MINDFULNESS -> DashboardMetric.MINDFULNESS
     DashboardWidgetId.CYCLE -> DashboardMetric.CYCLE
-    // The medical records entry, the OpenWatch tile and the app's own medications, never gated by the provider.
-    DashboardWidgetId.MEDICAL_RECORDS, DashboardWidgetId.OPENWATCH, DashboardWidgetId.MEDICATIONS -> null
+    // The medical records entry, the OpenWatch tile and the app's own medications and planner, never gated by the provider.
+    DashboardWidgetId.MEDICAL_RECORDS, DashboardWidgetId.OPENWATCH, DashboardWidgetId.MEDICATIONS, DashboardWidgetId.PLANNER -> null
 }
 
 /**

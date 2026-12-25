@@ -227,7 +227,8 @@ class DashboardPresentationMapperTest {
         assertEquals(1f, display.widgets[DashboardWidgetId.STEPS]?.progress?.fraction)
         assertEquals(
             DashboardWidgetId.entries - DashboardWidgetId.WORKOUT -
-                DashboardWidgetId.MEDICAL_RECORDS - DashboardWidgetId.OPENWATCH - DashboardWidgetId.MEDICATIONS,
+                DashboardWidgetId.MEDICAL_RECORDS - DashboardWidgetId.OPENWATCH - DashboardWidgetId.MEDICATIONS -
+                DashboardWidgetId.PLANNER,
             display.widgets.keys.toList(),
         )
         // Including the ones a narrower mapper used to drop entirely.
@@ -251,7 +252,8 @@ class DashboardPresentationMapperTest {
         // No readings: the tiles are still there, empty, and the hero rings never disappear.
         assertEquals(
             DashboardWidgetId.entries - DashboardWidgetId.WORKOUT -
-                DashboardWidgetId.MEDICAL_RECORDS - DashboardWidgetId.OPENWATCH - DashboardWidgetId.MEDICATIONS,
+                DashboardWidgetId.MEDICAL_RECORDS - DashboardWidgetId.OPENWATCH - DashboardWidgetId.MEDICATIONS -
+                DashboardWidgetId.PLANNER,
             display.widgets.keys.toList(),
         )
         assertNotNull(display.widgets[DashboardWidgetId.STEPS])
@@ -460,7 +462,8 @@ class DashboardPresentationMapperTest {
 
         assertEquals(
             DashboardWidgetId.entries - DashboardWidgetId.WORKOUT -
-                DashboardWidgetId.MEDICAL_RECORDS - DashboardWidgetId.OPENWATCH - DashboardWidgetId.MEDICATIONS,
+                DashboardWidgetId.MEDICAL_RECORDS - DashboardWidgetId.OPENWATCH - DashboardWidgetId.MEDICATIONS -
+                DashboardWidgetId.PLANNER,
             display.widgets.keys.toList(),
         )
         assertEquals(display.widgets.keys, display.unsupportedIds)

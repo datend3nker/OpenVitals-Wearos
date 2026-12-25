@@ -45,6 +45,7 @@ data class DashboardUiState(
     val openWatch: tech.mmarca.openvitals.openwatch.OpenWatchTileDisplay? = null,
     /** The medications tile, from the app's own tables; null hides it. */
     val medications: tech.mmarca.openvitals.features.medications.MedicationsTileDisplay? = null,
+    val planner: tech.mmarca.openvitals.domain.model.PlannerSettings? = null,
 )
 
 @Immutable

@@ -46,8 +46,6 @@ fun DashboardScreen(
     onEditActivity: (String) -> Unit = {},
     onOpenLog: () -> Unit,
     onStartActivity: () -> Unit,
-    /** The diet and fasting planner's row, a slot so the dashboard need not know the planner. */
-    plannerEntry: @Composable (Modifier) -> Unit = {},
 ) {
     // Seeded from the flow's current value: a placeholder frame on return would
     // reset the carousel page and scroll position.
@@ -149,7 +147,6 @@ fun DashboardScreen(
                     onDeleteActivity = viewModel::deleteActivityEntry,
                     onOpenLog = onOpenLog,
                     onStartActivity = onStartActivity,
-                    plannerEntry = plannerEntry,
                     onToggleDashboardEdit = viewModel::toggleDashboardEdit,
                     placedWidgetIds = state.placedDashboardWidgets,
                     widgetSizes = state.dashboardWidgetSizes,

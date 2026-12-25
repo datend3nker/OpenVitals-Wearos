@@ -150,6 +150,7 @@ import tech.mmarca.openvitals.openwatch.OpenWatchTileDisplay
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material.icons.outlined.Watch
 import androidx.compose.material.icons.outlined.Sync
 import android.text.format.DateUtils
@@ -213,6 +214,7 @@ internal fun dashboardWidgetSpecs(
                 )
             }
             model.id == DashboardWidgetId.MEDICATIONS -> addMedicationsTile(model, title, meta, openMetric(widgetId))
+            model.id == DashboardWidgetId.PLANNER -> addPlannerTile(model, title, meta, openMetric(widgetId))
             model.id == DashboardWidgetId.MEDICAL_RECORDS -> {
                 add(
                     DashboardWidgetSpec(widgetId, title) { modifier, _ ->
@@ -446,6 +448,7 @@ private fun dashboardWidgetTitle(widgetId: DashboardWidgetId): String =
             DashboardWidgetId.MEDICAL_RECORDS -> R.string.medical_records_title
             DashboardWidgetId.OPENWATCH -> R.string.metric_watch
             DashboardWidgetId.MEDICATIONS -> R.string.medications_title
+            DashboardWidgetId.PLANNER -> R.string.screen_planner
             DashboardWidgetId.WORKOUT -> R.string.metric_workout
         },
     )
@@ -506,6 +509,7 @@ internal fun dashboardWidgetMeta(widgetId: DashboardWidgetId): DashboardWidgetMe
         DashboardWidgetId.MEDICAL_RECORDS -> DashboardWidgetMeta(Icons.Outlined.MedicalInformation, MedicalRecordsColor)
         DashboardWidgetId.OPENWATCH -> DashboardWidgetMeta(Icons.Outlined.Watch, VitalsColor)
         DashboardWidgetId.MEDICATIONS -> DashboardWidgetMeta(Icons.Outlined.Medication, MedicalRecordsColor)
+        DashboardWidgetId.PLANNER -> DashboardWidgetMeta(Icons.Outlined.Restaurant, NutritionColor)
         DashboardWidgetId.WORKOUT -> DashboardWidgetMeta(Icons.AutoMirrored.Outlined.DirectionsRun, WorkoutColor)
     }
 

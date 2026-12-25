@@ -542,6 +542,7 @@ internal fun dashboardTileDestination(
     DashboardWidgetId.CARDIO_LOAD -> CardioLoadDetailRoute.withSelectedDay(selectedDate)
     DashboardWidgetId.MEDICAL_RECORDS -> Screen.MedicalRecords.route
     DashboardWidgetId.MEDICATIONS -> Screen.Medications.route
+    DashboardWidgetId.PLANNER -> Screen.Planner.route
     else -> Screen.Metric.createRoute(metricId.name).withSelectedDay(selectedDate)
 }
 

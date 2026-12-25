@@ -41,6 +41,7 @@ object DashboardPresentationMapper {
         degradedWidgets: Set<DashboardWidgetId> = emptySet(),
         /** The medications tile; null hides it. */
         medications: tech.mmarca.openvitals.features.medications.MedicationsTileDisplay? = null,
+        planner: tech.mmarca.openvitals.domain.model.PlannerSettings? = null,
         /** Whether a hydration the user does not log weighs on the stress estimate; the readiness's own switch. */
         countHydration: Boolean = true,
     ): DashboardDisplayState {
@@ -64,6 +65,7 @@ object DashboardPresentationMapper {
                     medicalRecordsAvailable = medicalRecordsAvailable,
                     openWatch = openWatch,
                     medications = medications,
+                    planner = planner,
                     countHydration = countHydration,
                 ) ?: return@forEach
                 if (!isSupported) unsupportedIds += widgetId
@@ -93,6 +95,7 @@ object DashboardPresentationMapper {
         medicalRecordsAvailable: Boolean = false,
         openWatch: tech.mmarca.openvitals.openwatch.OpenWatchTileDisplay? = null,
         medications: tech.mmarca.openvitals.features.medications.MedicationsTileDisplay? = null,
+        planner: tech.mmarca.openvitals.domain.model.PlannerSettings? = null,
         countHydration: Boolean = true,
     ): DashboardWidgetDisplayModel? = when (widgetId) {
         DashboardWidgetId.STEPS -> metricWidget(
@@ -443,6 +446,7 @@ object DashboardPresentationMapper {
         DashboardWidgetId.MEDICATIONS -> medications?.let {
             DashboardWidgetDisplayModel(id = widgetId, value = DisplayValue(it.headline(dateTimeFormatterProvider), ""), medications = it)
         }
+        DashboardWidgetId.PLANNER -> planner?.let { DashboardWidgetDisplayModel(id = widgetId, planner = it) }
         DashboardWidgetId.WORKOUT -> null
     }
 
