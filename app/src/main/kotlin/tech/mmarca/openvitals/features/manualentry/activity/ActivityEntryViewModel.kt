@@ -67,6 +67,7 @@ import tech.mmarca.openvitals.core.presentation.isPermissionFailure
 import tech.mmarca.openvitals.features.activity.exerciseTypeLabel
 import tech.mmarca.openvitals.features.workoutplans.WorkoutPlanGoalType
 import tech.mmarca.openvitals.features.workoutplans.WorkoutPlanStepChoice
+import tech.mmarca.openvitals.features.workoutplans.guidedActivityType
 import tech.mmarca.openvitals.features.workoutplans.planRequestFromRows
 import tech.mmarca.openvitals.features.workoutplans.toPlannedBlocks
 import tech.mmarca.openvitals.features.workoutplans.toRepetitionSetInput
@@ -174,7 +175,8 @@ class ActivityEntryViewModel(
 
     init {
         refreshPermission()
-        activityRecorder?.state
+        // Not in an edit: a recording would take the place of the stored workout.
+        activityRecorder?.takeIf { editActivityId == null }?.state
             ?.onEach { recording ->
                 // Also when a long stop finished it: nobody tapped Finish here.
                 if (recording.isActive) applyRecordingProgress(recording) else restoreFinishedRecording()
@@ -342,9 +344,9 @@ class ActivityEntryViewModel(
     }
 
     private fun showGuidedPlanSetup(plan: PlannedExerciseData) {
-        val activityType = plan.toActivityEntryType()
+        val activityType = plan.guidedActivityType()
         val steps = plan.toPlanRunSteps(localizedTitle = { appContext?.getString(it.labelRes) })
-        if (activityType == null || !activityType.isRepetitionLike || steps.isEmpty()) {
+        if (activityType == null || steps.isEmpty()) {
             clearRecordingDraft()
             applyPlannedWorkout(plan)
             return
@@ -577,6 +579,7 @@ class ActivityEntryViewModel(
             mode = ActivityEntryMode.MANUAL,
             linkedPlan = null,
             importedRoute = null,
+            recordedSegments = emptyList(),
             recordedPauseIntervals = emptyList(),
             recordedLaps = emptyList(),
             recordedMarkers = emptyList(),
@@ -1089,6 +1092,7 @@ class ActivityEntryViewModel(
                 initialFix,
                 repetitionRestSeconds,
                 withoutGps = withoutGps,
+                plan = currentState.guidedPlan?.plan,
             )
         ) {
             _uiState.value = _uiState.value.copy(
@@ -1265,7 +1269,14 @@ class ActivityEntryViewModel(
         } else {
             applyRecordingWithoutRoute(snapshot, units)
         }
-        _uiState.value = _uiState.value.copy(recordingFinishedAt = finishedRecordingStore?.pendingFinish)
+        val reviewed = _uiState.value
+        _uiState.value = reviewed.copy(
+            recordingFinishedAt = finishedRecordingStore?.pendingFinish,
+            linkedPlan = snapshot.planId?.let { ActivityLinkedPlan(it, snapshot.planTitle) } ?: reviewed.linkedPlan,
+            guidedPlan = null,
+            titleText = reviewed.titleText.ifBlank { snapshot.planTitle.orEmpty() },
+            recordedSegments = snapshot.planSegments,
+        )
         recordingDraftStore?.store(_uiState.value)
     }
 
@@ -1491,13 +1502,9 @@ class ActivityEntryViewModel(
                 weightKgText = set.weightKg?.toWeightKgText().orEmpty(),
             )
         }
-        val linkedPlan = snapshot.planId?.let { ActivityLinkedPlan(it, snapshot.planTitle) } ?: currentState.linkedPlan
         _uiState.value = _uiState.value.copy(
             mode = ActivityEntryMode.MANUAL,
             selectedActivityType = selectedActivityType,
-            linkedPlan = linkedPlan,
-            guidedPlan = null,
-            titleText = currentState.titleText.ifBlank { snapshot.planTitle.orEmpty() },
             importedRoute = null,
             recordedPauseIntervals = snapshot.pauseIntervals,
             recordedLaps = snapshot.manualLaps.map { it.toExerciseLapData() },

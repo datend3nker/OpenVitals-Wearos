@@ -438,6 +438,12 @@
     </plurals>
     <string name="medical_repeat_note">כשיום הביקור הזה עובר, הביקור הבא מתוכנן עם אותה תזכורת.</string>
     <string name="workout_export_with_route">%1$s · כולל מסלול GPS</string>
+    <string name="pace_range">טווח קצב</string>
+    <string name="pace_fast_limit">הקצב המהיר ביותר</string>
+    <string name="pace_slow_limit">הקצב האיטי ביותר</string>
+    <string name="pace_slow_down">להאט</string>
+    <string name="pace_speed_up">להאיץ</string>
+    <string name="pace_in_range">בטווח</string>
     <string name="workout_export_without_route">%1$s · ללא מסלול GPS</string>
     <string name="workout_export_hide_ends">הסתרת תחילת המסלול וסופו</string>
     <string name="workout_export_hide_ends_body">משמיט כל נקודה בטווח %1$d מ׳ מתחילת המסלול ומסופו. הקובץ מכיל רק את שאר האימון.</string>
@@ -530,6 +536,7 @@
     <string name="recording_long_stop_title">סיום אחרי עצירה ארוכה</string>
     <string name="recording_long_stop_body">מסיים אימון שהושהה אוטומטית במקום שבו עצרת, ברגע שה־GPS מראה שגם אחרי פרק הזמן הזה לא עזבת אותו. אפשר לבדוק את האימון לפני השמירה.</string>
     <string name="recording_long_stop_finished">האימון הסתיים אחרי עצירה ארוכה. יש להקיש כדי לבדוק ולשמור אותו.</string>
+    <string name="activity_recording_plan_setup_timed_body">לכל שלב ולכל מנוחה יש ספירה לאחור, והבא מתחיל מעצמו עם התראה בכל מעבר. השהיה עוצרת גם את הספירה.</string>
     <string name="activity_entry_recording_motion_paused">הושהה אוטומטית</string>
     <string name="activity_entry_recording_stay_paused">להישאר בהשהיה</string>
     <string name="workout_plan_keep_last_rest_title">שמירת המנוחה האחרונה</string>
@@ -551,4 +558,6 @@
     <string name="watch_workout_phone_segments_title">נרשם על ידי הטלפון</string>
     <string name="watch_workout_phone_segment">%1$s–%2$s, השעון מחוץ לטווח</string>
     <string name="watch_workout_phone_ascent">עלייה של %1$s</string>
+    <string name="settings_week_start_title">היום הראשון בשבוע</string>
+    <string name="settings_week_start_body">היום שבו מתחיל השבוע בתרשימים ובסיכומים השבועיים, בלוחות החודשיים ובדוחות.</string>
 </resources>

@@ -186,6 +186,7 @@
     <string name="activity_recording_plan_setup_summary">%1$s · близько %2$d хв</string>
     <string name="activity_recording_plan_setup_rest">відпочинок %1$d с</string>
     <string name="activity_recording_plan_setup_body">Повторення рахуються на телефоні, де це можливо; кроки та відпочинки з відліком часу завершуються і переходять далі самостійно. Кнопки «Готово», «Пропустити» та повторення завжди на місці.</string>
+    <string name="activity_recording_plan_setup_timed_body">Кожен крок і відпочинок має зворотний відлік, а наступний починається сам, із сигналом при кожній зміні. Пауза зупиняє і відлік.</string>
     <string name="activity_recording_plan_step_progress">Крок %1$d з %2$d</string>
     <string name="activity_recording_plan_round_progress">Раунд %1$d з %2$d</string>
     <string name="activity_recording_plan_reps_progress">%1$s / %2$s</string>
@@ -2427,6 +2428,8 @@
     <string name="settings_activity_week_body">Використовувати плаваючі вікна 7, 30 і 365 днів замість календарного тижня, місяця та року.</string>
     <string name="settings_activity_week_monday_to_sunday">Календар</string>
     <string name="settings_activity_week_last_7_days">Плаваюче</string>
+    <string name="settings_week_start_title">Перший день тижня</string>
+    <string name="settings_week_start_body">З якого дня починається тиждень у тижневих графіках і підсумках, місячних календарях і звітах.</string>
     <string name="settings_favorite_activity_title">Улюблена активність</string>
     <string name="settings_favorite_activity_body">Типово використовувати останню записану активність або вибрати один тип, який завжди попередньо вибирається.</string>
     <string name="settings_favorite_activity_latest">За останньою</string>
@@ -4592,6 +4595,12 @@
     <string name="recording_goal_time">Час</string>
     <string name="recording_goal_kind_zone">Зона</string>
     <string name="recording_goal_kind_pace">Темп</string>
+    <string name="pace_range">Діапазон темпу</string>
+    <string name="pace_fast_limit">Найшвидший темп</string>
+    <string name="pace_slow_limit">Найповільніший темп</string>
+    <string name="pace_slow_down">Сповільніться</string>
+    <string name="pace_speed_up">Прискортеся</string>
+    <string name="pace_in_range">У діапазоні</string>
     <string name="recording_goal_kind_interval">Інтервали</string>
     <string name="recording_goal_minutes">%1$d хв</string>
     <string name="recording_goal_km">%1$d км</string>

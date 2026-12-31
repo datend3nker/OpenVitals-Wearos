@@ -99,7 +99,16 @@ The barometer and the step detector keep running, because neither needs a positi
 
 ## A Goal For The Recording
 
-The setup screen offers a goal before a start, outside a plan run, a recovery test or a recording on the watch: one row of kinds with none picked, as on the watch's goal screen, and under the picked kind its numbers as steppers: a time (moving time, in steps of 5 minutes); with GPS a distance (by the kilometre) or a distance in a time; intervals (hard, easy and rounds); staying in heart rate zone 2 or 3; and, where the body profile has a weight, an energy goal (kcal above rest, in steps of 50). `RecordingGoalKind` holds each kind's numbers, steps and bounds. A stepper held down steps faster and faster. A kind keeps what it was last set to while the setup is open; a zone always takes its bounds from the current profile. The ids are the watch's (`time:1800`, `pace:5000:1500`), so both devices name a goal alike. A kind that is not offered (a distance with GPS switched off) gives no goal, and is picked again once it is back, and a start that fails keeps the goal for the next try.
+The setup screen offers a goal before a start, outside a plan run, a recovery test or a recording on the watch: one row of kinds with none picked, as on the watch's goal screen, and under the picked kind its numbers as steppers: a time (moving time, in steps of 5 minutes); with GPS a distance (by the kilometre) or a distance in a time; intervals (hard and easy in steps of 5 seconds, and rounds); staying in heart rate zone 2 or 3; and, where the body profile has a weight, an energy goal (kcal above rest, in steps of 50). `RecordingGoalKind` holds each kind's numbers, steps and bounds. A stepper held down steps faster and faster. A kind keeps what it was last set to while the setup is open; a zone always takes its bounds from the current profile. The ids are the watch's (`time:1800`, `pace:5000:1500`), so both devices name a goal alike. A kind that is not offered (a distance with GPS switched off) gives no goal, and is picked again once it is back, and a start that fails keeps the goal for the next try.
+
+For GPS workouts, **Pace range** sets a fastest and a slowest pace, in minutes
+per kilometer or mile. Ten seconds outside the range give one vibration and,
+with voice announcements on, a spoken "Slow down" or "Speed up". The next comes
+only once the pace was back in the range or crossed it. A pause, weak GPS or more
+than 5 seconds without a fix start the ten seconds again. The pace is that of the
+last two route points, so with a wide recording interval a cue comes one or two
+points later, and points more than a minute apart give no pace. This goal is
+the phone's alone: OpenWatch has no such kind.
 
 While recording, the screen shows how much of the goal is done, an interval's phase and the time left in it, and a pace goal's lead on its plan or its lag. `RecordingGoalCoach` looks at the goal once a second: a vibration and, with voice announcements on, a spoken cue when the goal is met; two pulses as a hard part begins and one long one as an easy part does; three short pulses or one long one after 15 seconds above or below the zone, once until the heart rate is back inside. Intervals run on elapsed time less the user's own pauses, so an easy part goes on while the runner stands, which auto-idle would not count. A distance in a time is met only if the distance came within the time. The energy so far is worked out as the saved workout's estimate is (`estimateWorkoutEnergy` with the time-weighted mean of the heart rate the sensors recorded, the distance and the profile) and kept with the recording, as is the moment the goal was met, so a recording restored after the process died keeps both.
 
@@ -119,7 +128,7 @@ With a heart rate streaming from OpenWatch, a timed recording can run as a guide
 
 Each phase change is announced with a bell, a spoken cue, and a vibration. The cues are part of the protocol, so they are not optional.
 
-The moment the effort stopped is saved to Health Connect as a rest segment running to the end of the session, which is how the measurement is found again later. That mark is not kept in the crash-recovery draft: the heart-rate samples exist only in memory, so a recording restored after a crash comes back as an ordinary one rather than claiming a measurement with no data behind it.
+The moment the effort stopped is saved to Health Connect as a rest segment running to the end of the session, which is how the measurement is found again later. Only a workout with no other segments than rests and pauses counts as a test, so a guided plan or a set-based workout that ends in a long rest is not one. That mark is not kept in the crash-recovery draft: the heart-rate samples exist only in memory, so a recording restored after a crash comes back as an ordinary one rather than claiming a measurement with no data behind it.
 
 ## Elevation Noise Filtering
 
@@ -135,11 +144,15 @@ When elevation tiles are imported and correction is on, a finished recording tak
 
 ## Entry Point
 
-Recording starts from the activity **start hub** (`ActivityStartHub`, the first screen of `Screen.ActivityEntry`) via *Record activity*; the dashboard's Start opens recording setup directly (`mode=record`), and so does the Start activity home screen widget. With a recording already running, either one shows that recording instead of a second setup. "Choose another method" on the setup and recording screens returns to the hub. A finished recording lands in the manual form for review, as before.
+Recording starts from the activity **start hub** (`ActivityStartHub`, the first screen of `Screen.ActivityEntry`) via *Record activity*; the dashboard's Start opens recording setup directly (`mode=record`), and so does the Start activity home screen widget. With a recording already running, either one shows that recording instead of a second setup. A saved workout can be edited while the phone records. "Choose another method" on the setup and recording screens returns to the hub. A finished recording lands in the manual form for review, as before.
 
 ## Guided Plan Run
 
-A repetition recording can carry a workout plan (`ActivityRecordingState.planSteps` / `planStepIndex`, built by `WorkoutPlanStepMapping.toPlanRunSteps`). Each step is an exercise with a reps or seconds goal and a rest after it; rep steps complete when the count reaches the goal (sensor or ±), timed steps on a deadline job, rests through the existing rest timer with the step's own rest seconds. The last step has a rest only when the plan keeps it: the cursor is then past the last step while the recording rests, and the plan is complete (`isPlanComplete`) once that rest is over. Sensors are re-registered per step for the exercise being counted, and steps nothing can sense are manual. The notification carries the step and a Done / Skip rest action. Entry: `Screen.ActivityEntry.createRoute(mode = record, planId = …)`. See [Activity and training plans](activity-training-plans.md).
+A repetition recording can carry a workout plan (`ActivityRecordingState.planSteps` / `planStepIndex`, built by `WorkoutPlanStepMapping.toPlanRunSteps`). Each step is an exercise with a reps or seconds goal and a rest after it; rep steps complete when the count reaches the goal (sensor or ±), timed steps on a deadline job, rests through the existing rest timer with the step's own rest seconds. The last step has a rest only when the plan keeps it: the cursor is then past the last step while the recording rests, and the plan is complete (`isPlanComplete`) once that rest is over. Sensors are re-registered per step for the exercise being counted, and steps nothing can sense are manual. The notification carries the step and a Done / Skip rest action. Entry: `Screen.ActivityEntry.createRoute(mode = record, planId = …)`.
+
+A plan of timed steps for an activity without sets (running, walking, cycling, HIIT, yoga and the like; `timedActivityType`) runs over that activity's ordinary recording instead: with GPS or without it, route, distance, pace and heart rate as usual. `TimedPlan` lays the same `planSteps` one after the other on the clock an Intervals goal uses, elapsed time less the user's own pauses, so there is no cursor to keep and no Done, Skip or Back; auto-pause stays off, as it does for intervals. The step, the time left in it and the next one show above the recording. `RecordingGoalCoach` watches the clock once a second and gives the guided run's cues at each change. The saved workout has a segment for each step and rest as it ran and for each pause, beside its laps, and an edit keeps them (`recordedSegments`). A step whose exercise Health Connect does not take in that activity, such as squats in a run, is saved as "other workout".
+
+See [Activity and training plans](activity-training-plans.md).
 
 ## Recording on the watch (OpenLink `RECORD`)
 

@@ -45,10 +45,10 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
+import tech.mmarca.openvitals.core.period.WeekPeriodMode
 import tech.mmarca.openvitals.data.repository.dashboard.DashboardDataLoader
 import tech.mmarca.openvitals.core.performance.DefaultDispatcherProvider
 import tech.mmarca.openvitals.core.performance.DispatcherProvider
-import tech.mmarca.openvitals.domain.preferences.ActivityWeekMode
 import tech.mmarca.healthcalculations.preferences.SleepWindow
 import tech.mmarca.healthcalculations.model.BloodGlucoseEntry
 import tech.mmarca.healthcalculations.model.BloodPressureEntry
@@ -670,7 +670,7 @@ class DashboardDataLoaderTest {
         val repository = dashboardDataLoader(hc)
         val query = DashboardQuery(
             date = date,
-            activityWeekMode = ActivityWeekMode.LAST_7_DAYS,
+            weekPeriodMode = WeekPeriodMode.LAST_7_DAYS,
             visibleMetrics = setOf(DashboardMetric.WEEKLY_CARDIO_LOAD),
         )
 
@@ -712,7 +712,7 @@ class DashboardDataLoaderTest {
         val data = dashboardDataLoader(hc).loadDashboard(
             DashboardQuery(
                 date = date,
-                activityWeekMode = ActivityWeekMode.LAST_7_DAYS,
+                weekPeriodMode = WeekPeriodMode.LAST_7_DAYS,
                 visibleMetrics = setOf(DashboardMetric.WEEKLY_CARDIO_LOAD),
             )
         )
@@ -759,7 +759,7 @@ class DashboardDataLoaderTest {
         dashboardDataLoader(hc).loadDashboard(
             DashboardQuery(
                 date = date,
-                activityWeekMode = ActivityWeekMode.LAST_7_DAYS,
+                weekPeriodMode = WeekPeriodMode.LAST_7_DAYS,
                 visibleMetrics = setOf(DashboardMetric.WEEKLY_CARDIO_LOAD),
             )
         )
@@ -821,7 +821,7 @@ class DashboardDataLoaderTest {
         val repository = dashboardDataLoader(hc)
         val query = DashboardQuery(
             date = date,
-            activityWeekMode = ActivityWeekMode.LAST_7_DAYS,
+            weekPeriodMode = WeekPeriodMode.LAST_7_DAYS,
             visibleMetrics = setOf(DashboardMetric.INTENSITY_MINUTES),
         )
 

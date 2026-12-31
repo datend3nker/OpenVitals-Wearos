@@ -225,6 +225,7 @@
     <string name="activity_recording_plan_setup_title">Aloita suunnitelma: %1$s</string>
     <string name="activity_recording_plan_setup_rest">lepo %1$d s</string>
     <string name="activity_recording_plan_setup_body">Puhelin laskee toistot, kun se pystyy; ajastetut vaiheet ja levot laskevat alaspäin ja etenevät itsestään. Valmis, Ohita ja toistopainikkeet ovat aina käytettävissä.</string>
+    <string name="activity_recording_plan_setup_timed_body">Jokainen vaihe ja lepo laskee alaspäin ja seuraava alkaa itsestään, ja jokaisesta vaihdosta tulee merkki. Tauko pysäyttää myös laskennan.</string>
     <string name="activity_recording_plan_step_progress">Vaihe %1$d/%2$d</string>
     <string name="activity_recording_plan_round_progress">Kierros %1$d/%2$d</string>
     <string name="activity_recording_plan_reps_progress">%1$s / %2$s</string>
@@ -2363,6 +2364,8 @@
     <string name="settings_activity_week_body">Käytä liukuvia 7, 30 ja 365 päivän ikkunoita kalenteriviikon, -kuukauden ja -vuoden sijaan.</string>
     <string name="settings_activity_week_monday_to_sunday">Kalenteri</string>
     <string name="settings_activity_week_last_7_days">Liukuva</string>
+    <string name="settings_week_start_title">Viikon ensimmäinen päivä</string>
+    <string name="settings_week_start_body">Mistä päivästä viikko alkaa viikkokaavioissa ja -summissa, kuukausikalentereissa ja raporteissa.</string>
     <string name="settings_favorite_activity_title">Suosikkiaktiviteetti</string>
     <string name="settings_favorite_activity_body">Käytä oletuksena viimeksi tallennettua aktiviteettia tai valitse yksi aktiviteettityyppi, joka esivalitaan aina.</string>
     <string name="settings_favorite_activity_latest">Käytä viimeisintä</string>
@@ -4459,6 +4462,12 @@
     <string name="recording_goal_time">Aika</string>
     <string name="recording_goal_kind_zone">Alue</string>
     <string name="recording_goal_kind_pace">Tahti</string>
+    <string name="pace_range">Vauhtialue</string>
+    <string name="pace_fast_limit">Nopein vauhti</string>
+    <string name="pace_slow_limit">Hitain vauhti</string>
+    <string name="pace_slow_down">Hidasta</string>
+    <string name="pace_speed_up">Kiihdytä</string>
+    <string name="pace_in_range">Alueella</string>
     <string name="recording_goal_kind_interval">Intervallit</string>
     <string name="recording_goal_minutes">%1$d min</string>
     <string name="recording_goal_km">%1$d km</string>

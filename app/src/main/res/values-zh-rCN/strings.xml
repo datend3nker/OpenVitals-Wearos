@@ -1969,6 +1969,8 @@
     <string name="settings_activity_week_body">使用滚动 7、30 和 365 天窗口，而非日历周、月和年。</string>
     <string name="settings_activity_week_monday_to_sunday">日历</string>
     <string name="settings_activity_week_last_7_days">滚动</string>
+    <string name="settings_week_start_title">每周第一天</string>
+    <string name="settings_week_start_body">在每周图表和总计、月历以及报告中，一周从哪一天开始。</string>
     <string name="settings_favorite_activity_title">常用活动</string>
     <string name="settings_favorite_activity_body">默认使用最近记录的活动，或选择一种活动类型始终预选。</string>
     <string name="settings_favorite_activity_latest">使用最新</string>
@@ -3088,6 +3090,7 @@
     <string name="activity_recording_plan_setup_summary">%1$s · 约 %2$d 分钟</string>
     <string name="activity_recording_plan_setup_rest">休息 %1$d 秒</string>
     <string name="activity_recording_plan_setup_body">手机会尽可能自动计数；计时步骤和休息会倒计时并自动进入下一步。“完成”“跳过”和计数按钮始终可用。</string>
+    <string name="activity_recording_plan_setup_timed_body">每个步骤和休息都会倒计时，下一项自动开始，每次切换都有提示。暂停时倒计时也会停止。</string>
     <string name="activity_recording_plan_step_progress">第 %1$d 步，共 %2$d 步</string>
     <string name="activity_recording_plan_round_progress">第 %1$d 轮，共 %2$d 轮</string>
     <string name="activity_recording_plan_reps_progress">%1$s / %2$s</string>
@@ -4426,6 +4429,12 @@
     <string name="recording_goal_time">时间</string>
     <string name="recording_goal_kind_zone">区间</string>
     <string name="recording_goal_kind_pace">配速</string>
+    <string name="pace_range">配速范围</string>
+    <string name="pace_fast_limit">最快配速</string>
+    <string name="pace_slow_limit">最慢配速</string>
+    <string name="pace_slow_down">减速</string>
+    <string name="pace_speed_up">加速</string>
+    <string name="pace_in_range">范围内</string>
     <string name="recording_goal_kind_interval">间歇</string>
     <string name="recording_goal_minutes">%1$d 分钟</string>
     <string name="recording_goal_km">%1$d 公里</string>
