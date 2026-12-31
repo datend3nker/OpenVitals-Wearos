@@ -3898,4 +3898,6 @@
     <string name="watch_workout_phone_segments_title">Καταγράφηκε από το τηλέφωνο</string>
     <string name="watch_workout_phone_segment">%1$s–%2$s, ρολόι εκτός εμβέλειας</string>
     <string name="watch_workout_phone_ascent">ανάβαση %1$s</string>
+    <string name="nutrient_unit_iu">IU</string>
+    <string name="nutrient_amount_iu">Ποσότητα (IU)</string>
 </resources>
