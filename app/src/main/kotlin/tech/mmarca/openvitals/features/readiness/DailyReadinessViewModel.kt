@@ -27,6 +27,7 @@ import tech.mmarca.openvitals.core.performance.HealthDataWriteEpoch
 import tech.mmarca.openvitals.core.performance.LoadCoordinator
 import tech.mmarca.openvitals.core.performance.ResumeFreshness
 import tech.mmarca.openvitals.core.period.TimeRange
+import tech.mmarca.openvitals.core.period.WeekPeriodMode
 import tech.mmarca.openvitals.core.presentation.ScreenError
 import tech.mmarca.openvitals.core.presentation.toScreenError
 import tech.mmarca.openvitals.data.mirror.sync.MirrorSync
@@ -43,7 +44,6 @@ import tech.mmarca.openvitals.domain.model.DashboardMetric
 import tech.mmarca.openvitals.domain.model.DashboardQuery
 import tech.mmarca.openvitals.domain.model.RefreshMode
 import tech.mmarca.openvitals.domain.model.toDaySignals
-import tech.mmarca.openvitals.domain.preferences.ActivityWeekMode
 import tech.mmarca.openvitals.domain.usecase.LoadDashboardDayUseCase
 import tech.mmarca.openvitals.healthconnect.HealthConnectManager
 import tech.mmarca.openvitals.healthconnect.withHealthConnectReadOutcome
@@ -59,7 +59,7 @@ data class DailyReadinessUiState(
     val isLoading: Boolean = true,
     val error: ScreenError? = null,
     val sleepWindow: SleepWindow = SleepWindow.Default,
-    val activityWeekMode: ActivityWeekMode = ActivityWeekMode.MONDAY_TO_SUNDAY,
+    val weekPeriodMode: WeekPeriodMode = WeekPeriodMode.MONDAY_TO_SUNDAY,
     val stressPatterns: StressPatternsState = StressPatternsState.Loading,
     /** The day [stressPatterns] was read for; the card shows it only while this is the selected day. */
     val stressPatternsDate: LocalDate? = null,
@@ -102,7 +102,7 @@ class DailyReadinessViewModel @Inject constructor(
             goals = dailyReadinessGoals(dailyGoalPreferences, hydrationGoalPreferences),
             countHydration = hydrationGoalPreferences.hydrationCountsInReadiness,
             sleepWindow = sleepWindowPreferences.sleepWindow,
-            activityWeekMode = periodPreferences.activityWeekMode,
+            weekPeriodMode = periodPreferences.weekPeriodMode,
         )
     )
     val uiState: StateFlow<DailyReadinessUiState> = _uiState.asStateFlow()
@@ -133,19 +133,19 @@ class DailyReadinessViewModel @Inject constructor(
 
     fun refreshPreferences() {
         val sleepWindow = sleepWindowPreferences.sleepWindow
-        val activityWeekMode = periodPreferences.activityWeekMode
+        val weekPeriodMode = periodPreferences.weekPeriodMode
         val goals = dailyReadinessGoals(dailyGoalPreferences, hydrationGoalPreferences)
         val countHydration = hydrationGoalPreferences.hydrationCountsInReadiness
         val current = _uiState.value
         if (
             current.sleepWindow != sleepWindow ||
-            current.activityWeekMode != activityWeekMode ||
+            current.weekPeriodMode != weekPeriodMode ||
             current.goals != goals ||
             current.countHydration != countHydration
         ) {
             _uiState.value = current.copy(
                 sleepWindow = sleepWindow,
-                activityWeekMode = activityWeekMode,
+                weekPeriodMode = weekPeriodMode,
                 goals = goals,
                 countHydration = countHydration,
                 insight = current.data?.let { data ->
@@ -154,7 +154,7 @@ class DailyReadinessViewModel @Inject constructor(
             )
             if (
                 current.sleepWindow != sleepWindow ||
-                current.activityWeekMode != activityWeekMode
+                current.weekPeriodMode != weekPeriodMode
             ) {
                 load(current.selectedDate)
             }
@@ -280,7 +280,7 @@ class DailyReadinessViewModel @Inject constructor(
         val freshnessStamp = resumeFreshness?.begin(clampedDate)
         loadCoordinator.launch(viewModelScope) load@{
             val sleepWindow = sleepWindowPreferences.sleepWindow
-            val activityWeekMode = periodPreferences.activityWeekMode
+            val weekPeriodMode = periodPreferences.weekPeriodMode
             val goals = dailyReadinessGoals(dailyGoalPreferences, hydrationGoalPreferences)
             val countHydration = hydrationGoalPreferences.hydrationCountsInReadiness
             _uiState.value = _uiState.value.copy(
@@ -288,7 +288,7 @@ class DailyReadinessViewModel @Inject constructor(
                 goals = goals,
                 countHydration = countHydration,
                 sleepWindow = sleepWindow,
-                activityWeekMode = activityWeekMode,
+                weekPeriodMode = weekPeriodMode,
                 isLoading = true,
                 error = null,
             )
@@ -298,7 +298,7 @@ class DailyReadinessViewModel @Inject constructor(
                         DashboardQuery(
                             date = clampedDate,
                             sleepWindow = sleepWindow,
-                            activityWeekMode = activityWeekMode,
+                            weekPeriodMode = weekPeriodMode,
                             visibleMetrics = DailyReadinessMetrics,
                         )
                     )

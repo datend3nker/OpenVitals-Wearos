@@ -106,7 +106,7 @@ class ReportExportService @Inject constructor(
             start = start,
             end = end,
             sleepWindow = preferencesRepository.sleepWindowFlow.value,
-            weekMode = preferencesRepository.activityWeekModeFlow.value,
+            weekMode = preferencesRepository.weekPeriodModeFlow.value,
             includeMedicalRecords = includeMedicalRecords,
             includeMedications = includeMedications,
             bloodPressureTimeWindows = bloodPressureTimePreferences.bloodPressureTimeWindows,

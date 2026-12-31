@@ -464,6 +464,12 @@
     </plurals>
     <string name="medical_repeat_note">عند انقضاء يوم هذه الزيارة، تُخطَّط الزيارة التالية بالتذكير نفسه.</string>
     <string name="workout_export_with_route">%1$s · يتضمن مسار GPS</string>
+    <string name="pace_range">نطاق الوتيرة</string>
+    <string name="pace_fast_limit">أسرع وتيرة</string>
+    <string name="pace_slow_limit">أبطأ وتيرة</string>
+    <string name="pace_slow_down">خفف السرعة</string>
+    <string name="pace_speed_up">زد السرعة</string>
+    <string name="pace_in_range">ضمن النطاق</string>
     <string name="workout_export_without_route">%1$s · بدون مسار GPS</string>
     <string name="workout_export_hide_ends">إخفاء بداية المسار ونهايته</string>
     <string name="workout_export_hide_ends_body">لا يتضمن الملف أي نقطة ضمن %1$d م من بداية المسار أو نهايته. ولا يشمل الملف سوى بقية التمرين.</string>
@@ -555,6 +561,7 @@
     <string name="recording_long_stop_title">إنهاء بعد توقف طويل</string>
     <string name="recording_long_stop_body">ينهي التمرين المتوقف مؤقتًا تلقائيًا في المكان الذي توقفت فيه، بمجرد أن يُظهر GPS أنك ما زلت هناك بعد هذه المدة. تراجعه قبل حفظه.</string>
     <string name="recording_long_stop_finished">انتهى تمرينك بعد توقف طويل. اضغط لمراجعته وحفظه.</string>
+    <string name="activity_recording_plan_setup_timed_body">لكل خطوة وكل راحة عد تنازلي، وتبدأ التالية تلقائيًا مع تنبيه عند كل تغيير. الإيقاف المؤقت يوقف العد أيضًا.</string>
     <string name="activity_entry_recording_motion_paused">تم الإيقاف مؤقتًا تلقائيًا</string>
     <string name="activity_entry_recording_stay_paused">إبقاء التسجيل متوقفًا مؤقتًا</string>
     <string name="workout_plan_keep_last_rest_title">الاحتفاظ بالراحة الأخيرة</string>
@@ -576,4 +583,6 @@
     <string name="watch_workout_phone_segments_title">سجّلها الهاتف</string>
     <string name="watch_workout_phone_segment">%1$s–%2$s، الساعة خارج النطاق</string>
     <string name="watch_workout_phone_ascent">صعود %1$s</string>
+    <string name="settings_week_start_title">أول يوم في الأسبوع</string>
+    <string name="settings_week_start_body">اليوم الذي يبدأ به الأسبوع في الرسوم البيانية والمجاميع الأسبوعية وتقاويم الأشهر والتقارير.</string>
 </resources>

@@ -1745,6 +1745,8 @@
     <string name="settings_activity_week_body">Usa finestre mobili di 7, 30 e 365 giorni invece di settimana, mese e anno di calendario.</string>
     <string name="settings_activity_week_monday_to_sunday">Calendario</string>
     <string name="settings_activity_week_last_7_days">Mobile</string>
+    <string name="settings_week_start_title">Primo giorno della settimana</string>
+    <string name="settings_week_start_body">In quale giorno inizia la settimana nei grafici e nei totali settimanali, nei calendari mensili e nei report.</string>
     <string name="settings_favorite_activity_title">Attività preferita</string>
     <string name="settings_favorite_activity_body">Usa l\'ultima attività registrata come predefinita, oppure scegli un tipo di attività da preselezionare sempre.</string>
     <string name="settings_favorite_activity_latest">Usa l\'ultima</string>
@@ -3131,6 +3133,7 @@
     <string name="activity_recording_plan_setup_summary">%1$s · circa %2$d min</string>
     <string name="activity_recording_plan_setup_rest">riposo %1$d s</string>
     <string name="activity_recording_plan_setup_body">Il telefono conta le ripetizioni quando può; i passi a tempo e i riposi scorrono e avanzano da soli. Fatto, Salta e i pulsanti delle ripetizioni sono sempre disponibili.</string>
+    <string name="activity_recording_plan_setup_timed_body">Ogni passo e ogni riposo scorrono e il successivo parte da solo, con un avviso a ogni cambio. La pausa ferma anche il conto alla rovescia.</string>
     <string name="activity_recording_plan_step_progress">Passo %1$d di %2$d</string>
     <string name="activity_recording_plan_round_progress">Giro %1$d di %2$d</string>
     <string name="activity_recording_plan_reps_progress">%1$s / %2$s</string>
@@ -4523,6 +4526,12 @@
     <string name="recording_goal_time">Tempo</string>
     <string name="recording_goal_kind_zone">Zona</string>
     <string name="recording_goal_kind_pace">Ritmo</string>
+    <string name="pace_range">Intervallo di passo</string>
+    <string name="pace_fast_limit">Passo più veloce</string>
+    <string name="pace_slow_limit">Passo più lento</string>
+    <string name="pace_slow_down">Rallenta</string>
+    <string name="pace_speed_up">Accelera</string>
+    <string name="pace_in_range">Nell’intervallo</string>
     <string name="recording_goal_kind_interval">Intervalli</string>
     <string name="recording_goal_minutes">%1$d min</string>
     <string name="recording_goal_km">%1$d km</string>

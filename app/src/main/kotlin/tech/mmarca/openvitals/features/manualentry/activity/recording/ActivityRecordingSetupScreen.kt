@@ -155,6 +155,9 @@ internal fun ActivityRecordingSetupScreen(
             val guidedPlan = state.guidedPlan
             if (guidedPlan != null) {
                 ActivityPlanRunSetupCard(guidedPlan = guidedPlan, recordingState = recordingState, unitFormatter = unitFormatter)
+                if (guidedPlan.isTimed && selectedType.supportsGpsRoute) {
+                    RecordingGpsSetup(selectedType, withoutGps, baseEnabled, onWithoutGpsChange = { withoutGps = it }, gpsFixState)
+                }
             } else {
                 // A plan due today is very likely what the Start was for.
                 val todayPlan = state.hubPlans.firstOrNull { plan ->
@@ -185,6 +188,7 @@ internal fun ActivityRecordingSetupScreen(
                     choices = goalChoices,
                     onSelect = onSelectGoal,
                     typeKey = selectedType.id,
+                    unitFormatter = unitFormatter,
                 )
             }
             if (watchMode) WatchGoalFields(watchShadow, unitFormatter, watchPlanText, watchPlan == WatchWorkoutPlan.Parsed.Invalid) { watchPlanText = it }
@@ -196,22 +200,7 @@ internal fun ActivityRecordingSetupScreen(
             if (watchMode) {
                 // The watch records and OpenWatch saves it: no GPS, sensors or permissions here.
             } else if (selectedType.supportsGpsRoute) {
-                RecordingWithoutGpsSwitch(
-                    checked = withoutGps,
-                    enabled = baseEnabled,
-                    onCheckedChange = { withoutGps = it },
-                )
-                if (withoutGps) {
-                    RecordingWithoutGpsWarning(
-                        countsSteps = selectedType.supportsStepCounting,
-                    )
-                }
-                // The fix status is about GPS, so it goes away with GPS.
-                if (!withoutGps) {
-                    PreRecordingGpsFixStatus(
-                        state = gpsFixState,
-                    )
-                }
+                RecordingGpsSetup(selectedType, withoutGps, baseEnabled, onWithoutGpsChange = { withoutGps = it }, gpsFixState)
                 ActivityRecordingLiveSensorStats(
                     state = recordingState,
                     unitFormatter = unitFormatter,
@@ -276,9 +265,11 @@ internal fun ActivityRecordingSetupScreen(
 
             }
 
+            // A timed plan starts as its activity does: with a fix, or without GPS.
+            val startsSetPlan = guidedPlan != null && !guidedPlan.isTimed
             OpenVitalsButton(
                 onClick = {
-                    if (guidedPlan != null) {
+                    if (startsSetPlan) {
                         notifications.request(onStartPlan)
                         return@OpenVitalsButton
                     }
@@ -292,7 +283,7 @@ internal fun ActivityRecordingSetupScreen(
                         supportsGpsRoute = selectedType.supportsGpsRoute,
                         recordingWithoutGps = recordingWithoutGps,
                         hasPrecisePermission = gpsFixState.hasPrecisePermission,
-                        hrrTest = hrrTest,
+                        hrrTest = hrrTest && guidedPlan == null,
                         recordingSensor = selectedType.recordingSensor,
                         latestPreciseFix = latestPreciseFix,
                         restSecondsText = restSecondsText,
@@ -313,7 +304,7 @@ internal fun ActivityRecordingSetupScreen(
                         }
                     }
                 },
-                enabled = if (guidedPlan != null || watchMode) baseEnabled && watchPlan != WatchWorkoutPlan.Parsed.Invalid && watchShadow?.loading != true else enabled,
+                enabled = if (startsSetPlan || watchMode) baseEnabled && watchPlan != WatchWorkoutPlan.Parsed.Invalid && watchShadow?.loading != true else enabled,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
@@ -337,6 +328,23 @@ internal fun ActivityRecordingSetupScreen(
 
             ActivityEntryStartError(state)
         }
+    }
+}
+
+/** The choice to record without GPS and what that loses, or the state of the fix. */
+@Composable
+private fun RecordingGpsSetup(
+    activityType: ActivityEntryType,
+    withoutGps: Boolean,
+    enabled: Boolean,
+    onWithoutGpsChange: (Boolean) -> Unit,
+    gpsFixState: PreRecordingGpsFixState,
+) {
+    RecordingWithoutGpsSwitch(checked = withoutGps, enabled = enabled, onCheckedChange = onWithoutGpsChange)
+    if (withoutGps) {
+        RecordingWithoutGpsWarning(countsSteps = activityType.supportsStepCounting)
+    } else {
+        PreRecordingGpsFixStatus(state = gpsFixState)
     }
 }
 
@@ -725,7 +733,9 @@ internal fun ActivityPlanRunSetupCard(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            text = stringResource(R.string.activity_recording_plan_setup_body),
+            text = stringResource(
+                if (guidedPlan.isTimed) R.string.activity_recording_plan_setup_timed_body else R.string.activity_recording_plan_setup_body,
+            ),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

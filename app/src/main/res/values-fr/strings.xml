@@ -2013,6 +2013,8 @@
     <string name="settings_activity_week_body">Utiliser des fenêtres glissantes de 7, 30 et 365 jours au lieu de la semaine, du mois et de l\'année civils.</string>
     <string name="settings_activity_week_monday_to_sunday">Calendaire</string>
     <string name="settings_activity_week_last_7_days">Glissante</string>
+    <string name="settings_week_start_title">Premier jour de la semaine</string>
+    <string name="settings_week_start_body">Le jour où commence la semaine dans les graphiques et totaux hebdomadaires, les calendriers mensuels et les rapports.</string>
     <string name="settings_favorite_activity_title">Activité favorite</string>
     <string name="settings_favorite_activity_body">Utiliser par défaut la dernière activité enregistrée, ou choisir un type d\'activité à toujours présélectionner.</string>
     <string name="settings_favorite_activity_latest">Utiliser la dernière</string>
@@ -3142,6 +3144,7 @@
     <string name="activity_recording_plan_setup_summary">%1$s · environ %2$d min</string>
     <string name="activity_recording_plan_setup_rest">repos %1$d s</string>
     <string name="activity_recording_plan_setup_body">Le téléphone compte les répétitions quand il le peut ; les étapes chronométrées et les repos défilent et passent à la suite tout seuls. Terminé, Passer et les boutons de répétitions restent toujours disponibles.</string>
+    <string name="activity_recording_plan_setup_timed_body">Chaque étape et chaque repos défilent et la suite démarre toute seule, avec un signal à chaque changement. La pause arrête aussi le décompte.</string>
     <string name="activity_recording_plan_step_progress">Étape %1$d sur %2$d</string>
     <string name="activity_recording_plan_round_progress">Tour %1$d sur %2$d</string>
     <string name="activity_recording_plan_reps_progress">%1$s / %2$s</string>
@@ -4526,6 +4529,12 @@
     <string name="recording_goal_time">Temps</string>
     <string name="recording_goal_kind_zone">Zone</string>
     <string name="recording_goal_kind_pace">Allure</string>
+    <string name="pace_range">Plage d’allure</string>
+    <string name="pace_fast_limit">Allure la plus rapide</string>
+    <string name="pace_slow_limit">Allure la plus lente</string>
+    <string name="pace_slow_down">Ralentissez</string>
+    <string name="pace_speed_up">Accélérez</string>
+    <string name="pace_in_range">Dans la plage</string>
     <string name="recording_goal_kind_interval">Intervalles</string>
     <string name="recording_goal_minutes">%1$d min</string>
     <string name="recording_goal_km">%1$d km</string>
