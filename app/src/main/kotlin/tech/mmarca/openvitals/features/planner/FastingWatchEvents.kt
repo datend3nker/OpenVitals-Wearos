@@ -28,7 +28,7 @@ fun PlannerSettings.applyWatchEvent(
     if (event.id in appliedWatchEvents) return this
     val at = minOf(Instant.ofEpochMilli(event.atMillis), now)
     val applied = when (event.action) {
-        OpenLinkFastingAction.START -> startedOnWatch(at, now)
+        OpenLinkFastingAction.START -> startedOnWatch(at, now, zone)
         OpenLinkFastingAction.BREAK -> brokenOnWatch(at, zone)
         // Off until a new plan: whatever ran is ended, and nothing is sent back.
         // A stop older than the running fast was for an earlier one.
@@ -44,11 +44,11 @@ fun PlannerSettings.applyWatchEvent(
     )
 }
 
-private fun PlannerSettings.startedOnWatch(at: Instant, now: Instant): PlannerSettings {
+private fun PlannerSettings.startedOnWatch(at: Instant, now: Instant, zone: ZoneId): PlannerSettings {
     // Screening holds for the watch's button too.
     if (!fastingAllowed || Duration.between(at, now) > MaxStartAge) return this
     if (fastClosedAt?.isAfter(at) == true || history.any { it.end > at }) return this
-    return startFast(at)
+    return startFast(at, zone)
 }
 
 private fun PlannerSettings.planChangedAfter(at: Instant): Boolean = planChangedAt?.isAfter(at) == true
@@ -65,7 +65,7 @@ private fun PlannerSettings.brokenOnWatch(at: Instant, zone: ZoneId): PlannerSet
     if (!fastingAllowed || state.phase != FastingPhase.FASTING || over) return this
     val skipped = skippingWindowAt(at, zone)
     if (Duration.between(state.since, at) < Duration.ofMinutes(1)) return skipped
-    return skipped.withRecord(FastRecord(state.since, at, plan.fastingLength))
+    return skipped.withRecord(FastRecord(state.since, at, plan.fastingLengthOn(state.since.minusSeconds(1).atZone(zone).dayOfWeek)))
 }
 
 /**

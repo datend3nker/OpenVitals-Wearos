@@ -12,11 +12,11 @@ import tech.mmarca.openvitals.domain.model.FastRecord
 import tech.mmarca.openvitals.domain.model.PlannerSettings
 
 /** Starts a fast of the plan's length. Without a daily window there is nothing to time. */
-fun PlannerSettings.startFast(start: Instant): PlannerSettings {
+fun PlannerSettings.startFast(start: Instant, zone: ZoneId = ZoneId.systemDefault()): PlannerSettings {
     val plan = fasting.plan() as? FastingPlan.DailyWindow ?: return this
     if (activeFast != null) return this
     return copy(
-        activeFast = ActiveFast(start, plan.fastingLength),
+        activeFast = ActiveFast(start, plan.fastingLengthOn(start.atZone(zone).dayOfWeek)),
         watchStopped = false,
         skipWindowsBefore = null,
     )

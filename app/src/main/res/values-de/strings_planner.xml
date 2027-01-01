@@ -142,10 +142,11 @@
     <string name="planner_low_day_explained">An einem energiearmen Tag isst du etwa ein Viertel deines üblichen Bedarfs.</string>
     <string name="planner_plan_title">Plan</string>
     <string name="planner_pick_plan">Wähle einen Plan. 12:12 ist ein sanfter Einstieg.</string>
+    <string name="planner_own_days">Andere Zeiten an einzelnen Tagen</string>
     <string name="planner_eating_window">Essensfenster</string>
     <string name="planner_eating_from">Essen ab</string>
     <string name="planner_eating_until">Essen bis</string>
-    <string name="planner_window_rejected">Das Essensfenster muss mindestens 4 und unter 24 Stunden lang sein.</string>
+    <string name="planner_window_rejected">Das Essensfenster muss 6 bis 16 Stunden lang sein, bis zum nächsten höchstens 18 Stunden.</string>
     <string name="planner_short_window_note">Unter 8 Stunden Essenszeit ist schwer durchzuhalten, und genug zu essen wird schwieriger.</string>
     <string name="planner_low_days">Energiearme Tage</string>
     <string name="planner_low_days_rejected">Ein oder zwei Tage, nicht direkt nacheinander.</string>

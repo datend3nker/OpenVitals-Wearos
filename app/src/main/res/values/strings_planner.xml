@@ -142,10 +142,11 @@
     <string name="planner_low_day_explained">On a low-energy day, eat about a quarter of what you usually need.</string>
     <string name="planner_plan_title">Plan</string>
     <string name="planner_pick_plan">Pick a plan. 12:12 is a gentle start.</string>
+    <string name="planner_own_days">Other times on some days</string>
     <string name="planner_eating_window">Eating window</string>
     <string name="planner_eating_from">Eating from</string>
     <string name="planner_eating_until">Eating until</string>
-    <string name="planner_window_rejected">The eating window must be at least 4 and under 24 hours.</string>
+    <string name="planner_window_rejected">Eating must last 6 to 16 hours, with at most 18 hours until the next window.</string>
     <string name="planner_short_window_note">Under 8 hours of eating is hard to keep, and it gets harder to eat enough.</string>
     <string name="planner_low_days">Low-energy days</string>
     <string name="planner_low_days_rejected">One or two days, not back to back.</string>
