@@ -1,11 +1,14 @@
 package tech.mmarca.openvitals.features.planner
 
 import com.google.common.truth.Truth.assertThat
+import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.ZoneOffset
 import org.junit.Test
+import tech.mmarca.healthcalculations.insights.FastingPlan
 import tech.mmarca.healthcalculations.insights.FastingPreset
 import tech.mmarca.openvitals.domain.model.FastingKind
 import tech.mmarca.openvitals.domain.model.FastingSettings
@@ -112,5 +115,17 @@ class FastingTimerTest {
     fun `presets are recognised from the window`() {
         assertThat(window.fasting.preset()).isEqualTo(FastingPreset.SIXTEEN_EIGHT)
         assertThat(window.fasting.copy(eatingEnd = java.time.LocalTime.of(17, 0)).preset()).isNull()
+    }
+
+    @Test
+    fun `a weekday with its own times sets that day's fast`() {
+        val monday = FastingPlan.EatingTimes(LocalTime.of(12, 0), LocalTime.of(18, 0))
+        val settings = window.copy(fasting = window.fasting.copy(dayTimes = mapOf(DayOfWeek.MONDAY to monday)))
+
+        assertThat(settings.startFast(at(2, 18), zone).activeFast?.target).isEqualTo(Duration.ofHours(18))
+        assertThat(settings.startFast(at(3, 18), zone).activeFast?.target).isEqualTo(Duration.ofHours(16))
+        assertThat(settings.fasting.preset()).isNull()
+        assertThat(settings.fasting.withPreset(FastingPreset.FOURTEEN_TEN).dayTimes[DayOfWeek.MONDAY])
+            .isEqualTo(FastingPlan.EatingTimes(LocalTime.of(12, 0), LocalTime.of(22, 0)))
     }
 }

@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
+import java.time.LocalTime
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
@@ -258,21 +259,33 @@ private fun WindowEditor(
     viewModel: PlannerViewModel,
     formatter: DateTimeFormatterProvider,
 ) {
-    // True edits the start, false the end; null shows no dialog.
-    var editingStart by rememberSaveable { mutableStateOf<Boolean?>(null) }
     var rejected by remember { mutableStateOf(false) }
+    val locale = LocalLocale.current.platformLocale
     Text(stringResource(R.string.planner_eating_window), style = MaterialTheme.typography.bodyLarge)
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-    ) {
-        OpenVitalsOutlinedButton(onClick = { editingStart = true }) {
-            Text(formatter.shortTime().format(plan.eatingStart))
+    TimesRow(
+        times = FastingPlan.EatingTimes(plan.eatingStart, plan.eatingEnd),
+        formatter = formatter,
+        onStart = { rejected = !viewModel.setEatingStart(it) },
+        onEnd = { rejected = !viewModel.setEatingEnd(it) },
+    )
+    SecondaryText(stringResource(R.string.planner_own_days))
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        DayOfWeek.entries.forEach { day ->
+            FilterChip(
+                selected = day in plan.days,
+                onClick = { rejected = !viewModel.toggleDayTimes(day) },
+                label = { Text(day.getDisplayName(TextStyle.SHORT, locale)) },
+            )
         }
-        Text("–")
-        OpenVitalsOutlinedButton(onClick = { editingStart = false }) {
-            Text(formatter.shortTime().format(plan.eatingEnd))
-        }
+    }
+    DayOfWeek.entries.filter { it in plan.days }.forEach { day ->
+        Text(day.getDisplayName(TextStyle.FULL, locale))
+        TimesRow(
+            times = plan.timesOn(day),
+            formatter = formatter,
+            onStart = { rejected = !viewModel.setEatingStart(it, day) },
+            onEnd = { rejected = !viewModel.setEatingEnd(it, day) },
+        )
     }
     if (rejected) {
         NoteRow(
@@ -284,19 +297,38 @@ private fun WindowEditor(
     if (plan.shortEatingWindow) {
         NoteRow(stringResource(R.string.planner_short_window_note), icon = Icons.Outlined.WarningAmber)
     }
+}
+
+/** The two times of one window, each picked in the time dialog. */
+@Composable
+private fun TimesRow(
+    times: FastingPlan.EatingTimes,
+    formatter: DateTimeFormatterProvider,
+    onStart: (LocalTime) -> Unit,
+    onEnd: (LocalTime) -> Unit,
+) {
+    // True edits the start, false the end; null shows no dialog.
+    var editingStart by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+    ) {
+        OpenVitalsOutlinedButton(onClick = { editingStart = true }) {
+            Text(formatter.shortTime().format(times.start))
+        }
+        Text("–")
+        OpenVitalsOutlinedButton(onClick = { editingStart = false }) {
+            Text(formatter.shortTime().format(times.end))
+        }
+    }
     editingStart?.let { start ->
         PlannerTimeDialog(
             title = stringResource(if (start) R.string.planner_eating_from else R.string.planner_eating_until),
-            selected = if (start) plan.eatingStart else plan.eatingEnd,
+            selected = if (start) times.start else times.end,
             onDismiss = { editingStart = null },
             onConfirm = { time ->
                 editingStart = null
-                rejected = if (start) {
-                    viewModel.setEatingStart(time)
-                    false
-                } else {
-                    !viewModel.setEatingEnd(time)
-                }
+                if (start) onStart(time) else onEnd(time)
             },
         )
     }

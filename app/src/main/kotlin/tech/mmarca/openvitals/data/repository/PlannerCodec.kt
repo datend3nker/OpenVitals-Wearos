@@ -8,6 +8,7 @@ import java.time.LocalTime
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import tech.mmarca.healthcalculations.insights.FastingPlan
 import tech.mmarca.healthcalculations.insights.ActivityLevel
 import tech.mmarca.healthcalculations.insights.DietGoal
 import tech.mmarca.healthcalculations.insights.DietOverrides
@@ -144,6 +145,14 @@ private fun encodeFasting(fasting: FastingSettings) = JSONObject()
     .put("eatingEnd", fasting.eatingEnd.toString())
     .put("lowDays", JSONArray(fasting.lowDays.map { it.name }))
     .put("reminders", fasting.remindersEnabled)
+    .put(
+        "dayTimes",
+        JSONObject().apply {
+            fasting.dayTimes.forEach { (day, times) ->
+                put(day.name, JSONArray(listOf(times.start.toString(), times.end.toString())))
+            }
+        },
+    )
 
 private fun decodeFasting(json: JSONObject): FastingSettings {
     val defaults = FastingSettings()
@@ -158,8 +167,17 @@ private fun decodeFasting(json: JSONObject): FastingSettings {
             ?.toSet()
             ?: defaults.lowDays,
         remindersEnabled = json.optBoolean("reminders"),
+        dayTimes = decodeDayTimes(json.optJSONObject("dayTimes")),
     )
 }
+
+private fun decodeDayTimes(json: JSONObject?): Map<DayOfWeek, FastingPlan.EatingTimes> =
+    DayOfWeek.entries.mapNotNull { day ->
+        val times = json?.optJSONArray(day.name) ?: return@mapNotNull null
+        val start = timeOrNull(times.optString(0)) ?: return@mapNotNull null
+        val end = timeOrNull(times.optString(1)) ?: return@mapNotNull null
+        day to FastingPlan.EatingTimes(start, end)
+    }.toMap()
 
 private fun timeOrNull(text: String): LocalTime? = runCatching { LocalTime.parse(text) }.getOrNull()
 

@@ -7,6 +7,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalTime
 import org.junit.Test
+import tech.mmarca.healthcalculations.insights.FastingPlan
 import tech.mmarca.healthcalculations.insights.ActivityLevel
 import tech.mmarca.healthcalculations.insights.DietGoal
 import tech.mmarca.healthcalculations.insights.DietOverrides
@@ -32,6 +33,7 @@ class PlannerCodecTest {
                 eatingEnd = LocalTime.of(20, 30),
                 lowDays = setOf(DayOfWeek.TUESDAY, DayOfWeek.FRIDAY),
                 remindersEnabled = true,
+                dayTimes = mapOf(DayOfWeek.SUNDAY to FastingPlan.EatingTimes(LocalTime.of(14, 0), LocalTime.of(21, 0))),
             ),
             activeFast = ActiveFast(Instant.ofEpochMilli(1_000), Duration.ofHours(16)),
             history = listOf(FastRecord(Instant.ofEpochMilli(0), Instant.ofEpochMilli(500), Duration.ofHours(14))),

@@ -73,11 +73,15 @@ data class FastingSettings(
     val eatingEnd: LocalTime = FastingPreset.DefaultEatingStart.plusHours(10),
     val lowDays: Set<DayOfWeek> = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY),
     val remindersEnabled: Boolean = false,
+    /** Weekdays whose window has its own times. */
+    val dayTimes: Map<DayOfWeek, FastingPlan.EatingTimes> = emptyMap(),
 ) {
     /** The plan as the library knows it; null when none is chosen. */
     fun plan(): FastingPlan? = when (kind) {
         FastingKind.NONE -> null
-        FastingKind.WINDOW -> FastingPlan.DailyWindow.of(eatingStart, eatingEnd)
+        // Times that no longer fit together fall back to the usual window.
+        FastingKind.WINDOW -> FastingPlan.DailyWindow.of(eatingStart, eatingEnd, dayTimes)
+            ?: FastingPlan.DailyWindow.of(eatingStart, eatingEnd)
         FastingKind.LOW_DAYS -> FastingPlan.WeeklyLowDays.of(lowDays)
     }
 
@@ -85,7 +89,8 @@ data class FastingSettings(
     fun preset(): FastingPreset? = when (val plan = plan()) {
         is FastingPlan.WeeklyLowDays -> FastingPreset.FIVE_TWO
         is FastingPlan.DailyWindow -> FastingPreset.entries.firstOrNull { preset ->
-            (preset.plan(plan.eatingStart) as? FastingPlan.DailyWindow)?.eatingEnd == plan.eatingEnd
+            val length = (preset.plan(plan.eatingStart) as? FastingPlan.DailyWindow)?.fastingLength
+            DayOfWeek.entries.all { plan.fastingLengthOn(it) == length }
         }
         null -> null
     }
@@ -93,11 +98,20 @@ data class FastingSettings(
     /** The preset from the current window start, keeping the reminders. */
     fun withPreset(preset: FastingPreset): FastingSettings =
         when (val plan = preset.plan(eatingStart, lowDays)) {
-            is FastingPlan.DailyWindow -> copy(
-                kind = FastingKind.WINDOW,
-                eatingStart = plan.eatingStart,
-                eatingEnd = plan.eatingEnd,
-            )
+            is FastingPlan.DailyWindow -> {
+                // The own days keep their opening time and take the preset's length, if the week still fits.
+                val moved = dayTimes.mapValues { (_, times) ->
+                    FastingPlan.EatingTimes(times.start, times.start.plus(plan.eatingLength))
+                }
+                copy(
+                    kind = FastingKind.WINDOW,
+                    eatingStart = plan.eatingStart,
+                    eatingEnd = plan.eatingEnd,
+                    dayTimes = moved.takeIf {
+                        FastingPlan.DailyWindow.isValidWeek(plan.eatingStart, plan.eatingEnd, it)
+                    }.orEmpty(),
+                )
+            }
             is FastingPlan.WeeklyLowDays -> copy(kind = FastingKind.LOW_DAYS)
             null -> this
         }

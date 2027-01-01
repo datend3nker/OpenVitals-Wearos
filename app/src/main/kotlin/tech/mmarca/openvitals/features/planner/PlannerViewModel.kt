@@ -3,6 +3,7 @@ package tech.mmarca.openvitals.features.planner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.Duration
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
@@ -83,17 +84,43 @@ class PlannerViewModel @Inject constructor(
 
     fun selectPreset(preset: FastingPreset) = updateFasting { it.withPreset(preset) }
 
-    /** Moves the window, keeping its length. */
-    fun setEatingStart(start: LocalTime) = updateFasting { fasting ->
-        val plan = fasting.plan() as? FastingPlan.DailyWindow ?: return@updateFasting fasting
-        fasting.copy(eatingStart = start, eatingEnd = start.plus(plan.eatingLength))
+    /** Moves the window of [day], or the usual one, keeping its length. False when the week would not fit. */
+    fun setEatingStart(start: LocalTime, day: DayOfWeek? = null): Boolean {
+        val plan = planner.settings.value.fasting.plan() as? FastingPlan.DailyWindow ?: return false
+        val length = day?.let { Duration.ofDays(1) - plan.fastingLengthOn(it) } ?: plan.eatingLength
+        return setWindow(day, FastingPlan.EatingTimes(start, start.plus(length)))
     }
 
     /** False when the window would be outside what is offered; nothing changes then. */
-    fun setEatingEnd(end: LocalTime): Boolean {
-        val start = planner.settings.value.fasting.eatingStart
-        if (!FastingPlan.DailyWindow.isValid(start, end)) return false
-        updateFasting { it.copy(eatingEnd = end) }
+    fun setEatingEnd(end: LocalTime, day: DayOfWeek? = null): Boolean {
+        val plan = planner.settings.value.fasting.plan() as? FastingPlan.DailyWindow ?: return false
+        val start = day?.let { plan.timesOn(it).start } ?: plan.eatingStart
+        return setWindow(day, FastingPlan.EatingTimes(start, end))
+    }
+
+    /** Gives [day] its own times, starting from the usual ones, or takes them away again. */
+    fun toggleDayTimes(day: DayOfWeek): Boolean {
+        val fasting = planner.settings.value.fasting
+        val days = fasting.dayTimes
+        val next = if (day in days) {
+            days - day
+        } else {
+            days + (day to FastingPlan.EatingTimes(fasting.eatingStart, fasting.eatingEnd))
+        }
+        if (!FastingPlan.DailyWindow.isValidWeek(fasting.eatingStart, fasting.eatingEnd, next)) return false
+        updateFasting { it.copy(dayTimes = next) }
+        return true
+    }
+
+    private fun setWindow(day: DayOfWeek?, times: FastingPlan.EatingTimes): Boolean {
+        val fasting = planner.settings.value.fasting
+        val next = if (day == null) {
+            fasting.copy(eatingStart = times.start, eatingEnd = times.end)
+        } else {
+            fasting.copy(dayTimes = fasting.dayTimes + (day to times))
+        }
+        if (FastingPlan.DailyWindow.of(next.eatingStart, next.eatingEnd, next.dayTimes) == null) return false
+        updateFasting { next }
         return true
     }
 
