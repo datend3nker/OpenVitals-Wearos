@@ -1,5 +1,7 @@
 package tech.mmarca.openvitals.features.recovery
 
+import tech.mmarca.openvitals.core.performance.runCatchingCancellable
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -99,6 +101,16 @@ class RecoveryViewModel @Inject constructor(
 
     init {
         load()
+    }
+
+    /** Rates the shown night, from 1 to 5. */
+    fun rate(rating: Int) {
+        val date = _uiState.value.selectedDate
+        viewModelScope.launch {
+            runCatchingCancellable { sleepObservations.rate(date, rating) }
+                .onSuccess { load(date) }
+                .onFailure { error -> _uiState.value = _uiState.value.copy(error = error.toScreenError()) }
+        }
     }
 
     fun load(today: LocalDate = pinnedDay ?: LocalDate.now()) {

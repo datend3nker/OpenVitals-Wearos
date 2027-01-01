@@ -36,6 +36,8 @@ interface ObservationRepository {
         /** Steps taken in the minute that starts at its time; ski workouts only. */
         const val STEPS_MINUTE = "steps.minute"
 
+        /** The device id of what the user entered in OpenVitals itself. */
+        const val ENTERED_HERE = "openvitals"
         val KNOWN_KEYS: Set<String> = setOf(SLEEP_RATING, SLEEP_ALARM_SET, SLEEP_WOKE_NATURALLY, ASCENT_MINUTE, STEPS_MINUTE)
     }
 }

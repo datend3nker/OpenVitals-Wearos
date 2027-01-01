@@ -1,5 +1,6 @@
 package tech.mmarca.openvitals.features.recovery
 
+import androidx.compose.material3.FilterChip
 import tech.mmarca.openvitals.ui.components.OpenVitalsCard
 import tech.mmarca.openvitals.ui.components.OpenVitalsOutlinedButton
 
@@ -98,6 +99,7 @@ fun SleepScoreDetailScreen(
                 unitFormatter = unitFormatter,
                 dateTimeFormatterProvider = dateTimeFormatterProvider,
                 averageRating = state.averageRating,
+                onRate = viewModel::rate,
             )
         }
     }
@@ -110,6 +112,7 @@ internal fun SleepScoreDetailContent(
     unitFormatter: UnitFormatter,
     dateTimeFormatterProvider: DateTimeFormatterProvider,
     averageRating: Double? = null,
+    onRate: ((Int) -> Unit)? = null,
 ) {
     var showCalculation by rememberSaveable { mutableStateOf(false) }
     var showInsightsMore by rememberSaveable { mutableStateOf(false) }
@@ -129,6 +132,7 @@ internal fun SleepScoreDetailContent(
                     day = day,
                     unitFormatter = unitFormatter,
                     averageRating = averageRating,
+                    onRate = onRate,
                     modifier = detailCardModifier(),
                 )
             }
@@ -183,6 +187,7 @@ private fun SleepScoreSummaryCard(
     day: RecoveryDay,
     unitFormatter: UnitFormatter,
     averageRating: Double? = null,
+    onRate: ((Int) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val estimate = day.sleepScore
@@ -221,7 +226,9 @@ private fun SleepScoreSummaryCard(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        if (day.morningRating != null || averageRating != null) {
+        // A night can be rated here afterwards; without one there is only what was already rated.
+        val rate = onRate?.takeIf { day.sessions.isNotEmpty() }
+        if (rate != null || day.morningRating != null || averageRating != null) {
             Spacer(Modifier.height(Spacing.md))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -244,6 +251,17 @@ private fun SleepScoreSummaryCard(
                             ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+            if (rate != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    (1..5).forEach { rating ->
+                        FilterChip(
+                            selected = day.morningRating == rating,
+                            onClick = { rate(rating) },
+                            label = { Text(rating.toString()) },
                         )
                     }
                 }

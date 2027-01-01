@@ -8,6 +8,7 @@ import kotlin.coroutines.cancellation.CancellationException
 import javax.inject.Inject
 import javax.inject.Singleton
 import tech.mmarca.healthcalculations.model.SleepData
+import tech.mmarca.openlink.OpenLinkObservation
 import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
 
 /**
@@ -101,6 +102,24 @@ class SleepObservations @Inject constructor(
             emptyList()
         }
         return alarms + answers
+    }
+
+    /**
+     * Sets the rating of [date]'s night, entered here. It is kept at the day's last millisecond, so it
+     * counts before any the watch sent that day, and setting it again replaces it.
+     */
+    suspend fun rate(date: LocalDate, rating: Int, zone: ZoneId = ZoneId.systemDefault()) {
+        require(rating in 1..5) { "rating out of range" }
+        observations.store(
+            listOf(
+                OpenLinkObservation(
+                    key = ObservationRepository.SLEEP_RATING,
+                    atMillis = date.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli() - 1,
+                    value = rating.toDouble(),
+                    deviceId = ObservationRepository.ENTERED_HERE,
+                ),
+            ),
+        )
     }
 
     /**
