@@ -4,10 +4,12 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.ZoneOffset
 import kotlin.coroutines.cancellation.CancellationException
 import javax.inject.Inject
 import javax.inject.Singleton
 import tech.mmarca.healthcalculations.model.SleepData
+import tech.mmarca.openlink.OpenLinkObservation
 import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
 
 /**
@@ -104,16 +106,44 @@ class SleepObservations @Inject constructor(
     }
 
     /**
-     * The latest rating (1 to 5) entered on each local day from [from] to [to]. Two ratings at the same
-     * instant from different devices: the one from the greater device id wins, whatever order [between] answers in.
+     * Sets the rating of [date]'s night, entered here. It is kept at that date's midnight in UTC, so it
+     * names the same date in whatever zone it is read, and setting it again replaces it.
+     */
+    suspend fun rate(date: LocalDate, rating: Int) {
+        require(rating in 1..5) { "rating out of range" }
+        observations.store(
+            listOf(
+                OpenLinkObservation(
+                    key = ObservationRepository.SLEEP_RATING,
+                    atMillis = date.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(),
+                    value = rating.toDouble(),
+                    deviceId = ObservationRepository.ENTERED_HERE,
+                ),
+            ),
+        )
+    }
+
+    /**
+     * The rating (1 to 5) of each local day from [from] to [to]: the one entered here, else the latest a
+     * watch sent. Two of a watch's at the same instant: the one from the greater device id wins,
+     * whatever order [between] answers in.
      */
     suspend fun ratingsByDate(from: LocalDate, to: LocalDate, zone: ZoneId = ZoneId.systemDefault()): Map<LocalDate, Int> =
         observations.between(
             ObservationRepository.SLEEP_RATING,
-            from.atStartOfDay(zone).toInstant(),
-            to.plusDays(1).atStartOfDay(zone).toInstant(),
+            // A day either side: what was entered here sits at UTC midnight.
+            from.minusDays(1).atStartOfDay(zone).toInstant(),
+            to.plusDays(2).atStartOfDay(zone).toInstant(),
         ).filter { it.value in 1.0..5.0 }
-            .sortedWith(compareBy<ObservationRepository.Observed> { it.at }.thenBy { it.deviceId.orEmpty() })
-            .associate { it.at.atZone(zone).toLocalDate() to it.value.toInt() }
-    // associate keeps the last of a day: the newest, and at a tie the greatest device id.
+            .sortedWith(
+                compareBy<ObservationRepository.Observed> { it.deviceId == ObservationRepository.ENTERED_HERE }
+                    .thenBy { it.at }
+                    .thenBy { it.deviceId.orEmpty() },
+            )
+            .associate {
+                val dayZone = if (it.deviceId == ObservationRepository.ENTERED_HERE) ZoneOffset.UTC else zone
+                it.at.atZone(dayZone).toLocalDate() to it.value.toInt()
+            }
+            .filterKeys { it in from..to }
+    // associate keeps the last of a day: one entered here, else the newest, at a tie the greatest device id.
 }

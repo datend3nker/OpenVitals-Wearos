@@ -19,7 +19,7 @@ class FakeObservationRepository(initial: List<OpenLinkObservation> = emptyList()
             .forEach { rows[Triple(it.key, it.atMillis, it.deviceId.orEmpty())] = it }
     }
 
-    override suspend fun cursor(key: String): Long? = rows.values.filter { it.key == key }.maxOfOrNull { it.atMillis }
+    override suspend fun cursor(key: String): Long? = rows.values.filter { it.key == key && it.deviceId != ObservationRepository.ENTERED_HERE }.maxOfOrNull { it.atMillis }
 
     override suspend fun between(key: String, from: Instant, until: Instant) =
         rows.values.filter { it.key == key && it.atMillis >= from.toEpochMilli() && it.atMillis < until.toEpochMilli() }

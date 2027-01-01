@@ -31,7 +31,8 @@ interface ObservationDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(rows: List<ObservationEntity>)
 
-    @Query("SELECT MAX(at_millis) FROM observations WHERE `key` = :key")
+    /** The newest observation a watch sent: what was entered here must not move the read cursor past it. */
+    @Query("SELECT MAX(at_millis) FROM observations WHERE `key` = :key AND device_id != 'openvitals'")
     suspend fun newestAt(key: String): Long?
 
     /** The observations of [key] from [fromMillis] up to, not including, [toMillis], oldest first, and at the same time by device id. */

@@ -1,7 +1,10 @@
 package tech.mmarca.openvitals.features.recovery
 
+import tech.mmarca.openvitals.data.repository.contract.ObservationRepository
+import com.google.common.truth.Truth.assertThat
 import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.ZoneOffset
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -55,5 +58,29 @@ class SleepObservationsTest {
             ),
             samples,
         )
+    }
+
+    @Test
+    fun `a rating entered here beats the watch's of that day and leaves the read cursor`() = runTest {
+        val zone = ZoneOffset.UTC
+        val date = LocalDate.of(2026, 3, 5)
+        val fromWatch = OpenLinkObservation(
+            ObservationRepository.SLEEP_RATING,
+            date.atTime(7, 0).toInstant(zone).toEpochMilli(),
+            2.0,
+            deviceId = "watch",
+        )
+        val repository = FakeObservationRepository()
+        repository.store(listOf(fromWatch))
+        val observations = SleepObservations(repository)
+
+        observations.rate(date, 4)
+        observations.rate(date, 5)
+
+        assertThat(observations.ratingsByDate(date, date, zone)).containsExactly(date, 5)
+        // Read after travelling: still the night it was entered for.
+        assertThat(observations.ratingsByDate(date, date, ZoneId.of("Pacific/Auckland"))[date]).isEqualTo(5)
+        assertThat(repository.cursor(ObservationRepository.SLEEP_RATING)).isEqualTo(fromWatch.atMillis)
+        assertThat(repository.size).isEqualTo(2)
     }
 }
