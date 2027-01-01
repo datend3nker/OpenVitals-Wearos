@@ -100,6 +100,7 @@ fun SleepScoreDetailScreen(
                 dateTimeFormatterProvider = dateTimeFormatterProvider,
                 averageRating = state.averageRating,
                 onRate = viewModel::rate,
+                ratingFailed = state.ratingFailed,
             )
         }
     }
@@ -113,6 +114,7 @@ internal fun SleepScoreDetailContent(
     dateTimeFormatterProvider: DateTimeFormatterProvider,
     averageRating: Double? = null,
     onRate: ((Int) -> Unit)? = null,
+    ratingFailed: Boolean = false,
 ) {
     var showCalculation by rememberSaveable { mutableStateOf(false) }
     var showInsightsMore by rememberSaveable { mutableStateOf(false) }
@@ -133,6 +135,7 @@ internal fun SleepScoreDetailContent(
                     unitFormatter = unitFormatter,
                     averageRating = averageRating,
                     onRate = onRate,
+                    ratingFailed = ratingFailed,
                     modifier = detailCardModifier(),
                 )
             }
@@ -188,6 +191,7 @@ private fun SleepScoreSummaryCard(
     unitFormatter: UnitFormatter,
     averageRating: Double? = null,
     onRate: ((Int) -> Unit)? = null,
+    ratingFailed: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val estimate = day.sleepScore
@@ -264,6 +268,9 @@ private fun SleepScoreSummaryCard(
                             label = { Text(rating.toString()) },
                         )
                     }
+                }
+                if (ratingFailed) {
+                    Text(stringResource(R.string.unknown_error), color = MaterialTheme.colorScheme.error)
                 }
             }
         }

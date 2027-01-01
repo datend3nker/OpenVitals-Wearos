@@ -68,6 +68,8 @@ data class RecoveryUiState(
     val days: List<RecoveryDay> = emptyList(),
     val insights: SleepInsights = SleepInsights(),
     val error: ScreenError? = null,
+    /** The last rating entered here could not be kept. */
+    val ratingFailed: Boolean = false,
 ) {
     /** The average rating over the shown days, or null when none was given. */
     val averageRating: Double?
@@ -106,10 +108,11 @@ class RecoveryViewModel @Inject constructor(
     /** Rates the shown night, from 1 to 5. */
     fun rate(rating: Int) {
         val date = _uiState.value.selectedDate
+        _uiState.value = _uiState.value.copy(ratingFailed = false)
         viewModelScope.launch {
             runCatchingCancellable { sleepObservations.rate(date, rating) }
                 .onSuccess { load(date) }
-                .onFailure { error -> _uiState.value = _uiState.value.copy(error = error.toScreenError()) }
+                .onFailure { _uiState.value = _uiState.value.copy(ratingFailed = true) }
         }
     }
 
