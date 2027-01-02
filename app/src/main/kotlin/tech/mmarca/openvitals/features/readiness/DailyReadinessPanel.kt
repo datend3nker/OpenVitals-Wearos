@@ -199,12 +199,23 @@ internal fun DailyReadinessPanel(
                 }
             }
 
-            DailyReadinessFactors(factors = insight.factors.take(5))
+            // Inside the Body Energy screen its header already says what the battery factor would.
+            DailyReadinessFactors(
+                factors = insight.factors
+                    .filterNot { onOpenBodyEnergyDetails == null && it.kind in BodyEnergyFactorKinds }
+                    .take(5),
+            )
 
             DataSourceEducationItem()
         }
     }
 }
+
+private val BodyEnergyFactorKinds = setOf(
+    ReadinessFactorKind.BODY_ENERGY_DRAINED,
+    ReadinessFactorKind.BODY_ENERGY_LOW,
+    ReadinessFactorKind.BODY_ENERGY_CHARGED,
+)
 
 @Composable
 private fun DailyReadinessScore(

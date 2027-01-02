@@ -4543,10 +4543,10 @@
     <string name="training_load_week_chronic">Übliche Woche</string>
     <string name="training_load_week_ratio">Verhältnis</string>
     <string name="training_load_week_verdict_none">Zu wenig Verlauf</string>
-    <string name="training_load_verdict_detraining">Unter deinem Üblichen</string>
-    <string name="training_load_verdict_steady">Stabil</string>
-    <string name="training_load_verdict_building">Im Aufbau</string>
-    <string name="training_load_verdict_spike">Starker Anstieg</string>
+    <string name="training_load_verdict_detraining">Unterfordert: Niveau sinkt</string>
+    <string name="training_load_verdict_steady">Niveau gehalten</string>
+    <string name="training_load_verdict_building">Aufbau</string>
+    <string name="training_load_verdict_spike">Überlastung</string>
     <string name="training_load_verdict_detraining_explanation">Die Belastung dieser Woche liegt deutlich unter deinem Durchschnitt der letzten vier Wochen.</string>
     <string name="training_load_verdict_steady_explanation">Die Belastung dieser Woche entspricht deinem Durchschnitt der letzten vier Wochen.</string>
     <string name="training_load_verdict_building_explanation">Die Belastung dieser Woche liegt über deinem Durchschnitt der letzten vier Wochen.</string>
