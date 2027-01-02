@@ -63,6 +63,7 @@ import tech.mmarca.openvitals.features.manualentry.activity.recording.ActivityRe
  * - the run plans among the workout plans, to OpenWatch only ([OpenWatchSharedPlans]), which gives them
  *   to a watch to run without the phone;
  * - the last 14 nights as the sleep screen shows them, to OpenWatch only, for its watch ([OpenWatchSharedSleep]);
+ * - the cardio load of the last four weeks, to OpenWatch only, for its watch ([OpenWatchSharedDayFigures]);
  * - the elevation tiles imported here, to OpenWatch only, while altitude correction is on
  *   ([OpenWatchElevationTiles]);
  * - the fasting plan as fixed times, to OpenWatch for its watch, and the starts and breaks made there back
@@ -99,6 +100,7 @@ class OpenWatchLink @Inject constructor(
     private val sharedPlans: OpenWatchSharedPlans,
     private val sharedSleep: OpenWatchSharedSleep,
     private val sharedFasting: OpenWatchSharedFasting,
+    private val sharedDayFigures: OpenWatchSharedDayFigures,
     private val sleepSources: SleepSourcePreferences,
     private val sleepWindow: SleepWindowPreferences,
 ) {
@@ -241,6 +243,19 @@ class OpenWatchLink @Inject constructor(
             }
         }
         // The fasting timer on the watch: the plan there, its start, break and stop back.
+        // Again on each new heart rate or workout OpenWatch writes, and on coming to the foreground.
+        scope.launch {
+            combine(
+                client.status.map { it.grants(OpenLink.CAPABILITY_DAY_FIGURES) }.distinctUntilChanged(),
+                foregroundGate.foregroundFlow,
+                merge(flowOf(Unit), client.dataWritten.filter { written -> LOAD_RECORDS.any { it in written.recordTypes } }.map { }),
+            ) { granted, foreground, _ -> granted && foreground }.filter { it }.collectLatest {
+                sharedDayFigures.offer()?.let { figures ->
+                    client.setDayFigures(figures)
+                    Log.i(TAG, "shared ${figures.days.size} day figure(s)")
+                }
+            }
+        }
         scope.launch {
             sharedFasting.run(
                 events = client.fastingEvents,
@@ -358,6 +373,9 @@ class OpenWatchLink @Inject constructor(
 
     private fun OpenLinkStatus.grantsEcg(): Boolean =
         (this as? OpenLinkStatus.Connected)?.state?.grantedCapabilities?.contains(OpenLink.CAPABILITY_ECG) == true
+
+    private fun OpenLinkStatus.grants(capability: String): Boolean =
+        (this as? OpenLinkStatus.Connected)?.state?.grantedCapabilities?.contains(capability) == true
 
     /**
      * The ECGs OpenWatch holds that were recorded after [sinceMillis], oldest first, with their
@@ -491,6 +509,7 @@ class OpenWatchLink @Inject constructor(
 
         /** The record type OpenWatch announces a workout's write with, and a run's new dynamics too. */
         const val EXERCISE_SESSION = "ExerciseSession"
+        private val LOAD_RECORDS = listOf("HeartRate", "ExerciseSession")
         val HostPackages = listOf("tech.mmarca.openwatch", "tech.mmarca.openwatch.debug")
     }
 }

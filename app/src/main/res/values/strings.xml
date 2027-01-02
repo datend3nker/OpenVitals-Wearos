@@ -4748,4 +4748,5 @@
     <string name="workout_bulk_export_all">All available workout history</string>
     <string name="workout_bulk_export_zip">Save GPX files in a ZIP</string>
     <string name="workout_bulk_export_result">Saved: %1$d · Skipped: %2$d · Failed: %3$d</string>
+    <string name="openwatch_capability_day_figures">Your cardio load on the watch, as shown here</string>
 </resources>

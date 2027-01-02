@@ -183,16 +183,26 @@ class HealthConnectPlannerTrendsSource @Inject constructor(
 
     /** The same daily scores as the cardio load screen, summed over each day's last week. */
     private suspend fun weeklyLoad(period: DatePeriod, zone: ZoneId): List<TrendPoint> {
-        val first = period.start.minusDays(ChronicLoadDays - 1L)
-        val resting = heart.loadDailyRestingHR(first, period.end).associate { it.date to it.bpm }
+        val daily = dailyLoads(period.start.minusDays(ChronicLoadDays - 1L), period.end, zone)
+        return (0..ChronoUnit.DAYS.between(period.start, period.end)).mapNotNull { offset ->
+            val date = period.start.plusDays(offset)
+            // A week without one scored day is unknown, not a week of rest.
+            if (daily.keys.none { it > date.minusDays(7) && it <= date }) return@mapNotNull null
+            acuteChronicLoad(daily, date)?.let { TrendPoint(date, it.acuteLoad) }
+        }
+    }
+
+    /** Each day's cardio load from [first] to [last] as the cardio load screen scores it; a day without data is absent. */
+    suspend fun dailyLoads(first: LocalDate, last: LocalDate, zone: ZoneId): Map<LocalDate, Double> {
+        val resting = heart.loadDailyRestingHR(first, last).associate { it.date to it.bpm }
         // The cardio load screen compares a day with the median of the last 30.
-        val baseline = resting.filterKeys { it > period.end.minusDays(LoadChunkDays) }.values.lowerMedianOrNull()
-        val observedMax = heart.loadObservedMaxHeartRate(period.end.plusDays(1).atStartOfDay(zone).toInstant())
-        val profile = bodyProfile.bodyProfile().normalized(period.end)
+        val baseline = resting.filterKeys { it > last.minusDays(LoadChunkDays) }.values.lowerMedianOrNull()
+        val observedMax = heart.loadObservedMaxHeartRate(last.plusDays(1).atStartOfDay(zone).toInstant())
+        val profile = bodyProfile.bodyProfile().normalized(last)
         val daily = mutableMapOf<LocalDate, Double>()
         var start = first
-        while (!start.isAfter(period.end)) {
-            val end = minOf(start.plusDays(LoadChunkDays - 1), period.end)
+        while (!start.isAfter(last)) {
+            val end = minOf(start.plusDays(LoadChunkDays - 1), last)
             val steps = activity.loadDailySteps(start, end).associateBy { it.date }
             val workouts = activity.loadWorkouts(start.minusDays(1), end)
             val samples = heart.loadHeartRateSamples(start, end)
@@ -216,11 +226,6 @@ class HealthConnectPlannerTrendsSource @Inject constructor(
             }
             start = end.plusDays(1)
         }
-        return (0..ChronoUnit.DAYS.between(period.start, period.end)).mapNotNull { offset ->
-            val date = period.start.plusDays(offset)
-            // A week without one scored day is unknown, not a week of rest.
-            if (daily.keys.none { it > date.minusDays(7) && it <= date }) return@mapNotNull null
-            acuteChronicLoad(daily, date)?.let { TrendPoint(date, it.acuteLoad) }
-        }
+        return daily
     }
 }

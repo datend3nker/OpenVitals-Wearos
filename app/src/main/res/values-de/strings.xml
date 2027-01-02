@@ -4682,4 +4682,5 @@
     <string name="workout_bulk_export_all">Gesamter verfügbarer Trainingsverlauf</string>
     <string name="workout_bulk_export_zip">GPX-Dateien als ZIP speichern</string>
     <string name="workout_bulk_export_result">Gespeichert: %1$d · Übersprungen: %2$d · Fehlgeschlagen: %3$d</string>
+    <string name="openwatch_capability_day_figures">Deine Cardiobelastung auf der Uhr, wie hier angezeigt</string>
 </resources>
