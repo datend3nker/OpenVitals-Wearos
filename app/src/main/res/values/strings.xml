@@ -4609,10 +4609,10 @@
     <string name="training_load_week_chronic">Usual week</string>
     <string name="training_load_week_ratio">Ratio</string>
     <string name="training_load_week_verdict_none">Not enough history</string>
-    <string name="training_load_verdict_detraining">Below your usual</string>
-    <string name="training_load_verdict_steady">Steady</string>
-    <string name="training_load_verdict_building">Building up</string>
-    <string name="training_load_verdict_spike">Sharp rise</string>
+    <string name="training_load_verdict_detraining">Undertraining: losing fitness</string>
+    <string name="training_load_verdict_steady">Holding your level</string>
+    <string name="training_load_verdict_building">Building fitness</string>
+    <string name="training_load_verdict_spike">Overdoing it</string>
     <string name="training_load_verdict_detraining_explanation">This week\'s load is well below your average of the last four weeks.</string>
     <string name="training_load_verdict_steady_explanation">This week\'s load matches your average of the last four weeks.</string>
     <string name="training_load_verdict_building_explanation">This week\'s load is above your average of the last four weeks.</string>

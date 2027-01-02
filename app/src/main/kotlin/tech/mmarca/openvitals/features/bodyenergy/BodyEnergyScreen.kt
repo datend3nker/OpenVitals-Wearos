@@ -1,5 +1,11 @@
 package tech.mmarca.openvitals.features.bodyenergy
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.TextButton
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -166,36 +172,34 @@ private fun LazyListScope.bodyEnergyContent(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
         )
     }
-    item {
-        BodyEnergyInputsCard(
-            display = display,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-        )
-    }
-    item {
-        BodyEnergyCalculationCard(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-        )
-    }
-    item {
-        BodyEnergySourcesCard(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-        )
-    }
-    if (display.timeline?.confidence == BodyEnergyConfidence.LOW) {
-        item {
-            OpenVitalsCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-            ) {
+    item { BodyEnergyBackground(display) }
+}
+
+/** How the estimate is made: its inputs, the calculation and the science, closed until asked for. */
+@Composable
+private fun BodyEnergyBackground(display: BodyEnergyDisplayState) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+    Column {
+        TextButton(onClick = { open = !open }, modifier = modifier) {
+            Text(stringResource(R.string.body_energy_calculation_title))
+            Icon(
+                imageVector = if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                contentDescription = null,
+            )
+        }
+        if (open) {
+            if (display.timeline?.confidence == BodyEnergyConfidence.LOW) {
                 Text(
                     text = stringResource(R.string.body_energy_timeline_low_confidence),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(16.dp),
+                    modifier = modifier,
                 )
             }
+            BodyEnergyInputsCard(display = display, modifier = modifier)
+            BodyEnergyCalculationCard(modifier = modifier)
+            BodyEnergySourcesCard(modifier = modifier)
         }
     }
 }
